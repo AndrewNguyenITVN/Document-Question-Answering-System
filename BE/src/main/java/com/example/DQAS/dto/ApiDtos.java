@@ -1,0 +1,85 @@
+package com.example.DQAS.dto;
+
+import com.example.DQAS.domain.*;
+import jakarta.validation.constraints.*;
+import java.time.Instant;
+import java.util.List;
+
+public final class ApiDtos {
+    private ApiDtos() {}
+
+    public record RegisterRequest(@NotBlank String username, @Email @NotBlank String email, @NotBlank @Size(min = 6) String password) {}
+    public record LoginRequest(@NotBlank String usernameOrEmail, @NotBlank String password) {}
+    public record AuthResponse(String token, UserResponse user) {}
+    public record UserResponse(Long id, String username, String email, Role role, boolean enabled, Instant createdAt) {
+        public static UserResponse from(User u) { return new UserResponse(u.id, u.username, u.email, u.role, u.enabled, u.createdAt); }
+    }
+    public record UpdateUserRequest(String username, String email, Role role, Boolean enabled, String password) {}
+
+    public record CategoryRequest(@NotBlank String name, String description) {}
+    public record CategoryResponse(Long id, String name, String description) {
+        public static CategoryResponse from(Category c) { return new CategoryResponse(c.id, c.name, c.description); }
+    }
+    public record TagRequest(@NotBlank String name) {}
+    public record TagResponse(Long id, String name) {
+        public static TagResponse from(Tag t) { return new TagResponse(t.id, t.name); }
+    }
+
+    public record DocumentResponse(Long id, String title, String originalFilename, Long categoryId, DocumentStatus status,
+                                   String failureReason, Long sizeBytes, Instant createdAt) {
+        public static DocumentResponse from(Document d) {
+            return new DocumentResponse(d.id, d.title, d.originalFilename, d.category == null ? null : d.category.id,
+                    d.status, d.failureReason, d.sizeBytes, d.createdAt);
+        }
+    }
+    public record ChunkResponse(Long id, Integer chunkIndex, String content, Integer pageNumber, String layoutType,
+                                String imageDescription, Integer tokenCount, String bbox, String metadataJson) {
+        public static ChunkResponse from(DocumentChunk c) {
+            return new ChunkResponse(c.id, c.chunkIndex, c.content, c.pageNumber, c.layoutType,
+                    c.imageDescription, c.tokenCount, c.bbox, c.metadataJson);
+        }
+    }
+    public record SetDocumentTagsRequest(List<Long> tagIds) {}
+
+    public record CreateChatSessionRequest(@NotBlank String title, List<Long> documentIds) {}
+    public record ChatSessionResponse(Long id, String title, Instant createdAt, Instant updatedAt) {
+        public static ChatSessionResponse from(ChatSession s) { return new ChatSessionResponse(s.id, s.title, s.createdAt, s.updatedAt); }
+    }
+    public record AskRequest(@NotBlank String question, List<Long> documentIds, Integer topK) {}
+    public record ChatMessageResponse(Long id, MessageRole role, String content, Instant createdAt, List<ChatSourceResponse> sources) {
+        public static ChatMessageResponse from(ChatMessage m, List<ChatSourceResponse> sources) {
+            return new ChatMessageResponse(m.id, m.role, m.content, m.createdAt, sources);
+        }
+    }
+    public record ChatSourceResponse(Long id, Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
+                                     Double score, String quote) {
+        public static ChatSourceResponse from(ChatSource s) {
+            return new ChatSourceResponse(s.id, s.document == null ? null : s.document.id, s.chunk == null ? null : s.chunk.id,
+                    s.pageNumber, s.chunkIndex, s.score, s.quote);
+        }
+    }
+
+    public record FeedbackRequest(@NotNull Long messageId, @NotNull FeedbackRating rating, String comment) {}
+    public record FeedbackResponse(Long id, Long messageId, FeedbackRating rating, String comment, Instant createdAt) {
+        public static FeedbackResponse from(Feedback f) { return new FeedbackResponse(f.id, f.message.id, f.rating, f.comment, f.createdAt); }
+    }
+
+    public record DashboardResponse(long users, long documents, long chatSessions, long messages, long feedback) {}
+    public record AiLogResponse(Long id, Long documentId, Long chatSessionId, String operation, AiLogStatus status,
+                                Long durationMs, String errorMessage, Instant createdAt) {
+        public static AiLogResponse from(AiProcessingLog l) {
+            return new AiLogResponse(l.id, l.document == null ? null : l.document.id, l.chatSession == null ? null : l.chatSession.id,
+                    l.operation, l.status, l.durationMs, l.errorMessage, l.createdAt);
+        }
+    }
+
+    public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType) {}
+    public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,
+                          String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}
+    public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
+    public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
+                               List<Object> chatHistory, Integer topK) {}
+    public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
+                           Double score, Double similarityScore, String quote, String excerpt, String documentName) {}
+    public record AiAskResponse(String answer, List<AiSource> sources) {}
+}

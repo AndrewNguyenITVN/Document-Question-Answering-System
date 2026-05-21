@@ -1,0 +1,36 @@
+package com.example.DQAS.domain;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity
+@Table(name = "documents")
+public class Document {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    public User owner;
+    @ManyToOne(fetch = FetchType.LAZY)
+    public Category category;
+    @Column(nullable = false)
+    public String title;
+    @Column(nullable = false)
+    public String originalFilename;
+    @Column(nullable = false)
+    public String storedFilename;
+    @Column(nullable = false)
+    public String storagePath;
+    public String contentType;
+    public Long sizeBytes;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    public DocumentStatus status = DocumentStatus.UPLOADED;
+    @Column(length = 2000)
+    public String failureReason;
+    @Column(nullable = false, updatable = false)
+    public Instant createdAt = Instant.now();
+    public Instant updatedAt = Instant.now();
+
+    @PreUpdate
+    void preUpdate() { updatedAt = Instant.now(); }
+}

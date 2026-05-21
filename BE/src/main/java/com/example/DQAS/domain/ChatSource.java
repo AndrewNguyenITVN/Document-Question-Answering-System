@@ -1,0 +1,21 @@
+package com.example.DQAS.domain;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "chat_sources")
+public class ChatSource {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
+    public ChatMessage message;
+    @ManyToOne(fetch = FetchType.LAZY)
+    public Document document;
+    @ManyToOne(fetch = FetchType.LAZY)
+    public DocumentChunk chunk;
+    public Integer pageNumber;
+    public Integer chunkIndex;
+    public Double score;
+    @Column(length = 2000)
+    public String quote;
+}
