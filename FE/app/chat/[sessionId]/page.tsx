@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useParams } from "next/navigation";
+import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { endpoints } from "@/lib/api";
+import { Protected } from "@/lib/auth";
+import { cn, formatDate } from "@/lib/utils";
+import type { ChatMessage, ChatSession } from "@/types/api";
+
+export default function ChatSessionPage() {
+  const params = useParams<{ sessionId: string }>();
+  const sessionId = Number(params.sessionId);
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [question, setQuestion] = useState("");
+  const [busy, setBusy] = useState(false);
+  const bottom = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    endpoints.chats().then((res) => setSessions(res.data));
+    endpoints.messages(sessionId).then((res) => setMessages(res.data));
+  }, [sessionId]);
+
+  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
+
+  async function ask() {
+    if (!question.trim()) return;
+    const text = question;
+    setQuestion("");
+    setBusy(true);
+    setMessages((prev) => [...prev, { id: Date.now(), role: "USER", content: text, createdAt: new Date().toISOString(), sources: [] }]);
+    try {
+      const res = await endpoints.ask(sessionId, text);
+      setMessages((prev) => [...prev, res.data]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          role: "ASSISTANT",
+          content: "Không thể kết nối AI service. Vui lòng kiểm tra BEAI đang chạy ở http://localhost:8000 rồi thử lại.",
+          createdAt: new Date().toISOString(),
+          sources: []
+        }
+      ]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Protected>
+      <AppShell>
+        <div className="grid h-[calc(100vh-105px)] gap-5 lg:grid-cols-[280px_1fr]">
+          <Card className="hidden overflow-hidden lg:block">
+            <CardContent className="h-full space-y-2 overflow-auto p-3">
+              {sessions.map((session) => (
+                <Link key={session.id} href={`/chat/${session.id}`} className={cn("block rounded-md p-3 text-sm hover:bg-muted", session.id === sessionId && "bg-muted")}>
+                  <div className="font-medium">{session.title}</div>
+                  <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
+                </Link>
+              ))}
+            </CardContent>
+          </Card>
+          <div className="flex min-h-0 flex-col rounded-lg border bg-card">
+            <div className="border-b p-4 font-semibold">Question answering</div>
+            <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
+              {messages.map((msg) => (
+                <div key={msg.id} className={cn("max-w-[85%] rounded-lg border p-4", msg.role === "USER" ? "ml-auto bg-primary text-primary-foreground" : "bg-background")}>
+                  <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  {msg.sources?.length > 0 && (
+                    <div className="mt-3 space-y-2">
+                      {msg.sources.map((src) => (
+                        <Link key={src.id} href={`/documents/${src.documentId}#chunk-${src.chunkIndex ?? ""}`} className="block rounded-md border bg-card p-2 text-xs text-foreground hover:bg-muted">
+                          Document {src.documentId} · Page {src.pageNumber || "-"} · Chunk {src.chunkIndex ?? "-"} · Score {src.score?.toFixed(3) || "-"}
+                          <span className="mt-1 block text-muted-foreground">{src.quote}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                  {msg.role === "ASSISTANT" && (
+                    <div className="mt-3 flex gap-2">
+                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
+                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "DOWN")}><ThumbsDown className="h-4 w-4" /></Button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              <div ref={bottom} />
+            </div>
+            <div className="border-t p-4">
+              <div className="flex gap-3">
+                <Textarea className="min-h-12 flex-1" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Nhập câu hỏi..." />
+                <Button onClick={ask} disabled={busy || !question.trim()}><Send className="h-4 w-4" /></Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </AppShell>
+    </Protected>
+  );
+}

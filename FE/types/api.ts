@@ -1,0 +1,104 @@
+export type Role = "USER" | "ADMIN";
+export type DocumentStatus = "UPLOADED" | "PROCESSING" | "OCR_COMPLETED" | "EMBEDDING_COMPLETED" | "READY" | "FAILED";
+export type MessageRole = "USER" | "ASSISTANT";
+export type FeedbackRating = "UP" | "DOWN";
+
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+  role: Role;
+  enabled: boolean;
+  createdAt: string;
+}
+
+export interface AuthResponse {
+  token: string;
+  user: User;
+}
+
+export interface Category {
+  id: number;
+  name: string;
+  description?: string;
+}
+
+export interface Tag {
+  id: number;
+  name: string;
+}
+
+export interface DocumentItem {
+  id: number;
+  title: string;
+  originalFilename: string;
+  categoryId?: number;
+  status: DocumentStatus;
+  failureReason?: string;
+  sizeBytes?: number;
+  createdAt: string;
+}
+
+export interface Chunk {
+  id: number;
+  chunkIndex: number;
+  content: string;
+  pageNumber?: number;
+  layoutType?: string;
+  imageDescription?: string;
+  tokenCount?: number;
+  bbox?: string;
+  metadataJson?: string;
+}
+
+export interface ChatSession {
+  id: number;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ChatSource {
+  id: number;
+  documentId?: number;
+  chunkId?: number;
+  pageNumber?: number;
+  chunkIndex?: number;
+  score?: number;
+  quote?: string;
+}
+
+export interface ChatMessage {
+  id: number;
+  role: MessageRole;
+  content: string;
+  createdAt: string;
+  sources: ChatSource[];
+}
+
+export interface Feedback {
+  id: number;
+  messageId: number;
+  rating: FeedbackRating;
+  comment?: string;
+  createdAt: string;
+}
+
+export interface Dashboard {
+  users: number;
+  documents: number;
+  chatSessions: number;
+  messages: number;
+  feedback: number;
+}
+
+export interface AiLog {
+  id: number;
+  documentId?: number;
+  chatSessionId?: number;
+  operation: string;
+  status: "SUCCESS" | "FAILED";
+  durationMs?: number;
+  errorMessage?: string;
+  createdAt: string;
+}

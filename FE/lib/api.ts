@@ -1,0 +1,50 @@
+import axios from "axios";
+import type {
+  AiLog,
+  AuthResponse,
+  Category,
+  ChatMessage,
+  ChatSession,
+  Dashboard,
+  DocumentItem,
+  FeedbackRating,
+  Tag,
+  User
+} from "@/types/api";
+
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+
+export const api = axios.create({
+  baseURL: API_BASE_URL,
+  headers: { "Content-Type": "application/json" }
+});
+
+api.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("dqas_token");
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export const endpoints = {
+  login: (data: { usernameOrEmail: string; password: string }) => api.post<AuthResponse>("/api/auth/login", data),
+  register: (data: { username: string; email: string; password: string }) => api.post<AuthResponse>("/api/auth/register", data),
+  me: () => api.get<User>("/api/auth/me"),
+  documents: () => api.get<DocumentItem[]>("/api/documents"),
+  document: (id: number) => api.get<DocumentItem>(`/api/documents/${id}`),
+  chunks: (id: number) => api.get(`/api/documents/${id}/chunks`),
+  uploadDocument: (form: FormData) => api.post<DocumentItem>("/api/documents", form, { headers: { "Content-Type": "multipart/form-data" } }),
+  categories: () => api.get<Category[]>("/api/categories"),
+  tags: () => api.get<Tag[]>("/api/tags"),
+  chats: () => api.get<ChatSession[]>("/api/chats"),
+  createChat: (data: { title: string; documentIds: number[] }) => api.post<ChatSession>("/api/chats", data),
+  messages: (sessionId: number) => api.get<ChatMessage[]>(`/api/chats/${sessionId}/messages`),
+  ask: (sessionId: number, question: string) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question }),
+  feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
+  adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
+  adminUsers: () => api.get<User[]>("/api/admin/users"),
+  updateUser: (id: number, data: Partial<User> & { password?: string }) => api.patch<User>(`/api/admin/users/${id}`, data),
+  deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
+  adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs")
+};
