@@ -127,6 +127,13 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
         except (TypeError, ValueError):
             return None
 
+    def as_bool(value):
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.strip().lower() in {"1", "true", "yes", "on", "deep"}
+        return bool(value)
+
     raw_document_ids = payload.get("documentIds") or payload.get("document_ids") or []
     if not isinstance(raw_document_ids, list):
         raw_document_ids = [raw_document_ids]
@@ -154,6 +161,7 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
         chatHistory=chat_history,
         topK=as_int(payload.get("topK") or payload.get("top_k")),
         chatSessionId=as_int(payload.get("chatSessionId") or payload.get("chat_session_id")),
+        thinking=as_bool(payload.get("thinking", False)),
     )
 
 

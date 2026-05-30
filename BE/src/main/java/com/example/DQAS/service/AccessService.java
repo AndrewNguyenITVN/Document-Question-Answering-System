@@ -19,14 +19,18 @@ public class AccessService {
     public boolean admin(User user) { return user.role == Role.ADMIN; }
 
     public Document document(Long id, User user) {
-        Document doc = documents.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Document not found"));
-        if (!admin(user) && !doc.owner.id.equals(user.id)) throw new ApiException(HttpStatus.FORBIDDEN, "Forbidden");
-        return doc;
+        if (admin(user)) {
+            return documents.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Document not found"));
+        }
+        return documents.findByIdAndOwnerId(id, user.id)
+                .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN, "Forbidden"));
     }
 
     public ChatSession session(Long id, User user) {
-        ChatSession session = sessions.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Chat session not found"));
-        if (!admin(user) && !session.owner.id.equals(user.id)) throw new ApiException(HttpStatus.FORBIDDEN, "Forbidden");
-        return session;
+        if (admin(user)) {
+            return sessions.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Chat session not found"));
+        }
+        return sessions.findByIdAndOwnerId(id, user.id)
+                .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN, "Forbidden"));
     }
 }

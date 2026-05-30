@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:9b"
+    # ollama_model: str = "qwen3:8b"
     default_top_k: int = 5
     ocr_lang: str = "vi"
 

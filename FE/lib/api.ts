@@ -40,7 +40,7 @@ export const endpoints = {
   chats: () => api.get<ChatSession[]>("/api/chats"),
   createChat: (data: { title: string; documentIds: number[] }) => api.post<ChatSession>("/api/chats", data),
   messages: (sessionId: number) => api.get<ChatMessage[]>(`/api/chats/${sessionId}/messages`),
-  ask: (sessionId: number, question: string) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question }),
+  ask: (sessionId: number, question: string, thinking = false) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question, thinking }),
   feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
   adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
   adminUsers: () => api.get<User[]>("/api/admin/users"),

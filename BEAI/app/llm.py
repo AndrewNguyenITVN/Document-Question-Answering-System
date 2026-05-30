@@ -9,11 +9,17 @@ class OllamaClient:
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = settings.ollama_model
 
-    def answer(self, question: str, contexts: list[tuple[ChunkMetadata, float]], history: list[ChatHistoryMessage]) -> str:
+    def answer(
+        self,
+        question: str,
+        contexts: list[tuple[ChunkMetadata, float]],
+        history: list[ChatHistoryMessage],
+        thinking: bool = False,
+    ) -> str:
         prompt = self._build_prompt(question, contexts, history)
         response = requests.post(
             f"{self.base_url}/api/generate",
-            json={"model": self.model, "prompt": prompt, "stream": False},
+            json={"model": self.model, "prompt": prompt, "stream": False, "think": thinking},
             timeout=120,
         )
         response.raise_for_status()
@@ -41,8 +47,7 @@ Câu hỏi:
 {question}
 
 Yêu cầu trả lời:
-- Trả lời bằng tiếng Việt.
-- Ngắn gọn, đúng trọng tâm.
+- Trả lời bằng tiếng Việt, đúng trọng tâm.
 - Không bịa thông tin ngoài ngữ cảnh.
 - Khi phù hợp, nhắc tới trang hoặc tài liệu liên quan.
 """

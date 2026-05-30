@@ -22,7 +22,7 @@ class RagService:
         if not results:
             return RagAskResponse(answer=NO_INFO, sources=[])
 
-        answer = self.llm.answer(request.question, results, request.chatHistory)
+        answer = self.llm.answer(request.question, results, request.chatHistory, request.thinking)
         if not answer:
             answer = NO_INFO
 

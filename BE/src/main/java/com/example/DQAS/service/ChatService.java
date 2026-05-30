@@ -80,7 +80,7 @@ public class ChatService {
         userMessage.content = request.question();
         messages.save(userMessage);
 
-        List<Long> documentIds = sessionDocuments.findByChatSessionId(sessionId).stream().map(sd -> sd.document.id).toList();
+        List<Long> documentIds = sessionDocuments.findDocumentIdsByChatSessionId(sessionId);
         long start = System.currentTimeMillis();
         AiProcessingLog log = new AiProcessingLog();
         log.chatSession = session;
@@ -95,8 +95,8 @@ public class ChatService {
                     .map(m -> java.util.Map.of("role", m.role.name().toLowerCase(), "content", m.content))
                     .map(Object.class::cast)
                     .toList();
-            AiAskResponse response = aiClient.ask(new AiAskRequest(session.id, session.owner.id, requestedDocumentIds, request.question(),
-                    history, request.topK() == null ? 5 : request.topK()));
+            AiAskResponse response = aiClient.ask(new AiAskRequest(session.id, user.id, requestedDocumentIds, request.question(),
+                    history, request.topK() == null ? 5 : request.topK(), Boolean.TRUE.equals(request.thinking())));
             ChatMessage answer = new ChatMessage();
             answer.chatSession = session;
             answer.role = MessageRole.ASSISTANT;

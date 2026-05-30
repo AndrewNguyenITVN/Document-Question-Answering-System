@@ -51,6 +51,7 @@ class RagAskRequest(BaseModel):
     chatHistory: list[ChatHistoryMessage] = Field(default_factory=list)
     topK: int | None = None
     chatSessionId: int | None = None
+    thinking: bool = False
 
     model_config = {"extra": "ignore"}
 

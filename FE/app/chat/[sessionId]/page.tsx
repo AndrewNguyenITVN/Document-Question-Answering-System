@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Brain, Send, ThumbsDown, ThumbsUp, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +19,7 @@ export default function ChatSessionPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
+  const [thinking, setThinking] = useState(false);
   const [busy, setBusy] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
 
@@ -36,7 +37,7 @@ export default function ChatSessionPage() {
     setBusy(true);
     setMessages((prev) => [...prev, { id: Date.now(), role: "USER", content: text, createdAt: new Date().toISOString(), sources: [] }]);
     try {
-      const res = await endpoints.ask(sessionId, text);
+      const res = await endpoints.ask(sessionId, text, thinking);
       setMessages((prev) => [...prev, res.data]);
     } catch {
       setMessages((prev) => [
@@ -69,7 +70,31 @@ export default function ChatSessionPage() {
             </CardContent>
           </Card>
           <div className="flex min-h-0 flex-col rounded-lg border bg-card">
-            <div className="border-b p-4 font-semibold">Question answering</div>
+            <div className="flex items-center justify-between gap-3 border-b p-4">
+              <div className="font-semibold">Question answering</div>
+              <div className="flex rounded-md border bg-background p-1">
+                <Button
+                  type="button"
+                  variant={!thinking ? "default" : "ghost"}
+                  className="h-8 px-3"
+                  onClick={() => setThinking(false)}
+                  title="Fast mode"
+                >
+                  <Zap className="h-4 w-4" />
+                  Fast
+                </Button>
+                <Button
+                  type="button"
+                  variant={thinking ? "default" : "ghost"}
+                  className="h-8 px-3"
+                  onClick={() => setThinking(true)}
+                  title="Deep mode"
+                >
+                  <Brain className="h-4 w-4" />
+                  Deep
+                </Button>
+              </div>
+            </div>
             <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
               {messages.map((msg) => (
                 <div key={msg.id} className={cn("max-w-[85%] rounded-lg border p-4", msg.role === "USER" ? "ml-auto bg-primary text-primary-foreground" : "bg-background")}>
