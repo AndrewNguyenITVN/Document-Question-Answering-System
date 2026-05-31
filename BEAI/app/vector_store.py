@@ -1,103 +1,257 @@
-import json
 import logging
 from pathlib import Path
+from uuid import uuid5, NAMESPACE_URL
 
-import faiss
 import numpy as np
+from qdrant_client import QdrantClient, models
 
+from app.config import Settings
 from app.schemas import ChunkMetadata
 
 logger = logging.getLogger("dqas-ai")
 
 
 class VectorStore:
-    def __init__(self, index_dir: Path, dimension: int):
-        self.index_dir = index_dir
+    def __init__(self, settings_or_index_dir: Settings | Path, dimension: int):
+        # Keep the constructor tolerant so older startup code fails softly during upgrades.
+        if not isinstance(settings_or_index_dir, Settings):
+            from app.config import get_settings
+
+            settings = get_settings()
+        else:
+            settings = settings_or_index_dir
+
+        self.settings = settings
         self.dimension = dimension
-        self.index_path = index_dir / "chunks.index"
-        self.metadata_path = index_dir / "chunks.metadata.json"
-        self.index = self._load_index()
-        self.metadata = self._load_metadata()
+        self.collection_name = settings.qdrant_collection
+        self.client = QdrantClient(
+            url=settings.qdrant_url,
+            api_key=settings.qdrant_api_key,
+            timeout=30,
+        )
+        self._ensure_collection()
 
     def add_document(self, embeddings: np.ndarray, metadatas: list[ChunkMetadata]) -> None:
         if len(metadatas) == 0:
-            logger.warning("FAISS_ADD skipped empty metadata")
+            logger.warning("QDRANT_ADD skipped empty metadata")
             return
-        if embeddings.shape[1] != self.dimension:
-            raise ValueError(f"Embedding dimension mismatch: expected {self.dimension}, got {embeddings.shape[1]}")
-        self.delete_document(metadatas[0].userId, metadatas[0].documentId, persist=False)
-        self.index.add(embeddings)
-        self.metadata.extend([m.model_dump() for m in metadatas])
-        self.save()
-        logger.info("FAISS_ADD documentId=%s userId=%s added=%s total=%s",
-                    metadatas[0].documentId, metadatas[0].userId, len(metadatas), self.index.ntotal)
+        if embeddings.ndim != 2 or embeddings.shape[1] != self.dimension:
+            raise ValueError(f"Embedding dimension mismatch: expected {self.dimension}, got {embeddings.shape}")
+        if embeddings.shape[0] != len(metadatas):
+            raise ValueError(f"Embedding count mismatch: vectors={embeddings.shape[0]} metadata={len(metadatas)}")
 
-    def search(self, query_embedding: np.ndarray, user_id: str, document_ids: list[int], top_k: int) -> list[tuple[ChunkMetadata, float]]:
-        if self.index.ntotal == 0:
-            logger.warning("FAISS_SEARCH empty index userId=%s documentIds=%s", user_id, document_ids)
+        user_id = str(metadatas[0].userId)
+        document_id = int(metadatas[0].documentId)
+        self.delete_document(user_id, document_id)
+
+        points = [
+            models.PointStruct(
+                id=self._point_id(metadata),
+                vector=embeddings[index].astype("float32").tolist(),
+                payload=self._payload(metadata),
+            )
+            for index, metadata in enumerate(metadatas)
+        ]
+        self.client.upsert(collection_name=self.collection_name, points=points, wait=True)
+        logger.info(
+            "QDRANT_ADD collection=%s documentId=%s userId=%s added=%s total=%s",
+            self.collection_name,
+            document_id,
+            user_id,
+            len(points),
+            self.total_vectors,
+        )
+
+    def search(
+        self,
+        query_embedding: np.ndarray,
+        user_id: str,
+        document_ids: list[int],
+        top_k: int,
+        score_threshold: float | None = None,
+    ) -> list[tuple[ChunkMetadata, float]]:
+        if self.total_vectors == 0:
+            logger.warning("QDRANT_SEARCH empty collection userId=%s documentIds=%s", user_id, document_ids)
             return []
-        requested = min(max(top_k * 10, top_k), self.index.ntotal)
-        scores, ids = self.index.search(query_embedding.reshape(1, -1).astype("float32"), requested)
-        allowed = set(document_ids or [])
+
+        query_filter = self._build_filter(str(user_id), document_ids)
+        query_vector = np.asarray(query_embedding, dtype="float32").reshape(-1).tolist()
+        points = self._query_points(query_vector, query_filter, top_k, score_threshold)
+
         results: list[tuple[ChunkMetadata, float]] = []
-        for score, idx in zip(scores[0], ids[0]):
-            if idx < 0 or idx >= len(self.metadata):
-                continue
-            raw = self.metadata[idx]
-            meta = ChunkMetadata.model_validate(raw)
-            if meta.userId != user_id and meta.userId != "default":
-                continue
-            if allowed and meta.documentId not in allowed:
-                continue
-            results.append((meta, float(score)))
-            if len(results) >= top_k:
-                break
-        logger.info("FAISS_SEARCH userId=%s documentIds=%s requested=%s found=%s totalVectors=%s",
-                    user_id, document_ids, top_k, len(results), self.index.ntotal)
+        for point in points:
+            payload = point.payload or {}
+            metadata = ChunkMetadata.model_validate(payload)
+            results.append((metadata, float(point.score)))
+
+        logger.info(
+            "QDRANT_SEARCH collection=%s userId=%s documentIds=%s requested=%s found=%s",
+            self.collection_name,
+            user_id,
+            document_ids,
+            top_k,
+            len(results),
+        )
         return results
 
     def delete_document(self, user_id: str, document_id: int, persist: bool = True) -> int:
-        keep = []
-        keep_vectors = []
-        deleted = 0
-        for idx, item in enumerate(self.metadata):
-            if str(item.get("userId")) == user_id and int(item.get("documentId")) == int(document_id):
-                deleted += 1
-            else:
-                keep.append(item)
-                keep_vectors.append(self.index.reconstruct(idx))
-        if deleted == 0:
+        before = self._count(self._document_filter(user_id, document_id))
+        if before == 0:
             return 0
-        self._rebuild(keep, keep_vectors)
-        if persist:
-            self.save()
-        return deleted
+        self.client.delete(
+            collection_name=self.collection_name,
+            points_selector=models.FilterSelector(filter=self._document_filter(user_id, document_id)),
+            wait=True,
+        )
+        return before
 
     def delete_documents(self, user_id: str, document_ids: list[int]) -> int:
         deleted = 0
         for document_id in document_ids:
-            deleted += self.delete_document(user_id, document_id, persist=False)
-        self.save()
+            deleted += self.delete_document(user_id, document_id)
         return deleted
 
-    def save(self) -> None:
-        faiss.write_index(self.index, str(self.index_path))
-        self.metadata_path.write_text(json.dumps(self.metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+    def debug_stats(self) -> dict:
+        by_user: dict[str, int] = {}
+        by_document: dict[str, int] = {}
+        total = 0
+        offset = None
+        while True:
+            points, offset = self.client.scroll(
+                collection_name=self.collection_name,
+                limit=1000,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points:
+                payload = point.payload or {}
+                user_id = str(payload.get("userId"))
+                document_id = str(payload.get("documentId"))
+                by_user[user_id] = by_user.get(user_id, 0) + 1
+                by_document[document_id] = by_document.get(document_id, 0) + 1
+                total += 1
+            if offset is None:
+                break
+        return {
+            "vectors": total,
+            "byUser": by_user,
+            "byDocument": by_document,
+            "qdrantUrl": self.settings.qdrant_url,
+            "collection": self.collection_name,
+            "mode": "dense",
+        }
 
-    def _load_index(self):
-        if self.index_path.exists():
-            return faiss.read_index(str(self.index_path))
-        return faiss.IndexFlatIP(self.dimension)
+    @property
+    def total_vectors(self) -> int:
+        return self._count()
 
-    def _load_metadata(self) -> list[dict]:
-        if self.metadata_path.exists():
-            return json.loads(self.metadata_path.read_text(encoding="utf-8"))
-        return []
+    def _ensure_collection(self) -> None:
+        if not self.client.collection_exists(self.collection_name):
+            self.client.create_collection(
+                collection_name=self.collection_name,
+                vectors_config=models.VectorParams(size=self.dimension, distance=models.Distance.COSINE),
+            )
+            self._create_payload_indexes()
+            logger.info("QDRANT_COLLECTION_CREATED collection=%s dimension=%s", self.collection_name, self.dimension)
+            return
 
-    def _rebuild(self, keep: list[dict], vectors: list[np.ndarray]) -> None:
-        # FAISS IndexFlatIP cannot delete arbitrary rows reliably across versions.
-        # Rebuild a compact index with surviving rows and their original vectors.
-        self.index = faiss.IndexFlatIP(self.dimension)
-        if vectors:
-            self.index.add(np.asarray(vectors, dtype="float32"))
-        self.metadata = keep
+        collection = self.client.get_collection(self.collection_name)
+        vectors = collection.config.params.vectors
+        actual_size = None
+        if isinstance(vectors, models.VectorParams):
+            actual_size = vectors.size
+        elif isinstance(vectors, dict) and "" in vectors:
+            actual_size = vectors[""].size
+        if actual_size is not None and actual_size != self.dimension:
+            raise ValueError(
+                f"Qdrant collection '{self.collection_name}' has dimension {actual_size}, "
+                f"but embedding model '{self.settings.embedding_model}' produces {self.dimension}. "
+                "Use a new QDRANT_COLLECTION or recreate the collection."
+            )
+        self._create_payload_indexes()
+
+    def _create_payload_indexes(self) -> None:
+        for field, schema in (
+            ("userId", models.PayloadSchemaType.KEYWORD),
+            ("documentId", models.PayloadSchemaType.INTEGER),
+        ):
+            try:
+                self.client.create_payload_index(
+                    collection_name=self.collection_name,
+                    field_name=field,
+                    field_schema=schema,
+                    wait=True,
+                )
+            except Exception as exc:
+                logger.debug("QDRANT_INDEX_SKIPPED field=%s error=%s", field, exc)
+
+    def _query_points(
+        self,
+        query_vector: list[float],
+        query_filter: models.Filter,
+        top_k: int,
+        score_threshold: float | None,
+    ):
+        if hasattr(self.client, "query_points"):
+            response = self.client.query_points(
+                collection_name=self.collection_name,
+                query=query_vector,
+                query_filter=query_filter,
+                limit=top_k,
+                with_payload=True,
+                with_vectors=False,
+                score_threshold=score_threshold,
+            )
+            return response.points
+        return self.client.search(
+            collection_name=self.collection_name,
+            query_vector=query_vector,
+            query_filter=query_filter,
+            limit=top_k,
+            with_payload=True,
+            with_vectors=False,
+            score_threshold=score_threshold,
+        )
+
+    def _count(self, query_filter: models.Filter | None = None) -> int:
+        return int(
+            self.client.count(
+                collection_name=self.collection_name,
+                count_filter=query_filter,
+                exact=True,
+            ).count
+        )
+
+    @staticmethod
+    def _payload(metadata: ChunkMetadata) -> dict:
+        payload = metadata.model_dump()
+        payload["userId"] = str(payload.get("userId") or "default")
+        payload["documentId"] = int(payload["documentId"])
+        return payload
+
+    @staticmethod
+    def _point_id(metadata: ChunkMetadata) -> str:
+        return str(uuid5(NAMESPACE_URL, f"dqas:{metadata.userId}:{metadata.documentId}:{metadata.chunkIndex}"))
+
+    @staticmethod
+    def _document_filter(user_id: str, document_id: int) -> models.Filter:
+        return models.Filter(
+            must=[
+                models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
+                models.FieldCondition(key="documentId", match=models.MatchValue(value=int(document_id))),
+            ]
+        )
+
+    @staticmethod
+    def _build_filter(user_id: str, document_ids: list[int]) -> models.Filter:
+        must = []
+        if document_ids:
+            must.append(models.FieldCondition(key="documentId", match=models.MatchAny(any=[int(v) for v in document_ids])))
+        return models.Filter(
+            must=must,
+            should=[
+                models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
+                models.FieldCondition(key="userId", match=models.MatchValue(value="default")),
+            ],
+        )

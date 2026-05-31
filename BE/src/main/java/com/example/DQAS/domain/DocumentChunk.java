@@ -20,6 +20,6 @@ public class DocumentChunk {
     public Integer tokenCount;
     @Column(length = 2000)
     public String bbox;
-    @Column(length = 2000)
+    @Column(columnDefinition = "text")
     public String metadataJson;
 }

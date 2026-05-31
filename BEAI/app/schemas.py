@@ -92,5 +92,6 @@ class ChunkMetadata(BaseModel):
     chunkIndex: int
     layoutType: str
     excerpt: str
+    content: str | None = None
     filePath: str
     extra: dict[str, Any] = Field(default_factory=dict)

@@ -8,6 +8,7 @@ from app.config import get_settings
 from app.document_processor import DocumentProcessor
 from app.embedding import get_embedding_service
 from app.rag import RagService
+from app.reranker import get_reranker_service
 from app.schemas import (
     DeleteIndexRequest,
     DeleteIndexResponse,
@@ -29,18 +30,20 @@ logger = logging.getLogger("dqas-ai")
 async def lifespan(app: FastAPI):
     settings = get_settings()
     embedding_service = get_embedding_service()
+    reranker_service = get_reranker_service()
     services["settings"] = settings
     services["embeddings"] = embedding_service
-    services["store"] = VectorStore(settings.index_dir, embedding_service.dimension)
+    services["reranker"] = reranker_service
+    services["store"] = VectorStore(settings, embedding_service.dimension)
     services["processor"] = DocumentProcessor(settings.ocr_lang)
-    services["rag"] = RagService(settings, embedding_service, services["store"])
+    services["rag"] = RagService(settings, embedding_service, reranker_service, services["store"])
     yield
 
 
 app = FastAPI(
     title="DQAS AI Service",
     version="1.0.0",
-    description="OCR, PDF conversion, chunking, embeddings, FAISS indexing, and RAG using local Ollama.",
+    description="OCR, PDF conversion, chunking, BGE embeddings, Qdrant retrieval, reranking, and RAG using local Ollama.",
     lifespan=lifespan,
 )
 
@@ -67,21 +70,7 @@ def health() -> HealthResponse:
 @app.get("/ai/debug/index")
 def debug_index():
     store: VectorStore = services["store"]  # type: ignore[assignment]
-    by_user: dict[str, int] = {}
-    by_document: dict[str, int] = {}
-    for item in store.metadata:
-        user_id = str(item.get("userId"))
-        document_id = str(item.get("documentId"))
-        by_user[user_id] = by_user.get(user_id, 0) + 1
-        by_document[document_id] = by_document.get(document_id, 0) + 1
-    return {
-        "vectors": store.index.ntotal,
-        "metadata": len(store.metadata),
-        "byUser": by_user,
-        "byDocument": by_document,
-        "metadataPath": str(store.metadata_path),
-        "indexPath": str(store.index_path),
-    }
+    return store.debug_stats()
 
 
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
@@ -98,7 +87,7 @@ def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse
             vectors = embeddings.encode([chunk.content for chunk in chunks])
             store.add_document(vectors, metadatas)
         logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
-                    request.documentId, len(pages), len(chunks), store.index.ntotal)
+                    request.documentId, len(pages), len(chunks), store.total_vectors)
         return ProcessDocumentResponse(documentId=request.documentId, status="READY", totalPages=len(pages), chunks=chunks)
     except Exception as exc:
         logger.exception("PROCESS_FAILED documentId=%s error=%s", request.documentId, exc)
@@ -173,4 +162,4 @@ def delete_index(request: DeleteIndexRequest) -> DeleteIndexResponse:
     if request.documentId is not None:
         document_ids.append(request.documentId)
     deleted = store.delete_documents(user_id, document_ids)
-    return DeleteIndexResponse(deleted=deleted, remaining=store.index.ntotal)
+    return DeleteIndexResponse(deleted=deleted, remaining=store.total_vectors)

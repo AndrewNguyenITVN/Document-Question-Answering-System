@@ -1,0 +1,63 @@
+from functools import lru_cache
+import logging
+
+import numpy as np
+from sentence_transformers import CrossEncoder
+import torch
+
+from app.config import Settings, get_settings
+from app.schemas import ChunkMetadata
+
+logger = logging.getLogger("dqas-ai")
+
+
+class RerankerService:
+    def __init__(self, settings: Settings):
+        self.model_name = settings.reranker_model
+        self.batch_size = settings.reranker_batch_size
+        self.max_length = settings.reranker_max_length
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        logger.info("Loading reranker model=%s device=%s", self.model_name, self.device)
+
+        if self.device == "cuda":
+            try:
+                self.model = CrossEncoder(
+                    self.model_name,
+                    device=self.device,
+                    max_length=self.max_length,
+                    model_kwargs={"torch_dtype": torch.float16},
+                )
+            except TypeError:
+                self.model = CrossEncoder(self.model_name, device=self.device, max_length=self.max_length)
+                self.model.model.half()
+        else:
+            self.model = CrossEncoder(self.model_name, device=self.device, max_length=self.max_length)
+
+    def rerank(
+        self,
+        question: str,
+        candidates: list[tuple[ChunkMetadata, float]],
+        top_k: int,
+    ) -> list[tuple[ChunkMetadata, float, float]]:
+        if not candidates:
+            return []
+
+        pairs = [(question, candidate[0].content or candidate[0].excerpt) for candidate in candidates]
+        scores = self.model.predict(
+            pairs,
+            batch_size=self.batch_size,
+            convert_to_numpy=True,
+            show_progress_bar=False,
+        )
+        rerank_scores = np.asarray(scores, dtype="float32").reshape(-1)
+        ranked = [
+            (metadata, dense_score, float(rerank_scores[index]))
+            for index, (metadata, dense_score) in enumerate(candidates)
+        ]
+        ranked.sort(key=lambda item: item[2], reverse=True)
+        return ranked[:top_k]
+
+
+@lru_cache
+def get_reranker_service() -> RerankerService:
+    return RerankerService(get_settings())

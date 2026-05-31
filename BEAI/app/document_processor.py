@@ -112,6 +112,7 @@ class DocumentProcessor:
                     chunkIndex=chunk_index,
                     layoutType=layout_type,
                     excerpt=self._excerpt(content),
+                    content=content,
                     filePath=str(file_path),
                     extra={"fileType": request.fileType or request.contentType},
                 )
@@ -125,7 +126,7 @@ class DocumentProcessor:
                         layoutType=layout_type,
                         tokenCount=len(content.split()),
                         bbox=None,
-                        metadataJson=metadata.model_dump_json(ensure_ascii=False),
+                        metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
                     )
                 )
                 metadatas.append(metadata)
