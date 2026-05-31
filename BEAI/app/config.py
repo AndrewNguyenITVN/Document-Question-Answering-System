@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     qdrant_collection: str = "dqas_text_chunks"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:9b"
+    ollama_native_thinking: bool = False
     # ollama_model: str = "qwen3:8b-q4_K_M"
     default_top_k: int = 5
     retrieval_top_k: int = 30
