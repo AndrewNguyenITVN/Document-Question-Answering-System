@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 import logging
+from time import perf_counter
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,6 +29,7 @@ logger = logging.getLogger("dqas-ai")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    started = perf_counter()
     settings = get_settings()
     embedding_service = get_embedding_service()
     reranker_service = get_reranker_service()
@@ -37,6 +39,13 @@ async def lifespan(app: FastAPI):
     services["store"] = VectorStore(settings, embedding_service.dimension)
     services["processor"] = DocumentProcessor(settings.ocr_lang)
     services["rag"] = RagService(settings, embedding_service, reranker_service, services["store"])
+    if settings.warmup_on_startup:
+        warmup_started = perf_counter()
+        embedding_service.encode(["warmup query"])
+        if settings.reranker_enabled:
+            reranker_service.warmup()
+        logger.info("WARMUP_DONE durationMs=%s", int((perf_counter() - warmup_started) * 1000))
+    logger.info("AI_STARTUP_DONE durationMs=%s", int((perf_counter() - started) * 1000))
     yield
 
 

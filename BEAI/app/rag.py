@@ -1,4 +1,6 @@
+import logging
 import re
+from time import perf_counter
 
 from app.config import Settings
 from app.embedding import EmbeddingService
@@ -7,6 +9,7 @@ from app.reranker import RerankerService
 from app.schemas import Citation, RagAskRequest, RagAskResponse
 from app.vector_store import VectorStore
 
+logger = logging.getLogger("dqas-ai")
 
 NO_INFO_EN = "The information was not found in the provided documents."
 NO_INFO_VI = "Không tìm thấy thông tin này trong tài liệu đã cung cấp."
@@ -28,9 +31,15 @@ class RagService:
         self.llm = OllamaClient(settings)
 
     def ask(self, request: RagAskRequest) -> RagAskResponse:
+        total_started = perf_counter()
         retrieval_top_k = self.settings.retrieval_top_k
         final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
+
+        embed_started = perf_counter()
         query = self.embeddings.encode([request.question])[0]
+        embed_ms = elapsed_ms(embed_started)
+
+        search_started = perf_counter()
         candidates = self.store.search(
             query,
             str(request.userId or "default"),
@@ -38,17 +47,40 @@ class RagService:
             retrieval_top_k,
             self.settings.retrieval_score_threshold,
         )
+        search_ms = elapsed_ms(search_started)
         if not candidates:
+            logger.info(
+                "RAG_TIMING candidates=0 embedMs=%s searchMs=%s totalMs=%s",
+                embed_ms,
+                search_ms,
+                elapsed_ms(total_started),
+            )
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
-        reranked = self.reranker.rerank(request.question, candidates, final_top_k)
+        rerank_started = perf_counter()
+        reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
+        rerank_ms = elapsed_ms(rerank_started)
         if not reranked:
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
         llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        llm_started = perf_counter()
         answer = self.llm.answer(request.question, llm_contexts, request.chatHistory, request.thinking)
+        llm_ms = elapsed_ms(llm_started)
         if not answer:
             answer = no_info_message(request.question)
+
+        logger.info(
+            "RAG_TIMING candidates=%s final=%s rankMode=%s embedMs=%s searchMs=%s rerankMs=%s llmMs=%s totalMs=%s",
+            len(candidates),
+            len(reranked),
+            rerank_mode,
+            embed_ms,
+            search_ms,
+            rerank_ms,
+            llm_ms,
+            elapsed_ms(total_started),
+        )
 
         sources = [
             Citation(
@@ -65,6 +97,36 @@ class RagService:
             for meta, dense_score, rerank_score in reranked
         ]
         return RagAskResponse(answer=answer, sources=sources)
+
+    def _rank_candidates(
+        self,
+        question: str,
+        candidates: list[tuple],
+        final_top_k: int,
+    ):
+        if not self.settings.reranker_enabled:
+            return dense_top_k(candidates, final_top_k), "dense_disabled"
+        if len(candidates) <= final_top_k:
+            return dense_top_k(candidates, final_top_k), "dense_small_set"
+        if should_skip_reranker(candidates, self.settings.reranker_skip_score, self.settings.reranker_skip_margin):
+            return dense_top_k(candidates, final_top_k), "dense_high_confidence"
+        return self.reranker.rerank(question, candidates, final_top_k), "reranker"
+
+
+def dense_top_k(candidates: list[tuple], top_k: int):
+    ranked = sorted(candidates, key=lambda item: item[1], reverse=True)[:top_k]
+    return [(metadata, dense_score, dense_score) for metadata, dense_score in ranked]
+
+
+def should_skip_reranker(candidates: list[tuple], min_score: float, min_margin: float) -> bool:
+    if len(candidates) < 2:
+        return True
+    sorted_scores = sorted((float(score) for _metadata, score in candidates), reverse=True)
+    return sorted_scores[0] >= min_score and sorted_scores[0] - sorted_scores[1] >= min_margin
+
+
+def elapsed_ms(started: float) -> int:
+    return int((perf_counter() - started) * 1000)
 
 
 def no_info_message(question: str) -> str:

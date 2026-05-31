@@ -12,6 +12,18 @@ FastAPI backend for OCR, chunking, dense RAG retrieval with Qdrant, BGE-M3 embed
 
 The code stores full chunk text and metadata in Qdrant payloads. Hybrid search is not enabled yet because dense BGE-M3 retrieval is the lowest-risk first step, but the Qdrant store is isolated so sparse vectors can be added later without changing the Java API.
 
+The default query profile is balanced for RTX 3060:
+
+```text
+RETRIEVAL_TOP_K=15
+RERANK_TOP_K=5
+RERANKER_MAX_LENGTH=1024
+RERANKER_BATCH_SIZE=16
+CONTEXT_CHUNK_MAX_CHARS=1100
+```
+
+The service logs `RAG_TIMING` for query embedding, Qdrant search, reranking, Ollama generation, and total latency.
+
 ## Prerequisites
 
 Qdrant:
@@ -36,7 +48,17 @@ pip install -r requirements.txt
 copy .env.example .env
 ```
 
-For RTX 3060 GPU acceleration, install a CUDA-enabled PyTorch build that matches your local CUDA driver before installing the rest of the requirements.
+For RTX 3060 GPU acceleration with CUDA 12.6, install a CUDA-enabled PyTorch build inside `.venv`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --upgrade torch --index-url https://download.pytorch.org/whl/cu126
+```
+
+Verify:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+```
 
 ## Run
 

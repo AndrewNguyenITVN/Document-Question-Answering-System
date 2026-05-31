@@ -43,6 +43,7 @@ class OllamaClient:
     def __init__(self, settings: Settings):
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = settings.ollama_model
+        self.context_chunk_max_chars = settings.context_chunk_max_chars
 
     def answer(
         self,
@@ -68,19 +69,18 @@ class OllamaClient:
         data = response.json()
         return str(data.get("response", "")).strip()
 
-    @staticmethod
-    def _build_prompt(question: str, contexts: list[tuple[ChunkMetadata, float]]) -> str:
+    def _build_prompt(self, question: str, contexts: list[tuple[ChunkMetadata, float]]) -> str:
         context_text = "\n\n".join(
-            format_context_chunk(index, metadata, score)
+            format_context_chunk(index, metadata, score, self.context_chunk_max_chars)
             for index, (metadata, score) in enumerate(contexts, start=1)
         )
         return QUERY_PROMPT_TEMPLATE.format(context=context_text, question=question)
 
 
-def format_context_chunk(index: int, metadata: ChunkMetadata, score: float) -> str:
+def format_context_chunk(index: int, metadata: ChunkMetadata, score: float, max_chars: int) -> str:
     file_name = metadata.documentName or str(metadata.documentId)
     citation = f"[{file_name}, page {metadata.pageNumber}]" if metadata.pageNumber is not None else f"[{file_name}]"
-    content = metadata.content or metadata.excerpt
+    content = truncate_text(metadata.content or metadata.excerpt, max_chars)
     return (
         f"Source {index}: {citation}\n"
         f"Document ID: {metadata.documentId}\n"
@@ -88,3 +88,9 @@ def format_context_chunk(index: int, metadata: ChunkMetadata, score: float) -> s
         f"Rerank score: {score:.4f}\n"
         f"Text:\n{content}"
     )
+
+
+def truncate_text(text: str, max_chars: int) -> str:
+    if max_chars <= 0 or len(text) <= max_chars:
+        return text
+    return text[:max_chars].rsplit(" ", 1)[0].strip()

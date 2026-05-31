@@ -57,6 +57,14 @@ class RerankerService:
         ranked.sort(key=lambda item: item[2], reverse=True)
         return ranked[:top_k]
 
+    def warmup(self) -> None:
+        self.model.predict(
+            [("warmup question", "warmup document chunk")],
+            batch_size=1,
+            convert_to_numpy=True,
+            show_progress_bar=False,
+        )
+
 
 @lru_cache
 def get_reranker_service() -> RerankerService:

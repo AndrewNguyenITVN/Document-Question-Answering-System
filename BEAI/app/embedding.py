@@ -17,7 +17,10 @@ class EmbeddingService:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         logger.info("Loading embedding model=%s device=%s", self.model_name, self.device)
         self.model = SentenceTransformer(self.model_name, device=self.device)
-        self.dimension = self.model.get_sentence_embedding_dimension()
+        if hasattr(self.model, "get_embedding_dimension"):
+            self.dimension = self.model.get_embedding_dimension()
+        else:
+            self.dimension = self.model.get_sentence_embedding_dimension()
 
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:

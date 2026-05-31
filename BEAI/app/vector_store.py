@@ -70,10 +70,6 @@ class VectorStore:
         top_k: int,
         score_threshold: float | None = None,
     ) -> list[tuple[ChunkMetadata, float]]:
-        if self.total_vectors == 0:
-            logger.warning("QDRANT_SEARCH empty collection userId=%s documentIds=%s", user_id, document_ids)
-            return []
-
         query_filter = self._build_filter(str(user_id), document_ids)
         query_vector = np.asarray(query_embedding, dtype="float32").reshape(-1).tolist()
         points = self._query_points(query_vector, query_filter, top_k, score_threshold)
