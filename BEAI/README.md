@@ -54,11 +54,30 @@ For RTX 3060 GPU acceleration with CUDA 12.6, install a CUDA-enabled PyTorch bui
 .\.venv\Scripts\python.exe -m pip install --upgrade torch --index-url https://download.pytorch.org/whl/cu126
 ```
 
+PaddleOCR uses `paddlepaddle-gpu==3.2.2` from `requirements.txt`. If an older CPU build is already installed, replace it inside `.venv`:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip uninstall -y paddlepaddle
+python -m pip install paddlepaddle-gpu==3.2.2 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+```
+
 Verify:
 
 ```powershell
 .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+.\.venv\Scripts\python.exe -c "import paddle; print(paddle.__version__); print(paddle.is_compiled_with_cuda()); print(paddle.device.get_device())"
 ```
+
+Device settings default to automatic GPU selection:
+
+```text
+AI_DEVICE=auto
+OCR_DEVICE=auto
+OCR_MIN_TEXT_CHARS=80
+```
+
+`OCR_MIN_TEXT_CHARS` skips OCR for PDF pages that already contain enough extractable text, which keeps text-layer PDFs fast while still using OCR for scanned/low-text pages.
 
 ## Run
 

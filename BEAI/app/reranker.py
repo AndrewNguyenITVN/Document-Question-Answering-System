@@ -6,6 +6,7 @@ from sentence_transformers import CrossEncoder
 import torch
 
 from app.config import Settings, get_settings
+from app.embedding import resolve_torch_device
 from app.schemas import ChunkMetadata
 
 logger = logging.getLogger("dqas-ai")
@@ -16,7 +17,7 @@ class RerankerService:
         self.model_name = settings.reranker_model
         self.batch_size = settings.reranker_batch_size
         self.max_length = settings.reranker_max_length
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = resolve_torch_device(settings.ai_device)
         logger.info("Loading reranker model=%s device=%s", self.model_name, self.device)
 
         if self.device == "cuda":

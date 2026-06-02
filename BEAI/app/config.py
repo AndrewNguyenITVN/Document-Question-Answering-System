@@ -4,11 +4,14 @@ from pathlib import Path
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+BASE_DIR = Path(__file__).resolve().parents[1]
+
 
 class Settings(BaseSettings):
     ai_host: str = "0.0.0.0"
     ai_port: int = 8000
     ai_storage_dir: Path = Path("./storage")
+    ai_device: str = "auto"
     embedding_model: str = "BAAI/bge-m3"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
     qdrant_url: str = "http://localhost:6333"
@@ -32,8 +35,10 @@ class Settings(BaseSettings):
     warmup_on_startup: bool = True
     retrieval_score_threshold: float | None = None
     ocr_lang: str = "vi"
+    ocr_device: str = "auto"
+    ocr_min_text_chars: int = 80
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8")
 
     @field_validator("qdrant_api_key", "retrieval_score_threshold", mode="before")
     @classmethod

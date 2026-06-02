@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI):
     services["embeddings"] = embedding_service
     services["reranker"] = reranker_service
     services["store"] = VectorStore(settings, embedding_service.dimension)
-    services["processor"] = DocumentProcessor(settings.ocr_lang)
+    services["processor"] = DocumentProcessor(settings)
     services["rag"] = RagService(settings, embedding_service, reranker_service, services["store"])
     if settings.warmup_on_startup:
         warmup_started = perf_counter()
