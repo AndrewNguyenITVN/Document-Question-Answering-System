@@ -77,6 +77,12 @@ export interface ChatMessage {
   sources: ChatSource[];
 }
 
+export interface ChatImageAttachment {
+  name: string;
+  contentType: string;
+  data: string;
+}
+
 export type ChatStreamEvent =
   | { type: "status"; status: string; message?: string }
   | { type: "token"; text: string }

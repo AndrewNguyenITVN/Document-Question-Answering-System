@@ -44,6 +44,12 @@ class ChatHistoryMessage(BaseModel):
     content: str
 
 
+class ImageAttachment(BaseModel):
+    name: str | None = None
+    contentType: str | None = None
+    data: str
+
+
 class RagAskRequest(BaseModel):
     userId: int | str | None = "default"
     question: str
@@ -52,6 +58,7 @@ class RagAskRequest(BaseModel):
     topK: int | None = None
     chatSessionId: int | None = None
     thinking: bool = False
+    images: list[ImageAttachment] = Field(default_factory=list)
 
     model_config = {"extra": "ignore"}
 

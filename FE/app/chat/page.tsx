@@ -48,7 +48,7 @@ export default function ChatPage() {
       <AppShell>
         <div className="mb-5">
           <h1 className="text-2xl font-semibold">Chat</h1>
-          <p className="text-sm text-muted-foreground">Create sessions and ask questions across selected documents</p>
+          <p className="text-sm text-muted-foreground">Create sessions with or without selected documents</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
           <Card>
@@ -67,7 +67,7 @@ export default function ChatPage() {
                   </label>
                 ))}
               </div>
-              <Button onClick={create} disabled={!title || selected.length === 0}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
+              <Button onClick={create} disabled={!title.trim()}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
             </CardContent>
           </Card>
           <Card>

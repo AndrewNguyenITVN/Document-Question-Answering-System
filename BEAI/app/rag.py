@@ -35,6 +35,10 @@ class RagService:
         retrieval_top_k = self.settings.retrieval_top_k
         final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
 
+        if not request.documentIds:
+            answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
+            return RagAskResponse(answer=answer, sources=[])
+
         embed_started = perf_counter()
         query = self.embeddings.encode([request.question])[0]
         embed_ms = elapsed_ms(embed_started)
@@ -49,6 +53,9 @@ class RagService:
         )
         search_ms = elapsed_ms(search_started)
         if not candidates:
+            if request.images:
+                answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
+                return RagAskResponse(answer=answer, sources=[])
             logger.info(
                 "RAG_TIMING candidates=0 embedMs=%s searchMs=%s totalMs=%s",
                 embed_ms,
@@ -61,11 +68,14 @@ class RagService:
         reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
         rerank_ms = elapsed_ms(rerank_started)
         if not reranked:
+            if request.images:
+                answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
+                return RagAskResponse(answer=answer, sources=[])
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
         llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
         llm_started = perf_counter()
-        answer = self.llm.answer(request.question, llm_contexts, request.chatHistory, request.thinking)
+        answer = self.llm.answer(request.question, llm_contexts, request.chatHistory, request.thinking, request.images)
         llm_ms = elapsed_ms(llm_started)
         if not answer:
             answer = no_info_message(request.question)
@@ -103,6 +113,18 @@ class RagService:
         retrieval_top_k = self.settings.retrieval_top_k
         final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
 
+        if not request.documentIds:
+            yield {"type": "status", "status": "generating", "message": "Generating answer"}
+            answer_parts: list[str] = []
+            for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+                answer_parts.append(token)
+                yield {"type": "token", "text": token}
+            if not "".join(answer_parts).strip():
+                yield {"type": "token", "text": no_info_message(request.question)}
+            yield {"type": "sources", "sources": []}
+            yield {"type": "done"}
+            return
+
         yield {"type": "status", "status": "embedding", "message": "Encoding question"}
         embed_started = perf_counter()
         query = self.embeddings.encode([request.question])[0]
@@ -119,6 +141,17 @@ class RagService:
         )
         search_ms = elapsed_ms(search_started)
         if not candidates:
+            if request.images:
+                yield {"type": "status", "status": "generating", "message": "Generating answer"}
+                answer_parts: list[str] = []
+                for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+                    answer_parts.append(token)
+                    yield {"type": "token", "text": token}
+                if not "".join(answer_parts).strip():
+                    yield {"type": "token", "text": no_info_message(request.question)}
+                yield {"type": "sources", "sources": []}
+                yield {"type": "done"}
+                return
             answer = no_info_message(request.question)
             yield {"type": "status", "status": "generating", "message": "Preparing answer"}
             yield {"type": "token", "text": answer}
@@ -137,6 +170,17 @@ class RagService:
         reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
         rerank_ms = elapsed_ms(rerank_started)
         if not reranked:
+            if request.images:
+                yield {"type": "status", "status": "generating", "message": "Generating answer"}
+                answer_parts: list[str] = []
+                for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+                    answer_parts.append(token)
+                    yield {"type": "token", "text": token}
+                if not "".join(answer_parts).strip():
+                    yield {"type": "token", "text": no_info_message(request.question)}
+                yield {"type": "sources", "sources": []}
+                yield {"type": "done"}
+                return
             answer = no_info_message(request.question)
             yield {"type": "status", "status": "generating", "message": "Preparing answer"}
             yield {"type": "token", "text": answer}
@@ -164,7 +208,7 @@ class RagService:
         yield {"type": "status", "status": "generating", "message": "Generating answer"}
         llm_started = perf_counter()
         answer_parts: list[str] = []
-        for token in self.llm.answer_stream(request.question, llm_contexts, request.chatHistory, request.thinking):
+        for token in self.llm.answer_stream(request.question, llm_contexts, request.chatHistory, request.thinking, request.images):
             answer_parts.append(token)
             yield {"type": "token", "text": token}
         llm_ms = elapsed_ms(llm_started)

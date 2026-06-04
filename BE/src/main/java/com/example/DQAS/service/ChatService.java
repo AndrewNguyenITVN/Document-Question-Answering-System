@@ -93,10 +93,11 @@ public class ChatService {
     @Transactional
     public ChatMessageResponse ask(Long sessionId, AskRequest request, User user) {
         ChatSession session = access.session(sessionId, user);
+        String question = normalizeQuestion(request.question());
         ChatMessage userMessage = new ChatMessage();
         userMessage.chatSession = session;
         userMessage.role = MessageRole.USER;
-        userMessage.content = request.question();
+        userMessage.content = question;
         messages.save(userMessage);
 
         List<Long> documentIds = sessionDocuments.findDocumentIdsByChatSessionId(sessionId);
@@ -114,8 +115,8 @@ public class ChatService {
                     .map(m -> java.util.Map.of("role", m.role.name().toLowerCase(), "content", m.content))
                     .map(Object.class::cast)
                     .toList();
-            AiAskResponse response = aiClient.ask(new AiAskRequest(session.id, user.id, requestedDocumentIds, request.question(),
-                    history, request.topK() == null ? 5 : request.topK(), Boolean.TRUE.equals(request.thinking())));
+            AiAskResponse response = aiClient.ask(new AiAskRequest(session.id, user.id, requestedDocumentIds, question,
+                    history, request.topK() == null ? 5 : request.topK(), Boolean.TRUE.equals(request.thinking()), request.images()));
             ChatMessage answer = new ChatMessage();
             answer.chatSession = session;
             answer.role = MessageRole.ASSISTANT;
@@ -151,10 +152,11 @@ public class ChatService {
     @Transactional
     public StreamingResponseBody askStream(Long sessionId, AskRequest request, User user) {
         ChatSession session = access.session(sessionId, user);
+        String question = normalizeQuestion(request.question());
         ChatMessage userMessage = new ChatMessage();
         userMessage.chatSession = session;
         userMessage.role = MessageRole.USER;
-        userMessage.content = request.question();
+        userMessage.content = question;
         messages.save(userMessage);
 
         List<Long> documentIds = sessionDocuments.findDocumentIdsByChatSessionId(sessionId);
@@ -172,10 +174,11 @@ public class ChatService {
                 session.id,
                 user.id,
                 requestedDocumentIds,
-                request.question(),
+                question,
                 history,
                 request.topK() == null ? 5 : request.topK(),
-                Boolean.TRUE.equals(request.thinking())
+                Boolean.TRUE.equals(request.thinking()),
+                request.images()
         );
 
         return output -> {
@@ -254,6 +257,13 @@ public class ChatService {
             return chunks.findByDocumentIdAndChunkIndex(source.documentId(), source.chunkIndex()).orElse(null);
         }
         return null;
+    }
+
+    private String normalizeQuestion(String question) {
+        if (question == null || question.isBlank()) {
+            return "Describe the attached image.";
+        }
+        return question.trim();
     }
 
     private void handleAiStreamLine(

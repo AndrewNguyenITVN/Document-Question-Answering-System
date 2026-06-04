@@ -47,7 +47,8 @@ public final class ApiDtos {
     public record ChatSessionResponse(Long id, String title, Instant createdAt, Instant updatedAt) {
         public static ChatSessionResponse from(ChatSession s) { return new ChatSessionResponse(s.id, s.title, s.createdAt, s.updatedAt); }
     }
-    public record AskRequest(@NotBlank String question, List<Long> documentIds, Integer topK, Boolean thinking) {}
+    public record ChatImageRequest(String name, String contentType, String data) {}
+    public record AskRequest(String question, List<Long> documentIds, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
     public record ChatMessageResponse(Long id, MessageRole role, String content, Instant createdAt, List<ChatSourceResponse> sources) {
         public static ChatMessageResponse from(ChatMessage m, List<ChatSourceResponse> sources) {
             return new ChatMessageResponse(m.id, m.role, m.content, m.createdAt, sources);
@@ -80,7 +81,7 @@ public final class ApiDtos {
                           String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}
     public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
     public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
-                               List<Object> chatHistory, Integer topK, Boolean thinking) {}
+                               List<Object> chatHistory, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
     public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds) {}
     public record AiDeleteIndexResponse(Integer deleted, Integer remaining) {}
     public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,

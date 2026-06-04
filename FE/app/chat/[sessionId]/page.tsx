@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Brain, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, Zap } from "lucide-react";
+import { Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,20 +11,32 @@ import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
-import type { ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
+import type { ChatImageAttachment, ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
+
+type PendingImage = ChatImageAttachment & {
+  id: string;
+  previewUrl: string;
+};
+
+type DisplayMessage = ChatMessage & {
+  attachments?: PendingImage[];
+};
 
 export default function ChatSessionPage() {
   const params = useParams<{ sessionId: string }>();
   const router = useRouter();
   const sessionId = Number(params.sessionId);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [question, setQuestion] = useState("");
+  const [images, setImages] = useState<PendingImage[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [streamingMessageId, setStreamingMessageId] = useState<number | null>(null);
   const [streamStatus, setStreamStatus] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     endpoints.chats().then((res) => setSessions(res.data));
@@ -51,24 +63,56 @@ export default function ChatSessionPage() {
     if (id === sessionId) router.push("/chat");
   }
 
+  async function addImageFiles(files: Iterable<File>) {
+    const imageFiles = Array.from(files).filter((file) => file.type.startsWith("image/"));
+    if (!imageFiles.length) return;
+    const next = await Promise.all(imageFiles.map(readImageFile));
+    setImages((prev) => [...prev, ...next].slice(0, 6));
+  }
+
+  function removeImage(id: string) {
+    setImages((prev) => prev.filter((image) => image.id !== id));
+  }
+
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+    if (event.target.files) void addImageFiles(event.target.files);
+    event.target.value = "";
+  }
+
+  function handlePaste(event: ClipboardEvent<HTMLTextAreaElement>) {
+    const files = Array.from(event.clipboardData.items)
+      .filter((item) => item.kind === "file")
+      .map((item) => item.getAsFile())
+      .filter((file): file is File => Boolean(file));
+    if (files.length) void addImageFiles(files);
+  }
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setDragging(false);
+    void addImageFiles(event.dataTransfer.files);
+  }
+
   async function ask() {
-    if (!question.trim() || busy) return;
-    const text = question;
+    if ((!question.trim() && images.length === 0) || busy) return;
+    const text = question.trim() || "Describe the attached image.";
+    const outgoingImages = images;
     const userId = Date.now();
     const assistantId = userId + 1;
     setQuestion("");
+    setImages([]);
     setBusy(true);
     setStreamingMessageId(assistantId);
     setStreamStatus("Da nhan cau hoi");
     setMessages((prev) => [
       ...prev,
-      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [] },
+      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [], attachments: outgoingImages },
       { id: assistantId, role: "ASSISTANT", content: "", createdAt: new Date().toISOString(), sources: [] }
     ]);
 
     let receivedAnswer = false;
     try {
-      const res = await endpoints.askStream(sessionId, text, thinking);
+      const res = await endpoints.askStream(sessionId, text, thinking, outgoingImages.map(({ name, contentType, data }) => ({ name, contentType, data })));
       if (!res.ok || !res.body) throw new Error(`Stream failed: ${res.status}`);
       await readChatStream(res.body, (event) => {
         if (event.type === "status") {
@@ -167,6 +211,18 @@ export default function ChatSessionPage() {
                       <span>{streamStatus}</span>
                     </div>
                   )}
+                  {msg.attachments && msg.attachments.length > 0 && (
+                    <div className="mb-3 flex flex-wrap gap-2">
+                      {msg.attachments.map((image) => (
+                        <img
+                          key={image.id}
+                          src={image.previewUrl}
+                          alt={image.name}
+                          className="h-24 w-24 rounded-md border object-cover"
+                        />
+                      ))}
+                    </div>
+                  )}
                   <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
                   {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">
@@ -179,20 +235,53 @@ export default function ChatSessionPage() {
               <div ref={bottom} />
             </div>
             <div className="border-t p-4">
-              <div className="flex gap-3">
-                <Textarea
-                  className="min-h-12 flex-1"
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault();
-                      ask();
-                    }
-                  }}
-                  placeholder="Nhap cau hoi..."
-                />
-                <Button onClick={ask} disabled={busy || !question.trim()}><Send className="h-4 w-4" /></Button>
+              <div
+                className={cn("rounded-md", dragging && "ring-2 ring-ring")}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={handleDrop}
+              >
+                {images.length > 0 && (
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    {images.map((image) => (
+                      <div key={image.id} className="relative h-20 w-20">
+                        <img src={image.previewUrl} alt={image.name} className="h-full w-full rounded-md border object-cover" />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="absolute right-1 top-1 h-6 w-6 bg-background p-0"
+                          onClick={() => removeImage(image.id)}
+                          title="Remove image"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex gap-3">
+                  <input ref={fileInput} type="file" accept="image/*" multiple className="hidden" onChange={handleFileChange} />
+                  <Button type="button" variant="outline" className="self-end px-3" onClick={() => fileInput.current?.click()} title="Attach image">
+                    <ImagePlus className="h-4 w-4" />
+                  </Button>
+                  <Textarea
+                    className="min-h-12 flex-1"
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    onPaste={handlePaste}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.shiftKey) {
+                        e.preventDefault();
+                        ask();
+                      }
+                    }}
+                    placeholder="Nhap cau hoi..."
+                  />
+                  <Button onClick={ask} disabled={busy || (!question.trim() && images.length === 0)}><Send className="h-4 w-4" /></Button>
+                </div>
               </div>
             </div>
           </div>
@@ -200,6 +289,25 @@ export default function ChatSessionPage() {
       </AppShell>
     </Protected>
   );
+}
+
+function readImageFile(file: File): Promise<PendingImage> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      const comma = dataUrl.indexOf(",");
+      resolve({
+        id: `${file.name}-${file.size}-${file.lastModified}-${crypto.randomUUID()}`,
+        name: file.name || "image",
+        contentType: file.type || "image/png",
+        data: comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl,
+        previewUrl: dataUrl
+      });
+    };
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
 }
 
 async function readChatStream(body: ReadableStream<Uint8Array>, onEvent: (event: ChatStreamEvent) => void) {

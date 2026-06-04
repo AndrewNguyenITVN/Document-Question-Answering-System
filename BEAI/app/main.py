@@ -171,6 +171,22 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
     if not question:
         question = " "
 
+    raw_images = payload.get("images") or []
+    if not isinstance(raw_images, list):
+        raw_images = []
+    images = []
+    for item in raw_images[:6]:
+        if not isinstance(item, dict):
+            continue
+        data = str(item.get("data") or "").strip()
+        if not data:
+            continue
+        images.append({
+            "name": str(item.get("name") or "image"),
+            "contentType": str(item.get("contentType") or item.get("content_type") or "image/png"),
+            "data": data,
+        })
+
     return RagAskRequest(
         userId=payload.get("userId") or payload.get("user_id") or "default",
         question=question,
@@ -179,6 +195,7 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
         topK=as_int(payload.get("topK") or payload.get("top_k")),
         chatSessionId=as_int(payload.get("chatSessionId") or payload.get("chat_session_id")),
         thinking=as_bool(payload.get("thinking", False)),
+        images=images,
     )
 
 

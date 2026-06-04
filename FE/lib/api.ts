@@ -2,6 +2,7 @@ import axios from "axios";
 import type {
   AiLog,
   AuthResponse,
+  ChatImageAttachment,
   Category,
   ChatMessage,
   ChatSession,
@@ -54,11 +55,11 @@ export const endpoints = {
   updateChat: (sessionId: number, title: string) => api.patch<ChatSession>(`/api/chats/${sessionId}`, { title }),
   deleteChat: (sessionId: number) => api.delete(`/api/chats/${sessionId}`),
   messages: (sessionId: number) => api.get<ChatMessage[]>(`/api/chats/${sessionId}/messages`),
-  ask: (sessionId: number, question: string, thinking = false) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question, thinking }),
-  askStream: (sessionId: number, question: string, thinking = false) => fetch(`${API_BASE_URL}/api/chats/${sessionId}/ask-stream`, {
+  ask: (sessionId: number, question: string, thinking = false, images: ChatImageAttachment[] = []) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question, thinking, images }),
+  askStream: (sessionId: number, question: string, thinking = false, images: ChatImageAttachment[] = []) => fetch(`${API_BASE_URL}/api/chats/${sessionId}/ask-stream`, {
     method: "POST",
     headers: authHeaders(),
-    body: JSON.stringify({ question, thinking })
+    body: JSON.stringify({ question, thinking, images })
   }),
   feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
   adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
