@@ -34,6 +34,7 @@ export interface DocumentItem {
   originalFilename: string;
   categoryId?: number;
   status: DocumentStatus;
+  contentType?: string;
   failureReason?: string;
   sizeBytes?: number;
   createdAt: string;

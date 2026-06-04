@@ -79,10 +79,25 @@ public class DocumentController {
     public ResponseEntity<Resource> download(@PathVariable Long id, @AuthenticationPrincipal CurrentUser current) {
         var doc = documents.raw(id, current.user);
         Resource resource = new FileSystemResource(Path.of(doc.storagePath));
+        MediaType contentType = resolveContentType(doc.contentType, doc.originalFilename);
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + doc.originalFilename + "\"")
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + doc.originalFilename + "\"")
+                .contentType(contentType)
                 .body(resource);
+    }
+
+    private MediaType resolveContentType(String contentType, String filename) {
+        if (contentType != null && !contentType.isBlank()) {
+            try {
+                return MediaType.parseMediaType(contentType);
+            } catch (Exception ignored) {}
+        }
+        String lower = filename == null ? "" : filename.toLowerCase();
+        if (lower.endsWith(".pdf")) return MediaType.APPLICATION_PDF;
+        if (lower.endsWith(".png")) return MediaType.IMAGE_PNG;
+        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return MediaType.IMAGE_JPEG;
+        if (lower.endsWith(".gif")) return MediaType.IMAGE_GIF;
+        return MediaType.APPLICATION_OCTET_STREAM;
     }
 
     @PutMapping("/{id}/tags")

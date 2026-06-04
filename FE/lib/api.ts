@@ -42,6 +42,7 @@ export const endpoints = {
   me: () => api.get<User>("/api/auth/me"),
   documents: () => api.get<DocumentItem[]>("/api/documents"),
   document: (id: number) => api.get<DocumentItem>(`/api/documents/${id}`),
+  documentBlob: (id: number) => api.get<Blob>(`/api/documents/${id}/download`, { responseType: "blob" }),
   chunks: (id: number) => api.get(`/api/documents/${id}/chunks`),
   uploadDocument: (form: FormData) => api.post<DocumentItem>("/api/documents", form, { headers: { "Content-Type": "multipart/form-data" } }),
   renameDocument: (id: number, title: string) => api.put<DocumentItem>(`/api/documents/${id}/rename`, null, { params: { title } }),

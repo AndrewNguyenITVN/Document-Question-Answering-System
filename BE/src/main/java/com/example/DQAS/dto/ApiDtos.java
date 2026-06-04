@@ -26,10 +26,11 @@ public final class ApiDtos {
     }
 
     public record DocumentResponse(Long id, String title, String originalFilename, Long categoryId, DocumentStatus status,
+                                   String contentType,
                                    String failureReason, Long sizeBytes, Instant createdAt) {
         public static DocumentResponse from(Document d) {
             return new DocumentResponse(d.id, d.title, d.originalFilename, d.category == null ? null : d.category.id,
-                    d.status, d.failureReason, d.sizeBytes, d.createdAt);
+                    d.status, d.contentType, d.failureReason, d.sizeBytes, d.createdAt);
         }
     }
     public record ChunkResponse(Long id, Integer chunkIndex, String content, Integer pageNumber, String layoutType,
