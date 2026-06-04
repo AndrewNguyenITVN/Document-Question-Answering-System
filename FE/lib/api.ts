@@ -14,6 +14,15 @@ import type {
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 
+export function authHeaders(): HeadersInit {
+  const headers: HeadersInit = { "Content-Type": "application/json" };
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("dqas_token");
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
 export const api = axios.create({
   baseURL: API_BASE_URL,
   headers: { "Content-Type": "application/json" }
@@ -41,6 +50,11 @@ export const endpoints = {
   createChat: (data: { title: string; documentIds: number[] }) => api.post<ChatSession>("/api/chats", data),
   messages: (sessionId: number) => api.get<ChatMessage[]>(`/api/chats/${sessionId}/messages`),
   ask: (sessionId: number, question: string, thinking = false) => api.post<ChatMessage>(`/api/chats/${sessionId}/ask`, { question, thinking }),
+  askStream: (sessionId: number, question: string, thinking = false) => fetch(`${API_BASE_URL}/api/chats/${sessionId}/ask-stream`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ question, thinking })
+  }),
   feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
   adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
   adminUsers: () => api.get<User[]>("/api/admin/users"),

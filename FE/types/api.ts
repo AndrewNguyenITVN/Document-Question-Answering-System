@@ -76,6 +76,14 @@ export interface ChatMessage {
   sources: ChatSource[];
 }
 
+export type ChatStreamEvent =
+  | { type: "status"; status: string; message?: string }
+  | { type: "token"; text: string }
+  | { type: "sources"; sources: ChatSource[] }
+  | { type: "message"; message: ChatMessage }
+  | { type: "done" }
+  | { type: "error"; error: string };
+
 export interface Feedback {
   id: number;
   messageId: number;

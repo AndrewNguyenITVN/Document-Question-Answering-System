@@ -1,3 +1,5 @@
+import json
+
 import requests
 
 from app.config import Settings
@@ -18,6 +20,7 @@ Do not use outside knowledge.
 Do not guess, infer unsupported facts, or fabricate details.
 If the CONTEXT does not contain enough information, say that the information was not found in the provided documents.
 Always cite the source after important claims using this format: [file_name, page X].
+Never cite context labels such as [Source 1], [Source 2], [Evidence 1], or [Context 1].
 If page number is unavailable, cite using: [file_name].
 If multiple context chunks disagree, explain the conflict instead of choosing one silently.
 Be direct, accurate, and helpful.
@@ -69,6 +72,38 @@ class OllamaClient:
         data = response.json()
         return str(data.get("response", "")).strip()
 
+    def answer_stream(
+        self,
+        question: str,
+        contexts: list[tuple[ChunkMetadata, float]],
+        history: list[ChatHistoryMessage],
+        thinking: bool = False,
+    ):
+        prompt = self._build_prompt(question, contexts)
+        with requests.post(
+            f"{self.base_url}/api/generate",
+            json={
+                "model": self.model,
+                "system": SYSTEM_PROMPT,
+                "prompt": prompt,
+                "stream": True,
+                "think": thinking,
+                "options": {"temperature": 0.1},
+            },
+            timeout=180,
+            stream=True,
+        ) as response:
+            response.raise_for_status()
+            for line in response.iter_lines(decode_unicode=True):
+                if not line:
+                    continue
+                data = json.loads(line)
+                token = str(data.get("response") or "")
+                if token:
+                    yield token
+                if data.get("done"):
+                    break
+
     def _build_prompt(self, question: str, contexts: list[tuple[ChunkMetadata, float]]) -> str:
         context_text = "\n\n".join(
             format_context_chunk(index, metadata, score, self.context_chunk_max_chars)
@@ -82,7 +117,8 @@ def format_context_chunk(index: int, metadata: ChunkMetadata, score: float, max_
     citation = f"[{file_name}, page {metadata.pageNumber}]" if metadata.pageNumber is not None else f"[{file_name}]"
     content = truncate_text(metadata.content or metadata.excerpt, max_chars)
     return (
-        f"Source {index}: {citation}\n"
+        f"Evidence {index}\n"
+        f"Citation to use: {citation}\n"
         f"Document ID: {metadata.documentId}\n"
         f"Chunk index: {metadata.chunkIndex}\n"
         f"Rerank score: {score:.4f}\n"

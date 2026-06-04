@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
-import { Brain, Send, ThumbsDown, ThumbsUp, Zap } from "lucide-react";
+import { Brain, Loader2, Send, ThumbsDown, ThumbsUp, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
-import type { ChatMessage, ChatSession } from "@/types/api";
+import type { ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
 
 export default function ChatSessionPage() {
   const params = useParams<{ sessionId: string }>();
@@ -21,6 +21,8 @@ export default function ChatSessionPage() {
   const [question, setQuestion] = useState("");
   const [thinking, setThinking] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [streamingMessageId, setStreamingMessageId] = useState<number | null>(null);
+  const [streamStatus, setStreamStatus] = useState("");
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,30 +30,64 @@ export default function ChatSessionPage() {
     endpoints.messages(sessionId).then((res) => setMessages(res.data));
   }, [sessionId]);
 
-  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, streamStatus]);
 
   async function ask() {
-    if (!question.trim()) return;
+    if (!question.trim() || busy) return;
     const text = question;
+    const userId = Date.now();
+    const assistantId = userId + 1;
     setQuestion("");
     setBusy(true);
-    setMessages((prev) => [...prev, { id: Date.now(), role: "USER", content: text, createdAt: new Date().toISOString(), sources: [] }]);
+    setStreamingMessageId(assistantId);
+    setStreamStatus("Da nhan cau hoi");
+    setMessages((prev) => [
+      ...prev,
+      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [] },
+      { id: assistantId, role: "ASSISTANT", content: "", createdAt: new Date().toISOString(), sources: [] }
+    ]);
+
+    let receivedAnswer = false;
     try {
-      const res = await endpoints.ask(sessionId, text, thinking);
-      setMessages((prev) => [...prev, res.data]);
+      const res = await endpoints.askStream(sessionId, text, thinking);
+      if (!res.ok || !res.body) throw new Error(`Stream failed: ${res.status}`);
+      await readChatStream(res.body, (event) => {
+        if (event.type === "status") {
+          setStreamStatus(statusText(event.status, event.message));
+        } else if (event.type === "token") {
+          if (event.text) receivedAnswer = true;
+          setStreamStatus("LLM dang tra loi");
+          setMessages((prev) => prev.map((msg) => (
+            msg.id === assistantId ? { ...msg, content: msg.content + event.text } : msg
+          )));
+        } else if (event.type === "sources") {
+          return;
+        } else if (event.type === "message") {
+          setMessages((prev) => prev.map((msg) => (
+            msg.id === assistantId ? { ...event.message, sources: [] } : msg
+          )));
+        } else if (event.type === "error") {
+          throw new Error(event.error);
+        }
+      });
     } catch {
+      if (receivedAnswer) return;
       setMessages((prev) => [
-        ...prev,
+        ...prev.filter((msg) => msg.id !== assistantId),
         {
-          id: Date.now() + 1,
+          id: assistantId,
           role: "ASSISTANT",
-          content: "Không thể kết nối AI service. Vui lòng kiểm tra BEAI đang chạy ở http://localhost:8000 rồi thử lại.",
+          content: "Khong the ket noi AI service. Vui long kiem tra backend va BEAI roi thu lai.",
           createdAt: new Date().toISOString(),
           sources: []
         }
       ]);
     } finally {
       setBusy(false);
+      setStreamingMessageId(null);
+      setStreamStatus("");
     }
   }
 
@@ -98,18 +134,14 @@ export default function ChatSessionPage() {
             <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
               {messages.map((msg) => (
                 <div key={msg.id} className={cn("max-w-[85%] rounded-lg border p-4", msg.role === "USER" ? "ml-auto bg-primary text-primary-foreground" : "bg-background")}>
-                  <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
-                  {msg.sources?.length > 0 && (
-                    <div className="mt-3 space-y-2">
-                      {msg.sources.map((src) => (
-                        <Link key={src.id} href={`/documents/${src.documentId}#chunk-${src.chunkIndex ?? ""}`} className="block rounded-md border bg-card p-2 text-xs text-foreground hover:bg-muted">
-                          Document {src.documentId} · Page {src.pageNumber || "-"} · Chunk {src.chunkIndex ?? "-"} · Score {src.score?.toFixed(3) || "-"}
-                          <span className="mt-1 block text-muted-foreground">{src.quote}</span>
-                        </Link>
-                      ))}
+                  {msg.id === streamingMessageId && streamStatus && (
+                    <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>{streamStatus}</span>
                     </div>
                   )}
-                  {msg.role === "ASSISTANT" && (
+                  <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">
                       <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
                       <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "DOWN")}><ThumbsDown className="h-4 w-4" /></Button>
@@ -121,7 +153,18 @@ export default function ChatSessionPage() {
             </div>
             <div className="border-t p-4">
               <div className="flex gap-3">
-                <Textarea className="min-h-12 flex-1" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Nhập câu hỏi..." />
+                <Textarea
+                  className="min-h-12 flex-1"
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      ask();
+                    }
+                  }}
+                  placeholder="Nhap cau hoi..."
+                />
                 <Button onClick={ask} disabled={busy || !question.trim()}><Send className="h-4 w-4" /></Button>
               </div>
             </div>
@@ -130,4 +173,34 @@ export default function ChatSessionPage() {
       </AppShell>
     </Protected>
   );
+}
+
+async function readChatStream(body: ReadableStream<Uint8Array>, onEvent: (event: ChatStreamEvent) => void) {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let newline;
+    while ((newline = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (line) onEvent(JSON.parse(line));
+    }
+  }
+  const tail = buffer.trim();
+  if (tail) onEvent(JSON.parse(tail));
+}
+
+function statusText(status: string, fallback?: string) {
+  const labels: Record<string, string> = {
+    queued: "Da nhan cau hoi",
+    embedding: "Dang ma hoa cau hoi",
+    searching: "Dang tim doan tai lieu lien quan",
+    reranking: "Dang xep hang bang chung",
+    generating: "LLM dang tra loi"
+  };
+  return labels[status] || fallback || "Dang xu ly";
 }

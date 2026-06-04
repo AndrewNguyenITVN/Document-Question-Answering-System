@@ -1,9 +1,11 @@
 from contextlib import asynccontextmanager
+import json
 import logging
 from time import perf_counter
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 
 from app.config import get_settings
 from app.document_processor import DocumentProcessor
@@ -114,6 +116,23 @@ def ask(payload: dict = Body(...)) -> RagAskResponse:
     except Exception as exc:
         logger.exception("RAG_FAILED payload=%s error=%s", payload, exc)
         raise HTTPException(status_code=502, detail=f"RAG failed: {exc}") from exc
+
+
+@app.post("/ai/rag/ask-stream")
+def ask_stream(payload: dict = Body(...)) -> StreamingResponse:
+    def generate():
+        try:
+            rag: RagService = services["rag"]  # type: ignore[assignment]
+            request = normalize_rag_request(payload)
+            logger.info("RAG_ASK_STREAM userId=%s documents=%s topK=%s question=%s",
+                        request.userId, request.documentIds, request.topK, request.question)
+            for event in rag.ask_stream(request):
+                yield json.dumps(event, ensure_ascii=False) + "\n"
+        except Exception as exc:
+            logger.exception("RAG_STREAM_FAILED payload=%s error=%s", payload, exc)
+            yield json.dumps({"type": "error", "error": str(exc)}, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(generate(), media_type="application/x-ndjson")
 
 
 def normalize_rag_request(payload: dict) -> RagAskRequest:

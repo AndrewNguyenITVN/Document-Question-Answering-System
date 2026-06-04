@@ -98,6 +98,93 @@ class RagService:
         ]
         return RagAskResponse(answer=answer, sources=sources)
 
+    def ask_stream(self, request: RagAskRequest):
+        total_started = perf_counter()
+        retrieval_top_k = self.settings.retrieval_top_k
+        final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
+
+        yield {"type": "status", "status": "embedding", "message": "Encoding question"}
+        embed_started = perf_counter()
+        query = self.embeddings.encode([request.question])[0]
+        embed_ms = elapsed_ms(embed_started)
+
+        yield {"type": "status", "status": "searching", "message": "Searching relevant chunks"}
+        search_started = perf_counter()
+        candidates = self.store.search(
+            query,
+            str(request.userId or "default"),
+            request.documentIds,
+            retrieval_top_k,
+            self.settings.retrieval_score_threshold,
+        )
+        search_ms = elapsed_ms(search_started)
+        if not candidates:
+            answer = no_info_message(request.question)
+            yield {"type": "status", "status": "generating", "message": "Preparing answer"}
+            yield {"type": "token", "text": answer}
+            yield {"type": "sources", "sources": []}
+            yield {"type": "done"}
+            logger.info(
+                "RAG_TIMING_STREAM candidates=0 embedMs=%s searchMs=%s totalMs=%s",
+                embed_ms,
+                search_ms,
+                elapsed_ms(total_started),
+            )
+            return
+
+        yield {"type": "status", "status": "reranking", "message": "Reranking evidence"}
+        rerank_started = perf_counter()
+        reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
+        rerank_ms = elapsed_ms(rerank_started)
+        if not reranked:
+            answer = no_info_message(request.question)
+            yield {"type": "status", "status": "generating", "message": "Preparing answer"}
+            yield {"type": "token", "text": answer}
+            yield {"type": "sources", "sources": []}
+            yield {"type": "done"}
+            return
+
+        sources = [
+            Citation(
+                documentId=meta.documentId,
+                chunkId=None,
+                documentName=meta.documentName,
+                pageNumber=meta.pageNumber,
+                chunkIndex=meta.chunkIndex,
+                excerpt=meta.excerpt,
+                similarityScore=dense_score,
+                quote=meta.excerpt,
+                score=rerank_score,
+            ).model_dump()
+            for meta, dense_score, rerank_score in reranked
+        ]
+        yield {"type": "sources", "sources": sources}
+
+        llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        yield {"type": "status", "status": "generating", "message": "Generating answer"}
+        llm_started = perf_counter()
+        answer_parts: list[str] = []
+        for token in self.llm.answer_stream(request.question, llm_contexts, request.chatHistory, request.thinking):
+            answer_parts.append(token)
+            yield {"type": "token", "text": token}
+        llm_ms = elapsed_ms(llm_started)
+        if not "".join(answer_parts).strip():
+            fallback = no_info_message(request.question)
+            yield {"type": "token", "text": fallback}
+
+        logger.info(
+            "RAG_TIMING_STREAM candidates=%s final=%s rankMode=%s embedMs=%s searchMs=%s rerankMs=%s llmMs=%s totalMs=%s",
+            len(candidates),
+            len(reranked),
+            rerank_mode,
+            embed_ms,
+            search_ms,
+            rerank_ms,
+            llm_ms,
+            elapsed_ms(total_started),
+        )
+        yield {"type": "done"}
+
     def _rank_candidates(
         self,
         question: str,

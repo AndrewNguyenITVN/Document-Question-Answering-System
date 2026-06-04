@@ -1,8 +1,10 @@
 package com.example.DQAS.client;
 
 import com.example.DQAS.dto.ApiDtos.*;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Flux;
 
 @Component
 public class AiClient {
@@ -24,5 +26,13 @@ public class AiClient {
                 .retrieve()
                 .bodyToMono(AiAskResponse.class)
                 .block();
+    }
+
+    public Flux<String> askStream(AiAskRequest request) {
+        return webClient.post().uri("/ai/rag/ask-stream")
+                .accept(MediaType.APPLICATION_NDJSON)
+                .bodyValue(request)
+                .retrieve()
+                .bodyToFlux(String.class);
     }
 }
