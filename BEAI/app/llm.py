@@ -1,7 +1,11 @@
+import logging
+
 import requests
 
 from app.config import Settings
 from app.schemas import ChatHistoryMessage, ChunkMetadata
+
+logger = logging.getLogger("dqas-ai")
 
 
 SYSTEM_PROMPT = """You are a precise internal document assistant.
@@ -44,6 +48,8 @@ class OllamaClient:
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = settings.ollama_model
         self.context_chunk_max_chars = settings.context_chunk_max_chars
+        self.num_ctx = settings.ollama_num_ctx
+        self.num_predict = settings.ollama_num_predict
 
     def answer(
         self,
@@ -53,6 +59,15 @@ class OllamaClient:
         thinking: bool = False,
     ) -> str:
         prompt = self._build_prompt(question, contexts)
+        logger.info(
+            "OLLAMA_GENERATE model=%s think=%s promptChars=%s contexts=%s numCtx=%s numPredict=%s",
+            self.model,
+            thinking,
+            len(prompt),
+            len(contexts),
+            self.num_ctx,
+            self.num_predict,
+        )
         response = requests.post(
             f"{self.base_url}/api/generate",
             json={
@@ -61,7 +76,11 @@ class OllamaClient:
                 "prompt": prompt,
                 "stream": False,
                 "think": thinking,
-                "options": {"temperature": 0.1},
+                "options": {
+                    "temperature": 0.1,
+                    "num_ctx": self.num_ctx,
+                    "num_predict": self.num_predict,
+                },
             },
             timeout=180,
         )
