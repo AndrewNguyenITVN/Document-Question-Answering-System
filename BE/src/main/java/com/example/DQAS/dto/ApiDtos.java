@@ -42,6 +42,7 @@ public final class ApiDtos {
     public record SetDocumentTagsRequest(List<Long> tagIds) {}
 
     public record CreateChatSessionRequest(@NotBlank String title, List<Long> documentIds) {}
+    public record UpdateChatSessionRequest(@NotBlank String title) {}
     public record ChatSessionResponse(Long id, String title, Instant createdAt, Instant updatedAt) {
         public static ChatSessionResponse from(ChatSession s) { return new ChatSessionResponse(s.id, s.title, s.createdAt, s.updatedAt); }
     }
@@ -79,6 +80,8 @@ public final class ApiDtos {
     public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
     public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
                                List<Object> chatHistory, Integer topK, Boolean thinking) {}
+    public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds) {}
+    public record AiDeleteIndexResponse(Integer deleted, Integer remaining) {}
     public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
                            Double score, Double similarityScore, String quote, String excerpt, String documentName) {}
     public record AiAskResponse(String answer, List<AiSource> sources) {}

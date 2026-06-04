@@ -10,4 +10,6 @@ public interface ChatSessionDocumentRepository extends JpaRepository<ChatSession
     @Query("select sd.document.id from ChatSessionDocument sd where sd.chatSession.id = :chatSessionId")
     List<Long> findDocumentIdsByChatSessionId(Long chatSessionId);
     boolean existsByChatSessionIdAndDocumentId(Long chatSessionId, Long documentId);
+    void deleteByChatSessionId(Long chatSessionId);
+    void deleteByDocumentId(Long documentId);
 }

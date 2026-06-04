@@ -36,6 +36,18 @@ public class ChatController {
         return chats.ask(id, request, current.user);
     }
 
+    @PatchMapping("/{id}")
+    public ChatSessionResponse update(@PathVariable Long id, @Valid @RequestBody UpdateChatSessionRequest request,
+                                      @AuthenticationPrincipal CurrentUser current) {
+        return chats.update(id, request, current.user);
+    }
+
+    @PutMapping("/{id}/rename")
+    public ChatSessionResponse rename(@PathVariable Long id, @Valid @RequestBody UpdateChatSessionRequest request,
+                                      @AuthenticationPrincipal CurrentUser current) {
+        return chats.update(id, request, current.user);
+    }
+
     @PostMapping(value = "/{id}/ask-stream", produces = MediaType.APPLICATION_NDJSON_VALUE)
     public StreamingResponseBody askStream(@PathVariable Long id, @Valid @RequestBody AskRequest request,
                                            @AuthenticationPrincipal CurrentUser current) {

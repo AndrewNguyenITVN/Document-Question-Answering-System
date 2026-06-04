@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import { Pencil, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
@@ -12,6 +14,7 @@ import type { Chunk, DocumentItem } from "@/types/api";
 
 export default function DocumentDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const id = Number(params.id);
   const [doc, setDoc] = useState<DocumentItem | null>(null);
   const [chunks, setChunks] = useState<Chunk[]>([]);
@@ -21,12 +24,34 @@ export default function DocumentDetailPage() {
     endpoints.chunks(id).then((res) => setChunks(res.data));
   }, [id]);
 
+  async function renameDocument() {
+    if (!doc) return;
+    const title = window.prompt("New document name", doc.title)?.trim();
+    if (!title || title === doc.title) return;
+    const res = await endpoints.renameDocument(doc.id, title);
+    setDoc(res.data);
+  }
+
+  async function deleteDocument() {
+    if (!doc || !window.confirm("Delete this document? This cannot be undone.")) return;
+    await endpoints.deleteDocument(doc.id);
+    router.push("/documents");
+  }
+
   return (
     <Protected>
       <AppShell>
-        <div className="mb-5">
-          <h1 className="text-2xl font-semibold">{doc?.title || "Document"}</h1>
-          <p className="text-sm text-muted-foreground">{doc?.originalFilename}</p>
+        <div className="mb-5 flex items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold">{doc?.title || "Document"}</h1>
+            <p className="text-sm text-muted-foreground">{doc?.originalFilename}</p>
+          </div>
+          {doc && (
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={renameDocument}><Pencil className="h-4 w-4" /> Rename</Button>
+              <Button variant="outline" className="text-red-600 hover:text-red-700" onClick={deleteDocument}><Trash2 className="h-4 w-4" /> Delete</Button>
+            </div>
+          )}
         </div>
         {doc && (
           <div className="grid gap-5 lg:grid-cols-[320px_1fr]">

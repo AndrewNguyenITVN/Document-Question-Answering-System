@@ -21,19 +21,25 @@ public class DocumentService {
     private final DocumentTagRepository documentTags;
     private final DocumentChunkRepository chunks;
     private final AiProcessingLogRepository logs;
+    private final ChatSourceRepository sources;
+    private final ChatSessionDocumentRepository sessionDocuments;
     private final AccessService access;
     private final AiClient aiClient;
     private final Path storageRoot;
 
     public DocumentService(DocumentRepository documents, CategoryRepository categories, TagRepository tags,
                            DocumentTagRepository documentTags, DocumentChunkRepository chunks,
-                           AiProcessingLogRepository logs, AccessService access, AiClient aiClient, Path storageRoot) {
+                           AiProcessingLogRepository logs, ChatSourceRepository sources,
+                           ChatSessionDocumentRepository sessionDocuments, AccessService access,
+                           AiClient aiClient, Path storageRoot) {
         this.documents = documents;
         this.categories = categories;
         this.tags = tags;
         this.documentTags = documentTags;
         this.chunks = chunks;
         this.logs = logs;
+        this.sources = sources;
+        this.sessionDocuments = sessionDocuments;
         this.access = access;
         this.aiClient = aiClient;
         this.storageRoot = storageRoot;
@@ -103,6 +109,14 @@ public class DocumentService {
     @Transactional
     public void delete(Long id, User user) {
         Document doc = access.document(id, user);
+        try {
+            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id)));
+        } catch (Exception ignored) {}
+        sources.deleteByDocumentId(id);
+        sessionDocuments.deleteByDocumentId(id);
+        documentTags.deleteByDocumentId(id);
+        chunks.deleteByDocumentId(id);
+        logs.clearDocument(id);
         try { Files.deleteIfExists(Path.of(doc.storagePath)); } catch (Exception ignored) {}
         documents.delete(doc);
     }

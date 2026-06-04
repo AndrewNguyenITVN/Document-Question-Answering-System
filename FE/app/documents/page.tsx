@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,19 @@ export default function DocumentsPage() {
   const [status, setStatus] = useState<DocumentStatus | "ALL">("ALL");
 
   useEffect(() => { endpoints.documents().then((res) => setDocuments(res.data)); }, []);
+
+  async function renameDocument(id: number, currentTitle: string) {
+    const title = window.prompt("New document name", currentTitle)?.trim();
+    if (!title || title === currentTitle) return;
+    const res = await endpoints.renameDocument(id, title);
+    setDocuments((prev) => prev.map((doc) => doc.id === id ? res.data : doc));
+  }
+
+  async function deleteDocument(id: number) {
+    if (!window.confirm("Delete this document? This cannot be undone.")) return;
+    await endpoints.deleteDocument(id);
+    setDocuments((prev) => prev.filter((doc) => doc.id !== id));
+  }
 
   const filtered = useMemo(() => documents.filter((doc) => {
     const matchText = `${doc.title} ${doc.originalFilename}`.toLowerCase().includes(query.toLowerCase());
@@ -49,7 +62,7 @@ export default function DocumentsPage() {
               </select>
             </div>
             <Table>
-              <THead><TR><TH>Title</TH><TH>Status</TH><TH>Size</TH><TH>Uploaded</TH></TR></THead>
+              <THead><TR><TH>Title</TH><TH>Status</TH><TH>Size</TH><TH>Uploaded</TH><TH>Actions</TH></TR></THead>
               <TBody>
                 {filtered.map((doc) => (
                   <TR key={doc.id}>
@@ -57,6 +70,16 @@ export default function DocumentsPage() {
                     <TD><StatusBadge status={doc.status} /></TD>
                     <TD>{formatBytes(doc.sizeBytes)}</TD>
                     <TD>{formatDate(doc.createdAt)}</TD>
+                    <TD>
+                      <div className="flex gap-2">
+                        <Button variant="outline" className="h-8 px-2" onClick={() => renameDocument(doc.id, doc.title)} title="Rename document">
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                        <Button variant="outline" className="h-8 px-2 text-red-600 hover:text-red-700" onClick={() => deleteDocument(doc.id)} title="Delete document">
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TD>
                   </TR>
                 ))}
               </TBody>

@@ -27,6 +27,7 @@ public class ChatService {
     private final DocumentRepository documents;
     private final DocumentChunkRepository chunks;
     private final AiProcessingLogRepository logs;
+    private final FeedbackRepository feedback;
     private final AccessService access;
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
@@ -34,7 +35,7 @@ public class ChatService {
     public ChatService(ChatSessionRepository sessions, ChatSessionDocumentRepository sessionDocuments,
                        ChatMessageRepository messages, ChatSourceRepository sources, DocumentRepository documents,
                        DocumentChunkRepository chunks, AiProcessingLogRepository logs, AccessService access,
-                       AiClient aiClient, ObjectMapper objectMapper) {
+                       FeedbackRepository feedback, AiClient aiClient, ObjectMapper objectMapper) {
         this.sessions = sessions;
         this.sessionDocuments = sessionDocuments;
         this.messages = messages;
@@ -42,6 +43,7 @@ public class ChatService {
         this.documents = documents;
         this.chunks = chunks;
         this.logs = logs;
+        this.feedback = feedback;
         this.access = access;
         this.aiClient = aiClient;
         this.objectMapper = objectMapper;
@@ -54,6 +56,13 @@ public class ChatService {
 
     public ChatSession raw(Long sessionId, User user) {
         return access.session(sessionId, user);
+    }
+
+    @Transactional
+    public ChatSessionResponse update(Long sessionId, UpdateChatSessionRequest request, User user) {
+        ChatSession session = access.session(sessionId, user);
+        session.title = request.title().trim();
+        return ChatSessionResponse.from(session);
     }
 
     @Transactional
@@ -228,7 +237,13 @@ public class ChatService {
 
     @Transactional
     public void delete(Long sessionId, User user) {
-        sessions.delete(access.session(sessionId, user));
+        ChatSession session = access.session(sessionId, user);
+        feedback.deleteByMessageChatSessionId(sessionId);
+        sources.deleteByChatSessionId(sessionId);
+        messages.deleteByChatSessionId(sessionId);
+        sessionDocuments.deleteByChatSessionId(sessionId);
+        logs.clearChatSession(sessionId);
+        sessions.delete(session);
     }
 
     private DocumentChunk resolveChunk(AiSource source) {

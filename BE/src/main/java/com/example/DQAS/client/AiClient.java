@@ -35,4 +35,12 @@ public class AiClient {
                 .retrieve()
                 .bodyToFlux(String.class);
     }
+
+    public void deleteDocumentIndex(AiDeleteIndexRequest request) {
+        webClient.post().uri("/ai/documents/delete-index")
+                .bodyValue(request)
+                .retrieve()
+                .bodyToMono(AiDeleteIndexResponse.class)
+                .block();
+    }
 }

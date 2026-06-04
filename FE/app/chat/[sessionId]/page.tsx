@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
-import { Brain, Loader2, Send, ThumbsDown, ThumbsUp, Zap } from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+import { Brain, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import type { ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
 
 export default function ChatSessionPage() {
   const params = useParams<{ sessionId: string }>();
+  const router = useRouter();
   const sessionId = Number(params.sessionId);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -33,6 +34,22 @@ export default function ChatSessionPage() {
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, streamStatus]);
+
+  const currentSession = sessions.find((session) => session.id === sessionId);
+
+  async function renameChat(id: number, currentTitle: string) {
+    const nextTitle = window.prompt("New chat name", currentTitle)?.trim();
+    if (!nextTitle || nextTitle === currentTitle) return;
+    const res = await endpoints.updateChat(id, nextTitle);
+    setSessions((prev) => prev.map((session) => session.id === id ? res.data : session));
+  }
+
+  async function deleteChat(id: number) {
+    if (!window.confirm("Delete this chat? This cannot be undone.")) return;
+    await endpoints.deleteChat(id);
+    setSessions((prev) => prev.filter((session) => session.id !== id));
+    if (id === sessionId) router.push("/chat");
+  }
 
   async function ask() {
     if (!question.trim() || busy) return;
@@ -98,16 +115,26 @@ export default function ChatSessionPage() {
           <Card className="hidden overflow-hidden lg:block">
             <CardContent className="h-full space-y-2 overflow-auto p-3">
               {sessions.map((session) => (
-                <Link key={session.id} href={`/chat/${session.id}`} className={cn("block rounded-md p-3 text-sm hover:bg-muted", session.id === sessionId && "bg-muted")}>
-                  <div className="font-medium">{session.title}</div>
-                  <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
-                </Link>
+                <div key={session.id} className={cn("flex items-center gap-2 rounded-md p-2 text-sm hover:bg-muted", session.id === sessionId && "bg-muted")}>
+                  <Link href={`/chat/${session.id}`} className="min-w-0 flex-1">
+                    <div className="truncate font-medium">{session.title}</div>
+                    <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
+                  </Link>
+                  <Button variant="outline" className="h-8 px-2" onClick={() => renameChat(session.id, session.title)} title="Rename chat">
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button variant="outline" className="h-8 px-2 text-red-600 hover:text-red-700" onClick={() => deleteChat(session.id)} title="Delete chat">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               ))}
             </CardContent>
           </Card>
           <div className="flex min-h-0 flex-col rounded-lg border bg-card">
             <div className="flex items-center justify-between gap-3 border-b p-4">
-              <div className="font-semibold">Question answering</div>
+              <div className="min-w-0">
+                <div className="truncate font-semibold">{currentSession?.title || "Question answering"}</div>
+              </div>
               <div className="flex rounded-md border bg-background p-1">
                 <Button
                   type="button"
