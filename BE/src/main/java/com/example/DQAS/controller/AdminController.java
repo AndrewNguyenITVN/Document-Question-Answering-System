@@ -3,9 +3,11 @@ package com.example.DQAS.controller;
 import com.example.DQAS.dto.ApiDtos.*;
 import com.example.DQAS.domain.DocumentStatus;
 import com.example.DQAS.domain.Role;
+import com.example.DQAS.security.CurrentUser;
 import com.example.DQAS.service.AdminService;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -27,21 +29,30 @@ public class AdminController {
     }
 
     @PatchMapping("/users/{id}")
-    public UserResponse updateUser(@PathVariable Long id, @RequestBody UpdateUserRequest request) {
-        return admin.updateUser(id, request);
+    public UserResponse updateUser(@PathVariable Long id, @RequestBody UpdateUserRequest request,
+                                   @AuthenticationPrincipal CurrentUser current) {
+        return admin.updateUser(id, request, current.user.id);
     }
 
     @DeleteMapping("/users/{id}")
-    public void deleteUser(@PathVariable Long id) { admin.deleteUser(id); }
+    public void deleteUser(@PathVariable Long id, @AuthenticationPrincipal CurrentUser current) {
+        admin.deleteUser(id, current.user.id);
+    }
 
     @PutMapping("/users/{id}/lock")
-    public UserResponse lockUser(@PathVariable Long id) { return admin.setEnabled(id, false); }
+    public UserResponse lockUser(@PathVariable Long id, @AuthenticationPrincipal CurrentUser current) {
+        return admin.setEnabled(id, false, current.user.id);
+    }
 
     @PutMapping("/users/{id}/unlock")
-    public UserResponse unlockUser(@PathVariable Long id) { return admin.setEnabled(id, true); }
+    public UserResponse unlockUser(@PathVariable Long id, @AuthenticationPrincipal CurrentUser current) {
+        return admin.setEnabled(id, true, current.user.id);
+    }
 
     @PutMapping("/users/{id}/role")
-    public UserResponse setRole(@PathVariable Long id, @RequestParam Role role) { return admin.setRole(id, role); }
+    public UserResponse setRole(@PathVariable Long id, @RequestParam Role role, @AuthenticationPrincipal CurrentUser current) {
+        return admin.setRole(id, role, current.user.id);
+    }
 
     @GetMapping("/dashboard")
     public DashboardResponse dashboard() { return admin.dashboard(); }

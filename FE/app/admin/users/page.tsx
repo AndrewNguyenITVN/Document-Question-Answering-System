@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
-import { Lock, Pencil, Save, ShieldCheck, Trash2, Unlock, UserPlus, X } from "lucide-react";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
+import { Edit2, Lock, Plus, Shield, Trash2, Unlock, User as UserIcon, X } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { endpoints } from "@/lib/api";
 import { Protected, useAuth } from "@/lib/auth";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import type { CreateUserPayload, Role, UpdateUserPayload, User } from "@/types/api";
 
 type UserForm = {
@@ -28,34 +29,30 @@ const emptyForm: UserForm = {
   enabled: true
 };
 
-function errorMessage(error: unknown) {
+function errorMessage(error: unknown, fallback: string) {
   if (typeof error === "object" && error && "response" in error) {
     const response = (error as { response?: { data?: { message?: string } } }).response;
     if (response?.data?.message) return response.data.message;
   }
-  return "Không thể thực hiện thao tác. Vui lòng thử lại.";
+  return fallback;
 }
 
 export default function AdminUsersPage() {
   const { loading: authLoading, user: currentUser } = useAuth();
   const [users, setUsers] = useState<User[]>([]);
-  const [form, setForm] = useState<UserForm>(emptyForm);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [createForm, setCreateForm] = useState<UserForm>(emptyForm);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [editForm, setEditForm] = useState<UserForm>(emptyForm);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  const editingUser = useMemo(() => users.find((item) => item.id === editingId), [editingId, users]);
-
   async function load() {
     setLoading(true);
-    setError("");
     try {
       const res = await endpoints.adminUsers();
       setUsers(res.data);
-    } catch (err) {
-      setError(errorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -70,280 +67,286 @@ export default function AdminUsersPage() {
     }
   }, [authLoading, currentUser?.role]);
 
-  function resetForm() {
-    setEditingId(null);
-    setForm(emptyForm);
-    setMessage("");
-    setError("");
-  }
-
-  function startEdit(target: User) {
-    setEditingId(target.id);
-    setForm({
-      username: target.username,
-      email: target.email,
+  function startEdit(user: User) {
+    setEditingUser(user);
+    setEditForm({
+      username: user.username,
+      email: user.email,
       password: "",
-      role: target.role,
-      enabled: target.enabled
+      role: user.role,
+      enabled: user.enabled
     });
-    setMessage("");
     setError("");
+    setMessage("");
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function createUser(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSaving(true);
     setError("");
     setMessage("");
-
+    setSubmitting(true);
     try {
-      if (editingId) {
-        const payload: UpdateUserPayload = {
-          username: form.username,
-          email: form.email,
-          role: form.role,
-          enabled: form.enabled
-        };
-        if (form.password.trim()) payload.password = form.password;
-        await endpoints.updateUser(editingId, payload);
-        setMessage("Đã cập nhật tài khoản.");
-      } else {
-        const payload: CreateUserPayload = {
-          username: form.username,
-          email: form.email,
-          password: form.password,
-          role: form.role,
-          enabled: form.enabled
-        };
-        await endpoints.createUser(payload);
-        setMessage("Đã tạo tài khoản mới.");
-      }
+      const payload: CreateUserPayload = { ...createForm };
+      await endpoints.createUser(payload);
+      setCreateForm(emptyForm);
+      setMessage("User created.");
       await load();
-      setForm(emptyForm);
-      setEditingId(null);
     } catch (err) {
-      setError(errorMessage(err));
+      setError(errorMessage(err, "Cannot create user. Username or email may already exist."));
     } finally {
-      setSaving(false);
+      setSubmitting(false);
     }
   }
 
-  async function updateRole(target: User, role: Role) {
+  async function saveEdit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editingUser) return;
     setError("");
     setMessage("");
+    setSubmitting(true);
     try {
-      await endpoints.updateUser(target.id, { role });
+      const payload: UpdateUserPayload = {
+        username: editForm.username,
+        email: editForm.email,
+        role: editForm.role,
+        enabled: editForm.enabled
+      };
+      if (editForm.password.trim()) payload.password = editForm.password;
+      await endpoints.updateUser(editingUser.id, payload);
+      setEditingUser(null);
+      setMessage("User updated.");
       await load();
-      setMessage("Đã cập nhật quyền tài khoản.");
     } catch (err) {
-      setError(errorMessage(err));
+      setError(errorMessage(err, "Cannot update user. Check duplicates or admin account rules."));
+    } finally {
+      setSubmitting(false);
     }
   }
 
-  async function toggleEnabled(target: User) {
+  async function setEnabled(user: User, enabled: boolean) {
     setError("");
     setMessage("");
     try {
-      if (target.enabled) {
-        await endpoints.lockUser(target.id);
-        setMessage("Đã khóa tài khoản.");
-      } else {
-        await endpoints.unlockUser(target.id);
-        setMessage("Đã mở khóa tài khoản.");
-      }
+      if (enabled) await endpoints.unlockUser(user.id);
+      else await endpoints.lockUser(user.id);
+      setMessage(enabled ? "User unlocked." : "User locked.");
       await load();
     } catch (err) {
-      setError(errorMessage(err));
+      setError(errorMessage(err, "Cannot change account status."));
     }
   }
 
-  async function deleteUser(target: User) {
-    if (!window.confirm(`Xóa tài khoản ${target.username}?`)) return;
+  async function setRole(user: User, role: Role) {
     setError("");
     setMessage("");
     try {
-      await endpoints.deleteUser(target.id);
-      if (editingId === target.id) resetForm();
+      await endpoints.setUserRole(user.id, role);
+      setMessage("Role updated.");
       await load();
-      setMessage("Đã xóa tài khoản.");
     } catch (err) {
-      setError(errorMessage(err));
+      setError(errorMessage(err, "Cannot change role. At least one enabled admin is required."));
+    }
+  }
+
+  async function deleteUser(user: User) {
+    if (!confirm(`Delete account ${user.username}?`)) return;
+    setError("");
+    setMessage("");
+    try {
+      await endpoints.deleteUser(user.id);
+      setMessage("User deleted.");
+      if (editingUser?.id === user.id) setEditingUser(null);
+      await load();
+    } catch (err) {
+      setError(errorMessage(err, "Cannot delete user."));
     }
   }
 
   return (
     <Protected adminOnly>
       <AppShell adminOnly>
-        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-semibold">Quản lý tài khoản</h1>
-            <p className="text-sm text-muted-foreground">Admin tạo, sửa, khóa, xóa và phân quyền người dùng.</p>
-          </div>
-          <Button variant="outline" onClick={resetForm}>
-            <UserPlus className="h-4 w-4" />
-            Tạo mới
-          </Button>
+        <div className="mb-5">
+          <h1 className="text-2xl font-semibold">User management</h1>
+          <p className="text-sm text-muted-foreground">Create accounts, assign roles, lock access, and maintain users.</p>
         </div>
 
-        <div className="grid gap-5">
+        <div className="grid gap-5 xl:grid-cols-[360px_1fr]">
           <Card>
-            <CardHeader>
-              <CardTitle>{editingUser ? `Sửa ${editingUser.username}` : "Tạo tài khoản user"}</CardTitle>
-            </CardHeader>
+            <CardHeader><CardTitle>Create user</CardTitle></CardHeader>
             <CardContent>
-              <form className="grid gap-4 lg:grid-cols-6" onSubmit={submit}>
+              <form className="space-y-4" onSubmit={createUser}>
                 <Input
-                  className="lg:col-span-2"
-                  minLength={3}
                   placeholder="Username"
+                  value={createForm.username}
+                  onChange={(event) => setCreateForm((form) => ({ ...form, username: event.target.value }))}
                   required
-                  value={form.username}
-                  onChange={(event) => setForm((value) => ({ ...value, username: event.target.value }))}
+                  minLength={3}
                 />
                 <Input
-                  className="lg:col-span-2"
                   placeholder="Email"
-                  required
                   type="email"
-                  value={form.email}
-                  onChange={(event) => setForm((value) => ({ ...value, email: event.target.value }))}
+                  value={createForm.email}
+                  onChange={(event) => setCreateForm((form) => ({ ...form, email: event.target.value }))}
+                  required
                 />
                 <Input
-                  className="lg:col-span-2"
-                  minLength={6}
-                  placeholder={editingId ? "Password mới (bỏ trống nếu giữ nguyên)" : "Password"}
-                  required={!editingId}
+                  placeholder="Password"
                   type="password"
-                  value={form.password}
-                  onChange={(event) => setForm((value) => ({ ...value, password: event.target.value }))}
+                  minLength={6}
+                  value={createForm.password}
+                  onChange={(event) => setCreateForm((form) => ({ ...form, password: event.target.value }))}
+                  required
                 />
                 <select
-                  className="h-10 rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring lg:col-span-2"
-                  value={form.role}
-                  onChange={(event) => setForm((value) => ({ ...value, role: event.target.value as Role }))}
+                  className="h-10 w-full rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+                  value={createForm.role}
+                  onChange={(event) => setCreateForm((form) => ({ ...form, role: event.target.value as Role }))}
                 >
-                  <option value="USER">USER</option>
-                  <option value="ADMIN">ADMIN</option>
+                  <option value="USER">User</option>
+                  <option value="ADMIN">Admin</option>
                 </select>
-                <label className="flex h-10 items-center gap-2 rounded-md border bg-card px-3 text-sm lg:col-span-2">
+                <label className="flex items-center gap-2 text-sm">
                   <input
-                    checked={form.enabled}
                     type="checkbox"
-                    onChange={(event) => setForm((value) => ({ ...value, enabled: event.target.checked }))}
+                    checked={createForm.enabled}
+                    onChange={(event) => setCreateForm((form) => ({ ...form, enabled: event.target.checked }))}
                   />
-                  Đang hoạt động
+                  Enabled
                 </label>
-                <div className="flex gap-2 lg:col-span-2">
-                  <Button className="flex-1" disabled={saving}>
-                    <Save className="h-4 w-4" />
-                    {editingId ? "Lưu" : "Tạo"}
-                  </Button>
-                  {editingId && (
-                    <Button type="button" variant="outline" onClick={resetForm}>
-                      <X className="h-4 w-4" />
-                      Hủy
-                    </Button>
-                  )}
-                </div>
+                <Button className="w-full" disabled={submitting}>
+                  <Plus className="h-4 w-4" />
+                  Create user
+                </Button>
               </form>
-              {(error || message) && (
-                <div
-                  className={cn(
-                    "mt-4 rounded-md border p-3 text-sm",
-                    error ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                  )}
-                >
-                  {error || message}
-                </div>
-              )}
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Danh sách người dùng</CardTitle>
-            </CardHeader>
-            <CardContent className="overflow-x-auto">
-              <Table>
-                <THead>
-                  <TR>
-                    <TH>User</TH>
-                    <TH>Role</TH>
-                    <TH>Trạng thái</TH>
-                    <TH>Ngày tạo</TH>
-                    <TH>Thao tác</TH>
-                  </TR>
-                </THead>
-                <TBody>
-                  {loading && (
-                    <TR>
-                      <TD colSpan={5} className="text-center text-muted-foreground">Đang tải...</TD>
-                    </TR>
-                  )}
-                  {!loading && users.length === 0 && (
-                    <TR>
-                      <TD colSpan={5} className="text-center text-muted-foreground">Chưa có người dùng.</TD>
-                    </TR>
-                  )}
-                  {users.map((item) => {
-                    const isCurrentUser = currentUser?.id === item.id;
-                    return (
-                      <TR key={item.id}>
-                        <TD>
-                          <div className="font-medium">{item.username}</div>
-                          <div className="text-xs text-muted-foreground">{item.email}</div>
-                        </TD>
-                        <TD>{item.role}</TD>
-                        <TD>{item.enabled ? "Hoạt động" : "Đã khóa"}</TD>
-                        <TD>{formatDate(item.createdAt)}</TD>
-                        <TD>
-                          <div className="flex flex-wrap gap-2">
-                            <Button className="h-8 px-2" title="Sửa" type="button" variant="outline" onClick={() => startEdit(item)}>
-                              <Pencil className="h-4 w-4" />
-                              Sửa
-                            </Button>
-                            <Button
-                              className="h-8 px-2"
-                              disabled={isCurrentUser}
-                              title={item.enabled ? "Khóa" : "Mở khóa"}
-                              type="button"
-                              variant="outline"
-                              onClick={() => toggleEnabled(item)}
-                            >
-                              {item.enabled ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
-                              {item.enabled ? "Khóa" : "Mở"}
-                            </Button>
-                            <Button
-                              className="h-8 px-2"
-                              disabled={isCurrentUser}
-                              title="Phân quyền"
-                              type="button"
-                              variant="outline"
-                              onClick={() => updateRole(item, item.role === "ADMIN" ? "USER" : "ADMIN")}
-                            >
-                              <ShieldCheck className="h-4 w-4" />
-                              {item.role === "ADMIN" ? "User" : "Admin"}
-                            </Button>
-                            <Button
-                              className="h-8 px-2"
-                              disabled={isCurrentUser}
-                              title="Xóa"
-                              type="button"
-                              variant="destructive"
-                              onClick={() => deleteUser(item)}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                              Xóa
-                            </Button>
-                          </div>
-                        </TD>
-                      </TR>
-                    );
-                  })}
-                </TBody>
-              </Table>
-            </CardContent>
-          </Card>
+          <div className="space-y-5">
+            {(error || message) && (
+              <div className={error ? "rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700" : "rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700"}>
+                {error || message}
+              </div>
+            )}
+
+            {editingUser && (
+              <Card>
+                <CardHeader><CardTitle>Edit {editingUser.username}</CardTitle></CardHeader>
+                <CardContent>
+                  <form className="grid gap-3 lg:grid-cols-2" onSubmit={saveEdit}>
+                    <Input
+                      placeholder="Username"
+                      value={editForm.username}
+                      onChange={(event) => setEditForm((form) => ({ ...form, username: event.target.value }))}
+                      required
+                      minLength={3}
+                    />
+                    <Input
+                      placeholder="Email"
+                      type="email"
+                      value={editForm.email}
+                      onChange={(event) => setEditForm((form) => ({ ...form, email: event.target.value }))}
+                      required
+                    />
+                    <Input
+                      placeholder="New password (optional)"
+                      type="password"
+                      minLength={6}
+                      value={editForm.password}
+                      onChange={(event) => setEditForm((form) => ({ ...form, password: event.target.value }))}
+                    />
+                    <select
+                      className="h-10 w-full rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+                      value={editForm.role}
+                      onChange={(event) => setEditForm((form) => ({ ...form, role: event.target.value as Role }))}
+                    >
+                      <option value="USER">User</option>
+                      <option value="ADMIN">Admin</option>
+                    </select>
+                    <label className="flex h-10 items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={editForm.enabled}
+                        onChange={(event) => setEditForm((form) => ({ ...form, enabled: event.target.checked }))}
+                      />
+                      Enabled
+                    </label>
+                    <div className="flex gap-2 lg:justify-end">
+                      <Button type="button" variant="outline" onClick={() => setEditingUser(null)}>
+                        <X className="h-4 w-4" />
+                        Cancel
+                      </Button>
+                      <Button disabled={submitting}>
+                        <Edit2 className="h-4 w-4" />
+                        Save
+                      </Button>
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
+            )}
+
+            <Card>
+              <CardContent className="overflow-x-auto">
+                <Table>
+                  <THead>
+                    <TR><TH>User</TH><TH>Role</TH><TH>Status</TH><TH>Created</TH><TH>Actions</TH></TR>
+                  </THead>
+                  <TBody>
+                    {loading && (
+                      <TR><TD colSpan={5}>Loading users...</TD></TR>
+                    )}
+                    {!loading && users.length === 0 && (
+                      <TR><TD colSpan={5}>No users found.</TD></TR>
+                    )}
+                    {users.map((user) => {
+                      const isSelf = user.id === currentUser?.id;
+                      return (
+                        <TR key={user.id}>
+                          <TD>
+                            <div className="font-medium">{user.username}</div>
+                            <div className="text-xs text-muted-foreground">{user.email}</div>
+                          </TD>
+                          <TD>{user.role}</TD>
+                          <TD>{user.enabled ? "Enabled" : "Locked"}</TD>
+                          <TD>{formatDate(user.createdAt)}</TD>
+                          <TD>
+                            <div className="flex flex-wrap gap-2">
+                              <Button variant="outline" className="h-8 px-2" onClick={() => startEdit(user)}>
+                                <Edit2 className="h-4 w-4" />
+                                Edit
+                              </Button>
+                              <Button
+                                variant="outline"
+                                className="h-8 px-2"
+                                disabled={isSelf}
+                                onClick={() => setRole(user, user.role === "ADMIN" ? "USER" : "ADMIN")}
+                              >
+                                {user.role === "ADMIN" ? <UserIcon className="h-4 w-4" /> : <Shield className="h-4 w-4" />}
+                                {user.role === "ADMIN" ? "Make user" : "Make admin"}
+                              </Button>
+                              <Button
+                                variant="outline"
+                                className="h-8 px-2"
+                                disabled={isSelf}
+                                onClick={() => setEnabled(user, !user.enabled)}
+                              >
+                                {user.enabled ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}
+                                {user.enabled ? "Lock" : "Unlock"}
+                              </Button>
+                              <Button variant="destructive" className="h-8 px-2" disabled={isSelf} onClick={() => deleteUser(user)}>
+                                <Trash2 className="h-4 w-4" />
+                                Delete
+                              </Button>
+                            </div>
+                          </TD>
+                        </TR>
+                      );
+                    })}
+                  </TBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </AppShell>
     </Protected>

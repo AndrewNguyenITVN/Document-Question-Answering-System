@@ -43,7 +43,7 @@ export const endpoints = {
   login: (data: { usernameOrEmail: string; password: string }) => api.post<AuthResponse>("/api/auth/login", data),
   me: () => api.get<User>("/api/auth/me"),
   updateMe: (data: UpdateUserPayload) => api.put<User>("/api/users/me", data),
-  updatePassword: (password: string) => api.put("/api/users/me/password", { password }),
+  changePassword: (data: { currentPassword: string; newPassword: string }) => api.put("/api/users/me/password", data),
   documents: () => api.get<DocumentItem[]>("/api/documents"),
   document: (id: number) => api.get<DocumentItem>(`/api/documents/${id}`),
   documentBlob: (id: number) => api.get<Blob>(`/api/documents/${id}/download`, { responseType: "blob" }),
@@ -71,6 +71,7 @@ export const endpoints = {
   updateUser: (id: number, data: UpdateUserPayload) => api.patch<User>(`/api/admin/users/${id}`, data),
   lockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/lock`),
   unlockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/unlock`),
+  setUserRole: (id: number, role: "USER" | "ADMIN") => api.put<User>(`/api/admin/users/${id}/role`, null, { params: { role } }),
   deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
   adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs")
 };

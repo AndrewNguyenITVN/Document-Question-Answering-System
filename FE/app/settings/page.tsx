@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import type { FormEvent } from "react";
+import { useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,40 +9,38 @@ import { Input } from "@/components/ui/input";
 import { Protected, useAuth } from "@/lib/auth";
 import { API_BASE_URL, endpoints } from "@/lib/api";
 
-function errorMessage(error: unknown) {
-  if (typeof error === "object" && error && "response" in error) {
-    const response = (error as { response?: { data?: { message?: string } } }).response;
-    if (response?.data?.message) return response.data.message;
-  }
-  return "Không thể cập nhật mật khẩu.";
-}
-
 export default function SettingsPage() {
   const { user } = useAuth();
-  const [password, setPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [saving, setSaving] = useState(false);
+  const [passwordMessage, setPasswordMessage] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  async function submitPassword(event: FormEvent<HTMLFormElement>) {
+  async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
-    setMessage("");
-    if (password !== confirmPassword) {
-      setError("Mật khẩu nhập lại không khớp.");
+    setPasswordError("");
+    setPasswordMessage("");
+    if (newPassword.length < 6) {
+      setPasswordError("New password must be at least 6 characters.");
       return;
     }
-    setSaving(true);
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Password confirmation does not match.");
+      return;
+    }
+    setSubmitting(true);
     try {
-      await endpoints.updatePassword(password);
-      setPassword("");
+      await endpoints.changePassword({ currentPassword, newPassword });
+      setCurrentPassword("");
+      setNewPassword("");
       setConfirmPassword("");
-      setMessage("Đã đổi mật khẩu.");
-    } catch (err) {
-      setError(errorMessage(err));
+      setPasswordMessage("Password changed successfully.");
+    } catch {
+      setPasswordError("Cannot change password. Check your current password.");
     } finally {
-      setSaving(false);
+      setSubmitting(false);
     }
   }
 
@@ -62,31 +61,33 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
           <Card>
-            <CardHeader><CardTitle>Đổi mật khẩu</CardTitle></CardHeader>
+            <CardHeader><CardTitle>Change password</CardTitle></CardHeader>
             <CardContent>
-              <form className="space-y-4" onSubmit={submitPassword}>
+              <form className="space-y-4" onSubmit={changePassword}>
                 <Input
-                  minLength={6}
-                  placeholder="Mật khẩu mới"
-                  required
+                  placeholder="Current password"
                   type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                  required
                 />
                 <Input
-                  minLength={6}
-                  placeholder="Nhập lại mật khẩu mới"
+                  placeholder="New password"
+                  type="password"
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
                   required
+                />
+                <Input
+                  placeholder="Confirm new password"
                   type="password"
                   value={confirmPassword}
                   onChange={(event) => setConfirmPassword(event.target.value)}
+                  required
                 />
-                {(error || message) && (
-                  <div className={error ? "rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700" : "rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700"}>
-                    {error || message}
-                  </div>
-                )}
-                <Button disabled={saving}>Cập nhật mật khẩu</Button>
+                {passwordError && <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{passwordError}</div>}
+                {passwordMessage && <div className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700">{passwordMessage}</div>}
+                <Button disabled={submitting}>{submitting ? "Saving..." : "Save password"}</Button>
               </form>
             </CardContent>
           </Card>

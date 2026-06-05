@@ -8,7 +8,6 @@ import java.util.List;
 public final class ApiDtos {
     private ApiDtos() {}
 
-    public record RegisterRequest(@NotBlank String username, @Email @NotBlank String email, @NotBlank @Size(min = 6) String password) {}
     public record LoginRequest(@NotBlank String usernameOrEmail, @NotBlank String password) {}
     public record AuthResponse(String token, UserResponse user) {}
     public record UserResponse(Long id, String username, String email, Role role, boolean enabled, Instant createdAt) {
@@ -17,6 +16,7 @@ public final class ApiDtos {
     public record CreateUserRequest(@NotBlank @Size(min = 3) String username, @Email @NotBlank String email,
                                     @NotBlank @Size(min = 6) String password, Role role, Boolean enabled) {}
     public record UpdateUserRequest(String username, String email, Role role, Boolean enabled, String password) {}
+    public record ChangePasswordRequest(@NotBlank String currentPassword, @NotBlank @Size(min = 6) String newPassword) {}
 
     public record CategoryRequest(@NotBlank String name, String description) {}
     public record CategoryResponse(Long id, String name, String description) {
