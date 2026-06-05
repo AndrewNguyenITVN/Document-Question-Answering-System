@@ -23,8 +23,16 @@ public class UserService {
     @Transactional
     public UserResponse updateMe(Long id, UpdateUserRequest request) {
         User user = users.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        if (request.username() != null && !request.username().isBlank()) user.username = request.username();
-        if (request.email() != null && !request.email().isBlank()) user.email = request.email();
+        if (request.username() != null && !request.username().isBlank()) {
+            String username = request.username().trim();
+            if (users.existsByUsernameAndIdNot(username, id)) throw new ApiException(HttpStatus.CONFLICT, "Username already exists");
+            user.username = username;
+        }
+        if (request.email() != null && !request.email().isBlank()) {
+            String email = request.email().trim();
+            if (users.existsByEmailAndIdNot(email, id)) throw new ApiException(HttpStatus.CONFLICT, "Email already exists");
+            user.email = email;
+        }
         return UserResponse.from(user);
     }
 

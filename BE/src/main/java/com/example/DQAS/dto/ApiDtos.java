@@ -14,6 +14,8 @@ public final class ApiDtos {
     public record UserResponse(Long id, String username, String email, Role role, boolean enabled, Instant createdAt) {
         public static UserResponse from(User u) { return new UserResponse(u.id, u.username, u.email, u.role, u.enabled, u.createdAt); }
     }
+    public record CreateUserRequest(@NotBlank @Size(min = 3) String username, @Email @NotBlank String email,
+                                    @NotBlank @Size(min = 6) String password, Role role, Boolean enabled) {}
     public record UpdateUserRequest(String username, String email, Role role, Boolean enabled, String password) {}
 
     public record CategoryRequest(@NotBlank String name, String description) {}

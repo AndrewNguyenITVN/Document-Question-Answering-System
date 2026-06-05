@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -48,7 +47,7 @@ export default function LoginPage() {
             <Button className="w-full" disabled={form.formState.isSubmitting}>Login</Button>
           </form>
           <div className="mt-4 text-sm text-muted-foreground">
-            Chưa có tài khoản? <Link className="font-medium text-primary" href="/register">Register</Link>
+            Chưa có tài khoản? Liên hệ admin để được cấp tài khoản.
           </div>
         </CardContent>
       </Card>

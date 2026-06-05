@@ -42,17 +42,49 @@ public class AdminService {
     }
 
     @Transactional
+    public UserResponse createUser(CreateUserRequest request) {
+        String username = request.username().trim();
+        String email = request.email().trim();
+        if (users.existsByUsername(username)) throw new ApiException(HttpStatus.CONFLICT, "Username already exists");
+        if (users.existsByEmail(email)) throw new ApiException(HttpStatus.CONFLICT, "Email already exists");
+
+        User user = new User();
+        user.username = username;
+        user.email = email;
+        user.passwordHash = encoder.encode(request.password());
+        user.role = request.role() == null ? Role.USER : request.role();
+        user.enabled = request.enabled() == null || request.enabled();
+        users.save(user);
+        return UserResponse.from(user);
+    }
+
+    @Transactional
     public UserResponse updateUser(Long id, UpdateUserRequest request) {
         User u = users.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        if (request.username() != null) u.username = request.username();
-        if (request.email() != null) u.email = request.email();
+        if (request.username() != null && !request.username().isBlank()) {
+            String username = request.username().trim();
+            if (users.existsByUsernameAndIdNot(username, id)) throw new ApiException(HttpStatus.CONFLICT, "Username already exists");
+            u.username = username;
+        }
+        if (request.email() != null && !request.email().isBlank()) {
+            String email = request.email().trim();
+            if (users.existsByEmailAndIdNot(email, id)) throw new ApiException(HttpStatus.CONFLICT, "Email already exists");
+            u.email = email;
+        }
         if (request.role() != null) u.role = request.role();
         if (request.enabled() != null) u.enabled = request.enabled();
-        if (request.password() != null && !request.password().isBlank()) u.passwordHash = encoder.encode(request.password());
+        if (request.password() != null && !request.password().isBlank()) {
+            if (request.password().length() < 6) throw new ApiException(HttpStatus.BAD_REQUEST, "Password must be at least 6 characters");
+            u.passwordHash = encoder.encode(request.password());
+        }
         return UserResponse.from(u);
     }
 
-    public void deleteUser(Long id) { users.deleteById(id); }
+    @Transactional
+    public void deleteUser(Long id) {
+        if (!users.existsById(id)) throw new ApiException(HttpStatus.NOT_FOUND, "User not found");
+        users.deleteById(id);
+    }
 
     @Transactional
     public UserResponse setEnabled(Long id, boolean enabled) {

@@ -4,6 +4,7 @@ import com.example.DQAS.dto.ApiDtos.*;
 import com.example.DQAS.domain.DocumentStatus;
 import com.example.DQAS.domain.Role;
 import com.example.DQAS.service.AdminService;
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +20,11 @@ public class AdminController {
 
     @GetMapping("/users/{id}")
     public UserResponse user(@PathVariable Long id) { return admin.user(id); }
+
+    @PostMapping("/users")
+    public UserResponse createUser(@Valid @RequestBody CreateUserRequest request) {
+        return admin.createUser(request);
+    }
 
     @PatchMapping("/users/{id}")
     public UserResponse updateUser(@PathVariable Long id, @RequestBody UpdateUserRequest request) {
