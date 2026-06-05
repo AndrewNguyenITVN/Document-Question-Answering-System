@@ -6,10 +6,12 @@ import type {
   Category,
   ChatMessage,
   ChatSession,
+  CreateUserPayload,
   Dashboard,
   DocumentItem,
   FeedbackRating,
   Tag,
+  UpdateUserPayload,
   User
 } from "@/types/api";
 
@@ -39,8 +41,8 @@ api.interceptors.request.use((config) => {
 
 export const endpoints = {
   login: (data: { usernameOrEmail: string; password: string }) => api.post<AuthResponse>("/api/auth/login", data),
-  register: (data: { username: string; email: string; password: string }) => api.post<AuthResponse>("/api/auth/register", data),
   me: () => api.get<User>("/api/auth/me"),
+  changePassword: (data: { currentPassword: string; newPassword: string }) => api.put("/api/users/me/password", data),
   documents: () => api.get<DocumentItem[]>("/api/documents"),
   document: (id: number) => api.get<DocumentItem>(`/api/documents/${id}`),
   documentBlob: (id: number) => api.get<Blob>(`/api/documents/${id}/download`, { responseType: "blob" }),
@@ -64,7 +66,11 @@ export const endpoints = {
   feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
   adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
   adminUsers: () => api.get<User[]>("/api/admin/users"),
-  updateUser: (id: number, data: Partial<User> & { password?: string }) => api.patch<User>(`/api/admin/users/${id}`, data),
+  createUser: (data: CreateUserPayload) => api.post<User>("/api/admin/users", data),
+  updateUser: (id: number, data: UpdateUserPayload) => api.patch<User>(`/api/admin/users/${id}`, data),
+  lockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/lock`),
+  unlockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/unlock`),
+  setUserRole: (id: number, role: "USER" | "ADMIN") => api.put<User>(`/api/admin/users/${id}/role`, null, { params: { role } }),
   deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
   adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs")
 };

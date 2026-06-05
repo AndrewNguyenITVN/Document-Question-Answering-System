@@ -23,15 +23,23 @@ public class UserService {
     @Transactional
     public UserResponse updateMe(Long id, UpdateUserRequest request) {
         User user = users.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        if (request.username() != null && !request.username().isBlank()) user.username = request.username();
-        if (request.email() != null && !request.email().isBlank()) user.email = request.email();
+        if (request.username() != null && !request.username().isBlank() && !request.username().equals(user.username)) {
+            if (users.existsByUsername(request.username())) throw new ApiException(HttpStatus.CONFLICT, "Username already exists");
+            user.username = request.username();
+        }
+        if (request.email() != null && !request.email().isBlank() && !request.email().equals(user.email)) {
+            if (users.existsByEmail(request.email())) throw new ApiException(HttpStatus.CONFLICT, "Email already exists");
+            user.email = request.email();
+        }
         return UserResponse.from(user);
     }
 
     @Transactional
-    public void updatePassword(Long id, String password) {
-        if (password == null || password.length() < 6) throw new ApiException(HttpStatus.BAD_REQUEST, "Password must be at least 6 characters");
+    public void updatePassword(Long id, ChangePasswordRequest request) {
         User user = users.findById(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        user.passwordHash = encoder.encode(password);
+        if (!encoder.matches(request.currentPassword(), user.passwordHash)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Current password is incorrect");
+        }
+        user.passwordHash = encoder.encode(request.newPassword());
     }
 }

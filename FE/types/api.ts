@@ -17,6 +17,22 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface CreateUserPayload {
+  username: string;
+  email: string;
+  password: string;
+  role: Role;
+  enabled: boolean;
+}
+
+export interface UpdateUserPayload {
+  username?: string;
+  email?: string;
+  password?: string;
+  role?: Role;
+  enabled?: boolean;
+}
+
 export interface Category {
   id: number;
   name: string;
