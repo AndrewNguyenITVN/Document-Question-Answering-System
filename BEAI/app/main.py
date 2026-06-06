@@ -75,6 +75,13 @@ def health() -> HealthResponse:
         embeddingModel=settings.embedding_model,
         llmProvider="ollama",
         llmModel=settings.ollama_model,
+        ollamaNumPredict=settings.ollama_num_predict,
+        ollamaNumCtx=settings.ollama_num_ctx,
+        ollamaTimeoutSeconds=settings.ollama_timeout_seconds,
+        defaultTopK=settings.default_top_k,
+        retrievalTopK=settings.retrieval_top_k,
+        rerankTopK=settings.rerank_top_k,
+        contextChunkMaxChars=settings.context_chunk_max_chars,
     )
 
 

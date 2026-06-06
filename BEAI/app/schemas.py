@@ -8,6 +8,13 @@ class HealthResponse(BaseModel):
     embeddingModel: str
     llmProvider: str
     llmModel: str
+    ollamaNumPredict: int | None = None
+    ollamaNumCtx: int | None = None
+    ollamaTimeoutSeconds: int | None = None
+    defaultTopK: int | None = None
+    retrievalTopK: int | None = None
+    rerankTopK: int | None = None
+    contextChunkMaxChars: int | None = None
 
 
 class ProcessDocumentRequest(BaseModel):

@@ -15,11 +15,14 @@ The code stores full chunk text and metadata in Qdrant payloads. Hybrid search i
 The default query profile is balanced for RTX 3060:
 
 ```text
-RETRIEVAL_TOP_K=15
-RERANK_TOP_K=5
+RETRIEVAL_TOP_K=25
+RERANK_TOP_K=8
 RERANKER_MAX_LENGTH=1024
 RERANKER_BATCH_SIZE=16
-CONTEXT_CHUNK_MAX_CHARS=1100
+CONTEXT_CHUNK_MAX_CHARS=2500
+OLLAMA_NUM_PREDICT=4096
+OLLAMA_NUM_CTX=12288
+OLLAMA_TIMEOUT_SECONDS=600
 ```
 
 The service logs `RAG_TIMING` for query embedding, Qdrant search, reranking, Ollama generation, and total latency.

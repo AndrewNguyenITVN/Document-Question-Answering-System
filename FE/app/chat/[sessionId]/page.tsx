@@ -4,6 +4,10 @@ import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -223,7 +227,18 @@ export default function ChatSessionPage() {
                       ))}
                     </div>
                   )}
-                  <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  {msg.role === "ASSISTANT" ? (
+                    <div className="markdown-answer text-sm leading-6">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm, remarkMath]}
+                        rehypePlugins={[rehypeKatex]}
+                      >
+                        {msg.content}
+                      </ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  )}
                   {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">
                       <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
