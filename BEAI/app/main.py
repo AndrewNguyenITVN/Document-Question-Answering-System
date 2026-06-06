@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.document_processor import DocumentProcessor
 from app.embedding import get_embedding_service
 from app.rag import RagService
+from app.pdf_translation import router as pdf_translation_router
 from app.reranker import get_reranker_service
 from app.schemas import (
     DeleteIndexRequest,
@@ -57,6 +58,7 @@ app = FastAPI(
     description="OCR, PDF conversion, chunking, BGE embeddings, Qdrant retrieval, reranking, and RAG using local Ollama.",
     lifespan=lifespan,
 )
+app.include_router(pdf_translation_router)
 
 app.add_middleware(
     CORSMiddleware,

@@ -78,6 +78,18 @@ public final class ApiDtos {
         }
     }
 
+    public record PdfTranslationRequest(
+            String langIn,
+            String langOut,
+            String service,
+            String model,
+            String apiKey,
+            Integer thread,
+            String outputFormat,
+            Boolean skipSubsetFonts,
+            String returnType
+    ) {}
+
     public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType) {}
     public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,
                           String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}

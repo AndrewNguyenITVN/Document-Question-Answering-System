@@ -16,7 +16,7 @@ public class AppConfig {
     @Bean
     WebClient aiWebClient(@Value("${app.ai.base-url}") String baseUrl) {
         ExchangeStrategies strategies = ExchangeStrategies.builder()
-                .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(10 * 1024 * 1024))
+                .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(128 * 1024 * 1024))
                 .build();
         return WebClient.builder().baseUrl(baseUrl).exchangeStrategies(strategies).build();
     }

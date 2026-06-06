@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     # ollama_model: str = "qwen3.5:9b"
     ollama_model: str = "qwen3:4b-instruct-2507-q8_0"
     ollama_native_thinking: bool = False
+    ollama_num_predict: int = 4096
+    ollama_num_ctx: int = 12288
+    ollama_timeout_seconds: int = 600
     # ollama_model: str = "qwen3:8b-q4_K_M"
     default_top_k: int = 5
     retrieval_top_k: int = 15
