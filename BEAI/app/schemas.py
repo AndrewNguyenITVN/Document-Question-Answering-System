@@ -84,6 +84,7 @@ class DeleteIndexRequest(BaseModel):
     userId: int | str | None = "default"
     documentId: int | None = None
     documentIds: list[int] = Field(default_factory=list)
+    cancelProcessing: bool = False
 
 
 class DeleteIndexResponse(BaseModel):

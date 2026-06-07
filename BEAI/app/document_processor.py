@@ -5,7 +5,7 @@ import subprocess
 import sys
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import fitz
 from PIL import Image
@@ -162,20 +162,34 @@ class OcrWorker:
         return self.process.poll() is None
 
 
+class DocumentProcessingCancelled(Exception):
+    pass
+
+
 class DocumentProcessor:
     def __init__(self, settings: Settings):
         self.ocr_min_text_chars = settings.ocr_min_text_chars
         self.ocr = OcrEngine(settings.ocr_lang, self._resolve_ocr_device(settings.ocr_device))
 
-    def process(self, request: ProcessDocumentRequest) -> tuple[list[str], list[ChunkResponse], list[ChunkMetadata]]:
+    def process(
+        self,
+        request: ProcessDocumentRequest,
+        should_cancel: Callable[[], bool] | None = None,
+    ) -> tuple[list[str], list[ChunkResponse], list[ChunkMetadata]]:
+        def check_cancelled() -> None:
+            if should_cancel and should_cancel():
+                raise DocumentProcessingCancelled(f"Document processing cancelled: {request.documentId}")
+
         try:
             file_path = Path(request.filePath)
             if not file_path.exists():
                 raise FileNotFoundError(f"File not found: {file_path}")
 
+            check_cancelled()
             pages = self._load_pages(file_path, request.fileType or request.contentType)
             raw_text_pages: list[str] = []
             for page in pages:
+                check_cancelled()
                 text = page.text.strip()
                 if page.image is not None and len(text) < self.ocr_min_text_chars:
                     try:
@@ -185,6 +199,7 @@ class DocumentProcessor:
                         ocr_text = ""
                     text = self._merge_text(text, ocr_text)
                 raw_text_pages.append(text)
+                check_cancelled()
 
             chunks: list[ChunkResponse] = []
             metadatas: list[ChunkMetadata] = []
@@ -193,6 +208,7 @@ class DocumentProcessor:
             user_id = str(request.userId or "default")
 
             for page_number, page_text in enumerate(raw_text_pages, start=1):
+                check_cancelled()
                 for content, layout_type in self._chunk_page(page_text):
                     metadata = ChunkMetadata(
                         userId=user_id,

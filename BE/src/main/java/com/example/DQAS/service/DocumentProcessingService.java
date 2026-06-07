@@ -45,11 +45,22 @@ public class DocumentProcessingService {
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             long started = System.currentTimeMillis();
             try {
+                if (!documents.existsById(documentId)) {
+                    return;
+                }
                 markAttemptStarted(documentId, attempt);
                 AiProcessResponse response = callAiService(documentId);
+                if (!documents.existsById(documentId)) {
+                    return;
+                }
                 saveSuccessfulResult(documentId, response, started);
                 return;
+            } catch (ProcessingCancelledException exc) {
+                return;
             } catch (Exception exc) {
+                if (!documents.existsById(documentId)) {
+                    return;
+                }
                 boolean retry = attempt < MAX_ATTEMPTS;
                 saveFailedAttempt(documentId, attempt, retry, exc, started);
                 if (!retry) {
@@ -86,6 +97,9 @@ public class DocumentProcessingService {
         }
         if (response.error() != null && !response.error().isBlank()) {
             throw new IllegalStateException(response.error());
+        }
+        if ("CANCELLED".equalsIgnoreCase(response.status())) {
+            throw new ProcessingCancelledException();
         }
         updateStep(documentId, "EMBEDDING_INDEXING", 75);
         return response;
@@ -165,5 +179,8 @@ public class DocumentProcessingService {
             log.errorMessage = exc.getMessage();
             logs.save(log);
         });
+    }
+
+    private static class ProcessingCancelledException extends RuntimeException {
     }
 }

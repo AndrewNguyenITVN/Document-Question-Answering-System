@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import json
 import logging
+from threading import Lock
 from time import perf_counter
 
 from fastapi import Body, FastAPI, HTTPException
@@ -8,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from app.config import get_settings
-from app.document_processor import DocumentProcessor
+from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
 from app.rag import RagService
 from app.pdf_translation import router as pdf_translation_router
@@ -28,6 +29,8 @@ from app.vector_store import VectorStore
 services: dict[str, object] = {}
 logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message)s")
 logger = logging.getLogger("dqas-ai")
+cancelled_documents: set[int] = set()
+cancelled_documents_lock = Lock()
 
 
 @asynccontextmanager
@@ -95,13 +98,26 @@ def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse
         embeddings = services["embeddings"]  # type: ignore[assignment]
         store: VectorStore = services["store"]  # type: ignore[assignment]
 
-        pages, chunks, metadatas = processor.process(request)
+        document_id = int(request.documentId)
+
+        def should_cancel() -> bool:
+            with cancelled_documents_lock:
+                return document_id in cancelled_documents
+
+        pages, chunks, metadatas = processor.process(request, should_cancel=should_cancel)
+        if should_cancel():
+            return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
         if chunks:
             vectors = embeddings.encode([chunk.content for chunk in chunks])
+            if should_cancel():
+                return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
             store.add_document(vectors, metadatas)
         logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
                     request.documentId, len(pages), len(chunks), store.total_vectors)
         return ProcessDocumentResponse(documentId=request.documentId, status="READY", totalPages=len(pages), chunks=chunks)
+    except DocumentProcessingCancelled as exc:
+        logger.info("PROCESS_CANCELLED documentId=%s error=%s", request.documentId, exc)
+        return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
     except Exception as exc:
         logger.exception("PROCESS_FAILED documentId=%s error=%s", request.documentId, exc)
         return ProcessDocumentResponse(documentId=request.documentId, status="FAILED", chunks=[], error=str(exc))
@@ -208,5 +224,8 @@ def delete_index(request: DeleteIndexRequest) -> DeleteIndexResponse:
     document_ids = list(request.documentIds)
     if request.documentId is not None:
         document_ids.append(request.documentId)
+    if request.cancelProcessing:
+        with cancelled_documents_lock:
+            cancelled_documents.update(int(document_id) for document_id in document_ids if document_id is not None)
     deleted = store.delete_documents(user_id, document_ids)
     return DeleteIndexResponse(deleted=deleted, remaining=store.total_vectors)

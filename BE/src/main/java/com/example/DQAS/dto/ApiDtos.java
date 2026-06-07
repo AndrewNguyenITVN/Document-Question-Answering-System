@@ -99,7 +99,7 @@ public final class ApiDtos {
     public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
     public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
                                List<Object> chatHistory, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
-    public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds) {}
+    public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds, Boolean cancelProcessing) {}
     public record AiDeleteIndexResponse(Integer deleted, Integer remaining) {}
     public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
                            Double score, Double similarityScore, String quote, String excerpt, String documentName) {}

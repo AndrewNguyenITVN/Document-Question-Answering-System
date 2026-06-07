@@ -151,7 +151,7 @@ public class DocumentService {
     public DocumentResponse reprocess(Long id, User user) {
         Document doc = access.document(id, user);
         try {
-            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id)));
+            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id), false));
         } catch (Exception ignored) {
             // Reprocessing can still continue; the AI service replaces the index for the document.
         }
@@ -167,7 +167,7 @@ public class DocumentService {
     public void delete(Long id, User user) {
         Document doc = access.document(id, user);
         try {
-            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id)));
+            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id), true));
         } catch (Exception ignored) {
             // Deleting local state should not be blocked by AI index cleanup.
         }
