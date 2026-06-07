@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Download, FileText, Pencil, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { StatusBadge } from "@/components/status-badge";
@@ -9,17 +9,23 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
-import { formatBytes, formatDate } from "@/lib/utils";
+import { cn, formatBytes, formatDate } from "@/lib/utils";
 import type { Chunk, DocumentItem } from "@/types/api";
 
 export default function DocumentDetailPage() {
   const params = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
   const router = useRouter();
   const id = Number(params.id);
+  const targetPage = Number(searchParams.get("page") || "");
+  const targetChunk = Number(searchParams.get("chunk") || "");
+  const targetQuote = searchParams.get("quote") || "";
+  const highlightedChunk = Number.isFinite(targetChunk) ? targetChunk : null;
   const [doc, setDoc] = useState<DocumentItem | null>(null);
   const [chunks, setChunks] = useState<Chunk[]>([]);
   const [previewUrl, setPreviewUrl] = useState("");
   const [previewType, setPreviewType] = useState("");
+  const chunkRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   useEffect(() => {
     endpoints.document(id).then((res) => setDoc(res.data));
@@ -43,6 +49,11 @@ export default function DocumentDetailPage() {
     };
   }, [id, doc?.contentType, doc?.originalFilename]);
 
+  useEffect(() => {
+    if (highlightedChunk == null) return;
+    chunkRefs.current[highlightedChunk]?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [highlightedChunk, chunks]);
+
   async function renameDocument() {
     if (!doc) return;
     const title = window.prompt("New document name", doc.title)?.trim();
@@ -65,6 +76,11 @@ export default function DocumentDetailPage() {
     link.click();
   }
 
+  const pdfPreviewUrl = useMemo(() => {
+    if (!previewUrl) return "";
+    return Number.isFinite(targetPage) && targetPage > 0 ? `${previewUrl}#page=${targetPage}` : previewUrl;
+  }, [previewUrl, targetPage]);
+
   return (
     <Protected>
       <AppShell>
@@ -75,45 +91,86 @@ export default function DocumentDetailPage() {
           </div>
           {doc && (
             <div className="flex shrink-0 gap-2">
-              <Button variant="outline" onClick={downloadDocument} disabled={!previewUrl}><Download className="h-4 w-4" /> Download</Button>
-              <Button variant="outline" onClick={renameDocument}><Pencil className="h-4 w-4" /> Rename</Button>
-              <Button variant="outline" className="text-red-600 hover:text-red-700" onClick={deleteDocument}><Trash2 className="h-4 w-4" /> Delete</Button>
+              <Button variant="outline" onClick={downloadDocument} disabled={!previewUrl}>
+                <Download className="h-4 w-4" />
+                Download
+              </Button>
+              <Button variant="outline" onClick={renameDocument}>
+                <Pencil className="h-4 w-4" />
+                Rename
+              </Button>
+              <Button variant="outline" className="text-red-600 hover:text-red-700" onClick={deleteDocument}>
+                <Trash2 className="h-4 w-4" />
+                Delete
+              </Button>
             </div>
           )}
         </div>
+
+        {targetQuote && (
+          <Card className="mb-5 border-primary/40">
+            <CardHeader>
+              <CardTitle>Citation quote</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="whitespace-pre-wrap text-sm leading-6">{targetQuote}</p>
+            </CardContent>
+          </Card>
+        )}
+
         {doc && (
           <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
             <Card>
-              <CardHeader><CardTitle>Metadata</CardTitle></CardHeader>
+              <CardHeader>
+                <CardTitle>Metadata</CardTitle>
+              </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <div className="flex justify-between"><span>Status</span><StatusBadge status={doc.status} /></div>
-                <div className="flex justify-between"><span>Size</span><span>{formatBytes(doc.sizeBytes)}</span></div>
-                <div className="flex justify-between"><span>Uploaded</span><span>{formatDate(doc.createdAt)}</span></div>
+                <div className="flex justify-between">
+                  <span>Status</span>
+                  <StatusBadge status={doc.status} />
+                </div>
+                <div className="flex justify-between">
+                  <span>Size</span>
+                  <span>{formatBytes(doc.sizeBytes)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Uploaded</span>
+                  <span>{formatDate(doc.createdAt)}</span>
+                </div>
                 {doc.failureReason && <div className="rounded-md border border-red-200 bg-red-50 p-3 text-red-700">{doc.failureReason}</div>}
               </CardContent>
             </Card>
             <div className="space-y-5">
               <Card>
-                <CardHeader><CardTitle>Original file</CardTitle></CardHeader>
+                <CardHeader>
+                  <CardTitle>Original file</CardTitle>
+                </CardHeader>
                 <CardContent>
-                  <DocumentPreview
-                    url={previewUrl}
-                    type={previewType || doc.contentType || ""}
-                    filename={doc.originalFilename}
-                    onDownload={downloadDocument}
-                  />
+                  <DocumentPreview url={pdfPreviewUrl} type={previewType || doc.contentType || ""} filename={doc.originalFilename} onDownload={downloadDocument} />
                 </CardContent>
               </Card>
               <Card>
-                <CardHeader><CardTitle>OCR chunks</CardTitle></CardHeader>
+                <CardHeader>
+                  <CardTitle>OCR chunks</CardTitle>
+                </CardHeader>
                 <CardContent className="max-h-[45vh] space-y-3 overflow-auto scrollbar-thin">
-                  {chunks.map((chunk) => (
-                    <div id={`chunk-${chunk.chunkIndex}`} key={chunk.id} className="rounded-md border p-3">
-                      <div className="mb-2 text-xs font-medium text-muted-foreground">Page {chunk.pageNumber || "-"} - Chunk {chunk.chunkIndex}</div>
-                      {chunk.layoutType && <div className="mb-2 text-xs text-muted-foreground">Layout: {chunk.layoutType} - Tokens: {chunk.tokenCount || "-"}</div>}
-                      <p className="whitespace-pre-wrap text-sm leading-6">{chunk.content}</p>
-                    </div>
-                  ))}
+                  {chunks.map((chunk) => {
+                    const active = highlightedChunk === chunk.chunkIndex;
+                    return (
+                      <div
+                        id={`chunk-${chunk.chunkIndex}`}
+                        key={chunk.id}
+                        ref={(element) => {
+                          chunkRefs.current[chunk.chunkIndex] = element;
+                        }}
+                        className={cn("rounded-md border p-3", active && "border-primary bg-primary/5 ring-1 ring-primary")}
+                      >
+                        <div className="mb-2 text-xs font-medium text-muted-foreground">Page {chunk.pageNumber || "-"} - Chunk {chunk.chunkIndex}</div>
+                        {chunk.layoutType && <div className="mb-2 text-xs text-muted-foreground">Layout: {chunk.layoutType} - Tokens: {chunk.tokenCount || "-"}</div>}
+                        <p className="whitespace-pre-wrap text-sm leading-6">{chunk.content}</p>
+                      </div>
+                    );
+                  })}
                 </CardContent>
               </Card>
             </div>
@@ -140,7 +197,7 @@ function DocumentPreview({
   url,
   type,
   filename,
-  onDownload
+  onDownload,
 }: {
   url: string;
   type: string;
@@ -168,7 +225,10 @@ function DocumentPreview({
     <div className="flex h-[40vh] flex-col items-center justify-center gap-3 rounded-md border bg-muted/30 text-sm text-muted-foreground">
       <FileText className="h-10 w-10" />
       <div>This file type cannot be previewed in the browser.</div>
-      <Button variant="outline" onClick={onDownload}><Download className="h-4 w-4" /> Download file</Button>
+      <Button variant="outline" onClick={onDownload}>
+        <Download className="h-4 w-4" />
+        Download file
+      </Button>
     </div>
   );
 }

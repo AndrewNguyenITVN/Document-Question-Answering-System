@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
+import { Brain, FileText, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
-import type { ChatImageAttachment, ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
+import type { ChatImageAttachment, ChatMessage, ChatSession, ChatSource, ChatStreamEvent } from "@/types/api";
 
 type PendingImage = ChatImageAttachment & {
   id: string;
@@ -50,10 +50,10 @@ export default function ChatSessionPage() {
   const currentSession = sessions.find((session) => session.id === sessionId);
 
   async function renameChat(id: number, currentTitle: string) {
-    const nextTitle = window.prompt("New chat name", currentTitle)?.trim();
+    const nextTitle = window.prompt("New chat title", currentTitle)?.trim();
     if (!nextTitle || nextTitle === currentTitle) return;
     const res = await endpoints.updateChat(id, nextTitle);
-    setSessions((prev) => prev.map((session) => session.id === id ? res.data : session));
+    setSessions((prev) => prev.map((session) => (session.id === id ? res.data : session)));
   }
 
   async function deleteChat(id: number) {
@@ -67,7 +67,7 @@ export default function ChatSessionPage() {
     const imageFiles = Array.from(files).filter((file) => file.type.startsWith("image/"));
     if (!imageFiles.length) return;
     const next = await Promise.all(imageFiles.map(readImageFile));
-    setImages((prev) => [...prev, ...next].slice(0, 6));
+    setImages((prev) => [...prev, ...next]);
   }
 
   function removeImage(id: string) {
@@ -75,7 +75,7 @@ export default function ChatSessionPage() {
   }
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    if (event.target.files) void addImageFiles(event.target.files);
+    void addImageFiles(event.target.files || []);
     event.target.value = "";
   }
 
@@ -94,11 +94,12 @@ export default function ChatSessionPage() {
   }
 
   async function ask() {
-    if ((!question.trim() && images.length === 0) || busy) return;
-    const text = question.trim() || "Describe the attached image.";
+    if (busy || (!question.trim() && images.length === 0)) return;
+    const text = question.trim() || "Describe attached image.";
     const outgoingImages = images;
     const userId = Date.now();
     const assistantId = userId + 1;
+
     setQuestion("");
     setImages([]);
     setBusy(true);
@@ -106,45 +107,82 @@ export default function ChatSessionPage() {
     setStreamStatus("Da nhan cau hoi");
     setMessages((prev) => [
       ...prev,
-      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [], attachments: outgoingImages },
-      { id: assistantId, role: "ASSISTANT", content: "", createdAt: new Date().toISOString(), sources: [] }
+      {
+        id: userId,
+        role: "USER",
+        content: text,
+        createdAt: new Date().toISOString(),
+        sources: [],
+        attachments: outgoingImages,
+      },
+      {
+        id: assistantId,
+        role: "ASSISTANT",
+        content: "",
+        createdAt: new Date().toISOString(),
+        sources: [],
+      },
     ]);
 
     let receivedAnswer = false;
+    let latestSources: ChatSource[] = [];
+
     try {
-      const res = await endpoints.askStream(sessionId, text, thinking, outgoingImages.map(({ name, contentType, data }) => ({ name, contentType, data })));
+      const res = await endpoints.askStream(
+        sessionId,
+        text,
+        thinking,
+        outgoingImages.map(({ name, contentType, data }) => ({ name, contentType, data }))
+      );
       if (!res.ok || !res.body) throw new Error(`Stream failed: ${res.status}`);
+
       await readChatStream(res.body, (event) => {
         if (event.type === "status") {
           setStreamStatus(statusText(event.status, event.message));
-        } else if (event.type === "token") {
+          return;
+        }
+
+        if (event.type === "token") {
           if (event.text) receivedAnswer = true;
           setStreamStatus("LLM dang tra loi");
-          setMessages((prev) => prev.map((msg) => (
-            msg.id === assistantId ? { ...msg, content: msg.content + event.text } : msg
-          )));
-        } else if (event.type === "sources") {
+          setMessages((prev) => prev.map((msg) => (msg.id === assistantId ? { ...msg, content: msg.content + event.text } : msg)));
           return;
-        } else if (event.type === "message") {
-          setMessages((prev) => prev.map((msg) => (
-            msg.id === assistantId ? { ...event.message, sources: [] } : msg
-          )));
-        } else if (event.type === "error") {
+        }
+
+        if (event.type === "sources") {
+          latestSources = event.sources || [];
+          setMessages((prev) => prev.map((msg) => (msg.id === assistantId ? { ...msg, sources: event.sources || [] } : msg)));
+          return;
+        }
+
+        if (event.type === "message") {
+          setMessages((prev) =>
+            prev.map((msg) => {
+              if (msg.id !== assistantId) return msg;
+              const sources = event.message.sources && event.message.sources.length > 0 ? event.message.sources : latestSources;
+              return { ...event.message, sources };
+            })
+          );
+          return;
+        }
+
+        if (event.type === "error") {
           throw new Error(event.error);
         }
       });
     } catch {
-      if (receivedAnswer) return;
-      setMessages((prev) => [
-        ...prev.filter((msg) => msg.id !== assistantId),
-        {
-          id: assistantId,
-          role: "ASSISTANT",
-          content: "Khong the ket noi AI service. Vui long kiem tra backend va BEAI roi thu lai.",
-          createdAt: new Date().toISOString(),
-          sources: []
-        }
-      ]);
+      if (!receivedAnswer) {
+        setMessages((prev) => [
+          ...prev.filter((msg) => msg.id !== assistantId),
+          {
+            id: assistantId,
+            role: "ASSISTANT",
+            content: "Khong the ket noi AI service. Vui long kiem tra backend va BEAI roi thu lai.",
+            createdAt: new Date().toISOString(),
+            sources: [],
+          },
+        ]);
+      }
     } finally {
       setBusy(false);
       setStreamingMessageId(null);
@@ -174,34 +212,24 @@ export default function ChatSessionPage() {
               ))}
             </CardContent>
           </Card>
+
           <div className="flex min-h-0 flex-col rounded-lg border bg-card">
             <div className="flex items-center justify-between gap-3 border-b p-4">
               <div className="min-w-0">
                 <div className="truncate font-semibold">{currentSession?.title || "Question answering"}</div>
               </div>
               <div className="flex rounded-md border bg-background p-1">
-                <Button
-                  type="button"
-                  variant={!thinking ? "default" : "ghost"}
-                  className="h-8 px-3"
-                  onClick={() => setThinking(false)}
-                  title="Fast mode"
-                >
+                <Button type="button" variant={!thinking ? "default" : "ghost"} className="h-8 px-3" onClick={() => setThinking(false)} title="Fast mode">
                   <Zap className="h-4 w-4" />
                   Fast
                 </Button>
-                <Button
-                  type="button"
-                  variant={thinking ? "default" : "ghost"}
-                  className="h-8 px-3"
-                  onClick={() => setThinking(true)}
-                  title="Deep mode"
-                >
+                <Button type="button" variant={thinking ? "default" : "ghost"} className="h-8 px-3" onClick={() => setThinking(true)} title="Deep mode">
                   <Brain className="h-4 w-4" />
                   Deep
                 </Button>
               </div>
             </div>
+
             <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
               {messages.map((msg) => (
                 <div key={msg.id} className={cn("max-w-[85%] rounded-lg border p-4", msg.role === "USER" ? "ml-auto bg-primary text-primary-foreground" : "bg-background")}>
@@ -214,48 +242,38 @@ export default function ChatSessionPage() {
                   {msg.attachments && msg.attachments.length > 0 && (
                     <div className="mb-3 flex flex-wrap gap-2">
                       {msg.attachments.map((image) => (
-                        <img
-                          key={image.id}
-                          src={image.previewUrl}
-                          alt={image.name}
-                          className="h-24 w-24 rounded-md border object-cover"
-                        />
+                        <img key={image.id} src={image.previewUrl} alt={image.name} className="h-24 w-24 rounded-md border object-cover" />
                       ))}
                     </div>
                   )}
                   <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  {msg.role === "ASSISTANT" && msg.sources && msg.sources.length > 0 && <CitationSources sources={msg.sources} />}
                   {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">
-                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
-                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "DOWN")}><ThumbsDown className="h-4 w-4" /></Button>
+                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")} title="Good answer">
+                        <ThumbsUp className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "DOWN")} title="Bad answer">
+                        <ThumbsDown className="h-4 w-4" />
+                      </Button>
                     </div>
                   )}
                 </div>
               ))}
               <div ref={bottom} />
             </div>
+
             <div className="border-t p-4">
-              <div
-                className={cn("rounded-md", dragging && "ring-2 ring-ring")}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragging(true);
-                }}
-                onDragLeave={() => setDragging(false)}
-                onDrop={handleDrop}
-              >
+              <div className={cn("rounded-md", dragging && "ring-2 ring-ring")} onDragOver={(event) => {
+                event.preventDefault();
+                setDragging(true);
+              }} onDragLeave={() => setDragging(false)} onDrop={handleDrop}>
                 {images.length > 0 && (
                   <div className="mb-3 flex flex-wrap gap-2">
                     {images.map((image) => (
                       <div key={image.id} className="relative h-20 w-20">
                         <img src={image.previewUrl} alt={image.name} className="h-full w-full rounded-md border object-cover" />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          className="absolute right-1 top-1 h-6 w-6 bg-background p-0"
-                          onClick={() => removeImage(image.id)}
-                          title="Remove image"
-                        >
+                        <Button type="button" variant="outline" className="absolute right-1 top-1 h-6 w-6 bg-background p-0" onClick={() => removeImage(image.id)} title="Remove image">
                           <X className="h-3.5 w-3.5" />
                         </Button>
                       </div>
@@ -270,17 +288,19 @@ export default function ChatSessionPage() {
                   <Textarea
                     className="min-h-12 flex-1"
                     value={question}
-                    onChange={(e) => setQuestion(e.target.value)}
+                    onChange={(event) => setQuestion(event.target.value)}
                     onPaste={handlePaste}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && !e.shiftKey) {
-                        e.preventDefault();
-                        ask();
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && !event.shiftKey) {
+                        event.preventDefault();
+                        void ask();
                       }
                     }}
                     placeholder="Nhap cau hoi..."
                   />
-                  <Button onClick={ask} disabled={busy || (!question.trim() && images.length === 0)}><Send className="h-4 w-4" /></Button>
+                  <Button onClick={ask} disabled={busy || (!question.trim() && images.length === 0)}>
+                    <Send className="h-4 w-4" />
+                  </Button>
                 </div>
               </div>
             </div>
@@ -289,6 +309,40 @@ export default function ChatSessionPage() {
       </AppShell>
     </Protected>
   );
+}
+
+function CitationSources({ sources }: { sources: ChatSource[] }) {
+  const visibleSources = sources.filter((source) => source.documentId);
+  if (visibleSources.length === 0) return null;
+
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {visibleSources.map((source, index) => (
+        <Link
+          key={`${source.documentId}-${source.chunkId || source.chunkIndex || index}`}
+          href={citationHref(source)}
+          className="inline-flex max-w-full items-center gap-2 rounded-md border bg-card px-2.5 py-1.5 text-xs text-card-foreground hover:bg-muted"
+          title={source.quote || source.excerpt || "Open source"}
+        >
+          <FileText className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">
+            Source {index + 1}
+            {source.pageNumber ? `, page ${source.pageNumber}` : ""}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function citationHref(source: ChatSource) {
+  const params = new URLSearchParams();
+  if (source.pageNumber) params.set("page", String(source.pageNumber));
+  if (source.chunkIndex != null) params.set("chunk", String(source.chunkIndex));
+  const quote = source.quote || source.excerpt || "";
+  if (quote) params.set("quote", quote);
+  const suffix = params.toString();
+  return `/documents/${source.documentId}${suffix ? `?${suffix}` : ""}`;
 }
 
 function readImageFile(file: File): Promise<PendingImage> {
@@ -302,7 +356,7 @@ function readImageFile(file: File): Promise<PendingImage> {
         name: file.name || "image",
         contentType: file.type || "image/png",
         data: comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl,
-        previewUrl: dataUrl
+        previewUrl: dataUrl,
       });
     };
     reader.onerror = () => reject(reader.error);
@@ -314,28 +368,33 @@ async function readChatStream(body: ReadableStream<Uint8Array>, onEvent: (event:
   const reader = body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+
   while (true) {
     const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    let newline;
-    while ((newline = buffer.indexOf("\n")) >= 0) {
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+
+    let newline = buffer.indexOf("\n");
+    while (newline >= 0) {
       const line = buffer.slice(0, newline).trim();
       buffer = buffer.slice(newline + 1);
       if (line) onEvent(JSON.parse(line));
+      newline = buffer.indexOf("\n");
     }
+
+    if (done) break;
   }
+
   const tail = buffer.trim();
   if (tail) onEvent(JSON.parse(tail));
 }
 
-function statusText(status: string, fallback?: string) {
+function statusText(status?: string, fallback?: string) {
   const labels: Record<string, string> = {
     queued: "Da nhan cau hoi",
     embedding: "Dang ma hoa cau hoi",
     searching: "Dang tim doan tai lieu lien quan",
     reranking: "Dang xep hang bang chung",
-    generating: "LLM dang tra loi"
+    generating: "LLM dang tra loi",
   };
-  return labels[status] || fallback || "Dang xu ly";
+  return (status ? labels[status] : undefined) || fallback || "Dang xu ly";
 }

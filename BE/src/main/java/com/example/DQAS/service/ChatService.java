@@ -218,10 +218,9 @@ public class ChatService {
                 }
 
                 ChatMessage saved = saveAssistantMessage(sessionId, answer.toString(), aiSources);
-                ChatMessageResponse message = ChatMessageResponse.from(
-                        saved,
-                        sources.findByMessageId(saved.id).stream().map(ChatSourceResponse::from).toList()
-                );
+                List<ChatSourceResponse> finalSources = aiSources.stream().map(this::fromAiSource).toList();
+                ChatMessageResponse message = ChatMessageResponse.from(saved, finalSources);
+                writeEvent(output, Map.of("type", "sources", "sources", finalSources));
                 writeEvent(output, Map.of("type", "message", "message", message));
                 writeEvent(output, Map.of("type", "done"));
 
@@ -311,6 +310,18 @@ public class ChatService {
         session.updatedAt = java.time.Instant.now();
         sessions.save(session);
         return answer;
+    }
+
+    private ChatSourceResponse fromAiSource(AiSource source) {
+        return new ChatSourceResponse(
+                null,
+                source.documentId(),
+                source.chunkId(),
+                source.pageNumber(),
+                source.chunkIndex(),
+                source.score() == null ? source.similarityScore() : source.score(),
+                source.quote() == null ? source.excerpt() : source.quote()
+        );
     }
 
     private void writeEvent(java.io.OutputStream output, Object value) throws IOException {

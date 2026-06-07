@@ -76,13 +76,16 @@ export interface ChatSession {
 }
 
 export interface ChatSource {
-  id: number;
+  id?: number | null;
   documentId?: number;
   chunkId?: number;
   pageNumber?: number;
   chunkIndex?: number;
   score?: number;
+  similarityScore?: number;
   quote?: string;
+  excerpt?: string;
+  documentName?: string;
 }
 
 export interface ChatMessage {
@@ -100,7 +103,7 @@ export interface ChatImageAttachment {
 }
 
 export type ChatStreamEvent =
-  | { type: "status"; status: string; message?: string }
+  | { type: "status"; status?: string; message?: string }
   | { type: "token"; text: string }
   | { type: "sources"; sources: ChatSource[] }
   | { type: "message"; message: ChatMessage }
