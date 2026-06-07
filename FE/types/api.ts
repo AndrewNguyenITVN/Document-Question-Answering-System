@@ -54,6 +54,11 @@ export interface DocumentItem {
   failureReason?: string;
   sizeBytes?: number;
   createdAt: string;
+  processingStep?: string;
+  processingProgressPercent?: number;
+  processingAttempt?: number;
+  processingStartedAt?: string;
+  processingFinishedAt?: string;
 }
 
 export interface Chunk {

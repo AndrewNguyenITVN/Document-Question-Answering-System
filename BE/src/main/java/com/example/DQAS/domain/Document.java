@@ -27,6 +27,11 @@ public class Document {
     public DocumentStatus status = DocumentStatus.UPLOADED;
     @Column(columnDefinition = "text")
     public String failureReason;
+    public String processingStep;
+    public Integer processingProgressPercent = 0;
+    public Integer processingAttempt = 0;
+    public Instant processingStartedAt;
+    public Instant processingFinishedAt;
     @Column(nullable = false, updatable = false)
     public Instant createdAt = Instant.now();
     public Instant updatedAt = Instant.now();

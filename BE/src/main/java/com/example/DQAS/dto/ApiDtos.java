@@ -29,10 +29,13 @@ public final class ApiDtos {
 
     public record DocumentResponse(Long id, String title, String originalFilename, Long categoryId, DocumentStatus status,
                                    String contentType,
-                                   String failureReason, Long sizeBytes, Instant createdAt) {
+                                   String failureReason, Long sizeBytes, Instant createdAt,
+                                   String processingStep, Integer processingProgressPercent, Integer processingAttempt,
+                                   Instant processingStartedAt, Instant processingFinishedAt) {
         public static DocumentResponse from(Document d) {
             return new DocumentResponse(d.id, d.title, d.originalFilename, d.category == null ? null : d.category.id,
-                    d.status, d.contentType, d.failureReason, d.sizeBytes, d.createdAt);
+                    d.status, d.contentType, d.failureReason, d.sizeBytes, d.createdAt, d.processingStep,
+                    d.processingProgressPercent, d.processingAttempt, d.processingStartedAt, d.processingFinishedAt);
         }
     }
     public record ChunkResponse(Long id, Integer chunkIndex, String content, Integer pageNumber, String layoutType,

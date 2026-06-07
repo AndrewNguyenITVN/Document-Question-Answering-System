@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Download, FileText, Pencil, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import DocumentProgress from "@/components/document-progress";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { formatBytes, formatDate } from "@/lib/utils";
-import type { Chunk, DocumentItem } from "@/types/api";
+import type { Chunk, DocumentItem, DocumentStatus } from "@/types/api";
+
+const PROCESSING_STATUSES: DocumentStatus[] = ["PROCESSING", "OCR_COMPLETED", "EMBEDDING_COMPLETED"];
 
 export default function DocumentDetailPage() {
   const params = useParams<{ id: string }>();
@@ -22,9 +25,15 @@ export default function DocumentDetailPage() {
   const [previewType, setPreviewType] = useState("");
 
   useEffect(() => {
-    endpoints.document(id).then((res) => setDoc(res.data));
+    refreshDocument();
     endpoints.chunks(id).then((res) => setChunks(res.data));
   }, [id]);
+
+  useEffect(() => {
+    if (!doc || !PROCESSING_STATUSES.includes(doc.status)) return;
+    const timer = window.setInterval(refreshDocument, 3000);
+    return () => window.clearInterval(timer);
+  }, [doc?.status, id]);
 
   useEffect(() => {
     let url = "";
@@ -42,6 +51,14 @@ export default function DocumentDetailPage() {
       if (url) URL.revokeObjectURL(url);
     };
   }, [id, doc?.contentType, doc?.originalFilename]);
+
+  async function refreshDocument() {
+    const res = await endpoints.document(id);
+    setDoc(res.data);
+    if (res.data.status === "READY") {
+      endpoints.chunks(id).then((chunkRes) => setChunks(chunkRes.data));
+    }
+  }
 
   async function renameDocument() {
     if (!doc) return;
@@ -75,37 +92,57 @@ export default function DocumentDetailPage() {
           </div>
           {doc && (
             <div className="flex shrink-0 gap-2">
-              <Button variant="outline" onClick={downloadDocument} disabled={!previewUrl}><Download className="h-4 w-4" /> Download</Button>
-              <Button variant="outline" onClick={renameDocument}><Pencil className="h-4 w-4" /> Rename</Button>
-              <Button variant="outline" className="text-red-600 hover:text-red-700" onClick={deleteDocument}><Trash2 className="h-4 w-4" /> Delete</Button>
+              <Button variant="outline" onClick={downloadDocument} disabled={!previewUrl}>
+                <Download className="h-4 w-4" />
+                Download
+              </Button>
+              <Button variant="outline" onClick={renameDocument}>
+                <Pencil className="h-4 w-4" />
+                Rename
+              </Button>
+              <Button variant="outline" className="text-red-600 hover:text-red-700" onClick={deleteDocument}>
+                <Trash2 className="h-4 w-4" />
+                Delete
+              </Button>
             </div>
           )}
         </div>
         {doc && (
           <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
             <Card>
-              <CardHeader><CardTitle>Metadata</CardTitle></CardHeader>
+              <CardHeader>
+                <CardTitle>Metadata</CardTitle>
+              </CardHeader>
               <CardContent className="space-y-3 text-sm">
-                <div className="flex justify-between"><span>Status</span><StatusBadge status={doc.status} /></div>
-                <div className="flex justify-between"><span>Size</span><span>{formatBytes(doc.sizeBytes)}</span></div>
-                <div className="flex justify-between"><span>Uploaded</span><span>{formatDate(doc.createdAt)}</span></div>
+                <div className="flex justify-between">
+                  <span>Status</span>
+                  <StatusBadge status={doc.status} />
+                </div>
+                <div className="flex justify-between">
+                  <span>Size</span>
+                  <span>{formatBytes(doc.sizeBytes)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Uploaded</span>
+                  <span>{formatDate(doc.createdAt)}</span>
+                </div>
+                <DocumentProgress document={doc} />
                 {doc.failureReason && <div className="rounded-md border border-red-200 bg-red-50 p-3 text-red-700">{doc.failureReason}</div>}
               </CardContent>
             </Card>
             <div className="space-y-5">
               <Card>
-                <CardHeader><CardTitle>Original file</CardTitle></CardHeader>
+                <CardHeader>
+                  <CardTitle>Original file</CardTitle>
+                </CardHeader>
                 <CardContent>
-                  <DocumentPreview
-                    url={previewUrl}
-                    type={previewType || doc.contentType || ""}
-                    filename={doc.originalFilename}
-                    onDownload={downloadDocument}
-                  />
+                  <DocumentPreview url={previewUrl} type={previewType || doc.contentType || ""} filename={doc.originalFilename} onDownload={downloadDocument} />
                 </CardContent>
               </Card>
               <Card>
-                <CardHeader><CardTitle>OCR chunks</CardTitle></CardHeader>
+                <CardHeader>
+                  <CardTitle>OCR chunks</CardTitle>
+                </CardHeader>
                 <CardContent className="max-h-[45vh] space-y-3 overflow-auto scrollbar-thin">
                   {chunks.map((chunk) => (
                     <div id={`chunk-${chunk.chunkIndex}`} key={chunk.id} className="rounded-md border p-3">
@@ -140,7 +177,7 @@ function DocumentPreview({
   url,
   type,
   filename,
-  onDownload
+  onDownload,
 }: {
   url: string;
   type: string;
@@ -168,7 +205,10 @@ function DocumentPreview({
     <div className="flex h-[40vh] flex-col items-center justify-center gap-3 rounded-md border bg-muted/30 text-sm text-muted-foreground">
       <FileText className="h-10 w-10" />
       <div>This file type cannot be previewed in the browser.</div>
-      <Button variant="outline" onClick={onDownload}><Download className="h-4 w-4" /> Download file</Button>
+      <Button variant="outline" onClick={onDownload}>
+        <Download className="h-4 w-4" />
+        Download file
+      </Button>
     </div>
   );
 }
