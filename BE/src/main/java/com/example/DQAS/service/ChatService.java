@@ -116,7 +116,7 @@ public class ChatService {
                     .map(Object.class::cast)
                     .toList();
             AiAskResponse response = aiClient.ask(new AiAskRequest(session.id, user.id, requestedDocumentIds, question,
-                    history, request.topK() == null ? 5 : request.topK(), Boolean.TRUE.equals(request.thinking()), request.images()));
+                    history, request.topK(), Boolean.TRUE.equals(request.thinking()), request.images()));
             ChatMessage answer = new ChatMessage();
             answer.chatSession = session;
             answer.role = MessageRole.ASSISTANT;
@@ -176,7 +176,7 @@ public class ChatService {
                 requestedDocumentIds,
                 question,
                 history,
-                request.topK() == null ? 5 : request.topK(),
+                request.topK(),
                 Boolean.TRUE.equals(request.thinking()),
                 request.images()
         );

@@ -133,8 +133,14 @@ export default function ChatSessionPage() {
           throw new Error(event.error);
         }
       });
-    } catch {
-      if (receivedAnswer) return;
+    } catch (error) {
+      if (receivedAnswer) {
+        const errorText = error instanceof Error ? error.message : "Stream interrupted.";
+        setMessages((prev) => prev.map((msg) => (
+          msg.id === assistantId ? { ...msg, content: `${msg.content}\n\n[Stream interrupted: ${errorText}]` } : msg
+        )));
+        return;
+      }
       setMessages((prev) => [
         ...prev.filter((msg) => msg.id !== assistantId),
         {

@@ -11,6 +11,17 @@ from app.vector_store import VectorStore
 
 logger = logging.getLogger("dqas-ai")
 
+SUMMARY_TERMS = (
+    "tom tat",
+    "summary",
+    "summarize",
+    "summarise",
+    "summarization",
+    "overview",
+    "khai quat",
+    "tong quan",
+)
+
 NO_INFO_EN = "The information was not found in the provided documents."
 NO_INFO_VI = "Không tìm thấy thông tin này trong tài liệu đã cung cấp."
 NO_INFO_JA = "提供された文書内に該当する情報は見つかりませんでした。"
@@ -33,7 +44,7 @@ class RagService:
     def ask(self, request: RagAskRequest) -> RagAskResponse:
         total_started = perf_counter()
         retrieval_top_k = self.settings.retrieval_top_k
-        final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
+        final_top_k = resolve_final_top_k(request.question, request.topK, self.settings)
 
         if not request.documentIds:
             answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
@@ -111,7 +122,7 @@ class RagService:
     def ask_stream(self, request: RagAskRequest):
         total_started = perf_counter()
         retrieval_top_k = self.settings.retrieval_top_k
-        final_top_k = min(request.topK or self.settings.default_top_k, self.settings.rerank_top_k)
+        final_top_k = resolve_final_top_k(request.question, request.topK, self.settings)
 
         if not request.documentIds:
             yield {"type": "status", "status": "generating", "message": "Generating answer"}
@@ -258,6 +269,38 @@ def should_skip_reranker(candidates: list[tuple], min_score: float, min_margin: 
 
 def elapsed_ms(started: float) -> int:
     return int((perf_counter() - started) * 1000)
+
+
+def resolve_final_top_k(question: str, requested_top_k: int | None, settings: Settings) -> int:
+    if is_summary_request(question):
+        top_k = requested_top_k or max(settings.default_top_k, settings.rerank_top_k, 12)
+        return min(top_k, settings.retrieval_top_k)
+    return min(requested_top_k or settings.default_top_k, settings.rerank_top_k)
+
+
+def is_summary_request(question: str) -> bool:
+    normalized = (question or "").lower()
+    ascii_normalized = strip_vietnamese_accents(normalized)
+    return any(term in normalized or term in ascii_normalized for term in SUMMARY_TERMS)
+
+
+def strip_vietnamese_accents(value: str) -> str:
+    replacements = {
+        "à": "a", "á": "a", "ả": "a", "ã": "a", "ạ": "a",
+        "ă": "a", "ằ": "a", "ắ": "a", "ẳ": "a", "ẵ": "a", "ặ": "a",
+        "â": "a", "ầ": "a", "ấ": "a", "ẩ": "a", "ẫ": "a", "ậ": "a",
+        "è": "e", "é": "e", "ẻ": "e", "ẽ": "e", "ẹ": "e",
+        "ê": "e", "ề": "e", "ế": "e", "ể": "e", "ễ": "e", "ệ": "e",
+        "ì": "i", "í": "i", "ỉ": "i", "ĩ": "i", "ị": "i",
+        "ò": "o", "ó": "o", "ỏ": "o", "õ": "o", "ọ": "o",
+        "ô": "o", "ồ": "o", "ố": "o", "ổ": "o", "ỗ": "o", "ộ": "o",
+        "ơ": "o", "ờ": "o", "ớ": "o", "ở": "o", "ỡ": "o", "ợ": "o",
+        "ù": "u", "ú": "u", "ủ": "u", "ũ": "u", "ụ": "u",
+        "ư": "u", "ừ": "u", "ứ": "u", "ử": "u", "ữ": "u", "ự": "u",
+        "ỳ": "y", "ý": "y", "ỷ": "y", "ỹ": "y", "ỵ": "y",
+        "đ": "d",
+    }
+    return "".join(replacements.get(char, char) for char in value)
 
 
 def no_info_message(question: str) -> str:

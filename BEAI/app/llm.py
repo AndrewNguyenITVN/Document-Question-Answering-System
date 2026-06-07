@@ -1,9 +1,12 @@
 import json
+import logging
 
 import requests
 
 from app.config import Settings
 from app.schemas import ChatHistoryMessage, ChunkMetadata, ImageAttachment
+
+logger = logging.getLogger("dqas-ai")
 
 
 SYSTEM_PROMPT = """You are a precise internal document assistant.
@@ -83,6 +86,9 @@ class OllamaClient:
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = settings.ollama_model
         self.context_chunk_max_chars = settings.context_chunk_max_chars
+        self.num_predict = settings.ollama_num_predict
+        self.num_ctx = settings.ollama_num_ctx
+        self.timeout_seconds = settings.ollama_timeout_seconds
 
     def answer(
         self,
@@ -97,10 +103,17 @@ class OllamaClient:
         response = requests.post(
             f"{self.base_url}/api/generate",
             json=self._payload(system, prompt, thinking, images, stream=False, temperature=0.1),
-            timeout=180,
+            timeout=self.timeout_seconds,
         )
         response.raise_for_status()
         data = response.json()
+        logger.info(
+            "OLLAMA_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
+            self.model,
+            data.get("done_reason"),
+            data.get("eval_count"),
+            data.get("prompt_eval_count"),
+        )
         return str(data.get("response", "")).strip()
 
     def answer_stream(
@@ -116,7 +129,7 @@ class OllamaClient:
         with requests.post(
             f"{self.base_url}/api/generate",
             json=self._payload(system, prompt, thinking, images, stream=True, temperature=0.1),
-            timeout=180,
+            timeout=self.timeout_seconds,
             stream=True,
         ) as response:
             response.raise_for_status()
@@ -128,6 +141,13 @@ class OllamaClient:
                 if token:
                     yield token
                 if data.get("done"):
+                    logger.info(
+                        "OLLAMA_STREAM_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
+                        self.model,
+                        data.get("done_reason"),
+                        data.get("eval_count"),
+                        data.get("prompt_eval_count"),
+                    )
                     break
 
     def chat(
@@ -141,10 +161,17 @@ class OllamaClient:
         response = requests.post(
             f"{self.base_url}/api/generate",
             json=self._payload(GENERAL_SYSTEM_PROMPT, prompt, thinking, images, stream=False, temperature=0.4),
-            timeout=180,
+            timeout=self.timeout_seconds,
         )
         response.raise_for_status()
         data = response.json()
+        logger.info(
+            "OLLAMA_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
+            self.model,
+            data.get("done_reason"),
+            data.get("eval_count"),
+            data.get("prompt_eval_count"),
+        )
         return str(data.get("response", "")).strip()
 
     def chat_stream(
@@ -158,7 +185,7 @@ class OllamaClient:
         with requests.post(
             f"{self.base_url}/api/generate",
             json=self._payload(GENERAL_SYSTEM_PROMPT, prompt, thinking, images, stream=True, temperature=0.4),
-            timeout=180,
+            timeout=self.timeout_seconds,
             stream=True,
         ) as response:
             response.raise_for_status()
@@ -170,6 +197,13 @@ class OllamaClient:
                 if token:
                     yield token
                 if data.get("done"):
+                    logger.info(
+                        "OLLAMA_STREAM_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
+                        self.model,
+                        data.get("done_reason"),
+                        data.get("eval_count"),
+                        data.get("prompt_eval_count"),
+                    )
                     break
 
     def _build_prompt(self, question: str, contexts: list[tuple[ChunkMetadata, float]]) -> str:
@@ -194,7 +228,11 @@ class OllamaClient:
             "prompt": prompt,
             "stream": stream,
             "think": thinking,
-            "options": {"temperature": temperature},
+            "options": {
+                "temperature": temperature,
+                "num_predict": self.num_predict,
+                "num_ctx": self.num_ctx,
+            },
         }
         image_data = [normalize_image_data(image.data) for image in images or [] if image.data]
         if image_data:
