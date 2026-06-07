@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import json
 import logging
+from pathlib import Path
 from threading import Lock
 from time import perf_counter
 
@@ -92,8 +93,17 @@ def debug_index():
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
 def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse:
     try:
-        logger.info("PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s",
-                    request.documentId, request.userId, request.filePath, request.fileType, request.contentType)
+        logger.info(
+            "PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s pageStart=%s pageEnd=%s chunkIndexOffset=%s",
+            request.documentId,
+            request.userId,
+            request.filePath,
+            request.fileType,
+            request.contentType,
+            request.pageStart,
+            request.pageEnd,
+            request.chunkIndexOffset,
+        )
         processor: DocumentProcessor = services["processor"]  # type: ignore[assignment]
         embeddings = services["embeddings"]  # type: ignore[assignment]
         store: VectorStore = services["store"]  # type: ignore[assignment]
@@ -104,6 +114,7 @@ def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse
             with cancelled_documents_lock:
                 return document_id in cancelled_documents
 
+        total_pages = processor.count_pages(Path(request.filePath), request.fileType or request.contentType)
         pages, chunks, metadatas = processor.process(request, should_cancel=should_cancel)
         if should_cancel():
             return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
@@ -111,10 +122,17 @@ def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse
             vectors = embeddings.encode([chunk.content for chunk in chunks])
             if should_cancel():
                 return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
-            store.add_document(vectors, metadatas)
+            replace_existing = (request.pageStart or 1) <= 1 and (request.chunkIndexOffset or 0) == 0
+            store.add_document(vectors, metadatas, replace_existing=replace_existing)
         logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
-                    request.documentId, len(pages), len(chunks), store.total_vectors)
-        return ProcessDocumentResponse(documentId=request.documentId, status="READY", totalPages=len(pages), chunks=chunks)
+                     request.documentId, len(pages), len(chunks), store.total_vectors)
+        return ProcessDocumentResponse(
+            documentId=request.documentId,
+            status="READY",
+            totalPages=total_pages,
+            processedPages=len(pages),
+            chunks=chunks,
+        )
     except DocumentProcessingCancelled as exc:
         logger.info("PROCESS_CANCELLED documentId=%s error=%s", request.documentId, exc)
         return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])

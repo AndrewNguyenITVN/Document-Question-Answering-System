@@ -93,10 +93,11 @@ public final class ApiDtos {
             String returnType
     ) {}
 
-    public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType) {}
+    public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType,
+                                   Integer pageStart, Integer pageEnd, Integer chunkIndexOffset) {}
     public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,
                           String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}
-    public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
+    public record AiProcessResponse(String status, Integer totalPages, Integer processedPages, List<AiChunk> chunks, String error) {}
     public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
                                List<Object> chatHistory, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
     public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds, Boolean cancelProcessing) {}

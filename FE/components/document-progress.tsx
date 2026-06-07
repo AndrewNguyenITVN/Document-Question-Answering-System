@@ -15,7 +15,7 @@ export default function DocumentProgress({ document }: { document: DocumentItem 
   }
 
   const progress = Math.max(0, Math.min(100, document.processingProgressPercent ?? (document.status === "FAILED" ? 100 : 0)));
-  const step = document.processingStep ? STEP_LABELS[document.processingStep] || document.processingStep : document.status;
+  const step = formatProcessingStep(document.processingStep, document.status);
 
   return (
     <div className="space-y-1">
@@ -34,4 +34,11 @@ export default function DocumentProgress({ document }: { document: DocumentItem 
       ) : null}
     </div>
   );
+}
+
+function formatProcessingStep(step: string | undefined, fallback: string) {
+  if (!step) return fallback;
+  const pageMatch = step.match(/^OCR_AND_CHUNKING\s+(.+)$/);
+  if (pageMatch) return `OCR and indexing pages ${pageMatch[1]}`;
+  return STEP_LABELS[step] || step;
 }

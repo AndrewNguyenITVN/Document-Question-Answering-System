@@ -13,6 +13,9 @@ import com.example.DQAS.repository.AiProcessingLogRepository;
 import com.example.DQAS.repository.DocumentChunkRepository;
 import com.example.DQAS.repository.DocumentRepository;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -26,47 +29,43 @@ public class DocumentProcessingService {
     private final AiProcessingLogRepository logs;
     private final AiClient aiClient;
     private final TransactionTemplate transactions;
+    private final int pageBatchSize;
 
     public DocumentProcessingService(
             DocumentRepository documents,
             DocumentChunkRepository chunks,
             AiProcessingLogRepository logs,
             AiClient aiClient,
-            TransactionTemplate transactions) {
+            TransactionTemplate transactions,
+            @Value("${app.document-processing.page-batch-size:10}") int pageBatchSize) {
         this.documents = documents;
         this.chunks = chunks;
         this.logs = logs;
         this.aiClient = aiClient;
         this.transactions = transactions;
+        this.pageBatchSize = Math.max(1, pageBatchSize);
     }
 
     @Async("documentProcessingExecutor")
     public void processAsync(Long documentId) {
-        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-            long started = System.currentTimeMillis();
-            try {
-                if (!documents.existsById(documentId)) {
-                    return;
-                }
-                markAttemptStarted(documentId, attempt);
-                AiProcessResponse response = callAiService(documentId);
-                if (!documents.existsById(documentId)) {
-                    return;
-                }
-                saveSuccessfulResult(documentId, response, started);
+        long started = System.currentTimeMillis();
+        try {
+            if (!documents.existsById(documentId)) {
                 return;
-            } catch (ProcessingCancelledException exc) {
-                return;
-            } catch (Exception exc) {
-                if (!documents.existsById(documentId)) {
-                    return;
-                }
-                boolean retry = attempt < MAX_ATTEMPTS;
-                saveFailedAttempt(documentId, attempt, retry, exc, started);
-                if (!retry) {
-                    return;
-                }
             }
+            markAttemptStarted(documentId, 1);
+            AiProcessResponse response = callAiService(documentId);
+            if (!documents.existsById(documentId)) {
+                return;
+            }
+            saveSuccessfulResult(documentId, response, started);
+        } catch (ProcessingCancelledException exc) {
+            return;
+        } catch (Exception exc) {
+            if (!documents.existsById(documentId)) {
+                return;
+            }
+            saveFailedAttempt(documentId, 1, false, exc, started);
         }
     }
 
@@ -85,31 +84,90 @@ public class DocumentProcessingService {
     }
 
     private AiProcessResponse callAiService(Long documentId) {
-        Document doc = updateStep(documentId, "OCR_AND_CHUNKING", 25);
-        AiProcessResponse response = aiClient.processDocument(new AiProcessRequest(
-                doc.id,
-                doc.owner.id,
-                doc.storagePath,
-                doc.originalFilename,
-                doc.contentType));
-        if (response == null) {
-            throw new IllegalStateException("AI service returned an empty response");
+        Document doc = updateStep(documentId, "OCR_AND_CHUNKING", 10);
+        List<AiChunk> allChunks = new ArrayList<>();
+        Integer totalPages = null;
+        int pageStart = 1;
+        int chunkIndexOffset = 0;
+
+        while (true) {
+            int pageEnd = pageStart + pageBatchSize - 1;
+            int batchStartProgress = totalPages == null
+                    ? 10
+                    : Math.min(74, 10 + (int) Math.floor(((pageStart - 1) * 60.0) / totalPages));
+            updateStep(
+                    documentId,
+                    "OCR_AND_CHUNKING " + pageStart + "-" + pageEnd + "/" + (totalPages == null ? "?" : totalPages),
+                    batchStartProgress);
+            AiProcessResponse response = processBatchWithRetry(doc, pageStart, pageEnd, chunkIndexOffset);
+
+            if (response.totalPages() != null) {
+                totalPages = response.totalPages();
+            }
+            List<AiChunk> batchChunks = response.chunks() == null ? List.of() : response.chunks();
+            allChunks.addAll(batchChunks);
+            chunkIndexOffset += batchChunks.size();
+
+            int processedEnd = totalPages == null ? pageEnd : Math.min(pageEnd, totalPages);
+            int progress = totalPages == null ? 10 : Math.min(74, 10 + (int) Math.ceil((processedEnd * 60.0) / totalPages));
+            updateStep(documentId, "OCR_AND_CHUNKING " + processedEnd + "/" + (totalPages == null ? "?" : totalPages), progress);
+
+            if (totalPages == null || processedEnd >= totalPages) {
+                break;
+            }
+            pageStart = pageEnd + 1;
         }
-        if (response.error() != null && !response.error().isBlank()) {
-            throw new IllegalStateException(response.error());
-        }
-        if ("CANCELLED".equalsIgnoreCase(response.status())) {
-            throw new ProcessingCancelledException();
+
+        if (allChunks.isEmpty()) {
+            throw new IllegalStateException("No text chunks extracted from document. OCR may have failed or the file is empty.");
         }
         updateStep(documentId, "EMBEDDING_INDEXING", 75);
-        return response;
+        return new AiProcessResponse("READY", totalPages, totalPages, allChunks, null);
     }
 
-    private Document updateStep(Long documentId, String step, int progress) {
+    private AiProcessResponse processBatchWithRetry(Document doc, int pageStart, int pageEnd, int chunkIndexOffset) {
+        RuntimeException lastError = null;
+        for (int batchAttempt = 1; batchAttempt <= MAX_ATTEMPTS; batchAttempt++) {
+            try {
+                AiProcessResponse response = aiClient.processDocument(new AiProcessRequest(
+                        doc.id,
+                        doc.owner.id,
+                        doc.storagePath,
+                        doc.originalFilename,
+                        doc.contentType,
+                        pageStart,
+                        pageEnd,
+                        chunkIndexOffset));
+                if (response == null) {
+                    throw new IllegalStateException("AI service returned an empty response");
+                }
+                if (response.error() != null && !response.error().isBlank()) {
+                    throw new IllegalStateException(response.error());
+                }
+                if ("CANCELLED".equalsIgnoreCase(response.status())) {
+                    throw new ProcessingCancelledException();
+                }
+                return response;
+            } catch (ProcessingCancelledException exc) {
+                throw exc;
+            } catch (RuntimeException exc) {
+                lastError = exc;
+                if (batchAttempt >= MAX_ATTEMPTS) {
+                    break;
+                }
+                updateStep(doc.id, "RETRYING pages " + pageStart + "-" + pageEnd + " (" + (batchAttempt + 1) + "/" + MAX_ATTEMPTS + ")", null);
+            }
+        }
+        throw lastError == null ? new IllegalStateException("AI batch processing failed") : lastError;
+    }
+
+    private Document updateStep(Long documentId, String step, Integer progress) {
         return transactions.execute(status -> {
             Document doc = documents.findById(documentId).orElseThrow();
             doc.processingStep = step;
-            doc.processingProgressPercent = progress;
+            if (progress != null) {
+                doc.processingProgressPercent = progress;
+            }
             if ("EMBEDDING_INDEXING".equals(step)) {
                 doc.status = DocumentStatus.EMBEDDING_COMPLETED;
             } else {
@@ -124,19 +182,19 @@ public class DocumentProcessingService {
             Document doc = documents.findById(documentId).orElseThrow();
             chunks.deleteByDocumentId(doc.id);
             if (response.chunks() != null) {
-                for (AiChunk c : response.chunks()) {
-                    DocumentChunk chunk = new DocumentChunk();
-                    chunk.document = doc;
-                    chunk.chunkIndex = c.chunkIndex();
-                    chunk.content = c.content() == null ? c.textContent() : c.content();
-                    chunk.pageNumber = c.pageNumber();
-                    chunk.layoutType = c.layoutType();
-                    chunk.imageDescription = c.imageDescription();
-                    chunk.tokenCount = c.tokenCount();
-                    chunk.bbox = c.bbox();
-                    chunk.metadataJson = c.metadataJson();
-                    chunks.save(chunk);
-                }
+            for (AiChunk c : response.chunks()) {
+                DocumentChunk chunk = new DocumentChunk();
+                chunk.document = doc;
+                chunk.chunkIndex = c.chunkIndex();
+                chunk.content = sanitizeForPostgres(c.content() == null ? c.textContent() : c.content());
+                chunk.pageNumber = c.pageNumber();
+                chunk.layoutType = sanitizeForPostgres(c.layoutType());
+                chunk.imageDescription = sanitizeForPostgres(c.imageDescription());
+                chunk.tokenCount = c.tokenCount();
+                chunk.bbox = sanitizeForPostgres(c.bbox());
+                chunk.metadataJson = sanitizeForPostgres(c.metadataJson());
+                chunks.save(chunk);
+            }
             }
 
             doc.status = DocumentStatus.READY;
@@ -182,5 +240,12 @@ public class DocumentProcessingService {
     }
 
     private static class ProcessingCancelledException extends RuntimeException {
+    }
+
+    private static String sanitizeForPostgres(String value) {
+        if (value == null) {
+            return null;
+        }
+        return value.replace("\u0000", "");
     }
 }

@@ -31,7 +31,7 @@ class VectorStore:
         )
         self._ensure_collection()
 
-    def add_document(self, embeddings: np.ndarray, metadatas: list[ChunkMetadata]) -> None:
+    def add_document(self, embeddings: np.ndarray, metadatas: list[ChunkMetadata], replace_existing: bool = True) -> None:
         if len(metadatas) == 0:
             logger.warning("QDRANT_ADD skipped empty metadata")
             return
@@ -42,7 +42,8 @@ class VectorStore:
 
         user_id = str(metadatas[0].userId)
         document_id = int(metadatas[0].documentId)
-        self.delete_document(user_id, document_id)
+        if replace_existing:
+            self.delete_document(user_id, document_id)
 
         points = [
             models.PointStruct(

@@ -186,7 +186,7 @@ class DocumentProcessor:
                 raise FileNotFoundError(f"File not found: {file_path}")
 
             check_cancelled()
-            pages = self._load_pages(file_path, request.fileType or request.contentType)
+            pages = self._load_pages(file_path, request.fileType or request.contentType, request.pageStart, request.pageEnd)
             raw_text_pages: list[str] = []
             for page in pages:
                 check_cancelled()
@@ -203,18 +203,21 @@ class DocumentProcessor:
 
             chunks: list[ChunkResponse] = []
             metadatas: list[ChunkMetadata] = []
-            chunk_index = 0
+            chunk_index = request.chunkIndexOffset or 0
             document_name = request.filename or file_path.name
             user_id = str(request.userId or "default")
 
-            for page_number, page_text in enumerate(raw_text_pages, start=1):
+            for page, page_text in zip(pages, raw_text_pages):
                 check_cancelled()
                 for content, layout_type in self._chunk_page(page_text):
+                    content = sanitize_text(content)
+                    if not content:
+                        continue
                     metadata = ChunkMetadata(
                         userId=user_id,
                         documentId=request.documentId,
                         documentName=document_name,
-                        pageNumber=page_number,
+                        pageNumber=page.page_number,
                         chunkIndex=chunk_index,
                         layoutType=layout_type,
                         excerpt=self._excerpt(content),
@@ -227,7 +230,7 @@ class DocumentProcessor:
                             chunkIndex=chunk_index,
                             content=content,
                             textContent=content,
-                            pageNumber=page_number,
+                            pageNumber=page.page_number,
                             imageDescription=None,
                             layoutType=layout_type,
                             tokenCount=len(content.split()),
@@ -238,34 +241,55 @@ class DocumentProcessor:
                     metadatas.append(metadata)
                     chunk_index += 1
 
-            if not chunks:
+            if not chunks and request.pageStart is None and request.pageEnd is None:
                 raise ValueError("No text chunks extracted from document. OCR may have failed or the file is empty.")
 
             return raw_text_pages, chunks, metadatas
         finally:
             self.ocr.close()
 
-    def _load_pages(self, file_path: Path, file_type: str | None) -> list[DocumentPage]:
+    def _load_pages(
+        self,
+        file_path: Path,
+        file_type: str | None,
+        page_start: int | None = None,
+        page_end: int | None = None,
+    ) -> list[DocumentPage]:
         suffix = file_path.suffix.lower()
         normalized = (file_type or "").lower()
         if suffix == ".pdf" or "pdf" in normalized:
-            return self._load_pdf(file_path)
+            return self._load_pdf(file_path, page_start, page_end)
         return [DocumentPage(1, Image.open(file_path).convert("RGB"))]
 
-    def _load_pdf(self, file_path: Path) -> list[DocumentPage]:
+    def _load_pdf(self, file_path: Path, page_start: int | None = None, page_end: int | None = None) -> list[DocumentPage]:
         pages: list[DocumentPage] = []
         doc = fitz.open(file_path)
         try:
-            for i, page in enumerate(doc, start=1):
+            total_pages = len(doc)
+            start = max(1, page_start or 1)
+            end = min(total_pages, page_end or total_pages)
+            for page_number in range(start, end + 1):
+                page = doc.load_page(page_number - 1)
                 text = page.get_text("text").strip()
                 image = None
                 if len(text) < self.ocr_min_text_chars:
                     pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                     image = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-                pages.append(DocumentPage(i, image, text))
+                pages.append(DocumentPage(page_number, image, text))
         finally:
             doc.close()
         return pages
+
+    def count_pages(self, file_path: Path, file_type: str | None) -> int:
+        suffix = file_path.suffix.lower()
+        normalized = (file_type or "").lower()
+        if suffix == ".pdf" or "pdf" in normalized:
+            doc = fitz.open(file_path)
+            try:
+                return len(doc)
+            finally:
+                doc.close()
+        return 1
 
     @staticmethod
     def _resolve_ocr_device(requested_device: str) -> str:
@@ -338,3 +362,13 @@ class DocumentProcessor:
 
 def metadata_to_json(metadata: dict[str, Any]) -> str:
     return json.dumps(metadata, ensure_ascii=False)
+
+
+def sanitize_text(text: str | None) -> str:
+    if not text:
+        return ""
+    return "".join(
+        char
+        for char in text
+        if char == "\n" or char == "\r" or char == "\t" or ord(char) >= 32
+    ).strip()

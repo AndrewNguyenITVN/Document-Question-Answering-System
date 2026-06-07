@@ -17,6 +17,9 @@ class ProcessDocumentRequest(BaseModel):
     fileType: str | None = None
     filename: str | None = None
     contentType: str | None = None
+    pageStart: int | None = None
+    pageEnd: int | None = None
+    chunkIndexOffset: int = 0
 
 
 class ChunkResponse(BaseModel):
@@ -35,6 +38,7 @@ class ProcessDocumentResponse(BaseModel):
     documentId: int | None = None
     status: str
     totalPages: int | None = None
+    processedPages: int | None = None
     chunks: list[ChunkResponse] = Field(default_factory=list)
     error: str | None = None
 
