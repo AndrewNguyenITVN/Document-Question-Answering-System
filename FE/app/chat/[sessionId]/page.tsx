@@ -5,6 +5,7 @@ import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } f
 import { useParams, useRouter } from "next/navigation";
 import { Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import ChatMessageContent from "@/components/chat-message-content";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -229,7 +230,11 @@ export default function ChatSessionPage() {
                       ))}
                     </div>
                   )}
-                  <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  {msg.role === "ASSISTANT" ? (
+                    <ChatMessageContent content={msg.content} />
+                  ) : (
+                    <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  )}
                   {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">
                       <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
