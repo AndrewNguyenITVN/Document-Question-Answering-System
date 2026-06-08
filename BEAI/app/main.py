@@ -12,6 +12,7 @@ from fastapi.responses import StreamingResponse
 from app.config import get_settings
 from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
+from app.llm import unload_ollama_model
 from app.rag import RagService
 from app.pdf_translation import router as pdf_translation_router
 from app.reranker import get_reranker_service
@@ -93,6 +94,8 @@ def debug_index():
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
 def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse:
     try:
+        settings = services["settings"]
+        unload_ollama_model(settings)
         logger.info(
             "PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s pageStart=%s pageEnd=%s chunkIndexOffset=%s",
             request.documentId,

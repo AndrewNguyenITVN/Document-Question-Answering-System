@@ -88,7 +88,20 @@ class OllamaClient:
         self.context_chunk_max_chars = settings.context_chunk_max_chars
         self.num_predict = settings.ollama_num_predict
         self.num_ctx = settings.ollama_num_ctx
+        self.keep_alive = settings.ollama_keep_alive
         self.timeout_seconds = settings.ollama_timeout_seconds
+
+    def unload(self) -> None:
+        try:
+            response = requests.post(
+                f"{self.base_url}/api/generate",
+                json={"model": self.model, "prompt": "", "stream": False, "keep_alive": 0},
+                timeout=min(self.timeout_seconds, 30),
+            )
+            response.raise_for_status()
+            logger.info("OLLAMA_UNLOAD model=%s", self.model)
+        except requests.RequestException as exc:
+            logger.warning("Failed to unload Ollama model %s before document processing: %s", self.model, exc)
 
     def answer(
         self,
@@ -227,6 +240,7 @@ class OllamaClient:
             "system": system,
             "prompt": prompt,
             "stream": stream,
+            "keep_alive": self.keep_alive,
             "think": thinking,
             "options": {
                 "temperature": temperature,
@@ -238,6 +252,10 @@ class OllamaClient:
         if image_data:
             payload["images"] = image_data
         return payload
+
+
+def unload_ollama_model(settings: Settings) -> None:
+    OllamaClient(settings).unload()
 
 
 def format_context_chunk(index: int, metadata: ChunkMetadata, score: float, max_chars: int) -> str:
