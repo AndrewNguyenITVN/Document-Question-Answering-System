@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bot, FileText, LayoutDashboard, LogOut, Settings, Shield, Upload, Users } from "lucide-react";
+import { BarChart3, Bot, FileText, Languages, LayoutDashboard, LogOut, Settings, Shield, Upload, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,7 @@ const mainNav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/documents", label: "Documents", icon: FileText },
   { href: "/documents/upload", label: "Upload", icon: Upload },
+  { href: "/translate", label: "Translate PDF", icon: Languages },
   { href: "/chat", label: "Chat", icon: Bot },
   { href: "/settings", label: "Settings", icon: Settings }
 ];

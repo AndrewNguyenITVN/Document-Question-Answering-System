@@ -17,6 +17,9 @@ class ProcessDocumentRequest(BaseModel):
     fileType: str | None = None
     filename: str | None = None
     contentType: str | None = None
+    pageStart: int | None = None
+    pageEnd: int | None = None
+    chunkIndexOffset: int = 0
 
 
 class ChunkResponse(BaseModel):
@@ -35,6 +38,7 @@ class ProcessDocumentResponse(BaseModel):
     documentId: int | None = None
     status: str
     totalPages: int | None = None
+    processedPages: int | None = None
     chunks: list[ChunkResponse] = Field(default_factory=list)
     error: str | None = None
 
@@ -42,6 +46,12 @@ class ProcessDocumentResponse(BaseModel):
 class ChatHistoryMessage(BaseModel):
     role: str
     content: str
+
+
+class ImageAttachment(BaseModel):
+    name: str | None = None
+    contentType: str | None = None
+    data: str
 
 
 class RagAskRequest(BaseModel):
@@ -52,6 +62,7 @@ class RagAskRequest(BaseModel):
     topK: int | None = None
     chatSessionId: int | None = None
     thinking: bool = False
+    images: list[ImageAttachment] = Field(default_factory=list)
 
     model_config = {"extra": "ignore"}
 
@@ -77,6 +88,7 @@ class DeleteIndexRequest(BaseModel):
     userId: int | str | None = "default"
     documentId: int | None = None
     documentIds: list[int] = Field(default_factory=list)
+    cancelProcessing: bool = False
 
 
 class DeleteIndexResponse(BaseModel):
@@ -92,5 +104,6 @@ class ChunkMetadata(BaseModel):
     chunkIndex: int
     layoutType: str
     excerpt: str
+    content: str | None = None
     filePath: str
     extra: dict[str, Any] = Field(default_factory=dict)

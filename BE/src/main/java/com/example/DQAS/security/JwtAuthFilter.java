@@ -4,6 +4,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import io.jsonwebtoken.JwtException;
 import java.io.IOException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -28,10 +29,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             try {
                 String username = jwtService.subject(header.substring(7));
                 CurrentUser user = (CurrentUser) userDetailsService.loadUserByUsername(username);
+                if (!user.isEnabled()) {
+                    SecurityContextHolder.clearContext();
+                    chain.doFilter(request, response);
+                    return;
+                }
                 var auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                 auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(auth);
-            } catch (JwtException | IllegalArgumentException ignored) {
+            } catch (JwtException | IllegalArgumentException | AuthenticationException ignored) {
                 SecurityContextHolder.clearContext();
             }
         }

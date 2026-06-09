@@ -1,13 +1,16 @@
 import io
 import json
 import logging
+import subprocess
+import sys
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import fitz
 from PIL import Image
 
+from app.config import Settings
 from app.schemas import ChunkMetadata, ChunkResponse, ProcessDocumentRequest
 
 logger = logging.getLogger("dqas-ai")
@@ -21,19 +24,25 @@ class DocumentPage:
 
 
 class OcrEngine:
-    def __init__(self, lang: str):
+    def __init__(self, lang: str, device: str):
         self.lang = lang
+        self.device = device
         self._ocr = None
+        self._worker: OcrWorker | None = None
 
     def _load(self):
         if self._ocr is None:
             from paddleocr import PaddleOCR
 
             # PaddleOCR 3.x removed show_log/use_angle_cls. Keep kwargs compatible with the installed version.
-            self._ocr = PaddleOCR(lang=self.lang, use_textline_orientation=True)
+            logger.info("Loading OCR engine lang=%s device=%s", self.lang, self.device)
+            self._ocr = PaddleOCR(lang=self.lang, use_textline_orientation=True, device=self.device)
         return self._ocr
 
     def image_to_text(self, image: Image.Image) -> str:
+        if self.device.startswith("gpu"):
+            return self._load_worker().image_to_text(image)
+
         ocr = self._load()
         try:
             result = ocr.ocr(self._to_rgb_array(image))
@@ -73,89 +82,228 @@ class OcrEngine:
 
         return np.array(image.convert("RGB"))
 
+    def _load_worker(self) -> "OcrWorker":
+        if self._worker is None or not self._worker.is_running():
+            logger.info("Starting OCR worker lang=%s device=%s", self.lang, self.device)
+            self._worker = OcrWorker(self.lang, self.device)
+        return self._worker
+
+    def close(self) -> None:
+        if self._worker is not None:
+            self._worker.close()
+            self._worker = None
+
+
+class OcrWorker:
+    def __init__(self, lang: str, device: str):
+        project_dir = Path(__file__).resolve().parents[1]
+        venv_python = project_dir / ".venv" / "Scripts" / "python.exe"
+        python_executable = str(venv_python) if venv_python.exists() else sys.executable
+        self.process = subprocess.Popen(
+            [python_executable, "-m", "app.ocr_worker", "--lang", lang, "--device", device],
+            cwd=project_dir,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            encoding="utf-8",
+        )
+        message = self._read_message()
+        if message.get("error"):
+            self.close()
+            raise RuntimeError(str(message["error"]))
+        if not message.get("ready"):
+            self.close()
+            raise RuntimeError(f"OCR worker did not become ready: {message}")
+
+    def image_to_text(self, image: Image.Image) -> str:
+        if self.process.stdin is None:
+            raise RuntimeError("OCR worker stdin is closed")
+
+        buffer = io.BytesIO()
+        image.convert("RGB").save(buffer, format="PNG")
+        import base64
+
+        payload = {"image": base64.b64encode(buffer.getvalue()).decode("ascii")}
+        self.process.stdin.write(json.dumps(payload) + "\n")
+        self.process.stdin.flush()
+        message = self._read_message()
+        if message.get("error"):
+            raise RuntimeError(str(message["error"]))
+        return str(message.get("text") or "")
+
+    def _read_message(self) -> dict[str, Any]:
+        if self.process.stdout is None:
+            raise RuntimeError("OCR worker stdout is closed")
+
+        while True:
+            line = self.process.stdout.readline()
+            if not line:
+                raise RuntimeError(f"OCR worker exited with code {self.process.poll()}")
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                value = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(value, dict):
+                return value
+
+    def close(self) -> None:
+        if self.process.poll() is None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+
+    def is_running(self) -> bool:
+        return self.process.poll() is None
+
+
+class DocumentProcessingCancelled(Exception):
+    pass
+
 
 class DocumentProcessor:
-    def __init__(self, ocr_lang: str):
-        self.ocr = OcrEngine(ocr_lang)
+    def __init__(self, settings: Settings):
+        self.ocr_min_text_chars = settings.ocr_min_text_chars
+        self.ocr = OcrEngine(settings.ocr_lang, self._resolve_ocr_device(settings.ocr_device))
 
-    def process(self, request: ProcessDocumentRequest) -> tuple[list[str], list[ChunkResponse], list[ChunkMetadata]]:
-        file_path = Path(request.filePath)
-        if not file_path.exists():
-            raise FileNotFoundError(f"File not found: {file_path}")
+    def process(
+        self,
+        request: ProcessDocumentRequest,
+        should_cancel: Callable[[], bool] | None = None,
+    ) -> tuple[list[str], list[ChunkResponse], list[ChunkMetadata]]:
+        def check_cancelled() -> None:
+            if should_cancel and should_cancel():
+                raise DocumentProcessingCancelled(f"Document processing cancelled: {request.documentId}")
 
-        pages = self._load_pages(file_path, request.fileType or request.contentType)
-        raw_text_pages: list[str] = []
-        for page in pages:
-            text = page.text.strip()
-            if page.image is not None:
-                try:
-                    ocr_text = self.ocr.image_to_text(page.image)
-                except Exception as exc:
-                    logger.exception("OCR_FAILED page=%s file=%s error=%s", page.page_number, file_path, exc)
-                    ocr_text = ""
-                text = self._merge_text(text, ocr_text)
-            raw_text_pages.append(text)
+        try:
+            file_path = Path(request.filePath)
+            if not file_path.exists():
+                raise FileNotFoundError(f"File not found: {file_path}")
 
-        chunks: list[ChunkResponse] = []
-        metadatas: list[ChunkMetadata] = []
-        chunk_index = 0
-        document_name = request.filename or file_path.name
-        user_id = str(request.userId or "default")
+            check_cancelled()
+            pages = self._load_pages(file_path, request.fileType or request.contentType, request.pageStart, request.pageEnd)
+            raw_text_pages: list[str] = []
+            for page in pages:
+                check_cancelled()
+                text = page.text.strip()
+                if page.image is not None and len(text) < self.ocr_min_text_chars:
+                    try:
+                        ocr_text = self.ocr.image_to_text(page.image)
+                    except Exception as exc:
+                        logger.exception("OCR_FAILED page=%s file=%s error=%s", page.page_number, file_path, exc)
+                        ocr_text = ""
+                    text = self._merge_text(text, ocr_text)
+                raw_text_pages.append(text)
+                check_cancelled()
 
-        for page_number, page_text in enumerate(raw_text_pages, start=1):
-            for content, layout_type in self._chunk_page(page_text):
-                metadata = ChunkMetadata(
-                    userId=user_id,
-                    documentId=request.documentId,
-                    documentName=document_name,
-                    pageNumber=page_number,
-                    chunkIndex=chunk_index,
-                    layoutType=layout_type,
-                    excerpt=self._excerpt(content),
-                    filePath=str(file_path),
-                    extra={"fileType": request.fileType or request.contentType},
-                )
-                chunks.append(
-                    ChunkResponse(
+            chunks: list[ChunkResponse] = []
+            metadatas: list[ChunkMetadata] = []
+            chunk_index = request.chunkIndexOffset or 0
+            document_name = request.filename or file_path.name
+            user_id = str(request.userId or "default")
+
+            for page, page_text in zip(pages, raw_text_pages):
+                check_cancelled()
+                for content, layout_type in self._chunk_page(page_text):
+                    content = sanitize_text(content)
+                    if not content:
+                        continue
+                    metadata = ChunkMetadata(
+                        userId=user_id,
+                        documentId=request.documentId,
+                        documentName=document_name,
+                        pageNumber=page.page_number,
                         chunkIndex=chunk_index,
-                        content=content,
-                        textContent=content,
-                        pageNumber=page_number,
-                        imageDescription=None,
                         layoutType=layout_type,
-                        tokenCount=len(content.split()),
-                        bbox=None,
-                        metadataJson=metadata.model_dump_json(ensure_ascii=False),
+                        excerpt=self._excerpt(content),
+                        content=content,
+                        filePath=str(file_path),
+                        extra={"fileType": request.fileType or request.contentType},
                     )
-                )
-                metadatas.append(metadata)
-                chunk_index += 1
+                    chunks.append(
+                        ChunkResponse(
+                            chunkIndex=chunk_index,
+                            content=content,
+                            textContent=content,
+                            pageNumber=page.page_number,
+                            imageDescription=None,
+                            layoutType=layout_type,
+                            tokenCount=len(content.split()),
+                            bbox=None,
+                            metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
+                        )
+                    )
+                    metadatas.append(metadata)
+                    chunk_index += 1
 
-        if not chunks:
-            raise ValueError("No text chunks extracted from document. OCR may have failed or the file is empty.")
+            if not chunks and request.pageStart is None and request.pageEnd is None:
+                raise ValueError("No text chunks extracted from document. OCR may have failed or the file is empty.")
 
-        return raw_text_pages, chunks, metadatas
+            return raw_text_pages, chunks, metadatas
+        finally:
+            self.ocr.close()
 
-    def _load_pages(self, file_path: Path, file_type: str | None) -> list[DocumentPage]:
+    def _load_pages(
+        self,
+        file_path: Path,
+        file_type: str | None,
+        page_start: int | None = None,
+        page_end: int | None = None,
+    ) -> list[DocumentPage]:
         suffix = file_path.suffix.lower()
         normalized = (file_type or "").lower()
         if suffix == ".pdf" or "pdf" in normalized:
-            return self._load_pdf(file_path)
+            return self._load_pdf(file_path, page_start, page_end)
         return [DocumentPage(1, Image.open(file_path).convert("RGB"))]
 
-    @staticmethod
-    def _load_pdf(file_path: Path) -> list[DocumentPage]:
+    def _load_pdf(self, file_path: Path, page_start: int | None = None, page_end: int | None = None) -> list[DocumentPage]:
         pages: list[DocumentPage] = []
         doc = fitz.open(file_path)
         try:
-            for i, page in enumerate(doc, start=1):
+            total_pages = len(doc)
+            start = max(1, page_start or 1)
+            end = min(total_pages, page_end or total_pages)
+            for page_number in range(start, end + 1):
+                page = doc.load_page(page_number - 1)
                 text = page.get_text("text").strip()
-                pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
-                image = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-                pages.append(DocumentPage(i, image, text))
+                image = None
+                if len(text) < self.ocr_min_text_chars:
+                    pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+                    image = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
+                pages.append(DocumentPage(page_number, image, text))
         finally:
             doc.close()
         return pages
+
+    def count_pages(self, file_path: Path, file_type: str | None) -> int:
+        suffix = file_path.suffix.lower()
+        normalized = (file_type or "").lower()
+        if suffix == ".pdf" or "pdf" in normalized:
+            doc = fitz.open(file_path)
+            try:
+                return len(doc)
+            finally:
+                doc.close()
+        return 1
+
+    @staticmethod
+    def _resolve_ocr_device(requested_device: str) -> str:
+        normalized = (requested_device or "auto").strip().lower()
+        if normalized == "auto":
+            try:
+                import torch
+
+                if torch.cuda.is_available():
+                    return "gpu:0"
+            except Exception as exc:
+                logger.warning("Unable to inspect CUDA support; falling back to cpu: %s", exc)
+            return "cpu"
+        return normalized
 
     @staticmethod
     def _merge_text(pdf_text: str, ocr_text: str) -> str:
@@ -214,3 +362,13 @@ class DocumentProcessor:
 
 def metadata_to_json(metadata: dict[str, Any]) -> str:
     return json.dumps(metadata, ensure_ascii=False)
+
+
+def sanitize_text(text: str | None) -> str:
+    if not text:
+        return ""
+    return "".join(
+        char
+        for char in text
+        if char == "\n" or char == "\r" or char == "\t" or ord(char) >= 32
+    ).strip()

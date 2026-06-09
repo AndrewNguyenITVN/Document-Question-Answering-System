@@ -16,6 +16,6 @@ public class ChatSource {
     public Integer pageNumber;
     public Integer chunkIndex;
     public Double score;
-    @Column(length = 2000)
+    @Column(columnDefinition = "text")
     public String quote;
 }

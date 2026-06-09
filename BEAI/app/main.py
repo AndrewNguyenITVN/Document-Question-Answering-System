@@ -1,13 +1,21 @@
 from contextlib import asynccontextmanager
+import json
 import logging
+from pathlib import Path
+from threading import Lock
+from time import perf_counter
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 
 from app.config import get_settings
-from app.document_processor import DocumentProcessor
+from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
+from app.llm import unload_ollama_model
 from app.rag import RagService
+from app.pdf_translation import router as pdf_translation_router
+from app.reranker import get_reranker_service
 from app.schemas import (
     DeleteIndexRequest,
     DeleteIndexResponse,
@@ -23,26 +31,39 @@ from app.vector_store import VectorStore
 services: dict[str, object] = {}
 logging.basicConfig(level=logging.INFO, format="%(levelname)s:%(name)s:%(message)s")
 logger = logging.getLogger("dqas-ai")
+cancelled_documents: set[int] = set()
+cancelled_documents_lock = Lock()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    started = perf_counter()
     settings = get_settings()
     embedding_service = get_embedding_service()
+    reranker_service = get_reranker_service()
     services["settings"] = settings
     services["embeddings"] = embedding_service
-    services["store"] = VectorStore(settings.index_dir, embedding_service.dimension)
-    services["processor"] = DocumentProcessor(settings.ocr_lang)
-    services["rag"] = RagService(settings, embedding_service, services["store"])
+    services["reranker"] = reranker_service
+    services["store"] = VectorStore(settings, embedding_service.dimension)
+    services["processor"] = DocumentProcessor(settings)
+    services["rag"] = RagService(settings, embedding_service, reranker_service, services["store"])
+    if settings.warmup_on_startup:
+        warmup_started = perf_counter()
+        embedding_service.encode(["warmup query"])
+        if settings.reranker_enabled:
+            reranker_service.warmup()
+        logger.info("WARMUP_DONE durationMs=%s", int((perf_counter() - warmup_started) * 1000))
+    logger.info("AI_STARTUP_DONE durationMs=%s", int((perf_counter() - started) * 1000))
     yield
 
 
 app = FastAPI(
     title="DQAS AI Service",
     version="1.0.0",
-    description="OCR, PDF conversion, chunking, embeddings, FAISS indexing, and RAG using local Ollama.",
+    description="OCR, PDF conversion, chunking, BGE embeddings, Qdrant retrieval, reranking, and RAG using local Ollama.",
     lifespan=lifespan,
 )
+app.include_router(pdf_translation_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -67,39 +88,57 @@ def health() -> HealthResponse:
 @app.get("/ai/debug/index")
 def debug_index():
     store: VectorStore = services["store"]  # type: ignore[assignment]
-    by_user: dict[str, int] = {}
-    by_document: dict[str, int] = {}
-    for item in store.metadata:
-        user_id = str(item.get("userId"))
-        document_id = str(item.get("documentId"))
-        by_user[user_id] = by_user.get(user_id, 0) + 1
-        by_document[document_id] = by_document.get(document_id, 0) + 1
-    return {
-        "vectors": store.index.ntotal,
-        "metadata": len(store.metadata),
-        "byUser": by_user,
-        "byDocument": by_document,
-        "metadataPath": str(store.metadata_path),
-        "indexPath": str(store.index_path),
-    }
+    return store.debug_stats()
 
 
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
 def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse:
     try:
-        logger.info("PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s",
-                    request.documentId, request.userId, request.filePath, request.fileType, request.contentType)
+        settings = services["settings"]
+        unload_ollama_model(settings)
+        logger.info(
+            "PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s pageStart=%s pageEnd=%s chunkIndexOffset=%s",
+            request.documentId,
+            request.userId,
+            request.filePath,
+            request.fileType,
+            request.contentType,
+            request.pageStart,
+            request.pageEnd,
+            request.chunkIndexOffset,
+        )
         processor: DocumentProcessor = services["processor"]  # type: ignore[assignment]
         embeddings = services["embeddings"]  # type: ignore[assignment]
         store: VectorStore = services["store"]  # type: ignore[assignment]
 
-        pages, chunks, metadatas = processor.process(request)
+        document_id = int(request.documentId)
+
+        def should_cancel() -> bool:
+            with cancelled_documents_lock:
+                return document_id in cancelled_documents
+
+        total_pages = processor.count_pages(Path(request.filePath), request.fileType or request.contentType)
+        pages, chunks, metadatas = processor.process(request, should_cancel=should_cancel)
+        if should_cancel():
+            return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
         if chunks:
             vectors = embeddings.encode([chunk.content for chunk in chunks])
-            store.add_document(vectors, metadatas)
+            if should_cancel():
+                return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
+            replace_existing = (request.pageStart or 1) <= 1 and (request.chunkIndexOffset or 0) == 0
+            store.add_document(vectors, metadatas, replace_existing=replace_existing)
         logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
-                    request.documentId, len(pages), len(chunks), store.index.ntotal)
-        return ProcessDocumentResponse(documentId=request.documentId, status="READY", totalPages=len(pages), chunks=chunks)
+                     request.documentId, len(pages), len(chunks), store.total_vectors)
+        return ProcessDocumentResponse(
+            documentId=request.documentId,
+            status="READY",
+            totalPages=total_pages,
+            processedPages=len(pages),
+            chunks=chunks,
+        )
+    except DocumentProcessingCancelled as exc:
+        logger.info("PROCESS_CANCELLED documentId=%s error=%s", request.documentId, exc)
+        return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
     except Exception as exc:
         logger.exception("PROCESS_FAILED documentId=%s error=%s", request.documentId, exc)
         return ProcessDocumentResponse(documentId=request.documentId, status="FAILED", chunks=[], error=str(exc))
@@ -116,6 +155,23 @@ def ask(payload: dict = Body(...)) -> RagAskResponse:
     except Exception as exc:
         logger.exception("RAG_FAILED payload=%s error=%s", payload, exc)
         raise HTTPException(status_code=502, detail=f"RAG failed: {exc}") from exc
+
+
+@app.post("/ai/rag/ask-stream")
+def ask_stream(payload: dict = Body(...)) -> StreamingResponse:
+    def generate():
+        try:
+            rag: RagService = services["rag"]  # type: ignore[assignment]
+            request = normalize_rag_request(payload)
+            logger.info("RAG_ASK_STREAM userId=%s documents=%s topK=%s question=%s",
+                        request.userId, request.documentIds, request.topK, request.question)
+            for event in rag.ask_stream(request):
+                yield json.dumps(event, ensure_ascii=False) + "\n"
+        except Exception as exc:
+            logger.exception("RAG_STREAM_FAILED payload=%s error=%s", payload, exc)
+            yield json.dumps({"type": "error", "error": str(exc)}, ensure_ascii=False) + "\n"
+
+    return StreamingResponse(generate(), media_type="application/x-ndjson")
 
 
 def normalize_rag_request(payload: dict) -> RagAskRequest:
@@ -154,6 +210,22 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
     if not question:
         question = " "
 
+    raw_images = payload.get("images") or []
+    if not isinstance(raw_images, list):
+        raw_images = []
+    images = []
+    for item in raw_images[:6]:
+        if not isinstance(item, dict):
+            continue
+        data = str(item.get("data") or "").strip()
+        if not data:
+            continue
+        images.append({
+            "name": str(item.get("name") or "image"),
+            "contentType": str(item.get("contentType") or item.get("content_type") or "image/png"),
+            "data": data,
+        })
+
     return RagAskRequest(
         userId=payload.get("userId") or payload.get("user_id") or "default",
         question=question,
@@ -162,6 +234,7 @@ def normalize_rag_request(payload: dict) -> RagAskRequest:
         topK=as_int(payload.get("topK") or payload.get("top_k")),
         chatSessionId=as_int(payload.get("chatSessionId") or payload.get("chat_session_id")),
         thinking=as_bool(payload.get("thinking", False)),
+        images=images,
     )
 
 
@@ -172,5 +245,8 @@ def delete_index(request: DeleteIndexRequest) -> DeleteIndexResponse:
     document_ids = list(request.documentIds)
     if request.documentId is not None:
         document_ids.append(request.documentId)
+    if request.cancelProcessing:
+        with cancelled_documents_lock:
+            cancelled_documents.update(int(document_id) for document_id in document_ids if document_id is not None)
     deleted = store.delete_documents(user_id, document_ids)
-    return DeleteIndexResponse(deleted=deleted, remaining=store.index.ntotal)
+    return DeleteIndexResponse(deleted=deleted, remaining=store.total_vectors)

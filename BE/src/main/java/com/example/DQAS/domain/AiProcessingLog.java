@@ -22,7 +22,7 @@ public class AiProcessingLog {
     public String requestPayload;
     @Column(columnDefinition = "text")
     public String responsePayload;
-    @Column(length = 2000)
+    @Column(columnDefinition = "text")
     public String errorMessage;
     @Column(nullable = false, updatable = false)
     public Instant createdAt = Instant.now();

@@ -23,7 +23,6 @@ public class SecurityConfig {
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/auth/register",
                                 "/api/auth/login",
                                 "/swagger-ui.html",
                                 "/swagger-ui/**",

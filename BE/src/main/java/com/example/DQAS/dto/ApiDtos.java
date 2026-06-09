@@ -8,13 +8,15 @@ import java.util.List;
 public final class ApiDtos {
     private ApiDtos() {}
 
-    public record RegisterRequest(@NotBlank String username, @Email @NotBlank String email, @NotBlank @Size(min = 6) String password) {}
     public record LoginRequest(@NotBlank String usernameOrEmail, @NotBlank String password) {}
     public record AuthResponse(String token, UserResponse user) {}
     public record UserResponse(Long id, String username, String email, Role role, boolean enabled, Instant createdAt) {
         public static UserResponse from(User u) { return new UserResponse(u.id, u.username, u.email, u.role, u.enabled, u.createdAt); }
     }
+    public record CreateUserRequest(@NotBlank @Size(min = 3) String username, @Email @NotBlank String email,
+                                    @NotBlank @Size(min = 6) String password, Role role, Boolean enabled) {}
     public record UpdateUserRequest(String username, String email, Role role, Boolean enabled, String password) {}
+    public record ChangePasswordRequest(@NotBlank String currentPassword, @NotBlank @Size(min = 6) String newPassword) {}
 
     public record CategoryRequest(@NotBlank String name, String description) {}
     public record CategoryResponse(Long id, String name, String description) {
@@ -26,10 +28,14 @@ public final class ApiDtos {
     }
 
     public record DocumentResponse(Long id, String title, String originalFilename, Long categoryId, DocumentStatus status,
-                                   String failureReason, Long sizeBytes, Instant createdAt) {
+                                   String contentType,
+                                   String failureReason, Long sizeBytes, Instant createdAt,
+                                   String processingStep, Integer processingProgressPercent, Integer processingAttempt,
+                                   Instant processingStartedAt, Instant processingFinishedAt) {
         public static DocumentResponse from(Document d) {
             return new DocumentResponse(d.id, d.title, d.originalFilename, d.category == null ? null : d.category.id,
-                    d.status, d.failureReason, d.sizeBytes, d.createdAt);
+                    d.status, d.contentType, d.failureReason, d.sizeBytes, d.createdAt, d.processingStep,
+                    d.processingProgressPercent, d.processingAttempt, d.processingStartedAt, d.processingFinishedAt);
         }
     }
     public record ChunkResponse(Long id, Integer chunkIndex, String content, Integer pageNumber, String layoutType,
@@ -42,10 +48,12 @@ public final class ApiDtos {
     public record SetDocumentTagsRequest(List<Long> tagIds) {}
 
     public record CreateChatSessionRequest(@NotBlank String title, List<Long> documentIds) {}
+    public record UpdateChatSessionRequest(@NotBlank String title) {}
     public record ChatSessionResponse(Long id, String title, Instant createdAt, Instant updatedAt) {
         public static ChatSessionResponse from(ChatSession s) { return new ChatSessionResponse(s.id, s.title, s.createdAt, s.updatedAt); }
     }
-    public record AskRequest(@NotBlank String question, List<Long> documentIds, Integer topK, Boolean thinking) {}
+    public record ChatImageRequest(String name, String contentType, String data) {}
+    public record AskRequest(String question, List<Long> documentIds, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
     public record ChatMessageResponse(Long id, MessageRole role, String content, Instant createdAt, List<ChatSourceResponse> sources) {
         public static ChatMessageResponse from(ChatMessage m, List<ChatSourceResponse> sources) {
             return new ChatMessageResponse(m.id, m.role, m.content, m.createdAt, sources);
@@ -73,12 +81,27 @@ public final class ApiDtos {
         }
     }
 
-    public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType) {}
+    public record PdfTranslationRequest(
+            String langIn,
+            String langOut,
+            String service,
+            String model,
+            String apiKey,
+            Integer thread,
+            String outputFormat,
+            Boolean skipSubsetFonts,
+            String returnType
+    ) {}
+
+    public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType,
+                                   Integer pageStart, Integer pageEnd, Integer chunkIndexOffset) {}
     public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,
                           String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}
-    public record AiProcessResponse(String status, List<AiChunk> chunks, String error) {}
+    public record AiProcessResponse(String status, Integer totalPages, Integer processedPages, List<AiChunk> chunks, String error) {}
     public record AiAskRequest(Long chatSessionId, Long userId, List<Long> documentIds, String question,
-                               List<Object> chatHistory, Integer topK, Boolean thinking) {}
+                               List<Object> chatHistory, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}
+    public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds, Boolean cancelProcessing) {}
+    public record AiDeleteIndexResponse(Integer deleted, Integer remaining) {}
     public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
                            Double score, Double similarityScore, String quote, String excerpt, String documentName) {}
     public record AiAskResponse(String answer, List<AiSource> sources) {}

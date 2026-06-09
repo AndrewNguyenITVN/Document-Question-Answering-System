@@ -9,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AuthService {
@@ -25,24 +24,11 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    @Transactional
-    public AuthResponse register(RegisterRequest request) {
-        if (users.existsByUsername(request.username())) throw new ApiException(HttpStatus.CONFLICT, "Username already exists");
-        if (users.existsByEmail(request.email())) throw new ApiException(HttpStatus.CONFLICT, "Email already exists");
-        User user = new User();
-        user.username = request.username();
-        user.email = request.email();
-        user.passwordHash = encoder.encode(request.password());
-        user.role = Role.USER;
-        users.save(user);
-        CurrentUser current = new CurrentUser(user);
-        return new AuthResponse(jwtService.createToken(current), UserResponse.from(user));
-    }
-
     public AuthResponse login(LoginRequest request) {
         User user = users.findByUsername(request.usernameOrEmail())
                 .or(() -> users.findByEmail(request.usernameOrEmail()))
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials"));
+        if (!user.enabled) throw new ApiException(HttpStatus.UNAUTHORIZED, "Account is disabled");
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.username, request.password()));
         CurrentUser current = new CurrentUser(user);
         return new AuthResponse(jwtService.createToken(current), UserResponse.from(user));

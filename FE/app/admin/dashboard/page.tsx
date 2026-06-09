@@ -5,12 +5,16 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { AppShell } from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { endpoints } from "@/lib/api";
-import { Protected } from "@/lib/auth";
+import { Protected, useAuth } from "@/lib/auth";
 import type { Dashboard } from "@/types/api";
 
 export default function AdminDashboardPage() {
+  const { loading, user } = useAuth();
   const [data, setData] = useState<Dashboard | null>(null);
-  useEffect(() => { endpoints.adminDashboard().then((res) => setData(res.data)); }, []);
+  useEffect(() => {
+    if (loading || user?.role !== "ADMIN") return;
+    endpoints.adminDashboard().then((res) => setData(res.data));
+  }, [loading, user?.role]);
   const chart = data ? [
     { name: "Users", value: data.users },
     { name: "Docs", value: data.documents },

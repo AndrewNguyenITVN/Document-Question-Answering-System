@@ -17,6 +17,22 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface CreateUserPayload {
+  username: string;
+  email: string;
+  password: string;
+  role: Role;
+  enabled: boolean;
+}
+
+export interface UpdateUserPayload {
+  username?: string;
+  email?: string;
+  password?: string;
+  role?: Role;
+  enabled?: boolean;
+}
+
 export interface Category {
   id: number;
   name: string;
@@ -34,9 +50,15 @@ export interface DocumentItem {
   originalFilename: string;
   categoryId?: number;
   status: DocumentStatus;
+  contentType?: string;
   failureReason?: string;
   sizeBytes?: number;
   createdAt: string;
+  processingStep?: string;
+  processingProgressPercent?: number;
+  processingAttempt?: number;
+  processingStartedAt?: string;
+  processingFinishedAt?: string;
 }
 
 export interface Chunk {
@@ -75,6 +97,20 @@ export interface ChatMessage {
   createdAt: string;
   sources: ChatSource[];
 }
+
+export interface ChatImageAttachment {
+  name: string;
+  contentType: string;
+  data: string;
+}
+
+export type ChatStreamEvent =
+  | { type: "status"; status: string; message?: string }
+  | { type: "token"; text: string }
+  | { type: "sources"; sources: ChatSource[] }
+  | { type: "message"; message: ChatMessage }
+  | { type: "done" }
+  | { type: "error"; error: string };
 
 export interface Feedback {
   id: number;
