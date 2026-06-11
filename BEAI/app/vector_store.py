@@ -91,6 +91,47 @@ class VectorStore:
         )
         return results
 
+    def get_context_neighbors(
+        self,
+        user_id: str,
+        document_id: int,
+        chunk_index: int,
+        page_number: int | None,
+        window: int,
+        same_page: bool,
+        limit: int,
+    ) -> list[ChunkMetadata]:
+        if window <= 0 and not same_page:
+            return []
+
+        neighbors: list[ChunkMetadata] = []
+        seen: set[int] = {chunk_index}
+
+        filters: list[models.Filter] = []
+        if window > 0:
+            indices = [index for index in range(chunk_index - window, chunk_index + window + 1) if index >= 0]
+            filters.append(self._context_index_filter(user_id, document_id, indices))
+        if same_page and page_number is not None:
+            filters.append(self._context_page_filter(user_id, document_id, page_number))
+
+        for query_filter in filters:
+            points, _offset = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=query_filter,
+                limit=max(limit + 1, 8),
+                with_payload=True,
+                with_vectors=False,
+            )
+            for point in points:
+                metadata = ChunkMetadata.model_validate(point.payload or {})
+                if metadata.chunkIndex in seen:
+                    continue
+                seen.add(metadata.chunkIndex)
+                neighbors.append(metadata)
+
+        neighbors.sort(key=lambda item: (abs(item.chunkIndex - chunk_index), item.chunkIndex))
+        return neighbors[:limit]
+
     def delete_document(self, user_id: str, document_id: int, persist: bool = True) -> int:
         before = self._count(self._document_filter(user_id, document_id))
         if before == 0:
@@ -238,6 +279,34 @@ class VectorStore:
                 models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
                 models.FieldCondition(key="documentId", match=models.MatchValue(value=int(document_id))),
             ]
+        )
+
+    @staticmethod
+    def _context_index_filter(
+        user_id: str,
+        document_id: int,
+        indices: list[int],
+    ) -> models.Filter:
+        return models.Filter(
+            must=[
+                models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
+                models.FieldCondition(key="documentId", match=models.MatchValue(value=int(document_id))),
+                models.FieldCondition(key="chunkIndex", match=models.MatchAny(any=indices)),
+            ],
+        )
+
+    @staticmethod
+    def _context_page_filter(
+        user_id: str,
+        document_id: int,
+        page_number: int,
+    ) -> models.Filter:
+        return models.Filter(
+            must=[
+                models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
+                models.FieldCondition(key="documentId", match=models.MatchValue(value=int(document_id))),
+                models.FieldCondition(key="pageNumber", match=models.MatchValue(value=int(page_number))),
+            ],
         )
 
     @staticmethod

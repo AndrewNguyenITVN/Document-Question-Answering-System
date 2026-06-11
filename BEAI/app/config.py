@@ -36,6 +36,10 @@ class Settings(BaseSettings):
     reranker_skip_score: float = 0.88
     reranker_skip_margin: float = 0.08
     context_chunk_max_chars: int = 1100
+    context_expansion_enabled: bool = True
+    context_expansion_window: int = 1
+    context_expansion_same_page: bool = True
+    context_expansion_max_neighbors: int = 4
     warmup_on_startup: bool = True
     retrieval_score_threshold: float | None = None
     ocr_lang: str = "vi"

@@ -84,7 +84,7 @@ class RagService:
                 return RagAskResponse(answer=answer, sources=[])
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
-        llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        llm_contexts = self._expand_contexts(reranked, str(request.userId or "default"))
         llm_started = perf_counter()
         answer = self.llm.answer(request.question, llm_contexts, request.chatHistory, request.thinking, request.images)
         llm_ms = elapsed_ms(llm_started)
@@ -215,7 +215,7 @@ class RagService:
         ]
         yield {"type": "sources", "sources": sources}
 
-        llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        llm_contexts = self._expand_contexts(reranked, str(request.userId or "default"))
         yield {"type": "status", "status": "generating", "message": "Generating answer"}
         llm_started = perf_counter()
         answer_parts: list[str] = []
@@ -253,6 +253,54 @@ class RagService:
         if should_skip_reranker(candidates, self.settings.reranker_skip_score, self.settings.reranker_skip_margin):
             return dense_top_k(candidates, final_top_k), "dense_high_confidence"
         return self.reranker.rerank(question, candidates, final_top_k), "reranker"
+
+    def _expand_contexts(self, reranked: list[tuple], user_id: str):
+        contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        if not self.settings.context_expansion_enabled:
+            return contexts
+
+        expanded = []
+        seen: set[tuple[int, int]] = set()
+        added_neighbors = 0
+
+        for metadata, _dense_score, rerank_score in reranked:
+            key = (metadata.documentId, metadata.chunkIndex)
+            if key not in seen:
+                expanded.append((metadata, rerank_score))
+                seen.add(key)
+
+            if added_neighbors >= self.settings.context_expansion_max_neighbors:
+                continue
+
+            neighbors = self.store.get_context_neighbors(
+                user_id=user_id,
+                document_id=metadata.documentId,
+                chunk_index=metadata.chunkIndex,
+                page_number=metadata.pageNumber,
+                window=self.settings.context_expansion_window,
+                same_page=self.settings.context_expansion_same_page,
+                limit=self.settings.context_expansion_max_neighbors - added_neighbors,
+            )
+            for neighbor in neighbors:
+                neighbor_key = (neighbor.documentId, neighbor.chunkIndex)
+                if neighbor_key in seen:
+                    continue
+                expanded.append((neighbor, rerank_score))
+                seen.add(neighbor_key)
+                added_neighbors += 1
+                if added_neighbors >= self.settings.context_expansion_max_neighbors:
+                    break
+
+        logger.info(
+            "RAG_CONTEXT_EXPANSION enabled=%s base=%s expanded=%s neighbors=%s window=%s samePage=%s",
+            self.settings.context_expansion_enabled,
+            len(reranked),
+            len(expanded),
+            added_neighbors,
+            self.settings.context_expansion_window,
+            self.settings.context_expansion_same_page,
+        )
+        return expanded
 
 
 def dense_top_k(candidates: list[tuple], top_k: int):
