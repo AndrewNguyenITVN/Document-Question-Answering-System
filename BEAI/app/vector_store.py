@@ -91,6 +91,40 @@ class VectorStore:
         )
         return results
 
+    def iter_chunks(
+        self,
+        user_id: str,
+        document_ids: list[int],
+        limit: int = 10000,
+    ) -> list[ChunkMetadata]:
+        query_filter = self._build_filter(str(user_id), document_ids)
+        chunks: list[ChunkMetadata] = []
+        offset = None
+
+        while len(chunks) < limit:
+            points, offset = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=query_filter,
+                limit=min(256, limit - len(chunks)),
+                with_payload=True,
+                with_vectors=False,
+                offset=offset,
+            )
+            for point in points:
+                payload = point.payload or {}
+                chunks.append(ChunkMetadata.model_validate(payload))
+            if offset is None:
+                break
+
+        logger.info(
+            "QDRANT_SCROLL collection=%s userId=%s documentIds=%s chunks=%s",
+            self.collection_name,
+            user_id,
+            document_ids,
+            len(chunks),
+        )
+        return chunks
+
     def delete_document(self, user_id: str, document_id: int, persist: bool = True) -> int:
         before = self._count(self._document_filter(user_id, document_id))
         if before == 0:

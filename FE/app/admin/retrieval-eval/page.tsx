@@ -21,26 +21,34 @@ import type {
 
 type AblationRun = {
   id: string;
-  mode: "dense" | "dense_rerank";
+  mode: RetrievalMode;
   topK: number;
   finalTopK: number;
   summary: RetrievalEvaluationSummary;
 };
 
+type RetrievalMode = "dense" | "dense_rerank" | "hybrid" | "hybrid_rerank";
+
 const ABLATION_CONFIGS: Array<Pick<AblationRun, "mode" | "topK" | "finalTopK">> = [
   { mode: "dense", topK: 10, finalTopK: 10 },
   { mode: "dense", topK: 15, finalTopK: 15 },
   { mode: "dense", topK: 20, finalTopK: 20 },
+  { mode: "hybrid", topK: 10, finalTopK: 10 },
+  { mode: "hybrid", topK: 15, finalTopK: 15 },
+  { mode: "hybrid", topK: 20, finalTopK: 20 },
   { mode: "dense_rerank", topK: 10, finalTopK: 8 },
   { mode: "dense_rerank", topK: 15, finalTopK: 8 },
   { mode: "dense_rerank", topK: 20, finalTopK: 8 },
+  { mode: "hybrid_rerank", topK: 10, finalTopK: 8 },
+  { mode: "hybrid_rerank", topK: 15, finalTopK: 8 },
+  { mode: "hybrid_rerank", topK: 20, finalTopK: 8 },
 ];
 
 export default function RetrievalEvaluationPage() {
   const { loading, user } = useAuth();
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [documentId, setDocumentId] = useState("");
-  const [mode, setMode] = useState<"dense" | "dense_rerank">("dense_rerank");
+  const [mode, setMode] = useState<RetrievalMode>("dense_rerank");
   const [topK, setTopK] = useState(15);
   const [finalTopK, setFinalTopK] = useState(8);
   const [running, setRunning] = useState(false);
@@ -226,10 +234,12 @@ export default function RetrievalEvaluationPage() {
               <select
                 className="h-10 w-full rounded-md border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
                 value={mode}
-                onChange={(event) => setMode(event.target.value as "dense" | "dense_rerank")}
+                onChange={(event) => setMode(event.target.value as RetrievalMode)}
               >
                 <option value="dense_rerank">Dense + rerank</option>
                 <option value="dense">Dense only</option>
+                <option value="hybrid_rerank">Hybrid + rerank</option>
+                <option value="hybrid">Hybrid only</option>
               </select>
             </label>
 
@@ -476,7 +486,7 @@ function exportRows(ablationRuns: AblationRun[], evaluation: RetrievalEvaluation
         ? [
             {
               id: `${evaluation.retrievalMode}-${evaluation.topK}-${evaluation.finalTopK}`,
-              mode: evaluation.retrievalMode as "dense" | "dense_rerank",
+              mode: evaluation.retrievalMode as RetrievalMode,
               topK: evaluation.topK,
               finalTopK: evaluation.finalTopK,
               summary: evaluation.summary,

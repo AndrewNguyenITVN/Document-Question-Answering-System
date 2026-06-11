@@ -203,7 +203,7 @@ export interface RetrievalEvaluationRequest {
  userId?: string | number;
  documentIds: number[];
  questions: RetrievalEvaluationQuestion[];
- retrievalMode: "dense" | "dense_rerank";
+ retrievalMode: "dense" | "dense_rerank" | "hybrid" | "hybrid_rerank";
  topK: number;
  finalTopK?: number;
  scoreThreshold?: number;

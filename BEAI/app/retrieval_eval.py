@@ -1,6 +1,8 @@
 import logging
+import math
 import re
 import unicodedata
+from collections import Counter
 from time import perf_counter
 
 from app.config import Settings
@@ -19,6 +21,7 @@ from app.vector_store import VectorStore
 logger = logging.getLogger("dqas-ai")
 
 ANSWER_HIT_THRESHOLD = 0.28
+RRF_K = 60
 
 
 def run_retrieval_evaluation(
@@ -45,8 +48,11 @@ def run_retrieval_evaluation(
         embed_ms = elapsed_ms(embed_started)
 
         search_started = perf_counter()
-        dense_candidates = store.search(
+        dense_candidates = retrieve_candidates(
+            mode,
+            store,
             query,
+            item.question,
             str(request.userId or "default"),
             request.documentIds,
             top_k,
@@ -130,11 +136,100 @@ def rank_candidates(
     candidates: list[tuple[ChunkMetadata, float]],
     final_top_k: int,
 ) -> list[tuple[ChunkMetadata, float, float | None]]:
-    if mode == "dense":
+    if mode in {"dense", "hybrid"}:
         return [(metadata, dense_score, None) for metadata, dense_score in candidates[:final_top_k]]
 
     reranked = reranker.rerank(question, candidates, final_top_k)
     return [(metadata, dense_score, rerank_score) for metadata, dense_score, rerank_score in reranked]
+
+
+def retrieve_candidates(
+    mode: str,
+    store: VectorStore,
+    query_embedding,
+    question: str,
+    user_id: str,
+    document_ids: list[int],
+    top_k: int,
+    score_threshold: float | None,
+) -> list[tuple[ChunkMetadata, float]]:
+    dense_limit = top_k if mode == "dense" else max(top_k, top_k * 3)
+    dense_candidates = store.search(query_embedding, user_id, document_ids, dense_limit, score_threshold)
+    if not mode.startswith("hybrid"):
+        return dense_candidates[:top_k]
+
+    lexical_candidates = lexical_search(question, store.iter_chunks(user_id, document_ids), max(top_k * 3, 30))
+    return rrf_fuse(dense_candidates, lexical_candidates, top_k)
+
+
+def lexical_search(
+    question: str,
+    chunks: list[ChunkMetadata],
+    top_k: int,
+) -> list[tuple[ChunkMetadata, float]]:
+    query_terms = content_terms(question)
+    if not query_terms or not chunks:
+        return []
+
+    tokenized: list[tuple[ChunkMetadata, list[str]]] = []
+    document_frequency: Counter[str] = Counter()
+    total_length = 0
+
+    for chunk in chunks:
+        terms = list(content_terms(chunk.content or chunk.excerpt or ""))
+        if not terms:
+            continue
+        tokenized.append((chunk, terms))
+        document_frequency.update(set(terms))
+        total_length += len(terms)
+
+    if not tokenized:
+        return []
+
+    total_docs = len(tokenized)
+    avg_length = total_length / total_docs
+    scored: list[tuple[ChunkMetadata, float]] = []
+
+    for chunk, terms in tokenized:
+        counts = Counter(terms)
+        score = 0.0
+        for term in query_terms:
+            frequency = counts.get(term, 0)
+            if frequency == 0:
+                continue
+            idf = math.log(1 + (total_docs - document_frequency[term] + 0.5) / (document_frequency[term] + 0.5))
+            denominator = frequency + 1.2 * (1 - 0.75 + 0.75 * len(terms) / avg_length)
+            score += idf * (frequency * 2.2) / denominator
+        if score > 0:
+            scored.append((chunk, float(score)))
+
+    scored.sort(key=lambda item: item[1], reverse=True)
+    return scored[:top_k]
+
+
+def rrf_fuse(
+    dense_candidates: list[tuple[ChunkMetadata, float]],
+    lexical_candidates: list[tuple[ChunkMetadata, float]],
+    top_k: int,
+) -> list[tuple[ChunkMetadata, float]]:
+    fused_scores: dict[tuple[str, int, int], float] = {}
+    metadata_by_key: dict[tuple[str, int, int], ChunkMetadata] = {}
+
+    for ranked_list, weight in ((dense_candidates, 1.0), (lexical_candidates, 0.8)):
+        for rank, (metadata, _score) in enumerate(ranked_list, start=1):
+            key = candidate_key(metadata)
+            metadata_by_key[key] = metadata
+            fused_scores[key] = fused_scores.get(key, 0.0) + weight / (RRF_K + rank)
+
+    fused = [
+        (metadata_by_key[key], score)
+        for key, score in sorted(fused_scores.items(), key=lambda item: item[1], reverse=True)
+    ]
+    return fused[:top_k]
+
+
+def candidate_key(metadata: ChunkMetadata) -> tuple[str, int, int]:
+    return (metadata.userId, metadata.documentId, metadata.chunkIndex)
 
 
 def to_candidate_responses(
@@ -271,7 +366,7 @@ def unique_pages(candidates: list[RetrievalEvaluationCandidate]) -> list[int]:
 
 def normalize_mode(mode: str) -> str:
     normalized = (mode or "dense_rerank").strip().lower()
-    if normalized in {"dense", "dense_rerank"}:
+    if normalized in {"dense", "dense_rerank", "hybrid", "hybrid_rerank"}:
         return normalized
     return "dense_rerank"
 
