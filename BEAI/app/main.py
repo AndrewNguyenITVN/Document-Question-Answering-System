@@ -14,6 +14,7 @@ from app.document_processor import DocumentProcessingCancelled, DocumentProcesso
 from app.embedding import get_embedding_service
 from app.llm import unload_ollama_model
 from app.rag import RagService
+from app.retrieval_eval import run_retrieval_evaluation
 from app.pdf_translation import router as pdf_translation_router
 from app.reranker import get_reranker_service
 from app.schemas import (
@@ -24,6 +25,8 @@ from app.schemas import (
     ProcessDocumentResponse,
     RagAskRequest,
     RagAskResponse,
+    RetrievalEvaluationRequest,
+    RetrievalEvaluationResponse,
 )
 from app.vector_store import VectorStore
 
@@ -89,6 +92,21 @@ def health() -> HealthResponse:
 def debug_index():
     store: VectorStore = services["store"]  # type: ignore[assignment]
     return store.debug_stats()
+
+
+@app.post("/ai/evaluations/retrieval", response_model=RetrievalEvaluationResponse)
+def evaluate_retrieval(request: RetrievalEvaluationRequest) -> RetrievalEvaluationResponse:
+    try:
+        return run_retrieval_evaluation(
+            request,
+            services["settings"],
+            services["embeddings"],
+            services["reranker"],
+            services["store"],
+        )
+    except Exception as exc:
+        logger.exception("Retrieval evaluation failed")
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)

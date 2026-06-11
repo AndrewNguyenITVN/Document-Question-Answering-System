@@ -20,7 +20,8 @@ const adminNav = [
   { href: "/admin/dashboard", label: "Admin dashboard", icon: BarChart3 },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/documents", label: "All documents", icon: FileText },
-  { href: "/admin/ai-logs", label: "AI logs", icon: Shield },
+ { href: "/admin/ai-logs", label: "AI logs", icon: Shield },
+ { href: "/admin/retrieval-eval", label: "Retrieval eval", icon: BarChart3 },
   { href: "/admin/settings", label: "Admin settings", icon: Settings }
 ];
 

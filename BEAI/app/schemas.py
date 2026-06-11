@@ -107,3 +107,83 @@ class ChunkMetadata(BaseModel):
     content: str | None = None
     filePath: str
     extra: dict[str, Any] = Field(default_factory=dict)
+
+
+class RetrievalEvaluationQuestion(BaseModel):
+    id: int
+    chapter: str | None = None
+    question: str
+    answer: str | None = None
+    expectedPages: list[int] = Field(default_factory=list)
+
+
+class RetrievalEvaluationRequest(BaseModel):
+    userId: int | str | None = "default"
+    documentIds: list[int] = Field(default_factory=list)
+    questions: list[RetrievalEvaluationQuestion]
+    retrievalMode: str = "dense_rerank"
+    topK: int = 15
+    finalTopK: int | None = None
+    scoreThreshold: float | None = None
+
+
+class RetrievalEvaluationCandidate(BaseModel):
+    rank: int
+    documentId: int
+    documentName: str | None = None
+    pageNumber: int | None = None
+    chunkIndex: int | None = None
+    denseScore: float
+    rerankScore: float | None = None
+    citation: str
+    excerpt: str
+    answerOverlap: float | None = None
+
+
+class RetrievalEvaluationResult(BaseModel):
+    id: int
+    chapter: str | None = None
+    question: str
+    expectedAnswer: str | None = None
+    expectedPages: list[int] = Field(default_factory=list)
+    retrievalMode: str
+    topK: int
+    hitPages: list[int] = Field(default_factory=list)
+    hitAtK: bool | None = None
+    recallAtK: float | None = None
+    reciprocalRank: float | None = None
+    answerCitation: str | None = None
+    topDenseScore: float | None = None
+    topRerankScore: float | None = None
+    bestAnswerOverlap: float | None = None
+    answerFoundInTopK: bool
+    embedLatencyMs: int
+    searchLatencyMs: int
+    rerankLatencyMs: int
+    totalLatencyMs: int
+    candidates: list[RetrievalEvaluationCandidate] = Field(default_factory=list)
+
+
+class RetrievalEvaluationSummary(BaseModel):
+    totalQuestions: int
+    answerHitCount: int
+    answerHitRate: float
+    pageGroundTruthCount: int
+    pageHitCount: int
+    pageHitRate: float
+    meanRecallAtK: float
+    meanReciprocalRank: float
+    avgTotalLatencyMs: float
+    avgEmbedLatencyMs: float
+    avgSearchLatencyMs: float
+    avgRerankLatencyMs: float
+
+
+class RetrievalEvaluationResponse(BaseModel):
+    retrievalMode: str
+    documentIds: list[int]
+    topK: int
+    finalTopK: int
+    scoreThreshold: float | None = None
+    summary: RetrievalEvaluationSummary
+    results: list[RetrievalEvaluationResult]
