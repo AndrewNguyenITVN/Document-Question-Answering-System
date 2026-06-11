@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     ocr_device: str = "auto"
     ocr_min_text_chars: int = 80
 
-    model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
     @field_validator("qdrant_api_key", "retrieval_score_threshold", mode="before")
     @classmethod

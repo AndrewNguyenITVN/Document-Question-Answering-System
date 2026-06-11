@@ -172,6 +172,13 @@ class VectorStore:
         for field, schema in (
             ("userId", models.PayloadSchemaType.KEYWORD),
             ("documentId", models.PayloadSchemaType.INTEGER),
+            ("pageNumber", models.PayloadSchemaType.INTEGER),
+            ("chunkIndex", models.PayloadSchemaType.INTEGER),
+            ("sectionNumber", models.PayloadSchemaType.KEYWORD),
+            ("sectionTitle", models.PayloadSchemaType.KEYWORD),
+            ("headingPath", models.PayloadSchemaType.KEYWORD),
+            ("sectionKey", models.PayloadSchemaType.KEYWORD),
+            ("sectionChunkIndex", models.PayloadSchemaType.INTEGER),
         ):
             try:
                 self.client.create_payload_index(

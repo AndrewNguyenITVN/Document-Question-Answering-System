@@ -106,6 +106,11 @@ class ChunkMetadata(BaseModel):
     excerpt: str
     content: str | None = None
     filePath: str
+    sectionNumber: str | None = None
+    sectionTitle: str | None = None
+    headingPath: list[str] = Field(default_factory=list)
+    sectionKey: str | None = None
+    sectionChunkIndex: int | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
 
 
