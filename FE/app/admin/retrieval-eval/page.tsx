@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useEffect, useMemo, useState } from "react";
+import { ChangeEvent, Fragment, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,7 +11,30 @@ import { AppShell } from "@/components/app-shell";
 import { Protected, useAuth } from "@/lib/auth";
 import { endpoints } from "@/lib/api";
 import { CLOUD_COMPUTING_EVAL_QUESTIONS, CLOUD_COMPUTING_PDF_PATH } from "@/lib/retrieval-eval-dataset";
-import type { DocumentItem, RetrievalEvaluationQuestion, RetrievalEvaluationResponse } from "@/types/api";
+import type {
+  DocumentItem,
+  RetrievalEvaluationQuestion,
+  RetrievalEvaluationResponse,
+  RetrievalEvaluationResult,
+  RetrievalEvaluationSummary,
+} from "@/types/api";
+
+type AblationRun = {
+  id: string;
+  mode: "dense" | "dense_rerank";
+  topK: number;
+  finalTopK: number;
+  summary: RetrievalEvaluationSummary;
+};
+
+const ABLATION_CONFIGS: Array<Pick<AblationRun, "mode" | "topK" | "finalTopK">> = [
+  { mode: "dense", topK: 10, finalTopK: 10 },
+  { mode: "dense", topK: 15, finalTopK: 15 },
+  { mode: "dense", topK: 20, finalTopK: 20 },
+  { mode: "dense_rerank", topK: 10, finalTopK: 8 },
+  { mode: "dense_rerank", topK: 15, finalTopK: 8 },
+  { mode: "dense_rerank", topK: 20, finalTopK: 8 },
+];
 
 export default function RetrievalEvaluationPage() {
   const { loading, user } = useAuth();
@@ -25,6 +48,8 @@ export default function RetrievalEvaluationPage() {
   const [evaluation, setEvaluation] = useState<RetrievalEvaluationResponse | null>(null);
   const [questions, setQuestions] = useState<RetrievalEvaluationQuestion[]>(CLOUD_COMPUTING_EVAL_QUESTIONS);
   const [questionText, setQuestionText] = useState(() => JSON.stringify(CLOUD_COMPUTING_EVAL_QUESTIONS, null, 2));
+  const [ablationRuns, setAblationRuns] = useState<AblationRun[]>([]);
+  const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
   useEffect(() => {
     if (loading || user?.role !== "ADMIN") return;
@@ -72,6 +97,47 @@ export default function RetrievalEvaluationPage() {
     }
   }
 
+  async function runAblation() {
+    const id = Number(documentId);
+    if (!id) {
+      setError("Select a processed document before running ablation.");
+      return;
+    }
+    if (!questions.length) {
+      setError("Question set is empty.");
+      return;
+    }
+
+    setRunning(true);
+    setError("");
+    setAblationRuns([]);
+    try {
+      const runs: AblationRun[] = [];
+      for (const config of ABLATION_CONFIGS) {
+        const res = await endpoints.retrievalEvaluation({
+          userId: "default",
+          documentIds: [id],
+          questions,
+          retrievalMode: config.mode,
+          topK: config.topK,
+          finalTopK: config.finalTopK,
+        });
+        runs.push({
+          id: `${config.mode}-${config.topK}-${config.finalTopK}`,
+          mode: config.mode,
+          topK: config.topK,
+          finalTopK: config.finalTopK,
+          summary: res.data.summary,
+        });
+        setAblationRuns([...runs]);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Ablation runner failed.");
+    } finally {
+      setRunning(false);
+    }
+  }
+
   function applyQuestionText() {
     try {
       const parsed = parseQuestionSet(questionText);
@@ -108,6 +174,25 @@ export default function RetrievalEvaluationPage() {
     }
   }
 
+  function toggleExpanded(result: RetrievalEvaluationResult) {
+    setExpandedRows((prev) => {
+      const next = new Set(prev);
+      if (next.has(result.id)) next.delete(result.id);
+      else next.add(result.id);
+      return next;
+    });
+  }
+
+  function exportAblationCsv() {
+    const rows = exportRows(ablationRuns, evaluation);
+    downloadText("retrieval-ablation.csv", toCsv(rows), "text/csv;charset=utf-8");
+  }
+
+  function exportAblationJson() {
+    const rows = exportRows(ablationRuns, evaluation);
+    downloadText("retrieval-ablation.json", JSON.stringify(rows, null, 2), "application/json;charset=utf-8");
+  }
+
   return (
     <Protected adminOnly>
       <AppShell adminOnly>
@@ -119,7 +204,7 @@ export default function RetrievalEvaluationPage() {
         </div>
 
         <Card className="mb-5">
-          <CardContent className="grid gap-4 p-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+          <CardContent className="grid gap-4 p-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto_auto]">
             <label className="space-y-1 text-sm">
               <span className="font-medium">Document</span>
               <select
@@ -167,6 +252,9 @@ export default function RetrievalEvaluationPage() {
             <Button className="self-end" onClick={runEvaluation} disabled={running || !documentId}>
               {running ? "Running..." : "Run"}
             </Button>
+            <Button variant="outline" className="self-end" onClick={runAblation} disabled={running || !documentId}>
+              Ablation
+            </Button>
           </CardContent>
         </Card>
 
@@ -206,6 +294,58 @@ export default function RetrievalEvaluationPage() {
 
         {error && <div className="mb-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
 
+        {ablationRuns.length > 0 && (
+          <Card className="mb-5">
+            <CardContent className="space-y-4 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-medium">Ablation summary</div>
+                  <div className="text-xs text-muted-foreground">{ablationRuns.length} configurations completed</div>
+                </div>
+                <div className="flex gap-2">
+                  <Button variant="outline" onClick={exportAblationCsv}>
+                    Export CSV
+                  </Button>
+                  <Button variant="outline" onClick={exportAblationJson}>
+                    Export JSON
+                  </Button>
+                </div>
+              </div>
+
+              <div className="overflow-auto">
+                <Table>
+                  <THead>
+                    <TR>
+                      <TH>Mode</TH>
+                      <TH>Top K</TH>
+                      <TH>Final K</TH>
+                      <TH>Page Hit@K</TH>
+                      <TH>Mean Recall@K</TH>
+                      <TH>MRR</TH>
+                      <TH>Avg latency</TH>
+                      <TH>Avg rerank</TH>
+                    </TR>
+                  </THead>
+                  <TBody>
+                    {ablationRuns.map((run) => (
+                      <TR key={run.id}>
+                        <TD>{run.mode}</TD>
+                        <TD>{run.topK}</TD>
+                        <TD>{run.finalTopK}</TD>
+                        <TD>{formatPercent(run.summary.pageHitRate)}</TD>
+                        <TD>{formatScore(run.summary.meanRecallAtK)}</TD>
+                        <TD>{formatScore(run.summary.meanReciprocalRank)}</TD>
+                        <TD>{run.summary.avgTotalLatencyMs} ms</TD>
+                        <TD>{run.summary.avgRerankLatencyMs} ms</TD>
+                      </TR>
+                    ))}
+                  </TBody>
+                </Table>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {evaluation && (
           <>
             <div className="mb-5 grid gap-4 md:grid-cols-4">
@@ -244,7 +384,8 @@ export default function RetrievalEvaluationPage() {
                   </THead>
                   <TBody>
                     {evaluation.results.map((result) => (
-                      <TR key={result.id}>
+                      <Fragment key={result.id}>
+                      <TR className="cursor-pointer hover:bg-muted/50" onClick={() => toggleExpanded(result)}>
                         <TD>{result.id}</TD>
                         <TD className="min-w-[280px]">
                           <div className="font-medium">{result.question}</div>
@@ -272,6 +413,28 @@ export default function RetrievalEvaluationPage() {
                         <TD>{formatScore(result.bestAnswerOverlap)}</TD>
                         <TD>{result.totalLatencyMs} ms</TD>
                       </TR>
+                      {expandedRows.has(result.id) && (
+                        <TR>
+                          <TD colSpan={13} className="bg-muted/30 p-4">
+                            <div className="space-y-3">
+                              {result.candidates.map((candidate) => (
+                                <div key={`${result.id}-${candidate.rank}`} className="rounded-md border bg-background p-3">
+                                  <div className="mb-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                    <span className="font-semibold text-foreground">Rank {candidate.rank}</span>
+                                    <span>{candidate.citation}</span>
+                                    <span>chunk {candidate.chunkIndex ?? "-"}</span>
+                                    <span>dense {formatScore(candidate.denseScore)}</span>
+                                    <span>rerank {formatScore(candidate.rerankScore)}</span>
+                                    <span>overlap {formatScore(candidate.answerOverlap)}</span>
+                                  </div>
+                                  <p className="whitespace-pre-wrap text-sm leading-6">{candidate.excerpt}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </TD>
+                        </TR>
+                      )}
+                      </Fragment>
                     ))}
                   </TBody>
                 </Table>
@@ -303,6 +466,58 @@ function formatScore(value?: number) {
 function formatPercent(value?: number) {
   if (value === undefined || value === null) return "-";
   return `${Math.round(value * 100)}%`;
+}
+
+function exportRows(ablationRuns: AblationRun[], evaluation: RetrievalEvaluationResponse | null) {
+  const rows =
+    ablationRuns.length > 0
+      ? ablationRuns
+      : evaluation
+        ? [
+            {
+              id: `${evaluation.retrievalMode}-${evaluation.topK}-${evaluation.finalTopK}`,
+              mode: evaluation.retrievalMode as "dense" | "dense_rerank",
+              topK: evaluation.topK,
+              finalTopK: evaluation.finalTopK,
+              summary: evaluation.summary,
+            },
+          ]
+        : [];
+
+  return rows.map((row) => ({
+    mode: row.mode,
+    topK: row.topK,
+    finalK: row.finalTopK,
+    pageHitRate: row.summary.pageHitRate ?? 0,
+    meanRecallAtK: row.summary.meanRecallAtK ?? 0,
+    MRR: row.summary.meanReciprocalRank ?? 0,
+    avgLatency: row.summary.avgTotalLatencyMs ?? 0,
+    avgRerank: row.summary.avgRerankLatencyMs ?? 0,
+  }));
+}
+
+function toCsv(rows: ReturnType<typeof exportRows>) {
+  const headers = ["mode", "topK", "finalK", "pageHitRate", "meanRecallAtK", "MRR", "avgLatency", "avgRerank"];
+  return [
+    headers.join(","),
+    ...rows.map((row) => headers.map((header) => csvValue(row[header as keyof typeof row])).join(",")),
+  ].join("\n");
+}
+
+function csvValue(value: string | number) {
+  const text = String(value);
+  if (!/[",\n]/.test(text)) return text;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function downloadText(filename: string, content: string, contentType: string) {
+  const blob = new Blob([content], { type: contentType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
 }
 
 function parseQuestionSet(text: string): RetrievalEvaluationQuestion[] {
