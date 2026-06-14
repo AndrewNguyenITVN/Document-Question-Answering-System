@@ -12,9 +12,13 @@ import com.example.DQAS.dto.ApiDtos.AiProcessResponse;
 import com.example.DQAS.repository.AiProcessingLogRepository;
 import com.example.DQAS.repository.DocumentChunkRepository;
 import com.example.DQAS.repository.DocumentRepository;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -30,6 +34,7 @@ public class DocumentProcessingService {
     private final AiClient aiClient;
     private final TransactionTemplate transactions;
     private final int pageBatchSize;
+    private final int singlePassPageThreshold;
 
     public DocumentProcessingService(
             DocumentRepository documents,
@@ -37,13 +42,15 @@ public class DocumentProcessingService {
             AiProcessingLogRepository logs,
             AiClient aiClient,
             TransactionTemplate transactions,
-            @Value("${app.document-processing.page-batch-size:10}") int pageBatchSize) {
+            @Value("${app.document-processing.page-batch-size:10}") int pageBatchSize,
+            @Value("${app.document-processing.single-pass-page-threshold:100}") int singlePassPageThreshold) {
         this.documents = documents;
         this.chunks = chunks;
         this.logs = logs;
         this.aiClient = aiClient;
         this.transactions = transactions;
         this.pageBatchSize = Math.max(1, pageBatchSize);
+        this.singlePassPageThreshold = Math.max(1, singlePassPageThreshold);
     }
 
     @Async("documentProcessingExecutor")
@@ -86,12 +93,16 @@ public class DocumentProcessingService {
     private AiProcessResponse callAiService(Long documentId) {
         Document doc = updateStep(documentId, "OCR_AND_CHUNKING", 10);
         List<AiChunk> allChunks = new ArrayList<>();
-        Integer totalPages = null;
+        Integer knownPageCount = countPdfPages(doc);
+        Integer totalPages = knownPageCount;
+        int effectivePageBatchSize = knownPageCount != null && knownPageCount > 0 && knownPageCount <= singlePassPageThreshold
+                ? knownPageCount
+                : pageBatchSize;
         int pageStart = 1;
         int chunkIndexOffset = 0;
 
         while (true) {
-            int pageEnd = pageStart + pageBatchSize - 1;
+            int pageEnd = pageStart + effectivePageBatchSize - 1;
             int batchStartProgress = totalPages == null
                     ? 10
                     : Math.min(74, 10 + (int) Math.floor(((pageStart - 1) * 60.0) / totalPages));
@@ -123,6 +134,20 @@ public class DocumentProcessingService {
         }
         updateStep(documentId, "EMBEDDING_INDEXING", 75);
         return new AiProcessResponse("READY", totalPages, totalPages, allChunks, null);
+    }
+
+    private Integer countPdfPages(Document doc) {
+        String contentType = doc.contentType == null ? "" : doc.contentType.toLowerCase();
+        String filename = doc.originalFilename == null ? "" : doc.originalFilename.toLowerCase();
+        if (!contentType.contains("pdf") && !filename.endsWith(".pdf")) {
+            return null;
+        }
+
+        try (PDDocument pdf = Loader.loadPDF(Path.of(doc.storagePath).toFile())) {
+            return pdf.getNumberOfPages();
+        } catch (IOException | RuntimeException exc) {
+            return null;
+        }
     }
 
     private AiProcessResponse processBatchWithRetry(Document doc, int pageStart, int pageEnd, int chunkIndexOffset) {
