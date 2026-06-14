@@ -1,0 +1,7 @@
+tunnel: dqas-demo
+credentials-file: C:\Users\Admin\.cloudflared\dqas-demo.json
+
+ingress:
+  - hostname: dqas-demo.example.com
+    service: http://localhost:80
+  - service: http_status:404

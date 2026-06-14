@@ -17,8 +17,8 @@ import type {
   User
 } from "@/types/api";
 
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
-export const AI_API_BASE_URL = process.env.NEXT_PUBLIC_AI_API_BASE_URL || "http://localhost:8000";
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+export const AI_API_BASE_URL = process.env.NEXT_PUBLIC_AI_API_BASE_URL || "";
 
 export function authHeaders(): HeadersInit {
   const headers: HeadersInit = { "Content-Type": "application/json" };
