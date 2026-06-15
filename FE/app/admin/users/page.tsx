@@ -129,7 +129,6 @@ export default function AdminUsersPage() {
     try {
       if (enabled) await endpoints.unlockUser(user.id);
       else await endpoints.lockUser(user.id);
-      setMessage(enabled ? "User unlocked." : "User locked.");
       await load();
     } catch (err) {
       setError(errorMessage(err, "Cannot change account status."));

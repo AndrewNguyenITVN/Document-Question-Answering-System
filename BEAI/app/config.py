@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     retrieval_score_threshold: float | None = None
     ocr_lang: str = "vi"
     ocr_device: str = "auto"
-    ocr_min_text_chars: int = 80
+    ocr_min_text_chars: int = 20
 
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
 
