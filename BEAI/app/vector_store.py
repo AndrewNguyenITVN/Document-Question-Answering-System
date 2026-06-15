@@ -174,6 +174,7 @@ class VectorStore:
             ("documentId", models.PayloadSchemaType.INTEGER),
             ("pageNumber", models.PayloadSchemaType.INTEGER),
             ("chunkIndex", models.PayloadSchemaType.INTEGER),
+            ("layoutType", models.PayloadSchemaType.KEYWORD),
             ("sectionNumber", models.PayloadSchemaType.KEYWORD),
             ("sectionTitle", models.PayloadSchemaType.KEYWORD),
             ("headingPath", models.PayloadSchemaType.KEYWORD),

@@ -17,10 +17,17 @@ from app.schemas import ChunkMetadata, ChunkResponse, ProcessDocumentRequest
 logger = logging.getLogger("dqas-ai")
 
 class DocumentPage:
-    def __init__(self, page_number: int, image: Image.Image | None, text: str = ""):
+    def __init__(
+        self,
+        page_number: int,
+        image: Image.Image | None,
+        text: str = "",
+        tables: list[dict[str, Any]] | None = None,
+    ):
         self.page_number = page_number
         self.image = image
         self.text = text
+        self.tables = tables or []
 
 
 class OcrEngine:
@@ -257,6 +264,53 @@ class DocumentProcessor:
                     if section_state["sectionKey"] is not None:
                         section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
 
+                for table in page.tables:
+                    table_content = sanitize_text(str(table.get("markdown") or ""))
+                    if not table_content:
+                        continue
+                    section_chunk_index = section_state["sectionChunkIndex"]
+                    table_extra = {
+                        "fileType": request.fileType or request.contentType,
+                        "source": "pymupdf_find_tables",
+                        "tableIndex": table.get("tableIndex"),
+                        "tableRows": table.get("tableRows"),
+                        "tableCols": table.get("tableCols"),
+                        "tableBBox": table.get("tableBBox"),
+                        "tableHeader": table.get("tableHeader"),
+                    }
+                    metadata = ChunkMetadata(
+                        userId=user_id,
+                        documentId=request.documentId,
+                        documentName=document_name,
+                        pageNumber=page.page_number,
+                        chunkIndex=chunk_index,
+                        layoutType="table",
+                        excerpt=self._excerpt(table_content),
+                        content=table_content,
+                        filePath=str(file_path),
+                        sectionNumber=section_state["sectionNumber"],
+                        sectionTitle=section_state["sectionTitle"],
+                        headingPath=section_state["headingPath"],
+                        sectionKey=section_state["sectionKey"],
+                        sectionChunkIndex=section_chunk_index,
+                        extra=table_extra,
+                    )
+                    chunks.append(
+                        ChunkResponse(
+                            chunkIndex=chunk_index,
+                            content=table_content,
+                            textContent=table_content,
+                            pageNumber=page.page_number,
+                            layoutType="table",
+                            tokenCount=len(table_content.split()),
+                            metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
+                        )
+                    )
+                    metadatas.append(metadata)
+                    chunk_index += 1
+                    if section_state["sectionKey"] is not None:
+                        section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
+
             if not chunks and request.pageStart is None and request.pageEnd is None:
                 raise ValueError("No text chunks extracted from document. OCR may have failed or the file is empty.")
 
@@ -287,14 +341,76 @@ class DocumentProcessor:
             for page_number in range(start, end + 1):
                 page = doc.load_page(page_number - 1)
                 text = page.get_text("text").strip()
+                tables = self._extract_page_tables(page)
                 image = None
                 if len(text) < self.ocr_min_text_chars:
                     pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                     image = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-                pages.append(DocumentPage(page_number, image, text))
+                pages.append(DocumentPage(page_number, image, text, tables))
         finally:
             doc.close()
         return pages
+
+    def _extract_page_tables(self, page: fitz.Page) -> list[dict[str, Any]]:
+        if not hasattr(page, "find_tables"):
+            return []
+        try:
+            table_finder = page.find_tables()
+        except Exception as exc:
+            logger.warning("TABLE_EXTRACTION_FAILED page=%s error=%s", page.number + 1, exc)
+            return []
+
+        extracted: list[dict[str, Any]] = []
+        for table_index, table in enumerate(getattr(table_finder, "tables", []) or []):
+            try:
+                rows = self._normalize_table_rows(table.extract())
+            except Exception as exc:
+                logger.warning("TABLE_EXTRACT_FAILED page=%s table=%s error=%s", page.number + 1, table_index, exc)
+                continue
+            markdown = self._table_to_markdown(rows)
+            if not markdown:
+                continue
+            table_cols = max((len(row) for row in rows), default=0)
+            table_bbox = [round(float(value), 2) for value in (getattr(table, "bbox", None) or [])]
+            extracted.append(
+                {
+                    "tableIndex": table_index,
+                    "tableRows": len(rows),
+                    "tableCols": table_cols,
+                    "tableBBox": table_bbox,
+                    "tableHeader": rows[0] if rows else [],
+                    "markdown": markdown,
+                }
+            )
+        return extracted
+
+    @staticmethod
+    def _normalize_table_rows(rows: list[list[Any]] | None) -> list[list[str]]:
+        normalized: list[list[str]] = []
+        for row in rows or []:
+            cells = [sanitize_text("" if cell is None else str(cell)).replace("\n", " ") for cell in row]
+            if any(cells):
+                normalized.append(cells)
+        return normalized
+
+    @staticmethod
+    def _table_to_markdown(rows: list[list[str]]) -> str:
+        if not rows:
+            return ""
+        width = max(len(row) for row in rows)
+        normalized = [row + [""] * (width - len(row)) for row in rows]
+        header = [cell or f"Column {index + 1}" for index, cell in enumerate(normalized[0])]
+        body = normalized[1:] or [[""] * width]
+
+        def escape_cell(value: str) -> str:
+            return value.replace("|", "\\|").strip()
+
+        lines = [
+            "| " + " | ".join(escape_cell(cell) for cell in header) + " |",
+            "| " + " | ".join("---" for _ in header) + " |",
+        ]
+        lines.extend("| " + " | ".join(escape_cell(cell) for cell in row) + " |" for row in body)
+        return "\n".join(lines)
 
     def count_pages(self, file_path: Path, file_type: str | None) -> int:
         suffix = file_path.suffix.lower()
