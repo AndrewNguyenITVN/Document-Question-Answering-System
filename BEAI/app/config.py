@@ -18,8 +18,9 @@ class Settings(BaseSettings):
     qdrant_api_key: str | None = None
     qdrant_collection: str = "dqas_text_chunks"
     ollama_base_url: str = "http://localhost:11434"
-    # ollama_model: str = "qwen3.5:9b"
-    ollama_model: str = "qwen3:4b-instruct-2507-q8_0"
+    ollama_model: str = "qwen3.5:9b"
+    # ollama_model: str = "qwen3:4b-instruct-2507-q8_0"
+    # ollama_model: str = "qwen3:8b-q4_K_M"
     ollama_native_thinking: bool = False
     ollama_num_predict: int = 4096
     ollama_num_ctx: int = 12288
