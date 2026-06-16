@@ -38,9 +38,16 @@ const languages = [
 ];
 
 const outputFormats = [
-  { value: "both", label: "Both" },
-  { value: "mono", label: "Translated" },
-  { value: "dual", label: "Dual" },
+  {
+    value: "mono",
+    label: "Translated only",
+    description: "Replace source text with translated text in the exported PDF.",
+  },
+  {
+    value: "dual",
+    label: "Dual-language only",
+    description: "Export a PDF that keeps source and translated text together.",
+  },
 ];
 
 function base64ToBlobUrl(base64: string) {
@@ -63,7 +70,7 @@ export default function TranslatePage() {
   const [langIn, setLangIn] = useState("en");
   const [langOut, setLangOut] = useState("vi");
   const [thread, setThread] = useState(4);
-  const [outputFormat, setOutputFormat] = useState("both");
+  const [outputFormat, setOutputFormat] = useState("mono");
   const [skipSubsetFonts, setSkipSubsetFonts] = useState(false);
   const [apiKey, setApiKey] = useState("");
   const [busy, setBusy] = useState(false);
@@ -141,6 +148,26 @@ export default function TranslatePage() {
     link.download = `${file?.name.replace(/\.pdf$/i, "") || "translated"}-${suffix}.pdf`;
     link.click();
     URL.revokeObjectURL(url);
+  }
+
+  function resetForm() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setFile(null);
+    setDragging(false);
+    setLangIn("en");
+    setLangOut("vi");
+    setThread(4);
+    setOutputFormat("mono");
+    setSkipSubsetFonts(false);
+    setApiKey("");
+    setBusy(false);
+    setError("");
+    setResult(null);
+    setPreviewUrl("");
+    if (fileInput.current) fileInput.current.value = "";
+
+    const defaultService = services.google ? "google" : Object.keys(services)[0] || "google";
+    setService(defaultService);
   }
 
   async function submit() {
@@ -272,11 +299,21 @@ export default function TranslatePage() {
                 </label>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="space-y-2">
+                <div className="text-sm font-medium">Output</div>
                 {outputFormats.map((item) => (
-                  <Button key={item.value} type="button" variant={outputFormat === item.value ? "default" : "outline"} onClick={() => setOutputFormat(item.value)}>
-                    {item.label}
-                  </Button>
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={cn(
+                      "w-full rounded-md border p-3 text-left text-sm transition hover:bg-muted",
+                      outputFormat === item.value && "border-primary bg-primary/5 ring-1 ring-primary",
+                    )}
+                    onClick={() => setOutputFormat(item.value)}
+                  >
+                    <span className="block font-medium">{item.label}</span>
+                    <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.description}</span>
+                  </button>
                 ))}
               </div>
             </CardContent>
@@ -286,7 +323,7 @@ export default function TranslatePage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Result</CardTitle>
               {result && (
-                <Button variant="outline" className="h-8 px-3" onClick={() => setResult(null)}>
+                <Button variant="outline" className="h-8 px-3" onClick={resetForm}>
                   <RefreshCw className="mr-2 h-4 w-4" />
                   Reset
                 </Button>
