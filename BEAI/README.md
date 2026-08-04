@@ -98,3 +98,11 @@ http://localhost:8000/docs
 - `POST /ai/documents/process`
 - `POST /ai/rag/ask`
 - `POST /ai/documents/delete-index`
+- `GET /ai/pdf/translation-services`
+- `POST /ai/pdf/translate`
+- `POST /ai/markdown/translate`
+
+The Markdown translation endpoint accepts UTF-8 `.md` files up to 5 MB. It translates headings,
+paragraphs, list items, quotes, footnotes, and individual table cells while preserving YAML front
+matter, fenced/indented code, formulas, URLs, link destinations, line endings, and GFM table
+delimiters. Provider-sized chunks prevent long lines from being silently truncated.

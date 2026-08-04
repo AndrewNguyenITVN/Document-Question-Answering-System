@@ -1,6 +1,7 @@
 package com.example.DQAS.controller;
 
 import com.example.DQAS.client.AiClient;
+import com.example.DQAS.dto.ApiDtos.MarkdownTranslationRequest;
 import com.example.DQAS.dto.ApiDtos.PdfTranslationRequest;
 import java.io.IOException;
 import java.util.Map;
@@ -23,12 +24,12 @@ public class TranslationController {
         this.aiClient = aiClient;
     }
 
-    @GetMapping("/pdf/services")
+    @GetMapping({"/services", "/pdf/services"})
     public Map<String, Object> services() {
         return aiClient.translationServices();
     }
 
-    @GetMapping("/pdf/services/{service}/models")
+    @GetMapping({"/services/{service}/models", "/pdf/services/{service}/models"})
     public Map<String, Object> serviceModels(@PathVariable String service) {
         return aiClient.translationServiceModels(service);
     }
@@ -58,5 +59,28 @@ public class TranslationController {
                 returnType
         );
         return aiClient.translatePdf(file, request);
+    }
+
+    @PostMapping(value = "/markdown", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Map<String, Object> translateMarkdown(
+            @RequestPart MultipartFile file,
+            @RequestParam(defaultValue = "en") String langIn,
+            @RequestParam(defaultValue = "vi") String langOut,
+            @RequestParam(defaultValue = "google") String service,
+            @RequestParam(required = false) String model,
+            @RequestParam(required = false) String apiKey,
+            @RequestParam(defaultValue = "4") Integer thread,
+            @RequestParam(defaultValue = "base64") String returnType
+    ) throws IOException {
+        MarkdownTranslationRequest request = new MarkdownTranslationRequest(
+                langIn,
+                langOut,
+                service,
+                model,
+                apiKey,
+                thread,
+                returnType
+        );
+        return aiClient.translateMarkdown(file, request);
     }
 }

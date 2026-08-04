@@ -41,6 +41,16 @@ from pdfminer.utils import (
 log = logging.getLogger(__name__)
 
 
+def _inverse_matrix(matrix: Matrix) -> Matrix:
+    """Return the inverse PDF affine matrix, including its translation."""
+    linear = np.array(matrix[:4], dtype=float).reshape(2, 2)
+    linear_inverse = np.linalg.inv(linear)
+    translation_inverse = -np.asarray(matrix[4:], dtype=float).reshape(1, 2) @ linear_inverse
+    a, b, c, d = linear_inverse.reshape(4).tolist()
+    e, f = translation_inverse.reshape(2).tolist()
+    return a, b, c, d, e, f
+
+
 def safe_float(o: Any) -> Optional[float]:
     try:
         return float(o)
@@ -225,14 +235,7 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
                 self.device.fontid = interpreter.fontid
                 self.device.fontmap = interpreter.fontmap
                 ops_new = self.device.end_figure(xobjid)
-                ctm_inv = np.linalg.inv(np.array(ctm[:4]).reshape(2, 2))
-                np_version = np.__version__
-                if np_version.split(".")[0] >= "2":
-                    pos_inv = -np.asmatrix(ctm[4:]) * ctm_inv
-                else:
-                    pos_inv = -np.mat(ctm[4:]) * ctm_inv
-                a, b, c, d = ctm_inv.reshape(4).tolist()
-                e, f = pos_inv.tolist()[0]
+                a, b, c, d, e, f = _inverse_matrix(ctm)
                 self.obj_patch[self.xobjmap[xobjid].objid] = (
                     f"q {ops_base}Q {a} {b} {c} {d} {e} {f} cm {ops_new}"
                 )
@@ -264,8 +267,9 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
         self.device.fontid = self.fontid
         self.device.fontmap = self.fontmap
         ops_new = self.device.end_page(page)
+        a, b, c, d, e, f = _inverse_matrix(ctm)
         self.obj_patch[page.page_xref] = (
-            f"q {ops_base}Q 1 0 0 1 {x0} {y0} cm {ops_new}"  
+            f"q {ops_base}Q {a} {b} {c} {d} {e} {f} cm {ops_new}"
         )
         for obj in page.contents:
             self.obj_patch[obj.objid] = ""

@@ -95,4 +95,32 @@ public class AiClient {
                 .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
                 .block();
     }
+
+    public Map<String, Object> translateMarkdown(MultipartFile file, MarkdownTranslationRequest request) throws IOException {
+        MultipartBodyBuilder body = new MultipartBodyBuilder();
+        body.part("file", new ByteArrayResource(file.getBytes()) {
+            @Override
+            public String getFilename() {
+                return file.getOriginalFilename();
+            }
+        }).contentType(MediaType.parseMediaType("text/markdown"));
+        body.part("lang_in", request.langIn());
+        body.part("lang_out", request.langOut());
+        body.part("service", request.service());
+        body.part("thread", request.thread());
+        body.part("return_type", request.returnType());
+        if (request.model() != null && !request.model().isBlank()) {
+            body.part("model", request.model());
+        }
+        if (request.apiKey() != null && !request.apiKey().isBlank()) {
+            body.part("api_key", request.apiKey());
+        }
+
+        return webClient.post().uri("/ai/markdown/translate")
+                .contentType(MediaType.MULTIPART_FORM_DATA)
+                .bodyValue(body.build())
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                .block();
+    }
 }

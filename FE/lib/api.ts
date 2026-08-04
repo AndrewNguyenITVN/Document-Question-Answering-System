@@ -81,9 +81,12 @@ export const endpoints = {
   unlockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/unlock`),
   setUserRole: (id: number, role: "USER" | "ADMIN") => api.put<User>(`/api/admin/users/${id}/role`, null, { params: { role } }),
   deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
-  translationServices: () => api.get("/api/translations/pdf/services"),
-  translationServiceModels: (service: string) => api.get(`/api/translations/pdf/services/${service}/models`),
+  translationServices: () => api.get("/api/translations/services"),
+  translationServiceModels: (service: string) => api.get(`/api/translations/services/${service}/models`),
   translatePdf: (form: FormData) => api.post<Record<string, string>>("/api/translations/pdf", form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  }),
+  translateMarkdown: (form: FormData) => api.post<Record<string, string>>("/api/translations/markdown", form, {
     headers: { "Content-Type": "multipart/form-data" },
   }),
   adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs"),

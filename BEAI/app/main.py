@@ -13,6 +13,7 @@ from app.config import get_settings
 from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
 from app.llm import unload_ollama_model
+from app.markdown_translation import router as markdown_translation_router
 from app.rag import RagService
 from app.retrieval_eval import run_retrieval_evaluation
 from app.pdf_translation import router as pdf_translation_router
@@ -67,6 +68,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(pdf_translation_router)
+app.include_router(markdown_translation_router)
 
 app.add_middleware(
     CORSMiddleware,
