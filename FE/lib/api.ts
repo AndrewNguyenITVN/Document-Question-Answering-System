@@ -82,7 +82,8 @@ export const endpoints = {
   setUserRole: (id: number, role: "USER" | "ADMIN") => api.put<User>(`/api/admin/users/${id}/role`, null, { params: { role } }),
   deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
   translationServices: () => api.get("/api/translations/services"),
-  translationServiceModels: (service: string) => api.get(`/api/translations/services/${service}/models`),
+    translationServiceModels: (service: string) => api.get(`/api/translations/services/${service}/models`),
+    gpuTaskStatus: () => api.get("/api/translations/gpu-status"),
   translatePdf: (form: FormData) => api.post<Record<string, string>>("/api/translations/pdf", form, {
     headers: { "Content-Type": "multipart/form-data" },
   }),

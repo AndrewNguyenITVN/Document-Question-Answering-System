@@ -8,6 +8,7 @@ FastAPI backend for OCR, chunking, dense RAG retrieval with Qdrant, BGE-M3 embed
 - Vector database: Qdrant dense vectors, cosine distance
 - Reranker: `BAAI/bge-reranker-v2-m3`
 - LLM: Ollama, configured by `OLLAMA_MODEL`
+- Translation LLM: TranslateGemma 4B, configured separately by `OLLAMA_TRANSLATION_MODEL`
 - Retrieval flow: retrieve 30 dense candidates, rerank in batch, send top 5 chunks to the LLM
 
 The code stores full chunk text and metadata in Qdrant payloads. Hybrid search is not enabled yet because dense BGE-M3 retrieval is the lowest-risk first step, but the Qdrant store is isolated so sparse vectors can be added later without changing the Java API.
@@ -23,6 +24,33 @@ CONTEXT_CHUNK_MAX_CHARS=1100
 ```
 
 The service logs `RAG_TIMING` for query embedding, Qdrant search, reranking, Ollama generation, and total latency.
+
+## Exclusive GPU task scheduling
+
+The single-GPU demo runs exactly one heavy task at a time: `translation`, `rag`, `indexing`, or
+`evaluation`. A conflicting request receives HTTP 409 with code `GPU_TASK_BUSY`. Inspect the live
+owner and model placement with:
+
+```text
+GET /ai/gpu/status
+```
+
+Inactive SentenceTransformer/CrossEncoder weights stay in system RAM. Indexing moves BGE-M3 to
+CUDA; local translation parks BGE and uses `translategemma:4b`; RAG keeps query retrieval on CPU
+and gives the GPU to `qwen3.5:9b`. Before Ollama generation, any remaining PyTorch CUDA allocations
+and the PaddleOCR GPU worker are released. Run one Uvicorn worker (the default command below),
+because the coordinator is process-local.
+
+Recommended RTX 3060 settings:
+
+```text
+OLLAMA_MODEL=qwen3.5:9b
+OLLAMA_TRANSLATION_MODEL=translategemma:4b
+OLLAMA_NUM_CTX=12288
+OLLAMA_NUM_PREDICT=4096
+OLLAMA_KEEP_ALIVE=10m
+RAG_RETRIEVAL_DEVICE=cpu
+```
 
 ## Prerequisites
 

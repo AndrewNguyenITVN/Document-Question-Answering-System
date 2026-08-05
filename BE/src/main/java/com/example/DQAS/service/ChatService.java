@@ -139,6 +139,10 @@ public class ChatService {
             log.status = AiLogStatus.SUCCESS;
             log.responsePayload = answer.content;
             return ChatMessageResponse.from(answer, sources.findByMessageId(answer.id).stream().map(ChatSourceResponse::from).toList());
+        } catch (ApiException e) {
+            log.status = AiLogStatus.FAILED;
+            log.errorMessage = e.getMessage();
+            throw e;
         } catch (Exception e) {
             log.status = AiLogStatus.FAILED;
             log.errorMessage = e.getMessage();

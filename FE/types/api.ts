@@ -107,6 +107,7 @@ export interface ChatImageAttachment {
 export type ChatStreamEvent =
   | { type: "status"; status: string; message?: string }
   | { type: "token"; text: string }
+  | { type: "warning"; code: "output_length" | string; message: string }
   | { type: "sources"; sources: ChatSource[] }
   | { type: "message"; message: ChatMessage }
   | { type: "done" }

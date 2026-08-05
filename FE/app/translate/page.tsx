@@ -86,24 +86,23 @@ export default function TranslatePage() {
   const [dragging, setDragging] = useState(false);
   const [services, setServices] = useState<Record<string, TranslationService>>({});
   const [models, setModels] = useState<string[]>([]);
+  const [modelsLoading, setModelsLoading] = useState(false);
   const [service, setService] = useState("google");
   const [model, setModel] = useState("");
   const [langIn, setLangIn] = useState("en");
   const [langOut, setLangOut] = useState("vi");
-  const [thread, setThread] = useState(4);
   const [outputFormat, setOutputFormat] = useState("mono");
-  const [skipSubsetFonts, setSkipSubsetFonts] = useState(false);
   const [apiKey, setApiKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<TranslationResult | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [markdownPreview, setMarkdownPreview] = useState("");
-
   const selectedService = services[service];
   const documentKind = fileKind(file);
-  const isPdf = documentKind === "pdf";
-  const canTranslate = Boolean(file) && !busy && (!selectedService?.requires_api_key || apiKey.trim().length > 0);
+  const isPdf = documentKind !== "markdown";
+  const translationThread = service === "ollama" ? 2 : 4;
+  const canTranslate = Boolean(file) && !busy && !modelsLoading && (!selectedService?.requires_api_key || apiKey.trim().length > 0);
 
   const resultItems = useMemo(() => {
     if (!result) return [];
@@ -128,20 +127,31 @@ export default function TranslatePage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     async function loadModels() {
       if (!service) return;
-      if (service === "ollama") {
-        setThread(1);
-      }
-      const res = await endpoints.translationServiceModels(service);
-      const nextModels = (res.data.models || []) as string[];
-      setModels(nextModels);
-      setModel(res.data.default || nextModels[0] || "");
-    }
-    loadModels().catch(() => {
+      setModelsLoading(true);
       setModels([]);
       setModel("");
-    });
+      try {
+        const res = await endpoints.translationServiceModels(service);
+        if (cancelled) return;
+        const nextModels = (res.data.models || []) as string[];
+        setModels(nextModels);
+        setModel(res.data.default || nextModels[0] || "");
+      } catch {
+        if (!cancelled) {
+          setModels([]);
+          setModel("");
+        }
+      } finally {
+        if (!cancelled) setModelsLoading(false);
+      }
+    }
+    loadModels();
+    return () => {
+      cancelled = true;
+    };
   }, [service]);
 
   useEffect(() => {
@@ -172,7 +182,6 @@ export default function TranslatePage() {
     setFile(nextFile);
     if (nextFile.name.toLowerCase().endsWith(".md")) {
       setOutputFormat("mono");
-      setSkipSubsetFonts(false);
     }
   }
 
@@ -207,9 +216,7 @@ export default function TranslatePage() {
     setDragging(false);
     setLangIn("en");
     setLangOut("vi");
-    setThread(4);
     setOutputFormat("mono");
-    setSkipSubsetFonts(false);
     setApiKey("");
     setBusy(false);
     setError("");
@@ -238,11 +245,10 @@ export default function TranslatePage() {
     form.append("langIn", langIn);
     form.append("langOut", langOut);
     form.append("service", service);
-    form.append("model", model);
-    form.append("thread", String(thread));
+    if (model.trim()) form.append("model", model.trim());
+    form.append("thread", String(translationThread));
     if (isPdf) {
       form.append("outputFormat", outputFormat);
-      form.append("skipSubsetFonts", String(skipSubsetFonts));
     }
     form.append("returnType", "base64");
     if (apiKey.trim()) form.append("apiKey", apiKey.trim());
@@ -274,7 +280,7 @@ export default function TranslatePage() {
         <div className="grid gap-5 xl:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <Card>
             <CardHeader>
-              <CardTitle>{documentKind === "markdown" ? "Source Markdown" : documentKind === "pdf" ? "Source PDF" : "Source document"}</CardTitle>
+              <CardTitle>Source document</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <button
@@ -305,7 +311,7 @@ export default function TranslatePage() {
                 <input ref={fileInput} className="hidden" type="file" accept="application/pdf,text/markdown,.pdf,.md" onChange={(event) => acceptFile(event.target.files?.[0])} />
               </button>
 
-              <div className={cn("grid gap-3", isPdf && "grid-cols-2")}>
+              <div className="grid grid-cols-2 gap-3">
                 <label className="space-y-1 text-sm">
                   <span className="font-medium">From</span>
                   <select className="h-10 w-full rounded-md border bg-background px-3" value={langIn} onChange={(event) => setLangIn(event.target.value)}>
@@ -339,26 +345,6 @@ export default function TranslatePage() {
               {selectedService?.requires_api_key && (
                 <Input type="password" placeholder={`${selectedService.name} API key`} value={apiKey} onChange={(event) => setApiKey(event.target.value)} />
               )}
-
-              <div className="grid grid-cols-2 gap-3">
-                <label className="space-y-1 text-sm">
-                  <span className="font-medium">Threads</span>
-                  <Input
-                    type="number"
-                    min={1}
-                    max={8}
-                    value={thread}
-                    disabled={service === "ollama"}
-                    onChange={(event) => setThread(Number(event.target.value))}
-                  />
-                </label>
-                {isPdf && (
-                  <label className="flex items-end gap-2 pb-2 text-sm">
-                    <input className="h-4 w-4" type="checkbox" checked={skipSubsetFonts} onChange={(event) => setSkipSubsetFonts(event.target.checked)} />
-                    <span>Skip font subsetting</span>
-                  </label>
-                )}
-              </div>
 
               {isPdf ? <div className="space-y-2">
                 <div className="text-sm font-medium">Output</div>

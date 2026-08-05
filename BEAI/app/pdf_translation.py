@@ -9,9 +9,11 @@ from typing import Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.config import get_settings
-from app.translation_factory import build_translator
+from app.translation_factory import build_translator, resolve_translation_model
+from app.task_coordinator import ResourceBusyError, gpu_task_coordinator
 from assets.assets import get_doclayout_onnx_model_path
 from utils.doclayout import OnnxModel
 from utils.high_level import translate_stream
@@ -48,7 +50,7 @@ TRANSLATION_SERVICES: dict[str, dict[str, Any]] = {
     "ollama": {
         "name": "Ollama",
         # "models": ["llama3.1:8b", "llama3.1:70b", "llama3.2:3b", "mistral:7b", "qwen2:7b", "codellama:7b"],
-        "models": ["qwen3.5:9b"],
+        "models": ["translategemma:4b"],
         "requires_api_key": False,
         "description": "Local Ollama model.",
     },
@@ -86,7 +88,7 @@ def get_ollama_models() -> list[str]:
             return names
     except Exception as exc:
         logger.warning("Failed to load Ollama models: %s", exc)
-    return [settings.ollama_model]
+    return [settings.ollama_translation_model]
 
 
 @router.get("/translation-services")
@@ -103,7 +105,11 @@ async def translation_service_models(service: str):
         raise HTTPException(status_code=404, detail=f"Translation service '{service}' was not found.")
     if service.lower() == "ollama":
         models = get_ollama_models()
-        default_model = get_settings().ollama_model if get_settings().ollama_model in models else models[0]
+        default_model = (
+            get_settings().ollama_translation_model
+            if get_settings().ollama_translation_model in models
+            else models[0]
+        )
     else:
         models = service_info["models"]
         default_model = models[0] if models else None
@@ -141,29 +147,61 @@ async def translate_pdf(
         raise HTTPException(status_code=400, detail="Empty file provided.")
     if return_type not in {"base64", "url"}:
         raise HTTPException(status_code=400, detail="return_type must be 'base64' or 'url'.")
+    if not 1 <= thread <= 8:
+        raise HTTPException(status_code=400, detail="thread must be between 1 and 8.")
 
     started_name = file.filename
+    target_model = resolve_translation_model(service, model)
     logger.info(
         "PDF_TRANSLATE_START filename=%s service=%s model=%s lang=%s->%s output=%s",
         started_name,
         service,
-        model,
+        target_model,
         lang_in,
         lang_out,
         output_format,
     )
 
     try:
-        translator = build_translator(service, lang_in, lang_out, model, api_key)
-        effective_thread = 1 if service.lower() == "ollama" else thread
-        doc_mono_bytes, doc_dual_bytes = translate_stream(
-            stream=contents,
-            translator=translator,
-            thread=effective_thread,
-            model=get_layout_model(),
-            skip_subset_fonts=skip_subset_fonts,
+        settings = get_settings()
+        def run_translation():
+            with gpu_task_coordinator.acquire(
+                "translation",
+                label=f"PDF {started_name}",
+                ollama_model=target_model,
+                uses_ollama=service.lower() == "ollama",
+            ):
+                translator = build_translator(service, lang_in, lang_out, target_model, api_key)
+                effective_thread = (
+                    min(thread, settings.ollama_translation_threads)
+                    if service.lower() == "ollama"
+                    else thread
+                )
+                if hasattr(translator, "parallel_requests"):
+                    # Long PDF paragraphs can stall Ollama with 3-4 simultaneous
+                    # requests on a 12 GB GPU. Two is the measured safe ceiling.
+                    translator.parallel_requests = min(effective_thread, 2)
+                return translate_stream(
+                    stream=contents,
+                    translator=translator,
+                    thread=effective_thread,
+                    model=get_layout_model(),
+                    skip_subset_fonts=skip_subset_fonts,
+                )
+
+        doc_mono_bytes, doc_dual_bytes = await run_in_threadpool(run_translation)
+    except ResourceBusyError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"code": "GPU_TASK_BUSY", "message": str(exc), "active": exc.active},
+        ) from exc
+    except HTTPException as exc:
+        logger.warning(
+            "PDF_TRANSLATE_REJECTED filename=%s status=%s detail=%s",
+            started_name,
+            exc.status_code,
+            exc.detail,
         )
-    except HTTPException:
         raise
     except Exception as exc:
         logger.exception("PDF_TRANSLATE_FAILED filename=%s", started_name)

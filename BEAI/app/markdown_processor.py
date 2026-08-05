@@ -164,7 +164,6 @@ def translate_markdown(
     units = [part for part in parts if isinstance(part, _TranslationUnit)]
     unique_texts = list(dict.fromkeys(unit.text for unit in units if _contains_language_text(unit.text)))
     workers = max(1, min(int(max_workers or 1), 8))
-
     if workers == 1:
         translations = {
             text: _translate_inline_safely(text, translate, max_fragment_chars)

@@ -1,5 +1,6 @@
 from functools import lru_cache
 import logging
+from threading import RLock
 
 import numpy as np
 from sentence_transformers import CrossEncoder
@@ -17,7 +18,9 @@ class RerankerService:
         self.model_name = settings.reranker_model
         self.batch_size = settings.reranker_batch_size
         self.max_length = settings.reranker_max_length
-        self.device = resolve_torch_device(settings.ai_device)
+        self.preferred_device = resolve_torch_device(settings.ai_device)
+        self.device = self.preferred_device
+        self._device_lock = RLock()
         logger.info("Loading reranker model=%s device=%s", self.model_name, self.device)
 
         if self.device == "cuda":
@@ -44,12 +47,13 @@ class RerankerService:
             return []
 
         pairs = [(question, candidate[0].content or candidate[0].excerpt) for candidate in candidates]
-        scores = self.model.predict(
-            pairs,
-            batch_size=self.batch_size,
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
+        with self._device_lock:
+            scores = self.model.predict(
+                pairs,
+                batch_size=self.batch_size,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
         rerank_scores = np.asarray(scores, dtype="float32").reshape(-1)
         ranked = [
             (metadata, dense_score, float(rerank_scores[index]))
@@ -59,12 +63,23 @@ class RerankerService:
         return ranked[:top_k]
 
     def warmup(self) -> None:
-        self.model.predict(
-            [("warmup question", "warmup document chunk")],
-            batch_size=1,
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
+        with self._device_lock:
+            self.model.predict(
+                [("warmup question", "warmup document chunk")],
+                batch_size=1,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
+
+    def move_to(self, device: str) -> None:
+        target = resolve_torch_device(device)
+        with self._device_lock:
+            if target == self.device:
+                return
+            started_device = self.device
+            self.model.model.to(target)
+            self.device = target
+            logger.info("Reranker model moved device=%s->%s", started_device, target)
 
 
 @lru_cache

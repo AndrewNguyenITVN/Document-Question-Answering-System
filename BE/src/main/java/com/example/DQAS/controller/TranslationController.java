@@ -34,6 +34,11 @@ public class TranslationController {
         return aiClient.translationServiceModels(service);
     }
 
+    @GetMapping("/gpu-status")
+    public Map<String, Object> gpuStatus() {
+        return aiClient.gpuTaskStatus();
+    }
+
     @PostMapping(value = "/pdf", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Map<String, Object> translatePdf(
             @RequestPart MultipartFile file,

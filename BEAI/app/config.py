@@ -19,12 +19,18 @@ class Settings(BaseSettings):
     qdrant_collection: str = "dqas_text_chunks"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen3.5:9b"
+    ollama_translation_model: str = "translategemma:4b"
+    ollama_translation_threads: int = 4
+    ollama_translation_num_predict: int = 4096
+    ollama_translation_num_ctx: int = 4096
+    ollama_translation_keep_alive: str = "10m"
+    ollama_translation_temperature: float = 0.0
     # ollama_model: str = "qwen3:4b-instruct-2507-q8_0"
     # ollama_model: str = "qwen3:8b-q4_K_M"
     ollama_native_thinking: bool = False
     ollama_num_predict: int = 4096
     ollama_num_ctx: int = 12288
-    ollama_keep_alive: str = "1m"
+    ollama_keep_alive: str = "10m"
     ollama_timeout_seconds: int = 600
     # ollama_model: str = "qwen3:8b-q4_K_M"
     default_top_k: int = 5
@@ -34,6 +40,7 @@ class Settings(BaseSettings):
     reranker_batch_size: int = 16
     reranker_max_length: int = 1024
     reranker_enabled: bool = True
+    rag_retrieval_device: str = "cpu"
     reranker_skip_score: float = 0.88
     reranker_skip_margin: float = 0.08
     context_chunk_max_chars: int = 1100

@@ -1,16 +1,20 @@
 package com.example.DQAS.client;
 
 import com.example.DQAS.dto.ApiDtos.*;
+import com.example.DQAS.exception.ApiException;
 import java.io.IOException;
 import java.util.Map;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.ClientResponse;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 @Component
 public class AiClient {
@@ -24,6 +28,7 @@ public class AiClient {
         return webClient.post().uri("/ai/documents/process")
                 .bodyValue(request)
                 .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
                 .bodyToMono(AiProcessResponse.class)
                 .block();
     }
@@ -32,6 +37,7 @@ public class AiClient {
         return webClient.post().uri("/ai/rag/ask")
                 .bodyValue(request)
                 .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
                 .bodyToMono(AiAskResponse.class)
                 .block();
     }
@@ -41,6 +47,7 @@ public class AiClient {
                 .accept(MediaType.APPLICATION_NDJSON)
                 .bodyValue(request)
                 .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
                 .bodyToFlux(String.class);
     }
 
@@ -96,6 +103,14 @@ public class AiClient {
                 .block();
     }
 
+    public Map<String, Object> gpuTaskStatus() {
+        return webClient.get().uri("/ai/gpu/status")
+                .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
+                .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                .block();
+    }
+
     public Map<String, Object> translateMarkdown(MultipartFile file, MarkdownTranslationRequest request) throws IOException {
         MultipartBodyBuilder body = new MultipartBodyBuilder();
         body.part("file", new ByteArrayResource(file.getBytes()) {
@@ -120,7 +135,15 @@ public class AiClient {
                 .contentType(MediaType.MULTIPART_FORM_DATA)
                 .bodyValue(body.build())
                 .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
                 .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
                 .block();
+    }
+
+    private static Mono<? extends Throwable> gpuBusy(ClientResponse response) {
+        return response.releaseBody().then(Mono.just(new ApiException(
+                HttpStatus.CONFLICT,
+                "GPU is busy with another AI task. Wait for the active translation, RAG, or indexing task to finish."
+        )));
     }
 }

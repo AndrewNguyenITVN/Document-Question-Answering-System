@@ -11,6 +11,14 @@ from services.translator import (
 )
 
 
+def resolve_translation_model(service: str, model: str | None) -> str | None:
+    """Resolve UI model sentinels before acquiring GPU resources or building a translator."""
+    normalized = (model or "").strip()
+    if service.lower() == "ollama" and normalized.lower() in {"", "default"}:
+        return get_settings().ollama_translation_model
+    return normalized or None
+
+
 def build_translator(
     service: str,
     lang_in: str,
@@ -19,6 +27,7 @@ def build_translator(
     api_key: str | None,
 ) -> BaseTranslator:
     service = service.lower()
+    model = resolve_translation_model(service, model)
     if service == "google":
         return GoogleTranslator(lang_in=lang_in, lang_out=lang_out, model="default", ignore_cache=False)
     if service == "bing":
@@ -49,11 +58,15 @@ def build_translator(
         translator = OllamaTranslator(
             lang_in=lang_in,
             lang_out=lang_out,
-            model=model or settings.ollama_model,
+            model=model,
             envs={
                 "OLLAMA_HOST": settings.ollama_base_url,
-                "OLLAMA_MODEL": settings.ollama_model,
+                "OLLAMA_MODEL": settings.ollama_translation_model,
             },
+            num_ctx=settings.ollama_translation_num_ctx,
+            num_predict=settings.ollama_translation_num_predict,
+            keep_alive=settings.ollama_translation_keep_alive,
+            temperature=settings.ollama_translation_temperature,
             ignore_cache=False,
         )
         if not translator.check_availability():

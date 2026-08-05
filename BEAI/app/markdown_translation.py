@@ -6,9 +6,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
+from starlette.concurrency import run_in_threadpool
 
+from app.config import get_settings
 from app.markdown_processor import translate_markdown
-from app.translation_factory import build_translator
+from app.task_coordinator import ResourceBusyError, gpu_task_coordinator
+from app.translation_factory import build_translator, resolve_translation_model
 
 
 logger = logging.getLogger(__name__)
@@ -64,26 +67,52 @@ async def translate_markdown_file(
     except UnicodeDecodeError as exc:
         raise HTTPException(status_code=400, detail="Markdown files must use UTF-8 encoding.") from exc
 
+    target_model = resolve_translation_model(service, model)
     logger.info(
         "MARKDOWN_TRANSLATE_START filename=%s service=%s model=%s lang=%s->%s",
         file.filename,
         service,
-        model,
+        target_model,
         lang_in,
         lang_out,
     )
 
     try:
-        translator = build_translator(service, lang_in, lang_out, model, api_key)
-        effective_thread = 1 if service.lower() == "ollama" else thread
-        max_fragment_chars = 900 if service.lower() == "bing" else 4500
-        translated, stats = translate_markdown(
-            source,
-            translator.translate,
-            effective_thread,
-            max_fragment_chars=max_fragment_chars,
+        settings = get_settings()
+        def run_translation():
+            with gpu_task_coordinator.acquire(
+                "translation",
+                label=f"Markdown {file.filename}",
+                ollama_model=target_model,
+                uses_ollama=service.lower() == "ollama",
+            ):
+                translator = build_translator(service, lang_in, lang_out, target_model, api_key)
+                effective_thread = (
+                    min(thread, settings.ollama_translation_threads)
+                    if service.lower() == "ollama"
+                    else thread
+                )
+                max_fragment_chars = 900 if service.lower() == "bing" else 4500
+                return translate_markdown(
+                    source,
+                    translator.translate,
+                    effective_thread,
+                    max_fragment_chars=max_fragment_chars,
+                )
+
+        translated, stats = await run_in_threadpool(run_translation)
+    except ResourceBusyError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"code": "GPU_TASK_BUSY", "message": str(exc), "active": exc.active},
+        ) from exc
+    except HTTPException as exc:
+        logger.warning(
+            "MARKDOWN_TRANSLATE_REJECTED filename=%s status=%s detail=%s",
+            file.filename,
+            exc.status_code,
+            exc.detail,
         )
-    except HTTPException:
         raise
     except Exception as exc:
         logger.exception("MARKDOWN_TRANSLATE_FAILED filename=%s", file.filename)

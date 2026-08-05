@@ -423,6 +423,10 @@ class DocumentProcessor:
                 doc.close()
         return 1
 
+    def release_gpu(self) -> None:
+        """Release the lazy PaddleOCR subprocess after another task claims the GPU."""
+        self.ocr.close()
+
     @staticmethod
     def _resolve_ocr_device(requested_device: str) -> str:
         normalized = (requested_device or "auto").strip().lower()

@@ -3,8 +3,10 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from copy import copy
 from string import Template
 from typing import cast
@@ -362,9 +364,17 @@ class OllamaTranslator(BaseTranslator):
     name = "ollama"
     envs = {
         "OLLAMA_HOST": "http://localhost:11434",
-        "OLLAMA_MODEL": "qwen3.5:9b",
+        "OLLAMA_MODEL": "translategemma:4b",
     }
     CustomPrompt = True
+
+    @property
+    def _skip_cache_once(self) -> bool:
+        return getattr(self._translation_state, "skip_cache_once", False)
+
+    @_skip_cache_once.setter
+    def _skip_cache_once(self, value: bool) -> None:
+        self._translation_state.skip_cache_once = value
 
     def __init__(
         self,
@@ -374,6 +384,10 @@ class OllamaTranslator(BaseTranslator):
         ignore_cache: bool = False,
         prompt: Template | None = None,
         envs: dict | None = None,
+        num_ctx: int | None = None,
+        num_predict: int | None = None,
+        keep_alive: str | int | None = None,
+        temperature: float | None = None,
         **kwargs,
     ):
         merged_envs = {
@@ -388,18 +402,28 @@ class OllamaTranslator(BaseTranslator):
 
         self.host = self.envs.get("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
         self.prompttext = prompt
-        self.max_num_predict = int(os.environ.get("OLLAMA_NUM_PREDICT", "4096"))
+        self.max_num_predict = num_predict or int(os.environ.get("OLLAMA_NUM_PREDICT", "4096"))
         self.options = {
-            "temperature": float(os.environ.get("OLLAMA_TRANSLATION_TEMPERATURE", "0.1")),
+            "temperature": (
+                temperature
+                if temperature is not None
+                else float(os.environ.get("OLLAMA_TRANSLATION_TEMPERATURE", "0"))
+            ),
             "top_p": 0.9,
             "top_k": 40,
             "repeat_penalty": 1.05,
-            "num_ctx": int(os.environ.get("OLLAMA_NUM_CTX", "12288")),
+            "num_ctx": num_ctx or int(os.environ.get("OLLAMA_NUM_CTX", "12288")),
         }
+        self.keep_alive = keep_alive or os.environ.get("OLLAMA_TRANSLATION_KEEP_ALIVE", "10m")
+        self.parallel_requests = max(
+            1,
+            min(int(os.environ.get("OLLAMA_TRANSLATION_THREADS", "1")), 4),
+        )
         self.timeout = int(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "600"))
         self.translation_timeout = int(os.environ.get("OLLAMA_TRANSLATION_TIMEOUT_SECONDS", str(min(self.timeout, 120))))
         self.native_thinking = os.environ.get("OLLAMA_NATIVE_THINKING", "false").lower() in {"1", "true", "yes", "on"}
         self._availability_cache: bool | None = None
+        self._translation_state = threading.local()
         self._skip_cache_once = False
         self.add_cache_impact_parameters("options", self.options)
         self.add_cache_impact_parameters("prompt", prompt.template if prompt else None)
@@ -417,6 +441,41 @@ class OllamaTranslator(BaseTranslator):
         if not self._skip_cache_once:
             self.cache.set(text, translation)
         return translation
+
+    def translate_many(self, texts: list[str]) -> list[str]:
+        """Translate PDF layout blocks independently while preserving order."""
+        results: list[str | None] = [None] * len(texts)
+        pending: list[tuple[int, str]] = []
+
+        for index, text in enumerate(texts):
+            if not text or not text.strip() or not self._should_translate(text):
+                results[index] = text
+                continue
+            if not self.ignore_cache:
+                cached = self.cache.get(text)
+                if cached is not None:
+                    results[index] = cached
+                    continue
+            pending.append((index, text))
+
+        def translate_item(item: tuple[int, str]):
+            index, text = item
+            return index, text, self.translate(text, ignore_cache=True)
+
+        if len(pending) > 1 and self.parallel_requests > 1:
+            with ThreadPoolExecutor(
+                max_workers=min(self.parallel_requests, len(pending)),
+                thread_name_prefix="ollama-pdf-block",
+            ) as executor:
+                translated_items = list(executor.map(translate_item, pending))
+        else:
+            translated_items = [translate_item(item) for item in pending]
+
+        for index, source, translated in translated_items:
+            results[index] = translated
+            self.cache.set(source, translated)
+
+        return [text if result is None else result for text, result in zip(texts, results)]
 
     def check_availability(self) -> bool:
         if self._availability_cache is not None:
@@ -451,6 +510,19 @@ class OllamaTranslator(BaseTranslator):
             except Exception:
                 logger.warning("Failed to use custom Ollama prompt template, using default")
 
+        if self.model.lower().startswith("translategemma"):
+            source_name = self._language_name(self.lang_in)
+            target_name = self._language_name(self.lang_out)
+            content = (
+                f"You are a professional {source_name} ({self.lang_in}) to {target_name} ({self.lang_out}) translator. "
+                f"Your goal is to accurately convey the meaning and nuances of the original {source_name} text "
+                f"while adhering to {target_name} grammar, vocabulary, and cultural sensitivities.\n"
+                "Preserve placeholders such as {v1} exactly, including their order. "
+                f"Produce only the {target_name} translation, without any additional explanations or commentary. "
+                f"Please translate the following {source_name} text into {target_name}:\n\n\n{text}"
+            )
+            return [{"role": "user", "content": content}]
+
         content = (
             f"Translate the text from {self.lang_in} to {self.lang_out}.\n"
             "Return only the translated text. Do not add explanations, labels, markdown, or notes.\n"
@@ -461,6 +533,18 @@ class OllamaTranslator(BaseTranslator):
             {"role": "system", "content": "You are a precise document translation engine."},
             {"role": "user", "content": content},
         ]
+
+    @staticmethod
+    def _language_name(code: str) -> str:
+        return {
+            "en": "English",
+            "vi": "Vietnamese",
+            "ja": "Japanese",
+            "ko": "Korean",
+            "zh": "Chinese",
+            "fr": "French",
+            "de": "German",
+        }.get(code.lower(), code)
 
     def _extract_chat_content(self, data) -> str:
         if not data:
@@ -490,7 +574,8 @@ class OllamaTranslator(BaseTranslator):
         stripped = (text or "").strip()
         if len(stripped) <= 2:
             return False
-        return any(ch.isalpha() for ch in stripped)
+        human_text = re.sub(r"\{\s*v[\d\s]+\}", "", stripped, flags=re.IGNORECASE)
+        return any(ch.isalpha() for ch in human_text)
 
     def _options_for_text(self, text: str) -> dict:
         options = dict(self.options)
@@ -516,10 +601,11 @@ class OllamaTranslator(BaseTranslator):
             "messages": messages,
             "stream": False,
             "options": options,
+            "keep_alive": self.keep_alive,
         }
         if self.native_thinking:
             payload["think"] = True
-        else:
+        elif not self.model.lower().startswith("translategemma"):
             payload["think"] = False
 
         try:
@@ -535,6 +621,7 @@ class OllamaTranslator(BaseTranslator):
                     "prompt": fallback_prompt,
                     "stream": False,
                     "options": options,
+                    "keep_alive": self.keep_alive,
                 }
                 if self.native_thinking:
                     generate_payload["think"] = True
@@ -549,10 +636,12 @@ class OllamaTranslator(BaseTranslator):
                 self._skip_cache_once = True
                 return text
             logger.info(
-                "Ollama translated block model=%s text_chars=%s elapsed_ms=%s",
+                "Ollama translated block model=%s text_chars=%s elapsed_ms=%s prompt_tokens=%s output_tokens=%s",
                 self.model,
                 len(text),
                 int((time.perf_counter() - started) * 1000),
+                response.json().get("prompt_eval_count"),
+                response.json().get("eval_count"),
             )
             return content
         except requests.Timeout:

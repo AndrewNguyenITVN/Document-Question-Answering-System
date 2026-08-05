@@ -1,5 +1,6 @@
 import json
 import logging
+from dataclasses import dataclass
 
 import requests
 
@@ -7,6 +8,13 @@ from app.config import Settings
 from app.schemas import ChatHistoryMessage, ChunkMetadata, ImageAttachment
 
 logger = logging.getLogger("dqas-ai")
+
+
+@dataclass
+class OllamaStreamCompletion:
+    done_reason: str | None = None
+    eval_count: int | None = None
+    prompt_eval_count: int | None = None
 
 
 SYSTEM_PROMPT = """You are a precise internal document assistant.
@@ -136,6 +144,7 @@ class OllamaClient:
         history: list[ChatHistoryMessage],
         thinking: bool = False,
         images: list[ImageAttachment] | None = None,
+        completion: OllamaStreamCompletion | None = None,
     ):
         prompt = self._build_prompt(question, contexts)
         system = VISION_RAG_SYSTEM_PROMPT if images else SYSTEM_PROMPT
@@ -154,6 +163,10 @@ class OllamaClient:
                 if token:
                     yield token
                 if data.get("done"):
+                    if completion is not None:
+                        completion.done_reason = data.get("done_reason")
+                        completion.eval_count = data.get("eval_count")
+                        completion.prompt_eval_count = data.get("prompt_eval_count")
                     logger.info(
                         "OLLAMA_STREAM_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
                         self.model,
@@ -193,6 +206,7 @@ class OllamaClient:
         history: list[ChatHistoryMessage],
         images: list[ImageAttachment] | None = None,
         thinking: bool = False,
+        completion: OllamaStreamCompletion | None = None,
     ):
         prompt = GENERAL_PROMPT_TEMPLATE.format(history=format_history(history), question=question)
         with requests.post(
@@ -210,6 +224,10 @@ class OllamaClient:
                 if token:
                     yield token
                 if data.get("done"):
+                    if completion is not None:
+                        completion.done_reason = data.get("done_reason")
+                        completion.eval_count = data.get("eval_count")
+                        completion.prompt_eval_count = data.get("prompt_eval_count")
                     logger.info(
                         "OLLAMA_STREAM_DONE model=%s doneReason=%s evalCount=%s promptEvalCount=%s",
                         self.model,
