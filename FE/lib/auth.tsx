@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem("dqas_token", payload.token);
       setToken(payload.token);
       setUser(payload.user);
-      router.push("/dashboard");
+      router.push(payload.user.role === "ADMIN" ? "/admin/dashboard" : "/dashboard");
     },
     logout: () => {
       localStorage.removeItem("dqas_token");

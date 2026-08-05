@@ -6,13 +6,17 @@ import { AppShell } from "@/components/app-shell";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { endpoints } from "@/lib/api";
-import { Protected } from "@/lib/auth";
+import { Protected, useAuth } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
 import type { AiLog } from "@/types/api";
 
 export default function AdminAiLogsPage() {
+  const { loading, user } = useAuth();
   const [logs, setLogs] = useState<AiLog[]>([]);
-  useEffect(() => { endpoints.adminAiLogs().then((res) => setLogs(res.data)); }, []);
+  useEffect(() => {
+    if (loading || user?.role !== "ADMIN") return;
+    endpoints.adminAiLogs().then((res) => setLogs(res.data));
+  }, [loading, user?.role]);
   return (
     <Protected adminOnly>
       <AppShell adminOnly>

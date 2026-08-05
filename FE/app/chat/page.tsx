@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus, Pencil, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,12 +30,25 @@ export default function ChatPage() {
     router.push(`/chat/${res.data.id}`);
   }
 
+  async function renameChat(id: number, currentTitle: string) {
+    const nextTitle = window.prompt("New chat name", currentTitle)?.trim();
+    if (!nextTitle || nextTitle === currentTitle) return;
+    const res = await endpoints.updateChat(id, nextTitle);
+    setSessions((prev) => prev.map((session) => session.id === id ? res.data : session));
+  }
+
+  async function deleteChat(id: number) {
+    if (!window.confirm("Delete this chat? This cannot be undone.")) return;
+    await endpoints.deleteChat(id);
+    setSessions((prev) => prev.filter((session) => session.id !== id));
+  }
+
   return (
     <Protected>
       <AppShell>
         <div className="mb-5">
           <h1 className="text-2xl font-semibold">Chat</h1>
-          <p className="text-sm text-muted-foreground">Create sessions and ask questions across selected documents</p>
+          <p className="text-sm text-muted-foreground">Create sessions with or without selected documents</p>
         </div>
         <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
           <Card>
@@ -54,17 +67,25 @@ export default function ChatPage() {
                   </label>
                 ))}
               </div>
-              <Button onClick={create} disabled={!title || selected.length === 0}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
+              <Button onClick={create} disabled={!title.trim()}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
             </CardContent>
           </Card>
           <Card>
             <CardHeader><CardTitle>Chat history</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {sessions.map((session) => (
-                <Link key={session.id} href={`/chat/${session.id}`} className="block rounded-md border p-3 hover:bg-muted">
-                  <div className="font-medium">{session.title}</div>
-                  <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
-                </Link>
+                <div key={session.id} className="flex items-center gap-2 rounded-md border p-3">
+                  <Link href={`/chat/${session.id}`} className="min-w-0 flex-1 hover:text-primary">
+                    <div className="truncate font-medium">{session.title}</div>
+                    <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
+                  </Link>
+                  <Button variant="outline" className="h-8 px-2" onClick={() => renameChat(session.id, session.title)} title="Rename chat">
+                    <Pencil className="h-4 w-4" />
+                  </Button>
+                  <Button variant="outline" className="h-8 px-2 text-red-600 hover:text-red-700" onClick={() => deleteChat(session.id)} title="Delete chat">
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               ))}
             </CardContent>
           </Card>

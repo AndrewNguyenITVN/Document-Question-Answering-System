@@ -17,6 +17,9 @@ class ProcessDocumentRequest(BaseModel):
     fileType: str | None = None
     filename: str | None = None
     contentType: str | None = None
+    pageStart: int | None = None
+    pageEnd: int | None = None
+    chunkIndexOffset: int = 0
 
 
 class ChunkResponse(BaseModel):
@@ -35,6 +38,7 @@ class ProcessDocumentResponse(BaseModel):
     documentId: int | None = None
     status: str
     totalPages: int | None = None
+    processedPages: int | None = None
     chunks: list[ChunkResponse] = Field(default_factory=list)
     error: str | None = None
 
@@ -44,6 +48,12 @@ class ChatHistoryMessage(BaseModel):
     content: str
 
 
+class ImageAttachment(BaseModel):
+    name: str | None = None
+    contentType: str | None = None
+    data: str
+
+
 class RagAskRequest(BaseModel):
     userId: int | str | None = "default"
     question: str
@@ -51,6 +61,8 @@ class RagAskRequest(BaseModel):
     chatHistory: list[ChatHistoryMessage] = Field(default_factory=list)
     topK: int | None = None
     chatSessionId: int | None = None
+    thinking: bool = False
+    images: list[ImageAttachment] = Field(default_factory=list)
 
     model_config = {"extra": "ignore"}
 
@@ -76,6 +88,7 @@ class DeleteIndexRequest(BaseModel):
     userId: int | str | None = "default"
     documentId: int | None = None
     documentIds: list[int] = Field(default_factory=list)
+    cancelProcessing: bool = False
 
 
 class DeleteIndexResponse(BaseModel):
@@ -91,5 +104,91 @@ class ChunkMetadata(BaseModel):
     chunkIndex: int
     layoutType: str
     excerpt: str
+    content: str | None = None
     filePath: str
+    sectionNumber: str | None = None
+    sectionTitle: str | None = None
+    headingPath: list[str] = Field(default_factory=list)
+    sectionKey: str | None = None
+    sectionChunkIndex: int | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
+
+
+class RetrievalEvaluationQuestion(BaseModel):
+    id: int
+    chapter: str | None = None
+    question: str
+    answer: str | None = None
+    expectedPages: list[int] = Field(default_factory=list)
+
+
+class RetrievalEvaluationRequest(BaseModel):
+    userId: int | str | None = "default"
+    documentIds: list[int] = Field(default_factory=list)
+    questions: list[RetrievalEvaluationQuestion]
+    retrievalMode: str = "dense_rerank"
+    topK: int = 15
+    finalTopK: int | None = None
+    scoreThreshold: float | None = None
+
+
+class RetrievalEvaluationCandidate(BaseModel):
+    rank: int
+    documentId: int
+    documentName: str | None = None
+    pageNumber: int | None = None
+    chunkIndex: int | None = None
+    denseScore: float
+    rerankScore: float | None = None
+    citation: str
+    excerpt: str
+    answerOverlap: float | None = None
+
+
+class RetrievalEvaluationResult(BaseModel):
+    id: int
+    chapter: str | None = None
+    question: str
+    expectedAnswer: str | None = None
+    expectedPages: list[int] = Field(default_factory=list)
+    retrievalMode: str
+    topK: int
+    hitPages: list[int] = Field(default_factory=list)
+    hitAtK: bool | None = None
+    recallAtK: float | None = None
+    reciprocalRank: float | None = None
+    answerCitation: str | None = None
+    topDenseScore: float | None = None
+    topRerankScore: float | None = None
+    bestAnswerOverlap: float | None = None
+    answerFoundInTopK: bool
+    embedLatencyMs: int
+    searchLatencyMs: int
+    rerankLatencyMs: int
+    totalLatencyMs: int
+    candidates: list[RetrievalEvaluationCandidate] = Field(default_factory=list)
+
+
+class RetrievalEvaluationSummary(BaseModel):
+    totalQuestions: int
+    answerHitCount: int
+    answerHitRate: float
+    pageGroundTruthCount: int
+    pageHitCount: int
+    pageHitRate: float
+    meanRecallAtK: float
+    meanReciprocalRank: float
+    avgTotalLatencyMs: float
+    avgEmbedLatencyMs: float
+    avgSearchLatencyMs: float
+    avgRerankLatencyMs: float
+
+
+class RetrievalEvaluationResponse(BaseModel):
+    retrievalMode: str
+    documentIds: list[int]
+    topK: int
+    finalTopK: int
+    scoreThreshold: float | None = None
+    summary: RetrievalEvaluationSummary
+    results: list[RetrievalEvaluationResult]

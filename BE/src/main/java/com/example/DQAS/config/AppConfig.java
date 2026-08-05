@@ -8,13 +8,17 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import java.nio.file.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
+import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Configuration
 public class AppConfig {
     @Bean
     WebClient aiWebClient(@Value("${app.ai.base-url}") String baseUrl) {
-        return WebClient.builder().baseUrl(baseUrl).build();
+        ExchangeStrategies strategies = ExchangeStrategies.builder()
+                .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(128 * 1024 * 1024))
+                .build();
+        return WebClient.builder().baseUrl(baseUrl).exchangeStrategies(strategies).build();
     }
 
     @Bean

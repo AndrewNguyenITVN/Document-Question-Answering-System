@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -29,7 +28,7 @@ export default function LoginPage() {
       const res = await endpoints.login(values);
       login(res.data);
     } catch {
-      setError("Sai username/email hoặc password.");
+      setError("Invalid username/email or password, or the account is locked.");
     }
   }
 
@@ -37,18 +36,18 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Đăng nhập DQAS</CardTitle>
-          <p className="text-sm text-muted-foreground">Truy cập hệ thống hỏi đáp tài liệu nội bộ</p>
+          <CardTitle>Login to DQAS</CardTitle>
+          <p className="text-sm text-muted-foreground">Access the internal document QA system</p>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-            <Input placeholder="Username hoặc email" {...form.register("usernameOrEmail")} />
+            <Input placeholder="Username or email" {...form.register("usernameOrEmail")} />
             <Input placeholder="Password" type="password" {...form.register("password")} />
             {error && <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
             <Button className="w-full" disabled={form.formState.isSubmitting}>Login</Button>
           </form>
           <div className="mt-4 text-sm text-muted-foreground">
-            Chưa có tài khoản? <Link className="font-medium text-primary" href="/register">Register</Link>
+            Contact an administrator if you need an account.
           </div>
         </CardContent>
       </Card>

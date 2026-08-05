@@ -25,8 +25,13 @@ public class Document {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     public DocumentStatus status = DocumentStatus.UPLOADED;
-    @Column(length = 2000)
+    @Column(columnDefinition = "text")
     public String failureReason;
+    public String processingStep;
+    public Integer processingProgressPercent = 0;
+    public Integer processingAttempt = 0;
+    public Instant processingStartedAt;
+    public Instant processingFinishedAt;
     @Column(nullable = false, updatable = false)
     public Instant createdAt = Instant.now();
     public Instant updatedAt = Instant.now();
