@@ -7,15 +7,18 @@ import type {
   ChatMessage,
   ChatSession,
   CreateUserPayload,
-  Dashboard,
-  DocumentItem,
-  FeedbackRating,
-  Tag,
+ Dashboard,
+ DocumentItem,
+ FeedbackRating,
+ RetrievalEvaluationRequest,
+ RetrievalEvaluationResponse,
+ Tag,
   UpdateUserPayload,
   User
 } from "@/types/api";
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
+export const AI_API_BASE_URL = process.env.NEXT_PUBLIC_AI_API_BASE_URL || "http://localhost:8000";
 
 export function authHeaders(): HeadersInit {
   const headers: HeadersInit = { "Content-Type": "application/json" };
@@ -27,8 +30,13 @@ export function authHeaders(): HeadersInit {
 }
 
 export const api = axios.create({
-  baseURL: API_BASE_URL,
-  headers: { "Content-Type": "application/json" }
+ baseURL: API_BASE_URL,
+ headers: { "Content-Type": "application/json" }
+});
+
+const aiApi = axios.create({
+ baseURL: AI_API_BASE_URL,
+ headers: { "Content-Type": "application/json" }
 });
 
 api.interceptors.request.use((config) => {
@@ -73,10 +81,16 @@ export const endpoints = {
   unlockUser: (id: number) => api.put<User>(`/api/admin/users/${id}/unlock`),
   setUserRole: (id: number, role: "USER" | "ADMIN") => api.put<User>(`/api/admin/users/${id}/role`, null, { params: { role } }),
   deleteUser: (id: number) => api.delete(`/api/admin/users/${id}`),
-  translationServices: () => api.get("/api/translations/pdf/services"),
-  translationServiceModels: (service: string) => api.get(`/api/translations/pdf/services/${service}/models`),
+  translationServices: () => api.get("/api/translations/services"),
+    translationServiceModels: (service: string) => api.get(`/api/translations/services/${service}/models`),
+    gpuTaskStatus: () => api.get("/api/translations/gpu-status"),
   translatePdf: (form: FormData) => api.post<Record<string, string>>("/api/translations/pdf", form, {
     headers: { "Content-Type": "multipart/form-data" },
   }),
-  adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs")
+  translateMarkdown: (form: FormData) => api.post<Record<string, string>>("/api/translations/markdown", form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  }),
+  adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs"),
+  retrievalEvaluation: (data: RetrievalEvaluationRequest) =>
+    aiApi.post<RetrievalEvaluationResponse>("/ai/evaluations/retrieval", data)
 };

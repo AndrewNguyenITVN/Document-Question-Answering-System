@@ -12,8 +12,9 @@ from fastapi.responses import StreamingResponse
 from app.config import get_settings
 from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
-from app.llm import unload_ollama_model
+from app.markdown_translation import router as markdown_translation_router
 from app.rag import RagService
+from app.retrieval_eval import run_retrieval_evaluation
 from app.pdf_translation import router as pdf_translation_router
 from app.reranker import get_reranker_service
 from app.schemas import (
@@ -24,7 +25,10 @@ from app.schemas import (
     ProcessDocumentResponse,
     RagAskRequest,
     RagAskResponse,
+    RetrievalEvaluationRequest,
+    RetrievalEvaluationResponse,
 )
+from app.task_coordinator import ResourceBusyError, gpu_task_coordinator
 from app.vector_store import VectorStore
 
 
@@ -46,15 +50,30 @@ async def lifespan(app: FastAPI):
     services["reranker"] = reranker_service
     services["store"] = VectorStore(settings, embedding_service.dimension)
     services["processor"] = DocumentProcessor(settings)
-    services["rag"] = RagService(settings, embedding_service, reranker_service, services["store"])
+    gpu_task_coordinator.configure(
+        settings,
+        embedding_service,
+        reranker_service,
+        services["processor"].release_gpu,
+    )
+    services["gpu_tasks"] = gpu_task_coordinator
+    services["rag"] = RagService(
+        settings,
+        embedding_service,
+        reranker_service,
+        services["store"],
+        gpu_task_coordinator,
+    )
     if settings.warmup_on_startup:
         warmup_started = perf_counter()
         embedding_service.encode(["warmup query"])
         if settings.reranker_enabled:
             reranker_service.warmup()
         logger.info("WARMUP_DONE durationMs=%s", int((perf_counter() - warmup_started) * 1000))
+    gpu_task_coordinator.park_torch_models()
     logger.info("AI_STARTUP_DONE durationMs=%s", int((perf_counter() - started) * 1000))
     yield
+    services["processor"].release_gpu()
 
 
 app = FastAPI(
@@ -64,6 +83,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(pdf_translation_router)
+app.include_router(markdown_translation_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -91,51 +111,86 @@ def debug_index():
     return store.debug_stats()
 
 
+@app.get("/ai/gpu/status")
+def gpu_status():
+    return gpu_task_coordinator.status()
+
+
+@app.post("/ai/evaluations/retrieval", response_model=RetrievalEvaluationResponse)
+def evaluate_retrieval(request: RetrievalEvaluationRequest) -> RetrievalEvaluationResponse:
+    try:
+        settings = services["settings"]
+        with gpu_task_coordinator.acquire(
+            "evaluation",
+            label=f"retrieval evaluation ({len(request.questions)} questions)",
+            needs_embedding=True,
+            needs_reranker=request.retrievalMode.strip().lower() != "dense",
+        ):
+            return run_retrieval_evaluation(
+                request,
+                settings,
+                services["embeddings"],
+                services["reranker"],
+                services["store"],
+            )
+    except ResourceBusyError as exc:
+        raise busy_http_exception(exc) from exc
+    except Exception as exc:
+        logger.exception("Retrieval evaluation failed")
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
 def process_document(request: ProcessDocumentRequest) -> ProcessDocumentResponse:
     try:
         settings = services["settings"]
-        unload_ollama_model(settings)
-        logger.info(
-            "PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s pageStart=%s pageEnd=%s chunkIndexOffset=%s",
-            request.documentId,
-            request.userId,
-            request.filePath,
-            request.fileType,
-            request.contentType,
-            request.pageStart,
-            request.pageEnd,
-            request.chunkIndexOffset,
-        )
-        processor: DocumentProcessor = services["processor"]  # type: ignore[assignment]
-        embeddings = services["embeddings"]  # type: ignore[assignment]
-        store: VectorStore = services["store"]  # type: ignore[assignment]
+        with gpu_task_coordinator.acquire(
+            "indexing",
+            label=f"document {request.documentId}",
+            needs_embedding=True,
+        ):
+            logger.info(
+                "PROCESS documentId=%s userId=%s filePath=%s fileType=%s contentType=%s pageStart=%s pageEnd=%s chunkIndexOffset=%s",
+                request.documentId,
+                request.userId,
+                request.filePath,
+                request.fileType,
+                request.contentType,
+                request.pageStart,
+                request.pageEnd,
+                request.chunkIndexOffset,
+            )
+            processor: DocumentProcessor = services["processor"]  # type: ignore[assignment]
+            embeddings = services["embeddings"]  # type: ignore[assignment]
+            store: VectorStore = services["store"]  # type: ignore[assignment]
 
-        document_id = int(request.documentId)
+            document_id = int(request.documentId)
 
-        def should_cancel() -> bool:
-            with cancelled_documents_lock:
-                return document_id in cancelled_documents
+            def should_cancel() -> bool:
+                with cancelled_documents_lock:
+                    return document_id in cancelled_documents
 
-        total_pages = processor.count_pages(Path(request.filePath), request.fileType or request.contentType)
-        pages, chunks, metadatas = processor.process(request, should_cancel=should_cancel)
-        if should_cancel():
-            return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
-        if chunks:
-            vectors = embeddings.encode([chunk.content for chunk in chunks])
+            total_pages = processor.count_pages(Path(request.filePath), request.fileType or request.contentType)
+            pages, chunks, metadatas = processor.process(request, should_cancel=should_cancel)
             if should_cancel():
                 return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
-            replace_existing = (request.pageStart or 1) <= 1 and (request.chunkIndexOffset or 0) == 0
-            store.add_document(vectors, metadatas, replace_existing=replace_existing)
-        logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
-                     request.documentId, len(pages), len(chunks), store.total_vectors)
-        return ProcessDocumentResponse(
-            documentId=request.documentId,
-            status="READY",
-            totalPages=total_pages,
-            processedPages=len(pages),
-            chunks=chunks,
-        )
+            if chunks:
+                vectors = embeddings.encode([chunk.content for chunk in chunks])
+                if should_cancel():
+                    return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
+                replace_existing = (request.pageStart or 1) <= 1 and (request.chunkIndexOffset or 0) == 0
+                store.add_document(vectors, metadatas, replace_existing=replace_existing)
+            logger.info("PROCESS_DONE documentId=%s pages=%s chunks=%s vectors=%s",
+                         request.documentId, len(pages), len(chunks), store.total_vectors)
+            return ProcessDocumentResponse(
+                documentId=request.documentId,
+                status="READY",
+                totalPages=total_pages,
+                processedPages=len(pages),
+                chunks=chunks,
+            )
+    except ResourceBusyError as exc:
+        raise busy_http_exception(exc) from exc
     except DocumentProcessingCancelled as exc:
         logger.info("PROCESS_CANCELLED documentId=%s error=%s", request.documentId, exc)
         return ProcessDocumentResponse(documentId=request.documentId, status="CANCELLED", chunks=[])
@@ -149,9 +204,20 @@ def ask(payload: dict = Body(...)) -> RagAskResponse:
     try:
         rag: RagService = services["rag"]  # type: ignore[assignment]
         request = normalize_rag_request(payload)
-        logger.info("RAG_ASK userId=%s documents=%s topK=%s question=%s",
-                    request.userId, request.documentIds, request.topK, request.question)
-        return rag.ask(request)
+        settings = services["settings"]
+        with gpu_task_coordinator.acquire(
+            "rag",
+            label=f"question for user {request.userId}",
+            ollama_model=settings.ollama_model,
+            needs_embedding=bool(request.documentIds),
+            needs_reranker=bool(request.documentIds) and settings.reranker_enabled,
+            uses_ollama=True,
+        ):
+            logger.info("RAG_ASK userId=%s documents=%s topK=%s question=%s",
+                        request.userId, request.documentIds, request.topK, request.question)
+            return rag.ask(request)
+    except ResourceBusyError as exc:
+        raise busy_http_exception(exc) from exc
     except Exception as exc:
         logger.exception("RAG_FAILED payload=%s error=%s", payload, exc)
         raise HTTPException(status_code=502, detail=f"RAG failed: {exc}") from exc
@@ -159,10 +225,23 @@ def ask(payload: dict = Body(...)) -> RagAskResponse:
 
 @app.post("/ai/rag/ask-stream")
 def ask_stream(payload: dict = Body(...)) -> StreamingResponse:
+    rag: RagService = services["rag"]  # type: ignore[assignment]
+    request = normalize_rag_request(payload)
+    settings = services["settings"]
+    try:
+        lease = gpu_task_coordinator.acquire(
+            "rag",
+            label=f"streaming question for user {request.userId}",
+            ollama_model=settings.ollama_model,
+            needs_embedding=bool(request.documentIds),
+            needs_reranker=bool(request.documentIds) and settings.reranker_enabled,
+            uses_ollama=True,
+        )
+    except ResourceBusyError as exc:
+        raise busy_http_exception(exc) from exc
+
     def generate():
         try:
-            rag: RagService = services["rag"]  # type: ignore[assignment]
-            request = normalize_rag_request(payload)
             logger.info("RAG_ASK_STREAM userId=%s documents=%s topK=%s question=%s",
                         request.userId, request.documentIds, request.topK, request.question)
             for event in rag.ask_stream(request):
@@ -170,8 +249,17 @@ def ask_stream(payload: dict = Body(...)) -> StreamingResponse:
         except Exception as exc:
             logger.exception("RAG_STREAM_FAILED payload=%s error=%s", payload, exc)
             yield json.dumps({"type": "error", "error": str(exc)}, ensure_ascii=False) + "\n"
+        finally:
+            lease.release()
 
     return StreamingResponse(generate(), media_type="application/x-ndjson")
+
+
+def busy_http_exception(exc: ResourceBusyError) -> HTTPException:
+    return HTTPException(
+        status_code=409,
+        detail={"code": "GPU_TASK_BUSY", "message": str(exc), "active": exc.active},
+    )
 
 
 def normalize_rag_request(payload: dict) -> RagAskRequest:

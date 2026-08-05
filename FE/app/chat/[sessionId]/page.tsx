@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
+import { AlertTriangle, Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import ChatMessageContent from "@/components/chat-message-content";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,7 @@ export default function ChatSessionPage() {
   const [busy, setBusy] = useState(false);
   const [streamingMessageId, setStreamingMessageId] = useState<number | null>(null);
   const [streamStatus, setStreamStatus] = useState("");
+  const [messageWarnings, setMessageWarnings] = useState<Record<number, string>>({});
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -124,9 +125,19 @@ export default function ChatSessionPage() {
           setMessages((prev) => prev.map((msg) => (
             msg.id === assistantId ? { ...msg, content: msg.content + event.text } : msg
           )));
+        } else if (event.type === "warning") {
+          setMessageWarnings((prev) => ({ ...prev, [assistantId]: event.message }));
         } else if (event.type === "sources") {
           return;
         } else if (event.type === "message") {
+          setMessageWarnings((prev) => {
+            const warning = prev[assistantId];
+            if (!warning || event.message.id === assistantId) return prev;
+            const next = { ...prev };
+            delete next[assistantId];
+            next[event.message.id] = warning;
+            return next;
+          });
           setMessages((prev) => prev.map((msg) => (
             msg.id === assistantId ? { ...event.message, sources: [] } : msg
           )));
@@ -234,6 +245,12 @@ export default function ChatSessionPage() {
                     <ChatMessageContent content={msg.content} />
                   ) : (
                     <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
+                  )}
+                  {messageWarnings[msg.id] && (
+                    <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
+                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>{messageWarnings[msg.id]}</span>
+                    </div>
                   )}
                   {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
                     <div className="mt-3 flex gap-2">

@@ -4,9 +4,10 @@ from time import perf_counter
 
 from app.config import Settings
 from app.embedding import EmbeddingService
-from app.llm import OllamaClient
+from app.llm import OllamaClient, OllamaStreamCompletion
 from app.reranker import RerankerService
 from app.schemas import Citation, RagAskRequest, RagAskResponse
+from app.task_coordinator import GpuTaskCoordinator
 from app.vector_store import VectorStore
 
 logger = logging.getLogger("dqas-ai")
@@ -27,6 +28,12 @@ NO_INFO_VI = "Không tìm thấy thông tin này trong tài liệu đã cung c�
 NO_INFO_JA = "提供された文書内に該当する情報は見つかりませんでした。"
 
 
+OUTPUT_LENGTH_WARNING = (
+    "Câu trả lời đã chạm giới hạn độ dài. "
+    'Bạn có thể yêu cầu "tiếp tục" để nhận phần còn lại.'
+)
+
+
 class RagService:
     def __init__(
         self,
@@ -34,12 +41,14 @@ class RagService:
         embeddings: EmbeddingService,
         reranker: RerankerService,
         store: VectorStore,
+        task_coordinator: GpuTaskCoordinator,
     ):
         self.settings = settings
         self.embeddings = embeddings
         self.reranker = reranker
         self.store = store
         self.llm = OllamaClient(settings)
+        self.task_coordinator = task_coordinator
 
     def ask(self, request: RagAskRequest) -> RagAskResponse:
         total_started = perf_counter()
@@ -47,6 +56,7 @@ class RagService:
         final_top_k = resolve_final_top_k(request.question, request.topK, self.settings)
 
         if not request.documentIds:
+            self._prepare_llm()
             answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
             return RagAskResponse(answer=answer, sources=[])
 
@@ -65,6 +75,7 @@ class RagService:
         search_ms = elapsed_ms(search_started)
         if not candidates:
             if request.images:
+                self._prepare_llm()
                 answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
                 return RagAskResponse(answer=answer, sources=[])
             logger.info(
@@ -80,11 +91,13 @@ class RagService:
         rerank_ms = elapsed_ms(rerank_started)
         if not reranked:
             if request.images:
+                self._prepare_llm()
                 answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
                 return RagAskResponse(answer=answer, sources=[])
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
         llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
+        self._prepare_llm()
         llm_started = perf_counter()
         answer = self.llm.answer(request.question, llm_contexts, request.chatHistory, request.thinking, request.images)
         llm_ms = elapsed_ms(llm_started)
@@ -126,10 +139,20 @@ class RagService:
 
         if not request.documentIds:
             yield {"type": "status", "status": "generating", "message": "Generating answer"}
+            self._prepare_llm()
             answer_parts: list[str] = []
-            for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+            completion = OllamaStreamCompletion()
+            for token in self.llm.chat_stream(
+                request.question,
+                request.chatHistory,
+                request.images,
+                request.thinking,
+                completion=completion,
+            ):
                 answer_parts.append(token)
                 yield {"type": "token", "text": token}
+            if completion.done_reason == "length":
+                yield {"type": "warning", "code": "output_length", "message": OUTPUT_LENGTH_WARNING}
             if not "".join(answer_parts).strip():
                 yield {"type": "token", "text": no_info_message(request.question)}
             yield {"type": "sources", "sources": []}
@@ -154,10 +177,20 @@ class RagService:
         if not candidates:
             if request.images:
                 yield {"type": "status", "status": "generating", "message": "Generating answer"}
+                self._prepare_llm()
                 answer_parts: list[str] = []
-                for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+                completion = OllamaStreamCompletion()
+                for token in self.llm.chat_stream(
+                    request.question,
+                    request.chatHistory,
+                    request.images,
+                    request.thinking,
+                    completion=completion,
+                ):
                     answer_parts.append(token)
                     yield {"type": "token", "text": token}
+                if completion.done_reason == "length":
+                    yield {"type": "warning", "code": "output_length", "message": OUTPUT_LENGTH_WARNING}
                 if not "".join(answer_parts).strip():
                     yield {"type": "token", "text": no_info_message(request.question)}
                 yield {"type": "sources", "sources": []}
@@ -183,10 +216,20 @@ class RagService:
         if not reranked:
             if request.images:
                 yield {"type": "status", "status": "generating", "message": "Generating answer"}
+                self._prepare_llm()
                 answer_parts: list[str] = []
-                for token in self.llm.chat_stream(request.question, request.chatHistory, request.images, request.thinking):
+                completion = OllamaStreamCompletion()
+                for token in self.llm.chat_stream(
+                    request.question,
+                    request.chatHistory,
+                    request.images,
+                    request.thinking,
+                    completion=completion,
+                ):
                     answer_parts.append(token)
                     yield {"type": "token", "text": token}
+                if completion.done_reason == "length":
+                    yield {"type": "warning", "code": "output_length", "message": OUTPUT_LENGTH_WARNING}
                 if not "".join(answer_parts).strip():
                     yield {"type": "token", "text": no_info_message(request.question)}
                 yield {"type": "sources", "sources": []}
@@ -217,11 +260,22 @@ class RagService:
 
         llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
         yield {"type": "status", "status": "generating", "message": "Generating answer"}
+        self._prepare_llm()
         llm_started = perf_counter()
         answer_parts: list[str] = []
-        for token in self.llm.answer_stream(request.question, llm_contexts, request.chatHistory, request.thinking, request.images):
+        completion = OllamaStreamCompletion()
+        for token in self.llm.answer_stream(
+            request.question,
+            llm_contexts,
+            request.chatHistory,
+            request.thinking,
+            request.images,
+            completion=completion,
+        ):
             answer_parts.append(token)
             yield {"type": "token", "text": token}
+        if completion.done_reason == "length":
+            yield {"type": "warning", "code": "output_length", "message": OUTPUT_LENGTH_WARNING}
         llm_ms = elapsed_ms(llm_started)
         if not "".join(answer_parts).strip():
             fallback = no_info_message(request.question)
@@ -239,6 +293,9 @@ class RagService:
             elapsed_ms(total_started),
         )
         yield {"type": "done"}
+
+    def _prepare_llm(self) -> None:
+        self.task_coordinator.prepare_ollama_phase(self.settings.ollama_model)
 
     def _rank_candidates(
         self,

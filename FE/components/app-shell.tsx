@@ -20,7 +20,8 @@ const adminNav = [
   { href: "/admin/dashboard", label: "Admin dashboard", icon: BarChart3 },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/documents", label: "All documents", icon: FileText },
-  { href: "/admin/ai-logs", label: "AI logs", icon: Shield },
+ { href: "/admin/ai-logs", label: "AI logs", icon: Shield },
+ { href: "/admin/retrieval-eval", label: "Retrieval eval", icon: BarChart3 },
   { href: "/admin/settings", label: "Admin settings", icon: Settings }
 ];
 
@@ -28,6 +29,9 @@ export function AppShell({ children, adminOnly = false }: { children: React.Reac
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const nav = user?.role === "ADMIN" ? [...mainNav, ...adminNav] : mainNav;
+  const activeHref = nav
+    .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -39,7 +43,7 @@ export function AppShell({ children, adminOnly = false }: { children: React.Reac
         <nav className="space-y-1 p-3">
           {nav.map((item) => {
             const Icon = item.icon;
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active = item.href === activeHref;
             return (
               <Link
                 key={item.href}

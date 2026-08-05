@@ -93,6 +93,16 @@ public final class ApiDtos {
             String returnType
     ) {}
 
+    public record MarkdownTranslationRequest(
+            String langIn,
+            String langOut,
+            String service,
+            String model,
+            String apiKey,
+            Integer thread,
+            String returnType
+    ) {}
+
     public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType,
                                    Integer pageStart, Integer pageEnd, Integer chunkIndexOffset) {}
     public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,

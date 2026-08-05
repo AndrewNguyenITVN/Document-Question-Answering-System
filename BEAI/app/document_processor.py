@@ -4,6 +4,7 @@ import logging
 import subprocess
 import sys
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any, Callable
 
@@ -15,12 +16,18 @@ from app.schemas import ChunkMetadata, ChunkResponse, ProcessDocumentRequest
 
 logger = logging.getLogger("dqas-ai")
 
-
 class DocumentPage:
-    def __init__(self, page_number: int, image: Image.Image | None, text: str = ""):
+    def __init__(
+        self,
+        page_number: int,
+        image: Image.Image | None,
+        text: str = "",
+        tables: list[dict[str, Any]] | None = None,
+    ):
         self.page_number = page_number
         self.image = image
         self.text = text
+        self.tables = tables or []
 
 
 class OcrEngine:
@@ -206,6 +213,7 @@ class DocumentProcessor:
             chunk_index = request.chunkIndexOffset or 0
             document_name = request.filename or file_path.name
             user_id = str(request.userId or "default")
+            section_state = self._empty_section_state()
 
             for page, page_text in zip(pages, raw_text_pages):
                 check_cancelled()
@@ -213,6 +221,14 @@ class DocumentProcessor:
                     content = sanitize_text(content)
                     if not content:
                         continue
+                    section_heading = self._detect_section_heading(content, layout_type)
+                    if section_heading is not None:
+                        section_state = self._next_section_state(
+                            section_state["headingPath"],
+                            section_heading[0],
+                            section_heading[1],
+                        )
+                    section_chunk_index = section_state["sectionChunkIndex"]
                     metadata = ChunkMetadata(
                         userId=user_id,
                         documentId=request.documentId,
@@ -223,6 +239,11 @@ class DocumentProcessor:
                         excerpt=self._excerpt(content),
                         content=content,
                         filePath=str(file_path),
+                        sectionNumber=section_state["sectionNumber"],
+                        sectionTitle=section_state["sectionTitle"],
+                        headingPath=section_state["headingPath"],
+                        sectionKey=section_state["sectionKey"],
+                        sectionChunkIndex=section_chunk_index,
                         extra={"fileType": request.fileType or request.contentType},
                     )
                     chunks.append(
@@ -240,6 +261,55 @@ class DocumentProcessor:
                     )
                     metadatas.append(metadata)
                     chunk_index += 1
+                    if section_state["sectionKey"] is not None:
+                        section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
+
+                for table in page.tables:
+                    table_content = sanitize_text(str(table.get("markdown") or ""))
+                    if not table_content:
+                        continue
+                    section_chunk_index = section_state["sectionChunkIndex"]
+                    table_extra = {
+                        "fileType": request.fileType or request.contentType,
+                        "source": "pymupdf_find_tables",
+                        "tableIndex": table.get("tableIndex"),
+                        "tableRows": table.get("tableRows"),
+                        "tableCols": table.get("tableCols"),
+                        "tableBBox": table.get("tableBBox"),
+                        "tableHeader": table.get("tableHeader"),
+                    }
+                    metadata = ChunkMetadata(
+                        userId=user_id,
+                        documentId=request.documentId,
+                        documentName=document_name,
+                        pageNumber=page.page_number,
+                        chunkIndex=chunk_index,
+                        layoutType="table",
+                        excerpt=self._excerpt(table_content),
+                        content=table_content,
+                        filePath=str(file_path),
+                        sectionNumber=section_state["sectionNumber"],
+                        sectionTitle=section_state["sectionTitle"],
+                        headingPath=section_state["headingPath"],
+                        sectionKey=section_state["sectionKey"],
+                        sectionChunkIndex=section_chunk_index,
+                        extra=table_extra,
+                    )
+                    chunks.append(
+                        ChunkResponse(
+                            chunkIndex=chunk_index,
+                            content=table_content,
+                            textContent=table_content,
+                            pageNumber=page.page_number,
+                            layoutType="table",
+                            tokenCount=len(table_content.split()),
+                            metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
+                        )
+                    )
+                    metadatas.append(metadata)
+                    chunk_index += 1
+                    if section_state["sectionKey"] is not None:
+                        section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
 
             if not chunks and request.pageStart is None and request.pageEnd is None:
                 raise ValueError("No text chunks extracted from document. OCR may have failed or the file is empty.")
@@ -271,14 +341,76 @@ class DocumentProcessor:
             for page_number in range(start, end + 1):
                 page = doc.load_page(page_number - 1)
                 text = page.get_text("text").strip()
+                tables = self._extract_page_tables(page)
                 image = None
                 if len(text) < self.ocr_min_text_chars:
                     pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                     image = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-                pages.append(DocumentPage(page_number, image, text))
+                pages.append(DocumentPage(page_number, image, text, tables))
         finally:
             doc.close()
         return pages
+
+    def _extract_page_tables(self, page: fitz.Page) -> list[dict[str, Any]]:
+        if not hasattr(page, "find_tables"):
+            return []
+        try:
+            table_finder = page.find_tables()
+        except Exception as exc:
+            logger.warning("TABLE_EXTRACTION_FAILED page=%s error=%s", page.number + 1, exc)
+            return []
+
+        extracted: list[dict[str, Any]] = []
+        for table_index, table in enumerate(getattr(table_finder, "tables", []) or []):
+            try:
+                rows = self._normalize_table_rows(table.extract())
+            except Exception as exc:
+                logger.warning("TABLE_EXTRACT_FAILED page=%s table=%s error=%s", page.number + 1, table_index, exc)
+                continue
+            markdown = self._table_to_markdown(rows)
+            if not markdown:
+                continue
+            table_cols = max((len(row) for row in rows), default=0)
+            table_bbox = [round(float(value), 2) for value in (getattr(table, "bbox", None) or [])]
+            extracted.append(
+                {
+                    "tableIndex": table_index,
+                    "tableRows": len(rows),
+                    "tableCols": table_cols,
+                    "tableBBox": table_bbox,
+                    "tableHeader": rows[0] if rows else [],
+                    "markdown": markdown,
+                }
+            )
+        return extracted
+
+    @staticmethod
+    def _normalize_table_rows(rows: list[list[Any]] | None) -> list[list[str]]:
+        normalized: list[list[str]] = []
+        for row in rows or []:
+            cells = [sanitize_text("" if cell is None else str(cell)).replace("\n", " ") for cell in row]
+            if any(cells):
+                normalized.append(cells)
+        return normalized
+
+    @staticmethod
+    def _table_to_markdown(rows: list[list[str]]) -> str:
+        if not rows:
+            return ""
+        width = max(len(row) for row in rows)
+        normalized = [row + [""] * (width - len(row)) for row in rows]
+        header = [cell or f"Column {index + 1}" for index, cell in enumerate(normalized[0])]
+        body = normalized[1:] or [[""] * width]
+
+        def escape_cell(value: str) -> str:
+            return value.replace("|", "\\|").strip()
+
+        lines = [
+            "| " + " | ".join(escape_cell(cell) for cell in header) + " |",
+            "| " + " | ".join("---" for _ in header) + " |",
+        ]
+        lines.extend("| " + " | ".join(escape_cell(cell) for cell in row) + " |" for row in body)
+        return "\n".join(lines)
 
     def count_pages(self, file_path: Path, file_type: str | None) -> int:
         suffix = file_path.suffix.lower()
@@ -290,6 +422,10 @@ class DocumentProcessor:
             finally:
                 doc.close()
         return 1
+
+    def release_gpu(self) -> None:
+        """Release the lazy PaddleOCR subprocess after another task claims the GPU."""
+        self.ocr.close()
 
     @staticmethod
     def _resolve_ocr_device(requested_device: str) -> str:
@@ -316,18 +452,24 @@ class DocumentProcessor:
         return pdf_text
 
     def _chunk_page(self, text: str, max_chars: int = 1400) -> list[tuple[str, str]]:
-        blocks = [b.strip() for b in re.split(r"\n\s*\n|(?<=\.)\s+(?=[A-ZÀ-Ỹ])", text or "") if b.strip()]
-        if not blocks:
+        normalized_blocks = [block for block in self._group_logical_blocks(text or "") if sanitize_text(block)]
+        if not normalized_blocks:
             return []
 
         chunks: list[tuple[str, str]] = []
         current: list[str] = []
-        current_type = self._detect_layout(blocks[0])
+        current_type = self._detect_layout(normalized_blocks[0])
 
-        for block in blocks:
+        for block in normalized_blocks:
+            block = sanitize_text(block)
             layout_type = self._detect_layout(block)
             candidate = "\n".join(current + [block]).strip()
-            if current and (len(candidate) > max_chars or layout_type == "title"):
+            should_split = (
+                layout_type == "title"
+                or current_type == "title"
+                or (len(candidate) > max_chars and not self._is_question_block(candidate))
+            )
+            if current and should_split:
                 chunks.append(("\n".join(current).strip(), current_type))
                 current = [block]
                 current_type = layout_type
@@ -337,20 +479,168 @@ class DocumentProcessor:
 
         if current:
             chunks.append(("\n".join(current).strip(), current_type))
-        return chunks
+        return self._merge_title_chunks(chunks)
+
+    @staticmethod
+    def _merge_title_chunks(chunks: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        merged: list[tuple[str, str]] = []
+        pending_titles: list[str] = []
+        for content, layout_type in chunks:
+            if layout_type == "title":
+                pending_titles.append(content)
+                continue
+            if pending_titles:
+                content = "\n".join(pending_titles + [content]).strip()
+                pending_titles = []
+            merged.append((content, layout_type))
+        if pending_titles:
+            if merged:
+                previous_content, previous_type = merged[-1]
+                merged[-1] = ("\n".join([previous_content] + pending_titles).strip(), previous_type)
+            else:
+                merged.append(("\n".join(pending_titles).strip(), "title"))
+        return merged
+
+    @staticmethod
+    def _group_logical_blocks(text: str) -> list[str]:
+        blocks: list[str] = []
+        current: list[str] = []
+
+        def flush_current() -> None:
+            if current:
+                blocks.append("\n".join(current).strip())
+                current.clear()
+
+        for raw_line in (text or "").splitlines():
+            line = raw_line.strip()
+            if not line:
+                flush_current()
+                continue
+            if DocumentProcessor._detect_section_heading(line, "title") is not None:
+                flush_current()
+                blocks.append(line)
+                continue
+            if DocumentProcessor._starts_new_question_block(line, current):
+                flush_current()
+            current.append(line)
+
+        flush_current()
+        return blocks
+
+    @staticmethod
+    def _continues_previous_block(text: str) -> bool:
+        clean = text.strip()
+        if not clean:
+            return False
+        if re.match(r"^[a-zA-Z]\)\s+", clean):
+            return True
+        if re.match(r"^[A-Da-d][\).]\s+", clean):
+            return True
+        if re.match(r"^\d+[\).]\s+", clean) and len(clean) < 160:
+            return True
+        return False
+
+    @staticmethod
+    def _starts_new_question_block(line: str, current: list[str]) -> bool:
+        if not current:
+            return False
+        if DocumentProcessor._continues_previous_block(line):
+            return False
+        previous_has_option = any(DocumentProcessor._continues_previous_block(item) for item in current)
+        if previous_has_option and re.search(r"\?$", line):
+            return True
+        if re.match(r"^\d+\.\s+\S", line) and len(line) < 220:
+            return True
+        return False
+
+    @staticmethod
+    def _is_question_block(text: str) -> bool:
+        clean = text.strip()
+        if not clean:
+            return False
+        has_question_number = re.search(r"(?m)^\d+\.\s+\S", clean) is not None
+        option_count = len(re.findall(r"(?m)^[a-zA-Z][\).]\s+\S", clean))
+        return has_question_number and option_count > 0
+
+    @staticmethod
+    def _empty_section_state() -> dict[str, Any]:
+        return {
+            "sectionNumber": None,
+            "sectionTitle": None,
+            "headingPath": [],
+            "sectionKey": None,
+            "sectionChunkIndex": None,
+        }
+
+    def _next_section_state(
+        self,
+        current_path: list[str],
+        section_number: str,
+        section_title: str,
+    ) -> dict[str, Any]:
+        heading = f"{section_number} {section_title}".strip()
+        depth = self._section_depth(section_number)
+        heading_path = current_path[: max(depth - 1, 0)] + [heading]
+        return {
+            "sectionNumber": section_number,
+            "sectionTitle": section_title,
+            "headingPath": heading_path,
+            "sectionKey": self._section_key(section_number, section_title),
+            "sectionChunkIndex": 0,
+        }
+
+    @staticmethod
+    def _detect_section_heading(text: str, layout_type: str) -> tuple[str, str] | None:
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        if not lines:
+            return None
+        first_line = re.sub(r"\s+", " ", lines[0]).strip(" :-\t")
+        match = re.match(
+            r"^(?P<number>(?:\d+\.)+\d+|chapter\s+\d+)\s+(?P<title>[^\n]{3,160})$",
+            first_line,
+            re.IGNORECASE,
+        )
+        if match is None:
+            return None
+        title = match.group("title").strip(" .:-\t")
+        if not title:
+            return None
+        if layout_type != "title" and len(first_line) > 180:
+            return None
+        number = re.sub(r"\s+", " ", match.group("number")).strip()
+        return number, title
+
+    @staticmethod
+    def _section_depth(section_number: str) -> int:
+        normalized = section_number.strip().lower()
+        if normalized.startswith("chapter "):
+            return 1
+        return section_number.count(".") + 1
+
+    @staticmethod
+    def _section_key(section_number: str, section_title: str) -> str:
+        value = f"{section_number} {section_title}".lower()
+        value = unicodedata.normalize("NFKD", value)
+        value = "".join(char for char in value if not unicodedata.combining(char))
+        value = re.sub(r"[^a-z0-9.]+", " ", value)
+        return re.sub(r"\s+", " ", value).strip()
 
     @staticmethod
     def _detect_layout(text: str) -> str:
         clean = text.strip()
         if not clean:
             return "paragraph"
-        if len(clean) < 120 and (clean.isupper() or not clean.endswith(".")):
+        if DocumentProcessor._detect_section_heading(clean, "title") is not None:
             return "title"
-        if "|" in clean or re.search(r"\s{2,}", clean) and len(clean.splitlines()) > 2:
+        if DocumentProcessor._continues_previous_block(clean):
+            return "paragraph"
+        if len(clean) < 120 and clean.isupper() and len(clean.split()) >= 2:
+            return "title"
+        if "|" in clean or re.search(r"(?m)(?:^|\s)[┌┬┐├┼┤└┴┘│─]+(?:\s|$)", clean):
             return "table"
         if re.search(r"_{3,}|☐|□|\[\s?\]|:\s*$", clean):
             return "form_field"
-        if re.search(r"\b(hình|figure|image|ảnh)\b", clean, re.IGNORECASE):
+        if re.match(r"^\s*(hình|figure|image|ảnh)\s+\d+", clean, re.IGNORECASE):
             return "image"
         return "paragraph"
 

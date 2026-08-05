@@ -1,5 +1,6 @@
 from functools import lru_cache
 import logging
+from threading import RLock
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -24,7 +25,9 @@ class EmbeddingService:
     def __init__(self, settings: Settings):
         self.model_name = settings.embedding_model
         self.batch_size = settings.embedding_batch_size
-        self.device = resolve_torch_device(settings.ai_device)
+        self.preferred_device = resolve_torch_device(settings.ai_device)
+        self.device = self.preferred_device
+        self._device_lock = RLock()
         logger.info("Loading embedding model=%s device=%s", self.model_name, self.device)
         self.model = SentenceTransformer(self.model_name, device=self.device)
         if hasattr(self.model, "get_embedding_dimension"):
@@ -35,14 +38,25 @@ class EmbeddingService:
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.empty((0, self.dimension), dtype="float32")
-        vectors = self.model.encode(
-            texts,
-            batch_size=self.batch_size,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-            show_progress_bar=False,
-        )
+        with self._device_lock:
+            vectors = self.model.encode(
+                texts,
+                batch_size=self.batch_size,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+                show_progress_bar=False,
+            )
         return vectors.astype("float32")
+
+    def move_to(self, device: str) -> None:
+        target = resolve_torch_device(device)
+        with self._device_lock:
+            if target == self.device:
+                return
+            started_device = self.device
+            self.model.to(target)
+            self.device = target
+            logger.info("Embedding model moved device=%s->%s", started_device, target)
 
 
 @lru_cache
