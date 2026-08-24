@@ -12,9 +12,13 @@ import com.example.DQAS.dto.ApiDtos.AiProcessResponse;
 import com.example.DQAS.repository.AiProcessingLogRepository;
 import com.example.DQAS.repository.DocumentChunkRepository;
 import com.example.DQAS.repository.DocumentRepository;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -30,6 +34,7 @@ public class DocumentProcessingService {
     private final AiClient aiClient;
     private final TransactionTemplate transactions;
     private final int pageBatchSize;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     public DocumentProcessingService(
             DocumentRepository documents,
@@ -89,6 +94,7 @@ public class DocumentProcessingService {
         Integer totalPages = null;
         int pageStart = 1;
         int chunkIndexOffset = 0;
+        Map<String, Object> sectionState = Map.of();
 
         while (true) {
             int pageEnd = pageStart + pageBatchSize - 1;
@@ -99,13 +105,14 @@ public class DocumentProcessingService {
                     documentId,
                     "OCR_AND_CHUNKING " + pageStart + "-" + pageEnd + "/" + (totalPages == null ? "?" : totalPages),
                     batchStartProgress);
-            AiProcessResponse response = processBatchWithRetry(doc, pageStart, pageEnd, chunkIndexOffset);
+            AiProcessResponse response = processBatchWithRetry(doc, pageStart, pageEnd, chunkIndexOffset, sectionState);
 
             if (response.totalPages() != null) {
                 totalPages = response.totalPages();
             }
             List<AiChunk> batchChunks = response.chunks() == null ? List.of() : response.chunks();
             allChunks.addAll(batchChunks);
+            sectionState = extractSectionState(batchChunks, sectionState);
             chunkIndexOffset += batchChunks.size();
 
             int processedEnd = totalPages == null ? pageEnd : Math.min(pageEnd, totalPages);
@@ -125,7 +132,12 @@ public class DocumentProcessingService {
         return new AiProcessResponse("READY", totalPages, totalPages, allChunks, null);
     }
 
-    private AiProcessResponse processBatchWithRetry(Document doc, int pageStart, int pageEnd, int chunkIndexOffset) {
+    private AiProcessResponse processBatchWithRetry(
+            Document doc,
+            int pageStart,
+            int pageEnd,
+            int chunkIndexOffset,
+            Map<String, Object> sectionState) {
         RuntimeException lastError = null;
         for (int batchAttempt = 1; batchAttempt <= MAX_ATTEMPTS; batchAttempt++) {
             try {
@@ -137,7 +149,8 @@ public class DocumentProcessingService {
                         doc.contentType,
                         pageStart,
                         pageEnd,
-                        chunkIndexOffset));
+                        chunkIndexOffset,
+                        sectionState));
                 if (response == null) {
                     throw new IllegalStateException("AI service returned an empty response");
                 }
@@ -159,6 +172,40 @@ public class DocumentProcessingService {
             }
         }
         throw lastError == null ? new IllegalStateException("AI batch processing failed") : lastError;
+    }
+
+    private Map<String, Object> extractSectionState(List<AiChunk> batchChunks, Map<String, Object> fallback) {
+        for (int index = batchChunks.size() - 1; index >= 0; index--) {
+            String metadata = batchChunks.get(index).metadataJson();
+            if (metadata == null || metadata.isBlank()) {
+                continue;
+            }
+            try {
+                JsonNode node = objectMapper.readTree(metadata);
+                Map<String, Object> state = new LinkedHashMap<>();
+                copyText(node, state, "sectionNumber");
+                copyText(node, state, "sectionTitle");
+                copyText(node, state, "sectionKey");
+                if (node.hasNonNull("sectionChunkIndex")) {
+                    state.put("sectionChunkIndex", node.get("sectionChunkIndex").asInt());
+                }
+                if (node.has("headingPath") && node.get("headingPath").isArray()) {
+                    List<String> headings = new ArrayList<>();
+                    node.get("headingPath").forEach(value -> headings.add(value.asText()));
+                    state.put("headingPath", headings);
+                }
+                return state;
+            } catch (Exception ignored) {
+                // Optional metadata continuity must never make ingestion fail.
+            }
+        }
+        return fallback;
+    }
+
+    private static void copyText(JsonNode node, Map<String, Object> target, String field) {
+        if (node.hasNonNull(field) && !node.get(field).asText().isBlank()) {
+            target.put(field, node.get(field).asText());
+        }
     }
 
     private Document updateStep(Long documentId, String step, Integer progress) {

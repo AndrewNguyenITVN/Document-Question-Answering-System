@@ -29,7 +29,11 @@ class EmbeddingService:
         self.device = self.preferred_device
         self._device_lock = RLock()
         logger.info("Loading embedding model=%s device=%s", self.model_name, self.device)
-        self.model = SentenceTransformer(self.model_name, device=self.device)
+        self.model = SentenceTransformer(
+            self.model_name,
+            device=self.device,
+            local_files_only=settings.hf_local_files_only,
+        )
         if hasattr(self.model, "get_embedding_dimension"):
             self.dimension = self.model.get_embedding_dimension()
         else:

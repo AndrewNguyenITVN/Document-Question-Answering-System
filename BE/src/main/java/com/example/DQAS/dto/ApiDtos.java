@@ -104,7 +104,8 @@ public final class ApiDtos {
     ) {}
 
     public record AiProcessRequest(Long documentId, Long userId, String filePath, String filename, String contentType,
-                                   Integer pageStart, Integer pageEnd, Integer chunkIndexOffset) {}
+                                   Integer pageStart, Integer pageEnd, Integer chunkIndexOffset,
+                                   java.util.Map<String, Object> sectionState) {}
     public record AiChunk(Integer chunkIndex, String content, String textContent, Integer pageNumber, String layoutType,
                           String imageDescription, Integer tokenCount, String bbox, String metadataJson) {}
     public record AiProcessResponse(String status, Integer totalPages, Integer processedPages, List<AiChunk> chunks, String error) {}

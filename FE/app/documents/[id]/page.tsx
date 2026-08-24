@@ -166,6 +166,7 @@ function resolvePreviewType(blobType?: string, contentType?: string, filename?: 
   if (blobType && blobType !== "application/octet-stream") return blobType;
   const lower = filename?.toLowerCase() || "";
   if (lower.endsWith(".pdf")) return "application/pdf";
+  if (lower.endsWith(".md") || lower.endsWith(".markdown")) return "text/markdown";
   if (lower.endsWith(".png")) return "image/png";
   if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
   if (lower.endsWith(".gif")) return "image/gif";

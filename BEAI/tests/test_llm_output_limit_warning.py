@@ -3,8 +3,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from app.llm import OllamaClient, OllamaStreamCompletion
+from app.llm import OllamaClient, OllamaStreamCompletion, select_question_focused_text
 from app.rag import OUTPUT_LENGTH_WARNING, RagService
+from app.schemas import ChunkMetadata
 
 
 class FakeOllamaResponse:
@@ -59,6 +60,48 @@ class OllamaOutputLimitWarningTest(unittest.TestCase):
         self.assertEqual(completion.done_reason, "length")
         self.assertEqual(completion.eval_count, 4096)
         self.assertEqual(completion.prompt_eval_count, 512)
+
+    @patch("app.llm.requests.post", return_value=FakeOllamaResponse())
+    def test_benchmark_context_uses_configured_limit_instead_of_500_chars(self, post):
+        settings = SimpleNamespace(
+            ollama_base_url="http://localhost:11434",
+            ollama_model="qwen3.5:9b",
+            context_chunk_max_chars=1100,
+            ollama_num_predict=4096,
+            ollama_num_ctx=12288,
+            ollama_keep_alive="10m",
+            ollama_timeout_seconds=600,
+        )
+        metadata = ChunkMetadata(
+            userId="benchmark:qasper",
+            documentId=1,
+            documentName="paper.pdf",
+            pageNumber=2,
+            chunkIndex=0,
+            layoutType="paragraph",
+            excerpt="short",
+            content=("prefix " * 90) + "EVIDENCE_AFTER_500 " + ("suffix " * 100),
+            filePath="paper.pdf",
+        )
+
+        list(OllamaClient(settings).benchmark_answer_stream("What?", [(metadata, 0.9)], "Str"))
+
+        prompt = post.call_args.kwargs["json"]["prompt"]
+        self.assertIn("EVIDENCE_AFTER_500", prompt)
+
+    def test_benchmark_context_focus_can_reach_evidence_after_the_prefix_limit(self):
+        content = ("generic introduction " * 180) + (
+            "Hashtag prediction for social media has been addressed earlier. "
+        ) + ("generic conclusion " * 80)
+
+        selected = select_question_focused_text(
+            content,
+            "Is hashtag prediction an established task, or something new?",
+            1100,
+        )
+
+        self.assertLessEqual(len(selected), 1100)
+        self.assertIn("addressed earlier", selected)
 
     def test_rag_stream_emits_warning_without_changing_answer(self):
         service = RagService.__new__(RagService)

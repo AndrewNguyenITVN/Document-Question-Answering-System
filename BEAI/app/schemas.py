@@ -20,6 +20,7 @@ class ProcessDocumentRequest(BaseModel):
     pageStart: int | None = None
     pageEnd: int | None = None
     chunkIndexOffset: int = 0
+    sectionState: dict[str, Any] | None = None
 
 
 class ChunkResponse(BaseModel):

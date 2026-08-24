@@ -8,6 +8,12 @@ import type {
   ChatSession,
   CreateUserPayload,
  Dashboard,
+ BenchmarkRun,
+ BenchmarkRunConfig,
+ BenchmarkRunListItem,
+ BenchmarkJob,
+ BenchmarkSuite,
+ MMLongBenchStatus,
  DocumentItem,
  FeedbackRating,
  RetrievalEvaluationRequest,
@@ -92,5 +98,14 @@ export const endpoints = {
   }),
   adminAiLogs: () => api.get<AiLog[]>("/api/admin/ai-logs"),
   retrievalEvaluation: (data: RetrievalEvaluationRequest) =>
-    aiApi.post<RetrievalEvaluationResponse>("/ai/evaluations/retrieval", data)
+    aiApi.post<RetrievalEvaluationResponse>("/ai/evaluations/retrieval", data),
+  benchmarkStatus: (suite: BenchmarkSuite) => api.get<MMLongBenchStatus>(`/api/admin/benchmarks/${suite}/status`),
+  benchmarkDownload: (suite: BenchmarkSuite, force = false) => api.post<BenchmarkJob>(`/api/admin/benchmarks/${suite}/download`, { force }),
+  benchmarkIndex: (suite: BenchmarkSuite, data: { maxDocuments: number; force: boolean; questionScope?: BenchmarkRunConfig["questionScope"]; maxQuestions?: number; samplingMode?: BenchmarkRunConfig["samplingMode"]; sampleSeed?: number }) => api.post<BenchmarkJob>(`/api/admin/benchmarks/${suite}/index`, data),
+  benchmarkRun: (suite: BenchmarkSuite, data: BenchmarkRunConfig) => api.post<BenchmarkJob>(`/api/admin/benchmarks/${suite}/runs`, data),
+  benchmarkResume: (suite: BenchmarkSuite, id: string) => api.post<BenchmarkJob>(`/api/admin/benchmarks/${suite}/runs/${id}/resume`),
+  benchmarkCancel: (suite: BenchmarkSuite) => api.post<BenchmarkJob>(`/api/admin/benchmarks/${suite}/cancel`),
+  benchmarkRuns: (suite: BenchmarkSuite) => api.get<BenchmarkRunListItem[]>(`/api/admin/benchmarks/${suite}/runs`),
+  benchmarkRunDetail: (suite: BenchmarkSuite, id: string) => api.get<BenchmarkRun>(`/api/admin/benchmarks/${suite}/runs/${id}`),
+  benchmarkExport: (suite: BenchmarkSuite, id: string, format: "json" | "csv") => api.get<Blob>(`/api/admin/benchmarks/${suite}/runs/${id}/export`, { params: { format }, responseType: "blob" })
 };

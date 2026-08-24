@@ -3,7 +3,7 @@ import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 
-const citationPattern = /\[([^\]\n]+?\.pdf,\s*page\s*\d+)\]/gi;
+const citationPattern = /\[([^\]\n]+?\.(?:pdf|md|markdown)(?:,\s*page\s*\d+)?)\]/gi;
 const protectedMathPattern = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
 const bracedSetPattern = /\\\{[^}\n]{1,220}\\\}/g;
 const assignmentPattern =
