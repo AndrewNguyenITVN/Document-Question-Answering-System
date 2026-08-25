@@ -1,0 +1,10 @@
+{
+  "phase": "BGE ranking regeneration from frozen embeddings",
+  "queries": 37,
+  "average_ms": 35.22408648638481,
+  "max_ms": 409.4296999992366,
+  "model_load_ms": 1758.5854000008112,
+  "device": "NVIDIA GeForce RTX 3060",
+  "max_cuda_memory_allocated_mb": 1094.84,
+  "max_cuda_memory_reserved_mb": 1112.0
+}

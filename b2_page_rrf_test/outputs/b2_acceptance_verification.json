@@ -1,0 +1,183 @@
+{
+  "milestone": "B2.1 fixed page-level RRF",
+  "overall_status": "PASS",
+  "passed": 35,
+  "total": 35,
+  "checks": [
+    {
+      "name": "B0 frozen",
+      "status": "PASS",
+      "detail": "c282026218f8247effc6e8ad5402834ceffb398b"
+    },
+    {
+      "name": "B1 frozen",
+      "status": "PASS",
+      "detail": "787864290e615482336777d277769c7e06f5edad"
+    },
+    {
+      "name": "no B0 artifact modified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no B1 artifact modified",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same 37 audited answerable QA",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same correction registry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "page-level rankings aligned",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "canonical doc_id/page_idx used",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no raw-score fusion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "exact RRF formula used",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "RRF K=60",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "equal 1:1 weights",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "deterministic fusion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "top-5 fused ranking generated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "hit@1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "hit@3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "hit@5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "recall@1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "recall@3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "recall@5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all_evidence_recall@1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all_evidence_recall@3",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all_evidence_recall@5",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "mrr",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "category breakdown",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "B0 vs B1 vs B2 comparison",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "complementarity capture analysis",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rescue/regression analysis",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "all-evidence rescue/regression",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "union upper-bound diagnostic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "manifest written",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "tests pass",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "name": "pip check passes",
+      "status": "PASS",
+      "detail": "No broken requirements found."
+    },
+    {
+      "name": "required machine-readable outputs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "RRF fusion used no GPU",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

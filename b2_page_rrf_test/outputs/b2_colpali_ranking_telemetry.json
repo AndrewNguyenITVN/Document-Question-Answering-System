@@ -1,0 +1,14 @@
+{
+  "phase": "ColPali ranking regeneration from frozen page embeddings",
+  "queries": 37,
+  "average_ms": 64.4618918918919,
+  "max_ms": 382.67,
+  "device": "NVIDIA GeForce RTX 3060",
+  "backbone_repository": "vidore/colpaligemma-3b-pt-448-base",
+  "adapter_repository": "vidore/colpali-v1.2",
+  "backbone_snapshot": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--vidore--colpaligemma-3b-pt-448-base\\snapshots\\30ab955d073de4a91dc5a288e8c97226647e3e5a",
+  "adapter_snapshot": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--vidore--colpali-v1.2\\snapshots\\6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+  "tie_policy": "preserve frozen B1 top-5; remaining pages sort by score descending then page_idx ascending",
+  "max_cuda_memory_allocated_mb": 5705.29248046875,
+  "max_cuda_memory_reserved_mb": 5866.0
+}

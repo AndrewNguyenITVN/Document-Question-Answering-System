@@ -1,0 +1,295 @@
+{
+  "hit_at_3": {
+    "rescue_count": 0,
+    "rescue_sample_ids": [],
+    "regression_count": 7,
+    "regression_sample_ids": [
+      "mmlb-0391-1bddf2ff88",
+      "mmlb-0378-593e38ba91",
+      "mmlb-0375-91ee5a330f",
+      "mmlb-0366-9354637ad9",
+      "mmlb-0364-618dad6e71",
+      "mmlb-0377-1c21fd497f",
+      "mmlb-1080-e7e1038399"
+    ],
+    "net_hit_gain": -7
+  },
+  "all_evidence_at_3": {
+    "rescue_count": 1,
+    "rescue_sample_ids": [
+      "mmlb-0380-cb75d613f4"
+    ],
+    "regression_count": 6,
+    "regression_sample_ids": [
+      "mmlb-0391-1bddf2ff88",
+      "mmlb-0375-91ee5a330f",
+      "mmlb-0366-9354637ad9",
+      "mmlb-0364-618dad6e71",
+      "mmlb-0377-1c21fd497f",
+      "mmlb-1080-e7e1038399"
+    ],
+    "net_all_evidence_gain": -5
+  },
+  "details": [
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "question": "What is the title of the diagram on page 9?",
+      "gold_pages": [
+        11
+      ],
+      "bge_top5": [
+        2,
+        16,
+        10,
+        4,
+        15
+      ],
+      "colpali_top5": [
+        11,
+        2,
+        4,
+        12,
+        7
+      ],
+      "rrf_top5": [
+        2,
+        4,
+        16,
+        10,
+        11
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "question": "How many figures are there in total in the article?",
+      "gold_pages": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "bge_top5": [
+        7,
+        17,
+        16,
+        5,
+        15
+      ],
+      "colpali_top5": [
+        3,
+        11,
+        15,
+        18,
+        16
+      ],
+      "rrf_top5": [
+        15,
+        16,
+        17,
+        3,
+        1
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": false,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "question": "What were the GDP growth amounts for the first and second quarters respectively?",
+      "gold_pages": [
+        0
+      ],
+      "bge_top5": [
+        12,
+        19,
+        16,
+        17,
+        18
+      ],
+      "colpali_top5": [
+        0,
+        12,
+        19,
+        4,
+        3
+      ],
+      "rrf_top5": [
+        12,
+        19,
+        16,
+        18,
+        0
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "question": "What was the value of absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast?",
+      "gold_pages": [
+        0
+      ],
+      "bge_top5": [
+        12,
+        17,
+        18,
+        19,
+        11
+      ],
+      "colpali_top5": [
+        0,
+        3,
+        15,
+        17,
+        18
+      ],
+      "rrf_top5": [
+        17,
+        18,
+        15,
+        12,
+        19
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "question": "What are the bankers' names associated with GODFREY PHILLIPS INDIA LIMITED? ",
+      "gold_pages": [
+        7
+      ],
+      "bge_top5": [
+        12,
+        15,
+        14,
+        16,
+        19
+      ],
+      "colpali_top5": [
+        7,
+        13,
+        19,
+        14,
+        17
+      ],
+      "rrf_top5": [
+        14,
+        19,
+        13,
+        15,
+        17
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "question": "What are the years specified in the pie chart of the document? Format all of the years in a list like ['2006', '2007', '2011']",
+      "gold_pages": [
+        1
+      ],
+      "bge_top5": [
+        15,
+        19,
+        12,
+        4,
+        16
+      ],
+      "colpali_top5": [
+        1,
+        12,
+        3,
+        2,
+        9
+      ],
+      "rrf_top5": [
+        12,
+        19,
+        9,
+        1,
+        15
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?",
+      "gold_pages": [
+        17,
+        18
+      ],
+      "bge_top5": [
+        17,
+        18,
+        19,
+        13,
+        12
+      ],
+      "colpali_top5": [
+        17,
+        11,
+        14,
+        8,
+        18
+      ],
+      "rrf_top5": [
+        17,
+        18,
+        11,
+        19,
+        13
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": true,
+      "b1_all_evidence_at_3": false,
+      "b2_all_evidence_at_3": true
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "question": "what proportion does Best Buy have female employees in new, salaried field positions  for the fiscal year ending January 28, 2023?",
+      "gold_pages": [
+        6
+      ],
+      "bge_top5": [
+        19,
+        25,
+        63,
+        65,
+        35
+      ],
+      "colpali_top5": [
+        22,
+        6,
+        70,
+        35,
+        37
+      ],
+      "rrf_top5": [
+        35,
+        31,
+        22,
+        19,
+        74
+      ],
+      "b1_hit_at_3": true,
+      "b2_hit_at_3": false,
+      "b1_all_evidence_at_3": true,
+      "b2_all_evidence_at_3": false
+    }
+  ]
+}

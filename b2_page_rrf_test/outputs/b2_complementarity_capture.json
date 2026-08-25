@@ -1,0 +1,10 @@
+{
+  "original_bge_only_count": 3,
+  "bge_only_captured_by_rrf": 0,
+  "original_colpali_only_count": 9,
+  "colpali_only_retained_by_rrf": 2,
+  "original_both_hit_count": 15,
+  "both_hit_retained": 15,
+  "original_both_miss_count": 10,
+  "both_miss_rescued": 0
+}
