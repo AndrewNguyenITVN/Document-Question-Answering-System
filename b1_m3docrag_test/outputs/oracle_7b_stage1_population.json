@@ -1,0 +1,36 @@
+{
+  "total_samples": 50,
+  "answerable_oracle_samples": 37,
+  "unanswerable_samples_excluded_from_oracle": 12,
+  "unanswerable_sample_ids": [
+    "mmlb-0395-66f7456c01",
+    "mmlb-0400-2e33921d16",
+    "mmlb-0394-1c4aae9138",
+    "mmlb-0397-dfab0f0ee1",
+    "mmlb-0388-54333b5a9a",
+    "mmlb-0384-6c769e0661",
+    "mmlb-0392-a2639d24c0",
+    "mmlb-0367-f941687be2",
+    "mmlb-0365-7966d142a4",
+    "mmlb-0374-bbe99b5112",
+    "mmlb-0369-89adc7c5bb",
+    "mmlb-0376-8394d6c184"
+  ],
+  "samples_with_invalid_or_missing_evidence": 1,
+  "invalid_or_missing_samples": [
+    {
+      "sample_id": "mmlb-1084-0894a70fc8",
+      "reason": "invalid_question_document_mismatch",
+      "note": "Question asks about AMCOR FY2020, but the assigned document is Best Buy 2023 10-K. No supporting evidence exists in this PDF."
+    }
+  ],
+  "registry": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b1_m3docrag_test\\audit\\smoke50_page_corrections.json",
+  "resolution_subset_samples": 5,
+  "resolution_subset_sample_ids": [
+    "mmlb-0389-1d895469ee",
+    "mmlb-0399-419f43c8da",
+    "mmlb-0396-6b23c66824",
+    "mmlb-1079-012229f15f",
+    "mmlb-1083-a3bca6b891"
+  ]
+}

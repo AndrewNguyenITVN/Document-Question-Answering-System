@@ -1,0 +1,23 @@
+{
+  "metric_status": "invalid/superseded",
+  "invalid_reason": "Raw MMLongBench-Doc evidence_pages were incorrectly treated as zero-based PDF indices.",
+  "superseded_by": "smoke50_audited_metrics.json",
+  "total_samples": 50,
+  "answerable_samples_evaluated": 38,
+  "unanswerable_samples_excluded": 12,
+  "hit@1": 0.05263157894736842,
+  "recall@1": 0.019736842105263157,
+  "all_evidence_recall@1": 0.0,
+  "hit@3": 0.13157894736842105,
+  "recall@3": 0.09078947368421053,
+  "all_evidence_recall@3": 0.07894736842105263,
+  "hit@5": 0.34210526315789475,
+  "recall@5": 0.27499999999999997,
+  "all_evidence_recall@5": 0.23684210526315788,
+  "mrr": 0.13201754385964914,
+  "average_retrieval_ms": 46.531000000000006,
+  "average_generation_ms": 6781.9978,
+  "peak_vram_mb": 11690.0,
+  "failures": 0,
+  "oom_failures": 0
+}

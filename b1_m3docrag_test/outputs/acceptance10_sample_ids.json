@@ -1,0 +1,19 @@
+{
+  "seed": 20260824,
+  "count": 10,
+  "sample_ids": [
+    "mmlb-0389-1d895469ee",
+    "mmlb-0399-419f43c8da",
+    "mmlb-0386-5af4bc90fc",
+    "mmlb-0396-6b23c66824",
+    "mmlb-0398-c3013cd546",
+    "mmlb-0395-66f7456c01",
+    "mmlb-0391-1bddf2ff88",
+    "mmlb-0385-f12df6fe26",
+    "mmlb-0393-936e774ee4",
+    "mmlb-0387-7154dde6d0"
+  ],
+  "doc_ids": [
+    "e79deb02a0c0e87511080836c5d4347b.pdf"
+  ]
+}

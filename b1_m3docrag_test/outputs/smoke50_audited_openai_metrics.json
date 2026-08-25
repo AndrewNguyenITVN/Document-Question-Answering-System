@@ -1,0 +1,843 @@
+{
+  "metric_status": "audited",
+  "retrieval": {
+    "total_samples": 49,
+    "answerable_samples_evaluated": 37,
+    "unanswerable_samples_excluded": 12,
+    "hit@1": 0.5135135135135135,
+    "recall@1": 0.4391891891891892,
+    "all_evidence_recall@1": 0.3783783783783784,
+    "hit@3": 0.6486486486486487,
+    "recall@3": 0.5716216216216216,
+    "all_evidence_recall@3": 0.5135135135135135,
+    "hit@5": 0.7027027027027027,
+    "recall@5": 0.6229729729729729,
+    "all_evidence_recall@5": 0.5405405405405406,
+    "mrr": 0.5932432432432432,
+    "excluded_invalid_samples": [
+      {
+        "sample_id": "mmlb-1084-0894a70fc8",
+        "reason": "invalid_question_document_mismatch"
+      }
+    ],
+    "average_retrieval_ms": 46.531000000000006
+  },
+  "generation": {
+    "protocol": "Official MMLongBench-Doc GPT-4o answer extraction and scoring",
+    "prediction_field": "api_extracted_answer",
+    "official_extractor_protocol": true,
+    "leaderboard_comparable": false,
+    "comparability_note": "Uses the official GPT-4o extraction prompt and scoring rules, but this audited 50-sample subset is not the full leaderboard population.",
+    "all_50": {
+      "samples": 50,
+      "acc": 0.2780487804878049,
+      "f1": 0.17886178861788618,
+      "precision": 0.21080139372822299,
+      "recall": 0.15532734274711169,
+      "per_sample": [
+        {
+          "sample_id": "mmlb-0389-1d895469ee",
+          "gold_answer": "12",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0399-419f43c8da",
+          "gold_answer": "7",
+          "prediction": "14",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0386-5af4bc90fc",
+          "gold_answer": "By December 31,2018, reduce the average time to issue a facility license from 60 days (2015) to 45 days",
+          "prediction": "Not answerable",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0396-6b23c66824",
+          "gold_answer": "['23', '21']",
+          "prediction": "[4, 6]",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0398-c3013cd546",
+          "gold_answer": "5",
+          "prediction": "5",
+          "answer_format": "Int",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0395-66f7456c01",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0391-1bddf2ff88",
+          "gold_answer": "Leadership, Workforce and Infrastructure",
+          "prediction": "Monitoring Summary",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0385-f12df6fe26",
+          "gold_answer": "['strategic priority areas', 'strategies', 'objectives']",
+          "prediction": "Fail to answer",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0393-936e774ee4",
+          "gold_answer": "['LONG,HEALTHY LIFE', 'READINESS FOR EMERGING HEALTH THREATS']",
+          "prediction": "Not answerable",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0387-7154dde6d0",
+          "gold_answer": "Rick Scott",
+          "prediction": "Rick Scott",
+          "answer_format": "Str",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0400-2e33921d16",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0394-1c4aae9138",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0390-462168a678",
+          "gold_answer": "0",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0397-dfab0f0ee1",
+          "gold_answer": "Not answerable",
+          "prediction": "10",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0383-848ceff0b0",
+          "gold_answer": "Florida Department of Health",
+          "prediction": "Florida Department of Health",
+          "answer_format": "Str",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0388-54333b5a9a",
+          "gold_answer": "Not answerable",
+          "prediction": "Rick Scott",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0384-6c769e0661",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0392-a2639d24c0",
+          "gold_answer": "Not answerable",
+          "prediction": "Strengths, Weaknesses, Opportunities and Threats",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0378-593e38ba91",
+          "gold_answer": "6",
+          "prediction": "4",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0375-91ee5a330f",
+          "gold_answer": "['5.3%', '5.2%']",
+          "prediction": "[5.3, 5.2]",
+          "answer_format": "List",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0368-cf57a17280",
+          "gold_answer": "['V.K.K. MENON ROAD (SAHAR ROAD),CHAKALA,ANDHERI (EAST),MUMBAI-400099', 'International Tobacco Company Ltd. Delhi- Meerut Road, Guldhar, Ghaziabad']",
+          "prediction": "['Andheri (Mumbai)', 'Guldhar (Ghaziaabad)']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0366-9354637ad9",
+          "gold_answer": "2.4%",
+          "prediction": "2.7",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0367-f941687be2",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0373-f607af1fe1",
+          "gold_answer": "155.98",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0379-09afc34221",
+          "gold_answer": "14",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0365-7966d142a4",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0371-7ca1088202",
+          "gold_answer": "30",
+          "prediction": "14",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0364-618dad6e71",
+          "gold_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank N.A.', 'State Bank of Hyderabad', 'State Bank of Travancore', 'The Hongkong and Shanghai Banking Corporation', 'Unioon Bank of India']",
+          "prediction": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0370-f85b67ca30",
+          "gold_answer": "Mr. S.V. Shanbhag",
+          "prediction": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. S.V. Shambhag', 'Mr. Lalti Bhasin']",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0374-bbe99b5112",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0372-af4646bde9",
+          "gold_answer": "['Mr.R.A.Shah', 'Mr.Lalit Bhasin', 'Mr.Anup N.Kothari', 'Mr.C.M.Maniar', 'Mr.O.P.Vaish']",
+          "prediction": "['Mr. R.A. Shah']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0377-1c21fd497f",
+          "gold_answer": "['1981', '1982', '2001', '2002']",
+          "prediction": "['2001', '2002', '2003']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0369-89adc7c5bb",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0380-cb75d613f4",
+          "gold_answer": "83672770",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0376-8394d6c184",
+          "gold_answer": "Not answerable",
+          "prediction": "[5.3, 4.9]",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1080-e7e1038399",
+          "gold_answer": "25%",
+          "prediction": "25",
+          "answer_format": "Float",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-1076-a35364edbc",
+          "gold_answer": "1874",
+          "prediction": "2,574",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1086-22f6928079",
+          "gold_answer": "13929 ",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1079-012229f15f",
+          "gold_answer": "0.627",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1074-d703ce9752",
+          "gold_answer": "2.91%",
+          "prediction": "6.91",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1075-6aa21d41f0",
+          "gold_answer": "29.6%",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1072-64416c47d9",
+          "gold_answer": "0.263 ",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1071-c75fb0a1ad",
+          "gold_answer": "Operations activities",
+          "prediction": "Investing",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1084-0894a70fc8",
+          "gold_answer": "51.286",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1081-13ea05fd06",
+          "gold_answer": "978",
+          "prediction": "956",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1083-a3bca6b891",
+          "gold_answer": "6.31",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1082-01eb075bcb",
+          "gold_answer": "8802",
+          "prediction": "548",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1077-bee6115c0a",
+          "gold_answer": "the lower of cost or net realizable value",
+          "prediction": "Lower of cost or net realizable value",
+          "answer_format": "Str",
+          "score": 0.9024390243902439
+        },
+        {
+          "sample_id": "mmlb-1073-83149c21e6",
+          "gold_answer": "0.488",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1070-a131fe8085",
+          "gold_answer": "1.08%",
+          "prediction": "-0.45",
+          "answer_format": "Float",
+          "score": 0.0
+        }
+      ]
+    },
+    "clean_49_excluding_confirmed_invalid_question": {
+      "samples": 49,
+      "acc": 0.28372324539571925,
+      "f1": 0.1816135084427767,
+      "precision": 0.21080139372822299,
+      "recall": 0.15952537903757416,
+      "per_sample": [
+        {
+          "sample_id": "mmlb-0389-1d895469ee",
+          "gold_answer": "12",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0399-419f43c8da",
+          "gold_answer": "7",
+          "prediction": "14",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0386-5af4bc90fc",
+          "gold_answer": "By December 31,2018, reduce the average time to issue a facility license from 60 days (2015) to 45 days",
+          "prediction": "Not answerable",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0396-6b23c66824",
+          "gold_answer": "['23', '21']",
+          "prediction": "[4, 6]",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0398-c3013cd546",
+          "gold_answer": "5",
+          "prediction": "5",
+          "answer_format": "Int",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0395-66f7456c01",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0391-1bddf2ff88",
+          "gold_answer": "Leadership, Workforce and Infrastructure",
+          "prediction": "Monitoring Summary",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0385-f12df6fe26",
+          "gold_answer": "['strategic priority areas', 'strategies', 'objectives']",
+          "prediction": "Fail to answer",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0393-936e774ee4",
+          "gold_answer": "['LONG,HEALTHY LIFE', 'READINESS FOR EMERGING HEALTH THREATS']",
+          "prediction": "Not answerable",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0387-7154dde6d0",
+          "gold_answer": "Rick Scott",
+          "prediction": "Rick Scott",
+          "answer_format": "Str",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0400-2e33921d16",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0394-1c4aae9138",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0390-462168a678",
+          "gold_answer": "0",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0397-dfab0f0ee1",
+          "gold_answer": "Not answerable",
+          "prediction": "10",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0383-848ceff0b0",
+          "gold_answer": "Florida Department of Health",
+          "prediction": "Florida Department of Health",
+          "answer_format": "Str",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0388-54333b5a9a",
+          "gold_answer": "Not answerable",
+          "prediction": "Rick Scott",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0384-6c769e0661",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0392-a2639d24c0",
+          "gold_answer": "Not answerable",
+          "prediction": "Strengths, Weaknesses, Opportunities and Threats",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0378-593e38ba91",
+          "gold_answer": "6",
+          "prediction": "4",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0375-91ee5a330f",
+          "gold_answer": "['5.3%', '5.2%']",
+          "prediction": "[5.3, 5.2]",
+          "answer_format": "List",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0368-cf57a17280",
+          "gold_answer": "['V.K.K. MENON ROAD (SAHAR ROAD),CHAKALA,ANDHERI (EAST),MUMBAI-400099', 'International Tobacco Company Ltd. Delhi- Meerut Road, Guldhar, Ghaziabad']",
+          "prediction": "['Andheri (Mumbai)', 'Guldhar (Ghaziaabad)']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0366-9354637ad9",
+          "gold_answer": "2.4%",
+          "prediction": "2.7",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0367-f941687be2",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0373-f607af1fe1",
+          "gold_answer": "155.98",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0379-09afc34221",
+          "gold_answer": "14",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0365-7966d142a4",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0371-7ca1088202",
+          "gold_answer": "30",
+          "prediction": "14",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0364-618dad6e71",
+          "gold_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank N.A.', 'State Bank of Hyderabad', 'State Bank of Travancore', 'The Hongkong and Shanghai Banking Corporation', 'Unioon Bank of India']",
+          "prediction": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0370-f85b67ca30",
+          "gold_answer": "Mr. S.V. Shanbhag",
+          "prediction": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. S.V. Shambhag', 'Mr. Lalti Bhasin']",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0374-bbe99b5112",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0372-af4646bde9",
+          "gold_answer": "['Mr.R.A.Shah', 'Mr.Lalit Bhasin', 'Mr.Anup N.Kothari', 'Mr.C.M.Maniar', 'Mr.O.P.Vaish']",
+          "prediction": "['Mr. R.A. Shah']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0377-1c21fd497f",
+          "gold_answer": "['1981', '1982', '2001', '2002']",
+          "prediction": "['2001', '2002', '2003']",
+          "answer_format": "List",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0369-89adc7c5bb",
+          "gold_answer": "Not answerable",
+          "prediction": "Not answerable",
+          "answer_format": "None",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-0380-cb75d613f4",
+          "gold_answer": "83672770",
+          "prediction": "Not answerable",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-0376-8394d6c184",
+          "gold_answer": "Not answerable",
+          "prediction": "[5.3, 4.9]",
+          "answer_format": "None",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1080-e7e1038399",
+          "gold_answer": "25%",
+          "prediction": "25",
+          "answer_format": "Float",
+          "score": 1.0
+        },
+        {
+          "sample_id": "mmlb-1076-a35364edbc",
+          "gold_answer": "1874",
+          "prediction": "2,574",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1086-22f6928079",
+          "gold_answer": "13929 ",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1079-012229f15f",
+          "gold_answer": "0.627",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1074-d703ce9752",
+          "gold_answer": "2.91%",
+          "prediction": "6.91",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1075-6aa21d41f0",
+          "gold_answer": "29.6%",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1072-64416c47d9",
+          "gold_answer": "0.263 ",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1071-c75fb0a1ad",
+          "gold_answer": "Operations activities",
+          "prediction": "Investing",
+          "answer_format": "Str",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1081-13ea05fd06",
+          "gold_answer": "978",
+          "prediction": "956",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1083-a3bca6b891",
+          "gold_answer": "6.31",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1082-01eb075bcb",
+          "gold_answer": "8802",
+          "prediction": "548",
+          "answer_format": "Int",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1077-bee6115c0a",
+          "gold_answer": "the lower of cost or net realizable value",
+          "prediction": "Lower of cost or net realizable value",
+          "answer_format": "Str",
+          "score": 0.9024390243902439
+        },
+        {
+          "sample_id": "mmlb-1073-83149c21e6",
+          "gold_answer": "0.488",
+          "prediction": "Not answerable",
+          "answer_format": "Float",
+          "score": 0.0
+        },
+        {
+          "sample_id": "mmlb-1070-a131fe8085",
+          "gold_answer": "1.08%",
+          "prediction": "-0.45",
+          "answer_format": "Float",
+          "score": 0.0
+        }
+      ]
+    },
+    "subgroups_clean_49": [
+      {
+        "name": "answerable",
+        "samples": 37,
+        "acc": 0.15952537903757416,
+        "f1": 0.19352259096361454,
+        "precision": 0.2459349593495935,
+        "recall": 0.15952537903757416
+      },
+      {
+        "name": "unanswerable",
+        "samples": 12,
+        "acc": 0.6666666666666666,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "name": "single_page",
+        "samples": 26,
+        "acc": 0.18855534709193245,
+        "f1": 0.2228381374722838,
+        "precision": 0.27235772357723576,
+        "recall": 0.18855534709193245
+      },
+      {
+        "name": "cross_page",
+        "samples": 11,
+        "acc": 0.09090909090909091,
+        "f1": 0.11764705882352942,
+        "precision": 0.16666666666666666,
+        "recall": 0.09090909090909091
+      },
+      {
+        "name": "text_layout",
+        "samples": 12,
+        "acc": 0.40853658536585363,
+        "f1": 0.44567627494456763,
+        "precision": 0.4902439024390244,
+        "recall": 0.40853658536585363
+      },
+      {
+        "name": "table",
+        "samples": 19,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "name": "chart_figure",
+        "samples": 5,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "name": "answerable_hit_at_3",
+        "samples": 24,
+        "acc": 0.20833333333333334,
+        "f1": 0.23255813953488372,
+        "precision": 0.2631578947368421,
+        "recall": 0.20833333333333334
+      },
+      {
+        "name": "answerable_miss_at_3",
+        "samples": 13,
+        "acc": 0.06941838649155722,
+        "f1": 0.10027100271002709,
+        "precision": 0.18048780487804877,
+        "recall": 0.06941838649155722
+      }
+    ],
+    "answer_extraction_resource": {
+      "average_ms": 848.8434,
+      "total_prompt_tokens": 38881,
+      "total_completion_tokens": 692,
+      "models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "requested_models": [
+        "gpt-4o-2024-08-06"
+      ],
+      "prompt_sha256": [
+        "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+      ],
+      "config": {
+        "api_extraction_config": {
+          "frequency_penalty": 0,
+          "max_tokens": 256,
+          "presence_penalty": 0,
+          "temperature": 0.0,
+          "top_p": 1
+        },
+        "api_extraction_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+        "api_extraction_requested_model": "gpt-4o-2024-08-06"
+      },
+      "failures": 0
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "scope": "fixed optional Oracle resolution diagnostic subset",
+  "selection_policy": "Fixed diagnostic subset of primary Oracle-512 errors/partial errors; maximum two audited pages per sample for safe 768/1024 testing.",
+  "sample_ids": [
+    "mmlb-0389-1d895469ee",
+    "mmlb-0390-462168a678",
+    "mmlb-0377-1c21fd497f",
+    "mmlb-0396-6b23c66824",
+    "mmlb-0371-7ca1088202",
+    "mmlb-0380-cb75d613f4",
+    "mmlb-1079-012229f15f",
+    "mmlb-0386-5af4bc90fc",
+    "mmlb-0366-9354637ad9",
+    "mmlb-0368-cf57a17280"
+  ],
+  "runs": {
+    "512": {
+      "samples": 10,
+      "acc": 0.06770833333333333,
+      "f1": 0.07965686274509803,
+      "precision": 0.09672619047619047,
+      "recall": 0.06770833333333333,
+      "average_generation_ms": 2045.859,
+      "peak_vram_mb": 6816.0,
+      "failures": 0,
+      "oom": 0,
+      "gain_vs_512": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    },
+    "768": {
+      "samples": 10,
+      "acc": 0.06770833333333333,
+      "f1": 0.07965686274509803,
+      "precision": 0.09672619047619047,
+      "recall": 0.06770833333333333,
+      "average_generation_ms": 3220.858,
+      "peak_vram_mb": 8278.0,
+      "failures": 0,
+      "oom": 0,
+      "gain_vs_512": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    },
+    "1024": {
+      "samples": 10,
+      "acc": 0.06770833333333333,
+      "f1": 0.07965686274509803,
+      "precision": 0.09672619047619047,
+      "recall": 0.06770833333333333,
+      "average_generation_ms": 13824.057,
+      "peak_vram_mb": 12962.0,
+      "failures": 0,
+      "oom": 0,
+      "gain_vs_512": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "5",
+        "768": "5",
+        "1024": "5"
+      }
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "Not answerable",
+        "768": "Not answerable",
+        "1024": "Not answerable"
+      }
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "['1981-82', '2001-02']",
+        "768": "['2001-02 (EST)', '2006']",
+        "1024": "['1981-82', '2001-02']"
+      }
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "[10, 10]",
+        "768": "[10, 13]",
+        "1024": "['19', '18']"
+      }
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "14",
+        "768": "14",
+        "1024": "14"
+      }
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "Not answerable",
+        "768": "Not answerable",
+        "1024": "Not answerable"
+      }
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "0.645",
+        "768": "0.149",
+        "1024": "0.329"
+      }
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "scores": {
+        "512": 0.6770833333333333,
+        "768": 0.6770833333333333,
+        "1024": 0.6770833333333333
+      },
+      "predictions": {
+        "512": "To reduce the average time to issue a facility license from 65 days (2015)",
+        "768": "To reduce the average time to issue a facility license from 60 days (2015)",
+        "1024": "To reduce the average time to issue a facility license from 60 days (2015)"
+      }
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "Not answerable",
+        "768": "Not answerable",
+        "1024": "Not answerable"
+      }
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "scores": {
+        "512": 0.0,
+        "768": 0.0,
+        "1024": 0.0
+      },
+      "predictions": {
+        "512": "Andheri (Mumbai), Guldihar (Ghaziahad)",
+        "768": "Andheri (Mumbai), Ghaziabad",
+        "1024": "Andheri(Mumbai),Guldhar(Ghaziabad)"
+      }
+    }
+  ]
+}

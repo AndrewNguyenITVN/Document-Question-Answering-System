@@ -1,0 +1,670 @@
+{
+  "metric_status": "controlled_gpt4o_extracted_reader_ablation",
+  "population": {
+    "same_audited_oracle_samples": 37,
+    "sample_ids": [
+      "mmlb-0389-1d895469ee",
+      "mmlb-0399-419f43c8da",
+      "mmlb-0386-5af4bc90fc",
+      "mmlb-0396-6b23c66824",
+      "mmlb-0398-c3013cd546",
+      "mmlb-0391-1bddf2ff88",
+      "mmlb-0385-f12df6fe26",
+      "mmlb-0393-936e774ee4",
+      "mmlb-0387-7154dde6d0",
+      "mmlb-0390-462168a678",
+      "mmlb-0383-848ceff0b0",
+      "mmlb-0378-593e38ba91",
+      "mmlb-0375-91ee5a330f",
+      "mmlb-0368-cf57a17280",
+      "mmlb-0366-9354637ad9",
+      "mmlb-0373-f607af1fe1",
+      "mmlb-0379-09afc34221",
+      "mmlb-0371-7ca1088202",
+      "mmlb-0364-618dad6e71",
+      "mmlb-0370-f85b67ca30",
+      "mmlb-0372-af4646bde9",
+      "mmlb-0377-1c21fd497f",
+      "mmlb-0380-cb75d613f4",
+      "mmlb-1080-e7e1038399",
+      "mmlb-1076-a35364edbc",
+      "mmlb-1086-22f6928079",
+      "mmlb-1079-012229f15f",
+      "mmlb-1074-d703ce9752",
+      "mmlb-1075-6aa21d41f0",
+      "mmlb-1072-64416c47d9",
+      "mmlb-1071-c75fb0a1ad",
+      "mmlb-1081-13ea05fd06",
+      "mmlb-1083-a3bca6b891",
+      "mmlb-1082-01eb075bcb",
+      "mmlb-1077-bee6115c0a",
+      "mmlb-1073-83149c21e6",
+      "mmlb-1070-a131fe8085"
+    ]
+  },
+  "controlled_settings": {
+    "same_gold_pages": true,
+    "same_prompt": true,
+    "same_visual_tokens_per_page": 512,
+    "same_max_new_tokens": 32,
+    "same_do_sample": false,
+    "same_answer_extractor_and_scorer": true,
+    "prediction_field": "api_extracted_answer",
+    "extractor_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "extractor_requested_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "extractor_prompt_sha256": [
+      "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+    ]
+  },
+  "groups": {
+    "all": {
+      "samples": 37,
+      "reader_3b": {
+        "samples": 37,
+        "acc": 0.1865524060646012,
+        "f1": 0.21570121951219512,
+        "precision": 0.25564588979223124,
+        "recall": 0.1865524060646012
+      },
+      "reader_7b": {
+        "samples": 37,
+        "acc": 0.15484234234234234,
+        "f1": 0.18481182795698925,
+        "precision": 0.22916666666666669,
+        "recall": 0.15484234234234234
+      },
+      "gain_7b_minus_3b": {
+        "acc": -0.03171006372225885,
+        "f1": -0.03088939155520587
+      }
+    },
+    "single_page": {
+      "samples": 26,
+      "reader_3b": {
+        "samples": 26,
+        "acc": 0.2270168855534709,
+        "f1": 0.256627783669141,
+        "precision": 0.2951219512195122,
+        "recall": 0.2270168855534709
+      },
+      "reader_7b": {
+        "samples": 26,
+        "acc": 0.18189102564102566,
+        "f1": 0.20561594202898553,
+        "precision": 0.23645833333333335,
+        "recall": 0.18189102564102566
+      },
+      "gain_7b_minus_3b": {
+        "acc": -0.04512585991244525,
+        "f1": -0.051011841640155486
+      }
+    },
+    "cross_page": {
+      "samples": 11,
+      "reader_3b": {
+        "samples": 11,
+        "acc": 0.09090909090909091,
+        "f1": 0.1111111111111111,
+        "precision": 0.14285714285714285,
+        "recall": 0.09090909090909091
+      },
+      "reader_7b": {
+        "samples": 11,
+        "acc": 0.09090909090909091,
+        "f1": 0.12500000000000003,
+        "precision": 0.2,
+        "recall": 0.09090909090909091
+      },
+      "gain_7b_minus_3b": {
+        "acc": 0.0,
+        "f1": 0.013888888888888923
+      }
+    },
+    "text_layout": {
+      "samples": 12,
+      "reader_3b": {
+        "samples": 12,
+        "acc": 0.40853658536585363,
+        "f1": 0.44567627494456763,
+        "precision": 0.4902439024390244,
+        "recall": 0.40853658536585363
+      },
+      "reader_7b": {
+        "samples": 12,
+        "acc": 0.3107638888888889,
+        "f1": 0.3242753623188406,
+        "precision": 0.33901515151515155,
+        "recall": 0.3107638888888889
+      },
+      "gain_7b_minus_3b": {
+        "acc": -0.09777269647696474,
+        "f1": -0.12140091262572705
+      }
+    },
+    "table": {
+      "samples": 19,
+      "reader_3b": {
+        "samples": 19,
+        "acc": 0.05263157894736842,
+        "f1": 0.06451612903225808,
+        "precision": 0.08333333333333333,
+        "recall": 0.05263157894736842
+      },
+      "reader_7b": {
+        "samples": 19,
+        "acc": 0.05263157894736842,
+        "f1": 0.07142857142857142,
+        "precision": 0.1111111111111111,
+        "recall": 0.05263157894736842
+      },
+      "gain_7b_minus_3b": {
+        "acc": 0.0,
+        "f1": 0.006912442396313348
+      }
+    },
+    "chart_figure": {
+      "samples": 5,
+      "reader_3b": {
+        "samples": 5,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "reader_7b": {
+        "samples": 5,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "gain_7b_minus_3b": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "resource": {
+    "reader_3b": {
+      "samples_attempted": 37,
+      "samples_completed": 37,
+      "completion_rate": 1.0,
+      "average_generation_ms": 2767.4086486486485,
+      "max_generation_ms": 33265.22,
+      "max_cuda_memory_allocated_mb": 15399.31,
+      "max_cuda_memory_reserved_mb": 15666.0,
+      "failures": 0,
+      "oom": 0,
+      "parameter_devices": [
+        "cuda:0"
+      ]
+    },
+    "reader_7b": {
+      "samples_attempted": 37,
+      "samples_completed": 37,
+      "completion_rate": 1.0,
+      "average_generation_ms": 4861.04918918919,
+      "max_generation_ms": 60690.58,
+      "max_cuda_memory_allocated_mb": 18792.79,
+      "max_cuda_memory_reserved_mb": 18988.0,
+      "failures": 0,
+      "oom": 0,
+      "parameter_devices": [
+        "cuda:0"
+      ]
+    },
+    "generation_latency_ratio_7b_over_3b": 1.7565346525757537,
+    "allocated_memory_delta_mb": 3393.4800000000014,
+    "reserved_memory_delta_mb": 3322.0
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "5",
+      "prediction_7b": "5",
+      "raw_prediction_3b": "5",
+      "raw_prediction_7b": "There are five people in the images on the cover.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0399-419f43c8da",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "10",
+      "prediction_7b": "13",
+      "raw_prediction_3b": "There are 10 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "raw_prediction_7b": "There are 13 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "score_3b": 0.0,
+      "score_7b": 0.7291666666666667,
+      "delta_7b_minus_3b": 0.7291666666666667,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "\"reduce the average time to issue a facility license from 60 days (2015) to 45\"",
+      "raw_prediction_3b": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015)",
+      "raw_prediction_7b": "The second objective of Regulatory Efficiency is to reduce the average time to issue a facility license from 60 days (2015) to 45",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.7291666666666667
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "[10, 10]",
+      "prediction_7b": "['10', '13']",
+      "raw_prediction_3b": "Strengths: 10\nWeaknesses: 10",
+      "raw_prediction_7b": "['10', '13']",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0398-c3013cd546",
+      "score_3b": 1.0,
+      "score_7b": 1.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "5",
+      "prediction_7b": "5",
+      "raw_prediction_3b": "The document contains five appendices.",
+      "raw_prediction_7b": "There are five appendices in the document.",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 1.0
+    },
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Monitoring Summary",
+      "prediction_7b": "Performance Management System",
+      "raw_prediction_3b": "Monitoring Summary",
+      "raw_prediction_7b": "The title of the diagram on page 9 is \"Performance Management System.\"",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0385-f12df6fe26",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Fail to answer",
+      "prediction_7b": "STRATEGIC PRIORITY AREAS",
+      "raw_prediction_3b": "STRATEGIC PRIORITY AREAS",
+      "raw_prediction_7b": "The words written in the first rectangle on the top of page two are \"STRATEGIC PRIORITY AREAS\".",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0393-936e774ee4",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['STRATEGIC PRIORITY AREAS STRATEGIES OBJECTIVES LONG, HEALTHY LIFE GOAL', 'Increase healthy life expectancy Increase the healthy weight of children and adults']",
+      "prediction_7b": "['STRATEGIC PRIORITY AREAS', 'EFFECTIVE AGENCY PROCESSES']",
+      "raw_prediction_3b": "STRATEGIC PRIORITY AREAS STRATEGIES OBJECTIVES LONG, HEALTHY LIFE GOAL: Increase healthy life expectancy Increase the healthy weight of children and adults",
+      "raw_prediction_7b": "The top two texts of the red words in the document are:\n\n1. STRATEGIC PRIORITY AREAS\n2. EFFECTIVE AGENCY PROCESSES",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0387-7154dde6d0",
+      "score_3b": 1.0,
+      "score_7b": 1.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Rick Scott",
+      "prediction_7b": "Rick Scott",
+      "raw_prediction_3b": "Rick Scott",
+      "raw_prediction_7b": "The name of the governor as mentioned on the first page of the document is Rick Scott.",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 1.0
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0383-848ceff0b0",
+      "score_3b": 1.0,
+      "score_7b": 1.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Florida Department of Health",
+      "prediction_7b": "Florida Department of Health",
+      "raw_prediction_3b": "The Florida Department of Health produced the document that was revised on May 2016.",
+      "raw_prediction_7b": "The document was produced by the Florida Department of Health.",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 1.0
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "4",
+      "prediction_7b": "4",
+      "raw_prediction_3b": "There are 4 figures in the article.",
+      "raw_prediction_7b": "There are four figures in total in the article.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "score_3b": 1.0,
+      "score_7b": 1.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "[5.3, 5.2]",
+      "prediction_7b": "[5.3, 5.2]",
+      "raw_prediction_3b": "5.3% and 5.2%.",
+      "raw_prediction_7b": "The GDP growth amounts for the first and second quarters respectively were 5.3% and 5.2%.",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 1.0
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['Andheri (Mumbai)', 'Guldihar (Ghaziahad)']",
+      "prediction_7b": "['Andheri (Mumbai)', 'Ghazibabad']",
+      "raw_prediction_3b": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and Guldihar (Ghaziahad).",
+      "raw_prediction_7b": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and at Ghazibabad.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "3.7",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "The value of absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast was 3.7",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0373-f607af1fe1",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "The proposed dividend for the year ended March 31, 2003, is Rs. 1767.80 lakhs.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0379-09afc34221",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "None",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "None",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "14",
+      "prediction_7b": "18",
+      "raw_prediction_3b": "14",
+      "raw_prediction_7b": "Mr. R.A. Shah holds directorships in 13 companies, Mr. S.V. Shanbhag holds directorships in 5 companies, and",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+      "prediction_7b": "['State Bank of India', 'Bank of Baroda']",
+      "raw_prediction_3b": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are State Bank of India, Bank of Baroda, Bank of India, Citibank",
+      "raw_prediction_7b": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are:\n\n1. State Bank of India\n2. Bank of Baroda\n3.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0370-f85b67ca30",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['Mr. R.A. Shah', 'Mr. M.K. Modi', 'Mr. C.M. Maniar']",
+      "prediction_7b": "['Mr. R.A. Shah', 'Mr. M.K. Modi']",
+      "raw_prediction_3b": "Mr. R.A. Shah, Mr. M.K. Modi, Mr. C.M. Maniar",
+      "raw_prediction_7b": "Based on the information provided in the retrieved page, Mr. R.A. Shah and Mr. M.K. Modi are the executive directors who have attended Board Meetings",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0372-af4646bde9",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['Mr. R.A. Shah', 'Mr. K.K. Modi']",
+      "prediction_7b": "['Mr. R.A. Shah', 'Mr. K.K. Modi']",
+      "raw_prediction_3b": "The non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED are Mr. R.A. Shah, Mr.K.K. Modi,",
+      "raw_prediction_7b": "The non-executive and independent directors of Godfrey Phillips India Limited are:\n\n1. Mr. R.A. Shah\n2. Mr. K.K. Modi",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "['1981-82', '2001-02']",
+      "prediction_7b": "['1981-82', '2001-05']",
+      "raw_prediction_3b": "['1981-82', '2001-02']",
+      "raw_prediction_7b": "['1981-82', '2001-05']",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "score_3b": 1.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": -1.0,
+      "prediction_3b": "25",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "25%",
+      "raw_prediction_7b": "The proportion of Best Buy's female employees in new, salaried field positions for the fiscal year ending January 28, 2023,",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1076-a35364edbc",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "2574",
+      "prediction_7b": "4574",
+      "raw_prediction_3b": "2,574",
+      "raw_prediction_7b": "$4,574",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1086-22f6928079",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "15803",
+      "prediction_7b": "1160",
+      "raw_prediction_3b": "$ 15,803",
+      "raw_prediction_7b": "The invested capital of Best Buy for the fiscal year ending January 28, 2023, is $1,160 million.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "0.645",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "0.645",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1074-d703ce9752",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1075-6aa21d41f0",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1072-64416c47d9",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1071-c75fb0a1ad",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Operations",
+      "prediction_7b": "Operations",
+      "raw_prediction_3b": "Operations",
+      "raw_prediction_7b": "Among operations, investing, and financing activities, the operations brought in the most cash flow for Best Buy in FY2022.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1081-13ea05fd06",
+      "score_3b": 0.0,
+      "score_7b": 1.0,
+      "delta_7b_minus_3b": 1.0,
+      "prediction_3b": "922",
+      "prediction_7b": "978",
+      "raw_prediction_3b": "922",
+      "raw_prediction_7b": "Best Buy has 978 domestic stores in fiscal 2023.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 1.0
+    },
+    {
+      "sample_id": "mmlb-1083-a3bca6b891",
+      "score_3b": 1.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": -1.0,
+      "prediction_3b": "6.31",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "$6.31",
+      "raw_prediction_7b": "The basic earnings per ordinary share for Best Buy in Fiscal Year 2023 (ended January 29, 2023) is $",
+      "stored_api_score_3b": 1.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1082-01eb075bcb",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "1874",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "$ 1,874",
+      "raw_prediction_7b": "The total current assets for Best Buy Co., Inc. in FY2023 (as of January 28, 2023) are",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1077-bee6115c0a",
+      "score_3b": 0.9024390243902439,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": -0.9024390243902439,
+      "prediction_3b": "\"lower of cost or net realizable value\"",
+      "prediction_7b": "\"Merchandise inventories are recorded at the lower of cost or not realizable value. The weighted-average method is used to determine the cost of inventory.\"",
+      "raw_prediction_3b": "Best Buy records merchandise inventories at the lower of cost or net realizable value. The weighted average method is used to determine the cost of inventory which includes the",
+      "raw_prediction_7b": "Merchandise inventories are recorded at the lower of cost or not realizable value. The weighted-average method is used to determine the cost of inventory which includes",
+      "stored_api_score_3b": 0.9024390243902439,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1073-83149c21e6",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Not answerable",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "Not answerable.",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    },
+    {
+      "sample_id": "mmlb-1070-a131fe8085",
+      "score_3b": 0.0,
+      "score_7b": 0.0,
+      "delta_7b_minus_3b": 0.0,
+      "prediction_3b": "Not answerable",
+      "prediction_7b": "Fail to answer",
+      "raw_prediction_3b": "Not answerable.",
+      "raw_prediction_7b": "To calculate the change in Best Buy's gross margin from Fiscal Year 2022 (FY2022) to Fiscal Year 202",
+      "stored_api_score_3b": 0.0,
+      "stored_api_score_7b": 0.0
+    }
+  ]
+}

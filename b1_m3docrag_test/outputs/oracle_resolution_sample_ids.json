@@ -1,0 +1,15 @@
+{
+  "selection_policy": "Fixed diagnostic subset of primary Oracle-512 errors/partial errors; maximum two audited pages per sample for safe 768/1024 testing.",
+  "sample_ids": [
+    "mmlb-0389-1d895469ee",
+    "mmlb-0390-462168a678",
+    "mmlb-0377-1c21fd497f",
+    "mmlb-0396-6b23c66824",
+    "mmlb-0371-7ca1088202",
+    "mmlb-0380-cb75d613f4",
+    "mmlb-1079-012229f15f",
+    "mmlb-0386-5af4bc90fc",
+    "mmlb-0366-9354637ad9",
+    "mmlb-0368-cf57a17280"
+  ]
+}

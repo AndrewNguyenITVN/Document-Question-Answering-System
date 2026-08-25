@@ -1,0 +1,13 @@
+.venv/
+.env
+.env.*
+!.env.example
+cache/
+outputs/*.log
+outputs/environment/
+__pycache__/
+*.pyc
+*.egg-info/
+tmp/
+data/MMLongBench-Doc/
+upstream/

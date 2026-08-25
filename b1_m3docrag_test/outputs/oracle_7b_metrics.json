@@ -1,0 +1,71 @@
+{
+  "metric_status": "local_extracted_reader_ablation",
+  "official_extracted_status": "NOT_RUN_NO_OPENAI_API_KEY",
+  "reader": "Qwen/Qwen2.5-VL-7B-Instruct NF4 4-bit",
+  "population": {
+    "audited_oracle_samples": 37
+  },
+  "groups": {
+    "all": {
+      "samples": 37,
+      "acc": 0.10810810810810811,
+      "f1": 0.12307692307692308,
+      "precision": 0.14285714285714285,
+      "recall": 0.10810810810810811
+    },
+    "single_page": {
+      "samples": 26,
+      "acc": 0.15384615384615385,
+      "f1": 0.16326530612244897,
+      "precision": 0.17391304347826086,
+      "recall": 0.15384615384615385
+    },
+    "cross_page": {
+      "samples": 11,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "text_layout": {
+      "samples": 12,
+      "acc": 0.16666666666666666,
+      "f1": 0.16666666666666666,
+      "precision": 0.16666666666666666,
+      "recall": 0.16666666666666666
+    },
+    "table": {
+      "samples": 19,
+      "acc": 0.05263157894736842,
+      "f1": 0.06666666666666667,
+      "precision": 0.09090909090909091,
+      "recall": 0.05263157894736842
+    },
+    "chart_figure": {
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "resource": {
+    "samples_attempted": 37,
+    "samples_completed": 37,
+    "completion_rate": 1.0,
+    "average_generation_ms": 4861.04918918919,
+    "max_generation_ms": 60690.58,
+    "max_cuda_memory_allocated_mb": 18792.79,
+    "max_cuda_memory_reserved_mb": 18988.0,
+    "failures": 0,
+    "oom": 0,
+    "parameter_devices": [
+      "cuda:0"
+    ]
+  },
+  "settings": {
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 32,
+    "do_sample": false
+  }
+}

@@ -1,0 +1,708 @@
+{
+  "metric_status": "controlled_gpt4o_extracted_b1_vs_oracle_3b",
+  "official_extracted_status": "GPT4O_API_EXTRACTION_COMPLETED",
+  "population": {
+    "total_smoke_samples": 50,
+    "answerable_oracle_samples": 37,
+    "unanswerable_excluded": 12,
+    "invalid_missing_excluded": 1
+  },
+  "comparison": {
+    "all": {
+      "samples": 37,
+      "b1": {
+        "samples": 37,
+        "acc": 0.15952537903757416,
+        "f1": 0.19352259096361454,
+        "precision": 0.2459349593495935,
+        "recall": 0.15952537903757416
+      },
+      "oracle": {
+        "samples": 37,
+        "acc": 0.1865524060646012,
+        "f1": 0.21570121951219512,
+        "precision": 0.25564588979223124,
+        "recall": 0.1865524060646012
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.02702702702702703,
+        "f1": 0.022178628548580576
+      }
+    },
+    "single_page": {
+      "samples": 26,
+      "b1": {
+        "samples": 26,
+        "acc": 0.18855534709193245,
+        "f1": 0.2228381374722838,
+        "precision": 0.27235772357723576,
+        "recall": 0.18855534709193245
+      },
+      "oracle": {
+        "samples": 26,
+        "acc": 0.2270168855534709,
+        "f1": 0.256627783669141,
+        "precision": 0.2951219512195122,
+        "recall": 0.2270168855534709
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.038461538461538464,
+        "f1": 0.03378964619685723
+      }
+    },
+    "cross_page": {
+      "samples": 11,
+      "b1": {
+        "samples": 11,
+        "acc": 0.09090909090909091,
+        "f1": 0.11764705882352942,
+        "precision": 0.16666666666666666,
+        "recall": 0.09090909090909091
+      },
+      "oracle": {
+        "samples": 11,
+        "acc": 0.09090909090909091,
+        "f1": 0.1111111111111111,
+        "precision": 0.14285714285714285,
+        "recall": 0.09090909090909091
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.0,
+        "f1": -0.006535947712418319
+      }
+    },
+    "text_layout": {
+      "samples": 12,
+      "b1": {
+        "samples": 12,
+        "acc": 0.40853658536585363,
+        "f1": 0.44567627494456763,
+        "precision": 0.4902439024390244,
+        "recall": 0.40853658536585363
+      },
+      "oracle": {
+        "samples": 12,
+        "acc": 0.40853658536585363,
+        "f1": 0.44567627494456763,
+        "precision": 0.4902439024390244,
+        "recall": 0.40853658536585363
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    },
+    "table": {
+      "samples": 19,
+      "b1": {
+        "samples": 19,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "oracle": {
+        "samples": 19,
+        "acc": 0.05263157894736842,
+        "f1": 0.06451612903225808,
+        "precision": 0.08333333333333333,
+        "recall": 0.05263157894736842
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.05263157894736842,
+        "f1": 0.06451612903225808
+      }
+    },
+    "chart_figure": {
+      "samples": 5,
+      "b1": {
+        "samples": 5,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "oracle": {
+        "samples": 5,
+        "acc": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "oracle_3b_minus_b1": {
+        "acc": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "controlled_settings": {
+    "same_audited_eligible_population": true,
+    "same_answer_extractor_and_scorer": true,
+    "prediction_field": "api_extracted_answer",
+    "extractor_requested_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "extractor_prompt_sha256": [
+      "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+    ]
+  },
+  "error_decomposition": {
+    "A": {
+      "count": 5,
+      "rate": 0.13513513513513514,
+      "sample_ids": [
+        "mmlb-0398-c3013cd546",
+        "mmlb-0387-7154dde6d0",
+        "mmlb-0383-848ceff0b0",
+        "mmlb-0375-91ee5a330f",
+        "mmlb-1080-e7e1038399"
+      ]
+    },
+    "B": {
+      "count": 19,
+      "rate": 0.5135135135135135,
+      "sample_ids": [
+        "mmlb-0389-1d895469ee",
+        "mmlb-0399-419f43c8da",
+        "mmlb-0386-5af4bc90fc",
+        "mmlb-0396-6b23c66824",
+        "mmlb-0391-1bddf2ff88",
+        "mmlb-0385-f12df6fe26",
+        "mmlb-0378-593e38ba91",
+        "mmlb-0368-cf57a17280",
+        "mmlb-0366-9354637ad9",
+        "mmlb-0373-f607af1fe1",
+        "mmlb-0379-09afc34221",
+        "mmlb-0371-7ca1088202",
+        "mmlb-0364-618dad6e71",
+        "mmlb-0370-f85b67ca30",
+        "mmlb-0372-af4646bde9",
+        "mmlb-0377-1c21fd497f",
+        "mmlb-0380-cb75d613f4",
+        "mmlb-1076-a35364edbc",
+        "mmlb-1081-13ea05fd06"
+      ]
+    },
+    "C": {
+      "count": 2,
+      "rate": 0.05405405405405406,
+      "sample_ids": [
+        "mmlb-1083-a3bca6b891",
+        "mmlb-1077-bee6115c0a"
+      ]
+    },
+    "D": {
+      "count": 11,
+      "rate": 0.2972972972972973,
+      "sample_ids": [
+        "mmlb-0393-936e774ee4",
+        "mmlb-0390-462168a678",
+        "mmlb-1086-22f6928079",
+        "mmlb-1079-012229f15f",
+        "mmlb-1074-d703ce9752",
+        "mmlb-1075-6aa21d41f0",
+        "mmlb-1072-64416c47d9",
+        "mmlb-1071-c75fb0a1ad",
+        "mmlb-1082-01eb075bcb",
+        "mmlb-1073-83149c21e6",
+        "mmlb-1070-a131fe8085"
+      ]
+    }
+  },
+  "correct_definition": "per-sample MMLongBench score > 0; retrieval hit means any audited gold page appears in B1 top-3",
+  "oracle_resource": {
+    "average_generation_ms": 4058.8427027027024,
+    "peak_vram_mb": 17306.0,
+    "failures": 0,
+    "oom": 0,
+    "visual_tokens_per_page": [
+      512
+    ],
+    "max_new_tokens": [
+      32
+    ]
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "5",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "5",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0399-419f43c8da",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "There are 14 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "oracle_raw_prediction": "There are 10 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "b1_extracted_answer": "14",
+      "oracle_extracted_answer": "10",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015)",
+      "oracle_raw_prediction": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015)",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "[4, 6]",
+      "oracle_raw_prediction": "Strengths: 10\nWeaknesses: 10",
+      "b1_extracted_answer": "[4, 6]",
+      "oracle_extracted_answer": "[10, 10]",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0398-c3013cd546",
+      "retrieval_hit_at_3": true,
+      "b1_score": 1.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "5",
+      "oracle_raw_prediction": "The document contains five appendices.",
+      "b1_extracted_answer": "5",
+      "oracle_extracted_answer": "5",
+      "b1_stored_api_score": 1.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "A"
+    },
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Monitoring Summary",
+      "oracle_raw_prediction": "Monitoring Summary",
+      "b1_extracted_answer": "Monitoring Summary",
+      "oracle_extracted_answer": "Monitoring Summary",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0385-f12df6fe26",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "STRATEGIC PRIORITY AREAS",
+      "oracle_raw_prediction": "STRATEGIC PRIORITY AREAS",
+      "b1_extracted_answer": "Fail to answer",
+      "oracle_extracted_answer": "Fail to answer",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0393-936e774ee4",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "STRATEGIC PRIORITY AREAS STRATEGIES OBJECTIVES LONG, HEALTHY LIFE GOAL: Increase healthy life expectancy Increase the healthy weight of children and adults",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "['STRATEGIC PRIORITY AREAS STRATEGIES OBJECTIVES LONG, HEALTHY LIFE GOAL', 'Increase healthy life expectancy Increase the healthy weight of children and adults']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-0387-7154dde6d0",
+      "retrieval_hit_at_3": true,
+      "b1_score": 1.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "Rick Scott",
+      "oracle_raw_prediction": "Rick Scott",
+      "b1_extracted_answer": "Rick Scott",
+      "oracle_extracted_answer": "Rick Scott",
+      "b1_stored_api_score": 1.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "A"
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-0383-848ceff0b0",
+      "retrieval_hit_at_3": true,
+      "b1_score": 1.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "The Florida Department of Health produced the document that was revised on May 2016.",
+      "oracle_raw_prediction": "The Florida Department of Health produced the document that was revised on May 2016.",
+      "b1_extracted_answer": "Florida Department of Health",
+      "oracle_extracted_answer": "Florida Department of Health",
+      "b1_stored_api_score": 1.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "A"
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "4",
+      "oracle_raw_prediction": "There are 4 figures in the article.",
+      "b1_extracted_answer": "4",
+      "oracle_extracted_answer": "4",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "retrieval_hit_at_3": true,
+      "b1_score": 1.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "The GDP growth amounts for the first and second quarters were 5.3% and 5.2%, respectively.",
+      "oracle_raw_prediction": "5.3% and 5.2%.",
+      "b1_extracted_answer": "[5.3, 5.2]",
+      "oracle_extracted_answer": "[5.3, 5.2]",
+      "b1_stored_api_score": 1.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "A"
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and Guldhar (Ghaziaabad).",
+      "oracle_raw_prediction": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and Guldihar (Ghaziahad).",
+      "b1_extracted_answer": "['Andheri (Mumbai)', 'Guldhar (Ghaziaabad)']",
+      "oracle_extracted_answer": "['Andheri (Mumbai)', 'Guldihar (Ghaziahad)']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "The absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast was 2.7%.",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "2.7",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0373-f607af1fe1",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "The proposed dividend paid in 2002 was Rs. 176.80 lacs, while in 2001 it was",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0379-09afc34221",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable",
+      "oracle_raw_prediction": "None",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "None",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "14",
+      "oracle_raw_prediction": "14",
+      "b1_extracted_answer": "14",
+      "oracle_extracted_answer": "14",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are State Bank of India, Bank of Baroda, Bank of India, Citibank",
+      "oracle_raw_prediction": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are State Bank of India, Bank of Baroda, Bank of India, Citibank",
+      "b1_extracted_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+      "oracle_extracted_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0370-f85b67ca30",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Mr. R.A. Shah, Mr. K.K. Modi, Mr. S.V. Shambhag, Mr. Lalti Bhasin",
+      "oracle_raw_prediction": "Mr. R.A. Shah, Mr. M.K. Modi, Mr. C.M. Maniar",
+      "b1_extracted_answer": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. S.V. Shambhag', 'Mr. Lalti Bhasin']",
+      "oracle_extracted_answer": "['Mr. R.A. Shah', 'Mr. M.K. Modi', 'Mr. C.M. Maniar']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0372-af4646bde9",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "The non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED are:\n\n1. Mr. R.A. Shah\n2. Mr",
+      "oracle_raw_prediction": "The non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED are Mr. R.A. Shah, Mr.K.K. Modi,",
+      "b1_extracted_answer": "['Mr. R.A. Shah']",
+      "oracle_extracted_answer": "['Mr. R.A. Shah', 'Mr. K.K. Modi']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "['2001', '2002', '2003']",
+      "oracle_raw_prediction": "['1981-82', '2001-02']",
+      "b1_extracted_answer": "['2001', '2002', '2003']",
+      "oracle_extracted_answer": "['1981-82', '2001-02']",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "retrieval_hit_at_3": true,
+      "b1_score": 1.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "25%",
+      "oracle_raw_prediction": "25%",
+      "b1_extracted_answer": "25",
+      "oracle_extracted_answer": "25",
+      "b1_stored_api_score": 1.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "A"
+    },
+    {
+      "sample_id": "mmlb-1076-a35364edbc",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "2,574",
+      "oracle_raw_prediction": "2,574",
+      "b1_extracted_answer": "2,574",
+      "oracle_extracted_answer": "2574",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-1086-22f6928079",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "$1,158,475",
+      "oracle_raw_prediction": "$ 15,803",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "15803",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "0.645",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "0.645",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1074-d703ce9752",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "6.91%",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "6.91",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1075-6aa21d41f0",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1072-64416c47d9",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1071-c75fb0a1ad",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Investing",
+      "oracle_raw_prediction": "Operations",
+      "b1_extracted_answer": "Investing",
+      "oracle_extracted_answer": "Operations",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1081-13ea05fd06",
+      "retrieval_hit_at_3": true,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "956",
+      "oracle_raw_prediction": "922",
+      "b1_extracted_answer": "956",
+      "oracle_extracted_answer": "922",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "B"
+    },
+    {
+      "sample_id": "mmlb-1083-a3bca6b891",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 1.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "$6.31",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "6.31",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 1.0,
+      "group": "C"
+    },
+    {
+      "sample_id": "mmlb-1082-01eb075bcb",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "548",
+      "oracle_raw_prediction": "$ 1,874",
+      "b1_extracted_answer": "548",
+      "oracle_extracted_answer": "1874",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1077-bee6115c0a",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.9024390243902439,
+      "oracle_score": 0.9024390243902439,
+      "b1_raw_prediction": "Best Buy records merchandise inventories at the lower of cost or net realizable value through the settlement of inventory markdown adjustments. Markdown adjustments reflect the excess of cost over",
+      "oracle_raw_prediction": "Best Buy records merchandise inventories at the lower of cost or net realizable value. The weighted average method is used to determine the cost of inventory which includes the",
+      "b1_extracted_answer": "Lower of cost or net realizable value",
+      "oracle_extracted_answer": "\"lower of cost or net realizable value\"",
+      "b1_stored_api_score": 0.9024390243902439,
+      "oracle_stored_api_score": 0.9024390243902439,
+      "group": "C"
+    },
+    {
+      "sample_id": "mmlb-1073-83149c21e6",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "Not answerable.",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "Not answerable",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    },
+    {
+      "sample_id": "mmlb-1070-a131fe8085",
+      "retrieval_hit_at_3": false,
+      "b1_score": 0.0,
+      "oracle_score": 0.0,
+      "b1_raw_prediction": "-0.45",
+      "oracle_raw_prediction": "Not answerable.",
+      "b1_extracted_answer": "-0.45",
+      "oracle_extracted_answer": "Not answerable",
+      "b1_stored_api_score": 0.0,
+      "oracle_stored_api_score": 0.0,
+      "group": "D"
+    }
+  ]
+}

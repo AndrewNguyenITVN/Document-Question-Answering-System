@@ -1,0 +1,22 @@
+{
+  "metric_status": "invalid/superseded",
+  "invalid_reason": "Raw MMLongBench-Doc evidence_pages were incorrectly treated as zero-based PDF indices.",
+  "total_samples": 10,
+  "answerable_samples_evaluated": 9,
+  "unanswerable_samples_excluded": 1,
+  "hit@1": 0.0,
+  "recall@1": 0.0,
+  "all_evidence_recall@1": 0.0,
+  "hit@3": 0.3333333333333333,
+  "recall@3": 0.24444444444444446,
+  "all_evidence_recall@3": 0.2222222222222222,
+  "hit@5": 0.5555555555555556,
+  "recall@5": 0.4666666666666667,
+  "all_evidence_recall@5": 0.4444444444444444,
+  "mrr": 0.18518518518518517,
+  "average_retrieval_ms": 75.563,
+  "average_generation_ms": 4799.704,
+  "peak_vram_mb": 7398.0,
+  "failures": 0,
+  "oom_failures": 0
+}
