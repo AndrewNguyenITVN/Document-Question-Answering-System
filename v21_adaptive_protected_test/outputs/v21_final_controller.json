@@ -1,0 +1,152 @@
+{
+  "model": {
+    "format": "safe-json-sklearn-tree-v1",
+    "sklearn_version": "1.7.2",
+    "feature_names": [
+      "text_available",
+      "document_page_count",
+      "overlap_c3_b3",
+      "overlap_c3_b5",
+      "overlap_c5_b5",
+      "bge_unique_top5_count",
+      "colpali_gap_1_2_rel",
+      "colpali_gap_3_4_rel",
+      "colpali_top5_spread_rel",
+      "bge_gap_1_2_rel",
+      "bge_gap_3_4_rel",
+      "bge_top5_spread_rel"
+    ],
+    "classes": [
+      "STOP",
+      "TEXT_EXPAND",
+      "VISUAL_EXPAND"
+    ],
+    "nodes": [
+      {
+        "node_id": 0,
+        "left": 1,
+        "right": 4,
+        "feature_index": 6,
+        "feature_name": "colpali_gap_1_2_rel",
+        "threshold": 0.07403178885579109,
+        "class_counts": {
+          "STOP": 0.7733333333333333,
+          "TEXT_EXPAND": 0.05333333333333334,
+          "VISUAL_EXPAND": 0.17333333333333334
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 1,
+        "left": 2,
+        "right": 3,
+        "feature_index": 2,
+        "feature_name": "overlap_c3_b3",
+        "threshold": 1.5,
+        "class_counts": {
+          "STOP": 0.6632653061224489,
+          "TEXT_EXPAND": 0.08163265306122448,
+          "VISUAL_EXPAND": 0.25510204081632654
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 2,
+        "left": -1,
+        "right": -1,
+        "feature_index": -2,
+        "feature_name": null,
+        "threshold": -2.0,
+        "class_counts": {
+          "STOP": 0.5797101449275363,
+          "TEXT_EXPAND": 0.11594202898550725,
+          "VISUAL_EXPAND": 0.30434782608695654
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 3,
+        "left": -1,
+        "right": -1,
+        "feature_index": -2,
+        "feature_name": null,
+        "threshold": -2.0,
+        "class_counts": {
+          "STOP": 0.8620689655172413,
+          "TEXT_EXPAND": 0.0,
+          "VISUAL_EXPAND": 0.13793103448275862
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 4,
+        "left": 5,
+        "right": 6,
+        "feature_index": 7,
+        "feature_name": "colpali_gap_3_4_rel",
+        "threshold": 0.005540548823773861,
+        "class_counts": {
+          "STOP": 0.9807692307692307,
+          "TEXT_EXPAND": 0.0,
+          "VISUAL_EXPAND": 0.019230769230769232
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 5,
+        "left": -1,
+        "right": -1,
+        "feature_index": -2,
+        "feature_name": null,
+        "threshold": -2.0,
+        "class_counts": {
+          "STOP": 0.9,
+          "TEXT_EXPAND": 0.0,
+          "VISUAL_EXPAND": 0.1
+        },
+        "predicted_action": "STOP"
+      },
+      {
+        "node_id": 6,
+        "left": -1,
+        "right": -1,
+        "feature_index": -2,
+        "feature_name": null,
+        "threshold": -2.0,
+        "class_counts": {
+          "STOP": 1.0,
+          "TEXT_EXPAND": 0.0,
+          "VISUAL_EXPAND": 0.0
+        },
+        "predicted_action": "STOP"
+      }
+    ]
+  },
+  "model_payload_sha256": "92f1ee248ff4938062d7dd859d525d5a64eba71bf971bdff1344073002f736f2",
+  "human_readable_rules": "|--- colpali_gap_1_2_rel <= 0.07\n|   |--- overlap_c3_b3 <= 1.50\n|   |   |--- class: STOP\n|   |--- overlap_c3_b3 >  1.50\n|   |   |--- class: STOP\n|--- colpali_gap_1_2_rel >  0.07\n|   |--- colpali_gap_3_4_rel <= 0.01\n|   |   |--- class: STOP\n|   |--- colpali_gap_3_4_rel >  0.01\n|   |   |--- class: STOP\n",
+  "used_split_features": [
+    "colpali_gap_1_2_rel",
+    "colpali_gap_3_4_rel",
+    "overlap_c3_b3"
+  ],
+  "lazy_bge_possible": false,
+  "lazy_bge_definition": "true iff no final-tree split uses a BGE-dependent feature",
+  "controller": "DecisionTreeClassifier",
+  "parameters": {
+    "implementation": "sklearn.tree.DecisionTreeClassifier",
+    "max_depth": 2,
+    "min_samples_leaf": 10,
+    "criterion": "gini",
+    "class_weight": null,
+    "random_state": 20260825
+  },
+  "training_population": "exposed validation150 development data",
+  "training_samples": 150,
+  "class_distribution": {
+    "STOP": 116,
+    "VISUAL_EXPAND": 26,
+    "TEXT_EXPAND": 8
+  },
+  "in_sample_metrics_used_as_primary": false,
+  "trained_after_oof_completion": true
+}

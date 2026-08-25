@@ -1,0 +1,41 @@
+{
+  "reference": "S0_STOP_ALWAYS/C3",
+  "candidate": "P2_OOF",
+  "samples": 150,
+  "metrics": {
+    "hit": {
+      "reference_mean": 0.7933333333333333,
+      "candidate_mean": 0.7933333333333333,
+      "delta": 0.0,
+      "improved_count": 0,
+      "regressed_count": 0,
+      "unchanged_count": 150,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": []
+    },
+    "recall": {
+      "reference_mean": 0.6656031746031746,
+      "candidate_mean": 0.6656031746031746,
+      "delta": 0.0,
+      "improved_count": 0,
+      "regressed_count": 0,
+      "unchanged_count": 150,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": []
+    },
+    "all_evidence": {
+      "reference_mean": 0.5733333333333334,
+      "candidate_mean": 0.5733333333333334,
+      "delta": 0.0,
+      "improved_count": 0,
+      "regressed_count": 0,
+      "unchanged_count": 150,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": []
+    }
+  },
+  "average_pages": {
+    "reference": 3.0,
+    "candidate": 3.0
+  }
+}

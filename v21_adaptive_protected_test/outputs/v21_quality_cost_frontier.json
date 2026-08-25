@@ -1,0 +1,42 @@
+{
+  "criterion": "overall AllEvidence@selected versus average pages",
+  "points": {
+    "S0_STOP_ALWAYS": {
+      "all_evidence": 0.5733333333333334,
+      "average_pages": 3.0
+    },
+    "S1_VISUAL_ALWAYS": {
+      "all_evidence": 0.6533333333333333,
+      "average_pages": 5.0
+    },
+    "S2_TEXT_ALWAYS": {
+      "all_evidence": 0.6466666666666666,
+      "average_pages": 5.0
+    },
+    "S3_TEXT_AVAILABILITY_GATE": {
+      "all_evidence": 0.6666666666666666,
+      "average_pages": 5.0
+    },
+    "P2_OOF": {
+      "all_evidence": 0.5733333333333334,
+      "average_pages": 3.0
+    }
+  },
+  "pareto_frontier": [
+    "S0_STOP_ALWAYS",
+    "S3_TEXT_AVAILABILITY_GATE",
+    "P2_OOF"
+  ],
+  "dominated_by": {
+    "S0_STOP_ALWAYS": [],
+    "S1_VISUAL_ALWAYS": [
+      "S3_TEXT_AVAILABILITY_GATE"
+    ],
+    "S2_TEXT_ALWAYS": [
+      "S1_VISUAL_ALWAYS",
+      "S3_TEXT_AVAILABILITY_GATE"
+    ],
+    "S3_TEXT_AVAILABILITY_GATE": [],
+    "P2_OOF": []
+  }
+}

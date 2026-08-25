@@ -1,0 +1,25 @@
+{
+  "feature_average_ms_per_query": 0.028445999923860654,
+  "feature_total_ms": 4.3473999976413324,
+  "controller_average_ms_per_query": 0.007178666661881528,
+  "controller_total_wall_ms": 13.37269999930868,
+  "offline_adaptive_cpu_ms_per_query": 0.03562466658574218,
+  "python_peak_memory_mb": 0.18004989624023438,
+  "gpu_used": false,
+  "model_loading": false,
+  "retriever_rerun": false,
+  "reader_run": false,
+  "api_used": false,
+  "frozen_colpali_average_query_ms": 45.16193333333332,
+  "frozen_bge_average_query_ms": 24.339441333164967,
+  "offline_cost_view": "rankings precomputed; only feature extraction and tree inference measured",
+  "lazy_bge_possible": false,
+  "estimated_bge_invocation_rate": 1.0,
+  "estimated_deployment_retrieval_ms": 69.5013746664983,
+  "lazy_bge_explanation": "Final tree uses at least one BGE-dependent split; current eager feature protocol requires a BGE query for every question and saves no BGE query cost.",
+  "controller_used_split_features": [
+    "colpali_gap_1_2_rel",
+    "colpali_gap_3_4_rel",
+    "overlap_c3_b3"
+  ]
+}

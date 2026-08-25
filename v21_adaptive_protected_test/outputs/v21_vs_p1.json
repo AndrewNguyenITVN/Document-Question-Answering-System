@@ -1,0 +1,81 @@
+{
+  "reference": "S2_TEXT_ALWAYS/frozen P1",
+  "candidate": "P2_OOF",
+  "samples": 150,
+  "metrics": {
+    "hit": {
+      "reference_mean": 0.8533333333333334,
+      "candidate_mean": 0.7933333333333333,
+      "delta": -0.06,
+      "improved_count": 0,
+      "regressed_count": 9,
+      "unchanged_count": 141,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": [
+        "mmlb-0874-e08044b154",
+        "mmlb-0179-12442232b6",
+        "mmlb-0956-7290307437",
+        "mmlb-0108-7b5ae357ec",
+        "mmlb-0110-d620bd236d",
+        "mmlb-0511-56861e4a71",
+        "mmlb-0921-ba8cce92a6",
+        "mmlb-0765-29e441c9f3",
+        "mmlb-0032-f45638114b"
+      ]
+    },
+    "recall": {
+      "reference_mean": 0.7310476190476191,
+      "candidate_mean": 0.6656031746031746,
+      "delta": -0.06544444444444444,
+      "improved_count": 0,
+      "regressed_count": 17,
+      "unchanged_count": 133,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": [
+        "mmlb-0550-f8cc9674b1",
+        "mmlb-0874-e08044b154",
+        "mmlb-0686-ea678500df",
+        "mmlb-0179-12442232b6",
+        "mmlb-0816-305d2570de",
+        "mmlb-0956-7290307437",
+        "mmlb-0982-120913ce4b",
+        "mmlb-0108-7b5ae357ec",
+        "mmlb-0007-d05a43a7ad",
+        "mmlb-0689-6c4b023c39",
+        "mmlb-0110-d620bd236d",
+        "mmlb-0632-8be8533249",
+        "mmlb-0903-1444437209",
+        "mmlb-0511-56861e4a71",
+        "mmlb-0921-ba8cce92a6",
+        "mmlb-0765-29e441c9f3",
+        "mmlb-0032-f45638114b"
+      ]
+    },
+    "all_evidence": {
+      "reference_mean": 0.6466666666666666,
+      "candidate_mean": 0.5733333333333334,
+      "delta": -0.07333333333333333,
+      "improved_count": 0,
+      "regressed_count": 11,
+      "unchanged_count": 139,
+      "improved_sample_ids": [],
+      "regressed_sample_ids": [
+        "mmlb-0550-f8cc9674b1",
+        "mmlb-0179-12442232b6",
+        "mmlb-0982-120913ce4b",
+        "mmlb-0108-7b5ae357ec",
+        "mmlb-0007-d05a43a7ad",
+        "mmlb-0689-6c4b023c39",
+        "mmlb-0110-d620bd236d",
+        "mmlb-0632-8be8533249",
+        "mmlb-0903-1444437209",
+        "mmlb-0511-56861e4a71",
+        "mmlb-0921-ba8cce92a6"
+      ]
+    }
+  },
+  "average_pages": {
+    "reference": 5.0,
+    "candidate": 3.0
+  }
+}

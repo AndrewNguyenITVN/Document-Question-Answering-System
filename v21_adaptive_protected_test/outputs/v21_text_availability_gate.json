@@ -1,0 +1,196 @@
+{
+  "overall": {
+    "samples": 150,
+    "hit@selected": 0.8666666666666667,
+    "recall@selected": 0.7514708994708995,
+    "all_evidence_recall@selected": 0.6666666666666666,
+    "average_pages": 5.0,
+    "median_pages": 5.0,
+    "three_page_rate": 0.0,
+    "five_page_rate": 1.0,
+    "action_distribution": {
+      "STOP": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "VISUAL_EXPAND": {
+        "count": 55,
+        "rate": 0.36666666666666664
+      },
+      "TEXT_EXPAND": {
+        "count": 95,
+        "rate": 0.6333333333333333
+      }
+    }
+  },
+  "subgroups": {
+    "single_page": {
+      "samples": 81,
+      "hit@selected": 0.8641975308641975,
+      "recall@selected": 0.8641975308641975,
+      "all_evidence_recall@selected": 0.8641975308641975,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 34,
+          "rate": 0.41975308641975306
+        },
+        "TEXT_EXPAND": {
+          "count": 47,
+          "rate": 0.5802469135802469
+        }
+      }
+    },
+    "cross_page": {
+      "samples": 69,
+      "hit@selected": 0.8695652173913043,
+      "recall@selected": 0.6191396365309408,
+      "all_evidence_recall@selected": 0.43478260869565216,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 21,
+          "rate": 0.30434782608695654
+        },
+        "TEXT_EXPAND": {
+          "count": 48,
+          "rate": 0.6956521739130435
+        }
+      }
+    },
+    "text_layout": {
+      "samples": 71,
+      "hit@selected": 0.9436619718309859,
+      "recall@selected": 0.7904314777554214,
+      "all_evidence_recall@selected": 0.6901408450704225,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 30,
+          "rate": 0.4225352112676056
+        },
+        "TEXT_EXPAND": {
+          "count": 41,
+          "rate": 0.5774647887323944
+        }
+      }
+    },
+    "table": {
+      "samples": 35,
+      "hit@selected": 0.8,
+      "recall@selected": 0.7112244897959183,
+      "all_evidence_recall@selected": 0.6571428571428571,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 12,
+          "rate": 0.34285714285714286
+        },
+        "TEXT_EXPAND": {
+          "count": 23,
+          "rate": 0.6571428571428571
+        }
+      }
+    },
+    "chart_figure": {
+      "samples": 93,
+      "hit@selected": 0.8709677419354839,
+      "recall@selected": 0.7472350230414747,
+      "all_evidence_recall@selected": 0.6451612903225806,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 35,
+          "rate": 0.3763440860215054
+        },
+        "TEXT_EXPAND": {
+          "count": 58,
+          "rate": 0.6236559139784946
+        }
+      }
+    },
+    "text_bearing": {
+      "samples": 95,
+      "hit@selected": 0.8105263157894737,
+      "recall@selected": 0.6868922305764411,
+      "all_evidence_recall@selected": 0.5894736842105263,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "TEXT_EXPAND": {
+          "count": 95,
+          "rate": 1.0
+        }
+      }
+    },
+    "no_extractable_text": {
+      "samples": 55,
+      "hit@selected": 0.9636363636363636,
+      "recall@selected": 0.863015873015873,
+      "all_evidence_recall@selected": 0.8,
+      "average_pages": 5.0,
+      "median_pages": 5,
+      "three_page_rate": 0.0,
+      "five_page_rate": 1.0,
+      "action_distribution": {
+        "STOP": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "VISUAL_EXPAND": {
+          "count": 55,
+          "rate": 1.0
+        },
+        "TEXT_EXPAND": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

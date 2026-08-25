@@ -1,0 +1,128 @@
+{
+  "milestone": "V2.1 Adaptive Protected Multimodal Retrieval",
+  "development_only": true,
+  "branch": "v21-adaptive-protected-controller",
+  "preregistration_commit": "f04293689644511a56a0e178b76667ef233afafc",
+  "results_commit": null,
+  "frozen_inputs": {
+    "validation_population_tag": "validation150-population-v1",
+    "validation_population_commit": "d677a8fa8b5c67279292a1f7eba8e8056b736346",
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "v11_v12_tag": "validation-retrieval-v11-v12",
+    "v11_v12_commit": "2cf97f79a19e0154066d1e399f1400ef0315961d",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_diagnostic_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede",
+    "v20_tag": "v20-protected-fixed-negative-v1",
+    "v20_tag_commit": "cdad3713503f27a54d1d18022e4b204bd21896d1",
+    "v20_results_commit": "10de6fee2529b60bad111656ffd175b7a34a088f",
+    "v20_protected_ranking_sha256": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c"
+  },
+  "verified_input_hashes": {
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_diagnostic_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede",
+    "v20_protected_ranking_sha256": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c"
+  },
+  "action_definitions": {
+    "STOP": "ColPali C1-C3",
+    "VISUAL_EXPAND": "ColPali C1-C5",
+    "TEXT_EXPAND": "ColPali C1-C3 plus first two unique BGE pages"
+  },
+  "controller": {
+    "features": [
+      "text_available",
+      "document_page_count",
+      "overlap_c3_b3",
+      "overlap_c3_b5",
+      "overlap_c5_b5",
+      "bge_unique_top5_count",
+      "colpali_gap_1_2_rel",
+      "colpali_gap_3_4_rel",
+      "colpali_top5_spread_rel",
+      "bge_gap_1_2_rel",
+      "bge_gap_3_4_rel",
+      "bge_top5_spread_rel"
+    ],
+    "score_features_available": true,
+    "parameters": {
+      "implementation": "sklearn.tree.DecisionTreeClassifier",
+      "max_depth": 2,
+      "min_samples_leaf": 10,
+      "criterion": "gini",
+      "class_weight": null,
+      "random_state": 20260825
+    },
+    "oracle": {
+      "utility_order": [
+        "all_evidence_success",
+        "recall",
+        "hit",
+        "min_pages"
+      ],
+      "tie_break": [
+        "STOP",
+        "VISUAL_EXPAND",
+        "TEXT_EXPAND"
+      ]
+    },
+    "model_payload_sha256": "92f1ee248ff4938062d7dd859d525d5a64eba71bf971bdff1344073002f736f2",
+    "human_readable_rules": "|--- colpali_gap_1_2_rel <= 0.07\n|   |--- overlap_c3_b3 <= 1.50\n|   |   |--- class: STOP\n|   |--- overlap_c3_b3 >  1.50\n|   |   |--- class: STOP\n|--- colpali_gap_1_2_rel >  0.07\n|   |--- colpali_gap_3_4_rel <= 0.01\n|   |   |--- class: STOP\n|   |--- colpali_gap_3_4_rel >  0.01\n|   |   |--- class: STOP\n"
+  },
+  "cv": {
+    "implementation": "sklearn.model_selection.GroupKFold",
+    "n_splits": 5,
+    "fold_artifact_sha256": "9642efc46fbc12d18decc7a1e79ad18ee8aaa47f21eb2ab4ed25627f81e26c84"
+  },
+  "metrics": {
+    "primary_quality": "cross_page_all_evidence_recall_at_selected",
+    "primary_cost": "average_pages_per_question"
+  },
+  "decision_rule": {
+    "promising_quality": "cross AE > C5; avg pages <=5; no supported overall Hit degradation",
+    "promising_efficiency": "avg pages <=4.25; overall AE >= C5-0.02; cross AE >= C5-0.03; no supported overall Hit degradation",
+    "hurts": "supported overall Hit degradation OR (cross AE < C5-0.05 AND page reduction <15%)",
+    "otherwise": "ADAPTIVE_PROTECTED_NO_CLEAR_GAIN"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "cluster_seed": 20260826
+  },
+  "decision": "ADAPTIVE_PROTECTED_HURTS",
+  "runtime": {
+    "python": "3.10.8",
+    "sklearn": "1.7.2",
+    "gpu_used": false,
+    "api_used": false
+  },
+  "artifact_sha256": {
+    "outputs\\v21_acceptance_verification.json": "8ed6b0e29897abe2a1be8901eb59bee53d5bb5605bd14ffa2b9d88c1f7c7b354",
+    "outputs\\v21_action_confusion.json": "38a4eefbf4b4d6195ccdfc509bc45403c398951b964f2155df4e7cbc2f15511c",
+    "outputs\\v21_feature_availability.json": "cd0d81f7e9d0fe48ef4c3c3b61a1c61edd7e140267e761836171589b228892cd",
+    "outputs\\v21_features.jsonl": "8ca3c64dd196cbc528fd9f05eb6d2b572612af91b4e695369c00db82d24f94ba",
+    "outputs\\v21_final_controller.json": "2f5c141dcd3d20710e604117d62722153c62e2079802b05e0f701ecb956cdab4",
+    "outputs\\v21_group_folds.json": "9642efc46fbc12d18decc7a1e79ad18ee8aaa47f21eb2ab4ed25627f81e26c84",
+    "outputs\\v21_oof_metrics.json": "ee718c1ca0e6a77a38ff3dc95d43d91169474726ab5d6b8679bdb5937e0ec74c",
+    "outputs\\v21_oof_predictions.jsonl": "16d166528834f189fd4a2d316475912161be111e6f90a618eb13bc81968f472c",
+    "outputs\\v21_oracle_action_labels.jsonl": "fb7d582d384b7459611eb304eb6dfee487966e050c15b3691c0761b0cb53028a",
+    "outputs\\v21_oracle_policy_upper_bound.json": "b3e034a981ba1299377ff702c2b8341feb2425a15621331e29126c5e3ee3eb2a",
+    "outputs\\v21_quality_cost_frontier.json": "e49de0e93aafacea1e606a2b9561445ae7e2904e5bc7dc50813fd8f1a8bd9aac",
+    "outputs\\v21_resource_telemetry.json": "1739902a6208a30261309e60e348b77a3b44189a783b510558629c5d712bfa7c",
+    "outputs\\v21_significance.json": "9b065f19da53978bca31baf332a24290f2d8717dfdf83d98fbb947706c6b4efd",
+    "outputs\\v21_text_availability_gate.json": "c8edaf1d694c48b0b7e71d4c7865e588eeef094d8e3a7a6dc1533034fcbdf54f",
+    "outputs\\v21_vs_colpali3.json": "21ddb4c86dd8941e4ad4490d6ca1ac0f54b4d4a80865859e658147ee3571d452",
+    "outputs\\v21_vs_colpali5.json": "ddb3a3e0683e8ad54baccff64af6ada1500c92d41cad34ab7adb3babf45fab50",
+    "outputs\\v21_vs_p1.json": "c8acbfc2b9ed6aecb888de0a91bf17983469a14e98422ccda6583f848f17cfa9",
+    "V21_ADAPTIVE_PROTECTED_REPORT.md": "ffad31ae50a5c2134909ed45a45bfe9b0ee2773215d741018bd58219fb82e838"
+  },
+  "manifest_self_hash": "excluded_to_avoid_self_reference",
+  "verification": {
+    "tests_pass": true,
+    "test_count": 29,
+    "pip_check_pass": true
+  }
+}
