@@ -1,0 +1,11 @@
+{
+  "phase": "new_process_query_encode_and_exact_closed_document_retrieval",
+  "model_load_ms": 1540.5131999996229,
+  "queries": 37,
+  "average_query_encoding_ms": 32.08356756759541,
+  "average_retrieval_ms": 32.27056216220828,
+  "max_retrieval_ms": 402.4783999993815,
+  "device": "NVIDIA GeForce RTX 3060",
+  "max_cuda_memory_allocated_mb": 1094.84,
+  "max_cuda_memory_reserved_mb": 1112.0
+}

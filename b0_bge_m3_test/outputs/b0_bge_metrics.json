@@ -1,0 +1,93 @@
+{
+  "overall": {
+    "total_samples": 37,
+    "answerable_samples_evaluated": 37,
+    "hit@1": 0.2702702702702703,
+    "recall@1": 0.20270270270270271,
+    "all_evidence_recall@1": 0.13513513513513514,
+    "hit@3": 0.4864864864864865,
+    "recall@3": 0.4297297297297297,
+    "all_evidence_recall@3": 0.3783783783783784,
+    "hit@5": 0.5405405405405406,
+    "recall@5": 0.48918918918918924,
+    "all_evidence_recall@5": 0.43243243243243246,
+    "mrr": 0.3815315315315315
+  },
+  "categories": {
+    "single_page": {
+      "total_samples": 26,
+      "answerable_samples_evaluated": 26,
+      "hit@1": 0.19230769230769232,
+      "recall@1": 0.19230769230769232,
+      "all_evidence_recall@1": 0.19230769230769232,
+      "hit@3": 0.46153846153846156,
+      "recall@3": 0.46153846153846156,
+      "all_evidence_recall@3": 0.46153846153846156,
+      "hit@5": 0.5,
+      "recall@5": 0.5,
+      "all_evidence_recall@5": 0.5,
+      "mrr": 0.3217948717948718
+    },
+    "cross_page": {
+      "total_samples": 11,
+      "answerable_samples_evaluated": 11,
+      "hit@1": 0.45454545454545453,
+      "recall@1": 0.22727272727272727,
+      "all_evidence_recall@1": 0.0,
+      "hit@3": 0.5454545454545454,
+      "recall@3": 0.35454545454545455,
+      "all_evidence_recall@3": 0.18181818181818182,
+      "hit@5": 0.6363636363636364,
+      "recall@5": 0.4636363636363636,
+      "all_evidence_recall@5": 0.2727272727272727,
+      "mrr": 0.5227272727272727
+    },
+    "text_layout": {
+      "total_samples": 12,
+      "answerable_samples_evaluated": 12,
+      "hit@1": 0.3333333333333333,
+      "recall@1": 0.2916666666666667,
+      "all_evidence_recall@1": 0.25,
+      "hit@3": 0.6666666666666666,
+      "recall@3": 0.5750000000000001,
+      "all_evidence_recall@3": 0.5,
+      "hit@5": 0.6666666666666666,
+      "recall@5": 0.6333333333333333,
+      "all_evidence_recall@5": 0.5833333333333334,
+      "mrr": 0.4861111111111111
+    },
+    "table": {
+      "total_samples": 19,
+      "answerable_samples_evaluated": 19,
+      "hit@1": 0.3157894736842105,
+      "recall@1": 0.21052631578947367,
+      "all_evidence_recall@1": 0.10526315789473684,
+      "hit@3": 0.5263157894736842,
+      "recall@3": 0.47368421052631576,
+      "all_evidence_recall@3": 0.42105263157894735,
+      "hit@5": 0.631578947368421,
+      "recall@5": 0.5526315789473685,
+      "all_evidence_recall@5": 0.47368421052631576,
+      "mrr": 0.4359649122807017
+    },
+    "chart_figure": {
+      "total_samples": 5,
+      "answerable_samples_evaluated": 5,
+      "hit@1": 0.0,
+      "recall@1": 0.0,
+      "all_evidence_recall@1": 0.0,
+      "hit@3": 0.0,
+      "recall@3": 0.0,
+      "all_evidence_recall@3": 0.0,
+      "hit@5": 0.0,
+      "recall@5": 0.0,
+      "all_evidence_recall@5": 0.0,
+      "mrr": 0.0
+    }
+  },
+  "latency": {
+    "average_query_encoding_ms": 32.083621621621624,
+    "average_retrieval_ms": 32.270513513513514,
+    "max_retrieval_ms": 402.478
+  }
+}

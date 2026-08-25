@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "B1 is committed/tagged and frozen",
+      "status": "PASS"
+    },
+    {
+      "name": "new B0 branch created",
+      "status": "PASS"
+    },
+    {
+      "name": "no B1 tracked artifact overwritten",
+      "status": "PASS"
+    },
+    {
+      "name": "no M3DocRAG upstream source modified",
+      "status": "PASS"
+    },
+    {
+      "name": "same audited 37 answerable IDs as B1",
+      "status": "PASS"
+    },
+    {
+      "name": "zero-based page indexing consistent with B1",
+      "status": "PASS"
+    },
+    {
+      "name": "closed-document retrieval enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "page aggregation uses fixed MAX rule",
+      "status": "PASS"
+    },
+    {
+      "name": "top-5 page ranking generated",
+      "status": "PASS"
+    },
+    {
+      "name": "page-aware extraction/chunking/cache alignment",
+      "status": "PASS"
+    },
+    {
+      "name": "BGE-M3 actual dense embeddings saved to CPU/disk",
+      "status": "PASS"
+    },
+    {
+      "name": "embedding process terminated and new process loaded cache",
+      "status": "PASS"
+    },
+    {
+      "name": "dense exact similarity recorded",
+      "status": "PASS"
+    },
+    {
+      "name": "Hit/Recall/AllEvidenceRecall/MRR computed",
+      "status": "PASS"
+    },
+    {
+      "name": "category breakdown generated",
+      "status": "PASS"
+    },
+    {
+      "name": "controlled B0-vs-B1 comparison generated",
+      "status": "PASS"
+    },
+    {
+      "name": "complementarity analysis generated",
+      "status": "PASS"
+    },
+    {
+      "name": "resource telemetry generated",
+      "status": "PASS"
+    },
+    {
+      "name": "tests pass",
+      "status": "PASS"
+    },
+    {
+      "name": "pip check pass",
+      "status": "PASS"
+    }
+  ]
+}
