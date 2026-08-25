@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "branch": "validation-population-v1",
-  "git_commit": "139a3a1aa9836e52cca9517704a1736ed24bb49f",
+  "git_commit": "8ca3deef2dc6fb4adcf0cd68418afad85b1f1076",
   "dataset": {
     "repository": "mayubo2333/MMLongBench-Doc",
     "version": "V1",

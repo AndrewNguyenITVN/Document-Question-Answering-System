@@ -46,7 +46,7 @@ Exactly 150 QA across 29 PDFs; average 5.17 QA/PDF, range 2–6. Average audited
 
 ## 12. Document diversity
 
-Thirty documents are represented and the 10-QA/PDF cap was not relaxed.
+29 documents are represented and the 10-QA/PDF cap was not relaxed.
 
 ## 13. Category distribution
 
