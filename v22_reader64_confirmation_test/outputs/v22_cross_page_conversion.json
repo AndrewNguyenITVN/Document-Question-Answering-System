@@ -1,0 +1,119 @@
+{
+  "complete_evidence_rescues": 4,
+  "qa_improvements": 0,
+  "retrieval_to_qa_conversion_rate": 0.0,
+  "records": [
+    {
+      "sample_id": "mmlb-0550-f8cc9674b1",
+      "gold_pages": [
+        9,
+        21
+      ],
+      "c5_pages": [
+        21,
+        1,
+        2,
+        22,
+        16
+      ],
+      "s3_pages": [
+        21,
+        1,
+        2,
+        9,
+        5
+      ],
+      "c5_raw": "Not answerable.",
+      "s3_raw": "Not answerable.",
+      "c5_extracted": "Not answerable",
+      "s3_extracted": "Not answerable",
+      "c5_score": 0.0,
+      "s3_score": 0.0,
+      "qa_improved": false
+    },
+    {
+      "sample_id": "mmlb-0982-120913ce4b",
+      "gold_pages": [
+        2,
+        3
+      ],
+      "c5_pages": [
+        10,
+        11,
+        2,
+        1,
+        4
+      ],
+      "s3_pages": [
+        10,
+        11,
+        2,
+        3,
+        0
+      ],
+      "c5_raw": "No",
+      "s3_raw": "No",
+      "c5_extracted": "No",
+      "s3_extracted": "No",
+      "c5_score": 1.0,
+      "s3_score": 1.0,
+      "qa_improved": false
+    },
+    {
+      "sample_id": "mmlb-0007-d05a43a7ad",
+      "gold_pages": [
+        2,
+        4
+      ],
+      "c5_pages": [
+        2,
+        3,
+        5,
+        13,
+        7
+      ],
+      "s3_pages": [
+        2,
+        3,
+        5,
+        4,
+        21
+      ],
+      "c5_raw": "61%",
+      "s3_raw": "61%",
+      "c5_extracted": "61",
+      "s3_extracted": "61",
+      "c5_score": 0.0,
+      "s3_score": 0.0,
+      "qa_improved": false
+    },
+    {
+      "sample_id": "mmlb-0903-1444437209",
+      "gold_pages": [
+        50,
+        51
+      ],
+      "c5_pages": [
+        50,
+        104,
+        1,
+        60,
+        62
+      ],
+      "s3_pages": [
+        50,
+        104,
+        1,
+        51,
+        60
+      ],
+      "c5_raw": "To pair and connect the headset with a Mac computer, follow these steps:\n\n1. Ensure your Mac has Bluetooth support for music playback connections (A2DP).\n2. Place the headset within 1 meter of the Mac.\n3. Turn on the Mac speaker to the \"OFF\" mode.\n4. Press and hold",
+      "s3_raw": "To pair and connect the headset with a Mac computer, follow these steps:\n\n1. Ensure your Mac is running macOS version 10.10 or later.\n2. Turn on the headset by pressing and holding the power button for about 2 seconds.\n3. In the \"System Preferences\" menu, select \"",
+      "c5_extracted": "Not answerable",
+      "s3_extracted": "Not answerable",
+      "c5_score": 0.0,
+      "s3_score": 0.0,
+      "qa_improved": false
+    }
+  ]
+}

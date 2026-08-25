@@ -1,0 +1,805 @@
+{
+  "system": "c3",
+  "overall": {
+    "samples": 150,
+    "acc": 0.24923809523809523,
+    "f1": 0.2769312169312169,
+    "precision": 0.3115476190476191,
+    "recall": 0.24923809523809523,
+    "retrieval": {
+      "hit": 0.7933333333333333,
+      "recall": 0.6656031746031746,
+      "all_evidence": 0.5733333333333334
+    },
+    "pages": 3.0
+  },
+  "categories": {
+    "single_page": {
+      "samples": 81,
+      "acc": 0.37513227513227515,
+      "f1": 0.40514285714285714,
+      "precision": 0.4403726708074534,
+      "recall": 0.37513227513227515
+    },
+    "cross_page": {
+      "samples": 69,
+      "acc": 0.10144927536231885,
+      "f1": 0.11666666666666668,
+      "precision": 0.13725490196078433,
+      "recall": 0.10144927536231885
+    },
+    "text_layout": {
+      "samples": 71,
+      "acc": 0.22233400402414488,
+      "f1": 0.24473975636766335,
+      "precision": 0.2721674876847291,
+      "recall": 0.22233400402414488
+    },
+    "table": {
+      "samples": 35,
+      "acc": 0.2,
+      "f1": 0.22580645161290322,
+      "precision": 0.25925925925925924,
+      "recall": 0.2
+    },
+    "chart_figure": {
+      "samples": 93,
+      "acc": 0.21920122887864824,
+      "f1": 0.2470995670995671,
+      "precision": 0.28313492063492063,
+      "recall": 0.21920122887864824
+    }
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0873-d02fd8f6ca",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0818-7eee2d4196",
+      "official_score": 1.0,
+      "extracted_answer": "31"
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "official_score": 0.0,
+      "extracted_answer": "Bus trip through beautiful scenery and the magnificent Aurlandfjord."
+    },
+    {
+      "sample_id": "mmlb-0953-e3c42cfd79",
+      "official_score": 0.0,
+      "extracted_answer": "5"
+    },
+    {
+      "sample_id": "mmlb-0159-521aad4a20",
+      "official_score": 1.0,
+      "extracted_answer": "['Times New Roman', 'Arial', 'Comic Sans']"
+    },
+    {
+      "sample_id": "mmlb-0269-b59218e9b1",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0633-50f7327edf",
+      "official_score": 0.0,
+      "extracted_answer": "AR-LSAT"
+    },
+    {
+      "sample_id": "mmlb-0731-e51cfec2e7",
+      "official_score": 0.0,
+      "extracted_answer": "['color', 'black and white']"
+    },
+    {
+      "sample_id": "mmlb-1043-40401fbdc6",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0900-156fb58a65",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0422-571ec5dc38",
+      "official_score": 0.0,
+      "extracted_answer": "8"
+    },
+    {
+      "sample_id": "mmlb-0550-f8cc9674b1",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0807-03be6e998a",
+      "official_score": 0.0,
+      "extracted_answer": "39"
+    },
+    {
+      "sample_id": "mmlb-0516-5d6b552eaa",
+      "official_score": 0.0,
+      "extracted_answer": "Yes"
+    },
+    {
+      "sample_id": "mmlb-0012-f36a050b69",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0986-186f06c6a2",
+      "official_score": 0.0,
+      "extracted_answer": "Entity"
+    },
+    {
+      "sample_id": "mmlb-0916-d02e2e139c",
+      "official_score": 1.0,
+      "extracted_answer": "1914"
+    },
+    {
+      "sample_id": "mmlb-0786-5daf1bc126",
+      "official_score": 1.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0857-f37f119b7c",
+      "official_score": 0.0,
+      "extracted_answer": "['Oracle', 'Teradata']"
+    },
+    {
+      "sample_id": "mmlb-0878-e1d730e24a",
+      "official_score": 0.0,
+      "extracted_answer": "MPT"
+    },
+    {
+      "sample_id": "mmlb-0260-9683a4bf57",
+      "official_score": 0.0,
+      "extracted_answer": "5"
+    },
+    {
+      "sample_id": "mmlb-0762-4957ac8c10",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0149-bed7dba260",
+      "official_score": 1.0,
+      "extracted_answer": "11"
+    },
+    {
+      "sample_id": "mmlb-0031-33b830ce57",
+      "official_score": 0.0,
+      "extracted_answer": "WikidataMapMakingWorkshop"
+    },
+    {
+      "sample_id": "mmlb-0625-fcb9eb0062",
+      "official_score": 1.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0690-8692db1686",
+      "official_score": 1.0,
+      "extracted_answer": "31"
+    },
+    {
+      "sample_id": "mmlb-0896-61116c8b6e",
+      "official_score": 1.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0841-2f8cd65bb9",
+      "official_score": 0.0,
+      "extracted_answer": "1,246"
+    },
+    {
+      "sample_id": "mmlb-0626-73e24b9ce4",
+      "official_score": 0.0,
+      "extracted_answer": "300"
+    },
+    {
+      "sample_id": "mmlb-0010-1ebf48a284",
+      "official_score": 1.0,
+      "extracted_answer": "No leans who are male"
+    },
+    {
+      "sample_id": "mmlb-0862-4d263559a2",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0864-9dee4575b4",
+      "official_score": 0.0,
+      "extracted_answer": "[2]"
+    },
+    {
+      "sample_id": "mmlb-0183-709b60a4af",
+      "official_score": 0.0,
+      "extracted_answer": "\"GPT-4V performs better in CS than in Math on MMMU datasets.\""
+    },
+    {
+      "sample_id": "mmlb-0741-9c12e7ddf4",
+      "official_score": 0.0,
+      "extracted_answer": "50"
+    },
+    {
+      "sample_id": "mmlb-1042-b3e7fba486",
+      "official_score": 0.0,
+      "extracted_answer": "11456.00"
+    },
+    {
+      "sample_id": "mmlb-0545-23af7159da",
+      "official_score": 0.0,
+      "extracted_answer": "num_classes + 1"
+    },
+    {
+      "sample_id": "mmlb-0517-cbfed8c897",
+      "official_score": 1.0,
+      "extracted_answer": "Covina and West Covina"
+    },
+    {
+      "sample_id": "mmlb-0880-c09499b320",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0255-c15e0a8759",
+      "official_score": 0.0,
+      "extracted_answer": "Buddhists"
+    },
+    {
+      "sample_id": "mmlb-0767-a1176a785f",
+      "official_score": 0.0,
+      "extracted_answer": "['SGD', 'ReLU-50']"
+    },
+    {
+      "sample_id": "mmlb-0513-1f88efea65",
+      "official_score": 0.0,
+      "extracted_answer": "26"
+    },
+    {
+      "sample_id": "mmlb-0892-0db04749fb",
+      "official_score": 0.0,
+      "extracted_answer": "['Volume Buttons', 'Power Button', 'Menu Button', 'Back Button', 'USB Port']"
+    },
+    {
+      "sample_id": "mmlb-1041-e9f4f22330",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0874-e08044b154",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0821-3c18d94f47",
+      "official_score": 0.0,
+      "extracted_answer": "74"
+    },
+    {
+      "sample_id": "mmlb-0259-7fa779f14f",
+      "official_score": 0.0,
+      "extracted_answer": "['Indosat', 'Bukalapak.com']"
+    },
+    {
+      "sample_id": "mmlb-0105-76a3b58443",
+      "official_score": 0.0,
+      "extracted_answer": "6"
+    },
+    {
+      "sample_id": "mmlb-1045-196b0da873",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "official_score": 0.0,
+      "extracted_answer": "\"If you don't tell your story, someone will.\""
+    },
+    {
+      "sample_id": "mmlb-0420-25784f618e",
+      "official_score": 1.0,
+      "extracted_answer": "14.7"
+    },
+    {
+      "sample_id": "mmlb-0984-b8996e3346",
+      "official_score": 0.0,
+      "extracted_answer": "5.44"
+    },
+    {
+      "sample_id": "mmlb-0160-3fbf03494b",
+      "official_score": 1.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0151-4f0559745b",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0265-65352687b3",
+      "official_score": 0.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0623-999b90a11f",
+      "official_score": 0.0,
+      "extracted_answer": "Fail to answer"
+    },
+    {
+      "sample_id": "mmlb-0902-6e6ff61bc2",
+      "official_score": 1.0,
+      "extracted_answer": "The charging time will increase, and the music playback time after 10 minutes of charging will decrease."
+    },
+    {
+      "sample_id": "mmlb-0839-895707c924",
+      "official_score": 0.0,
+      "extracted_answer": "56"
+    },
+    {
+      "sample_id": "mmlb-0810-9be987d0d6",
+      "official_score": 0.0,
+      "extracted_answer": "48"
+    },
+    {
+      "sample_id": "mmlb-0919-4f5c8974c7",
+      "official_score": 1.0,
+      "extracted_answer": "Core Assurance"
+    },
+    {
+      "sample_id": "mmlb-0027-5a35d9def9",
+      "official_score": 1.0,
+      "extracted_answer": "Basic flat & layered maps"
+    },
+    {
+      "sample_id": "mmlb-0686-ea678500df",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0179-12442232b6",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0816-305d2570de",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0280-2f712f1f7f",
+      "official_score": 0.0,
+      "extracted_answer": "['gray', 'white']"
+    },
+    {
+      "sample_id": "mmlb-0106-d233ba10db",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0956-7290307437",
+      "official_score": 0.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0157-737627b5d1",
+      "official_score": 1.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0270-9b6f34b804",
+      "official_score": 0.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0630-f803c27797",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0735-1a1efb30e9",
+      "official_score": 0.0,
+      "extracted_answer": "Yes"
+    },
+    {
+      "sample_id": "mmlb-0905-487fd892e4",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0414-94c716d5dd",
+      "official_score": 0.0,
+      "extracted_answer": "411.77"
+    },
+    {
+      "sample_id": "mmlb-0546-7fce6d09ac",
+      "official_score": 0.0,
+      "extracted_answer": "apple"
+    },
+    {
+      "sample_id": "mmlb-0811-75d78665f9",
+      "official_score": 0.0,
+      "extracted_answer": "60"
+    },
+    {
+      "sample_id": "mmlb-0011-649b166c3b",
+      "official_score": 0.0,
+      "extracted_answer": "1"
+    },
+    {
+      "sample_id": "mmlb-0982-120913ce4b",
+      "official_score": 1.0,
+      "extracted_answer": "No"
+    },
+    {
+      "sample_id": "mmlb-0918-bc6d046999",
+      "official_score": 0.0,
+      "extracted_answer": "870"
+    },
+    {
+      "sample_id": "mmlb-0766-012db4d16f",
+      "official_score": 0.0,
+      "extracted_answer": "5"
+    },
+    {
+      "sample_id": "mmlb-0155-6a1e0d253f",
+      "official_score": 0.0,
+      "extracted_answer": "Amy Deagle"
+    },
+    {
+      "sample_id": "mmlb-0030-443b8c2481",
+      "official_score": 0.0,
+      "extracted_answer": "#6A5ACD"
+    },
+    {
+      "sample_id": "mmlb-0621-77d250ea80",
+      "official_score": 1.0,
+      "extracted_answer": "2007"
+    },
+    {
+      "sample_id": "mmlb-0683-1e89718a7d",
+      "official_score": 1.0,
+      "extracted_answer": "92"
+    },
+    {
+      "sample_id": "mmlb-0894-772b0462c8",
+      "official_score": 0.0,
+      "extracted_answer": "['Cell Signal', 'No Signal', 'Flight Mode', 'Cellular Data Network Connected', '4G', 'HSPA+ Network', 'EDGE Network', 'GPRS Network', 'Wi-Fi Connection', 'Network Tethering Mode']"
+    },
+    {
+      "sample_id": "mmlb-0837-2b7418efd2",
+      "official_score": 1.0,
+      "extracted_answer": "6"
+    },
+    {
+      "sample_id": "mmlb-0872-51317b4e4d",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0819-4b3966b728",
+      "official_score": 0.0,
+      "extracted_answer": "50"
+    },
+    {
+      "sample_id": "mmlb-0277-71e7cc6245",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0108-7b5ae357ec",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0951-46be53f8db",
+      "official_score": 0.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0158-58e626b11d",
+      "official_score": 1.0,
+      "extracted_answer": "Avalaunch Media"
+    },
+    {
+      "sample_id": "mmlb-0267-68dc1d4ca3",
+      "official_score": 0.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0628-31f618c988",
+      "official_score": 0.0,
+      "extracted_answer": "All"
+    },
+    {
+      "sample_id": "mmlb-0729-9cde371a3b",
+      "official_score": 1.0,
+      "extracted_answer": "41"
+    },
+    {
+      "sample_id": "mmlb-0901-2495ac7b2c",
+      "official_score": 1.0,
+      "extracted_answer": "20"
+    },
+    {
+      "sample_id": "mmlb-0413-f2ae94ddad",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0547-d94b321aa2",
+      "official_score": 0.0,
+      "extracted_answer": "49.5"
+    },
+    {
+      "sample_id": "mmlb-0813-60c8ea6936",
+      "official_score": 0.0,
+      "extracted_answer": "41"
+    },
+    {
+      "sample_id": "mmlb-0515-71bb11e295",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0007-d05a43a7ad",
+      "official_score": 0.0,
+      "extracted_answer": "61"
+    },
+    {
+      "sample_id": "mmlb-0981-79285d61b7",
+      "official_score": 0.0,
+      "extracted_answer": "Yes"
+    },
+    {
+      "sample_id": "mmlb-0915-a4725cdd4a",
+      "official_score": 1.0,
+      "extracted_answer": "['IA Co-source', 'IA outsource', 'IA Tech Audit', 'IA Advisory']"
+    },
+    {
+      "sample_id": "mmlb-0788-78210895e8",
+      "official_score": 0.0,
+      "extracted_answer": "299"
+    },
+    {
+      "sample_id": "mmlb-0856-00bcbb634e",
+      "official_score": 1.0,
+      "extracted_answer": "['Home', 'Features', 'Get Started']"
+    },
+    {
+      "sample_id": "mmlb-0881-b69e0a07bf",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0262-9d853afe1c",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0769-cff13433dc",
+      "official_score": 1.0,
+      "extracted_answer": "ground truth"
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "official_score": 0.0,
+      "extracted_answer": "1"
+    },
+    {
+      "sample_id": "mmlb-0028-57192d57ce",
+      "official_score": 0.0,
+      "extracted_answer": "https://github.com/ookgezellig/WikidataMapMakingWorkshop/blob/master/OutlineAndNotes.md"
+    },
+    {
+      "sample_id": "mmlb-0622-6f8031cbd2",
+      "official_score": 0.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0689-6c4b023c39",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0898-b4dbadd5df",
+      "official_score": 0.0,
+      "extracted_answer": "['Google', 'Facebook', 'YouTube', 'Mi']"
+    },
+    {
+      "sample_id": "mmlb-0838-ce21f4c852",
+      "official_score": 1.0,
+      "extracted_answer": "6"
+    },
+    {
+      "sample_id": "mmlb-0869-d8239c24ef",
+      "official_score": 1.0,
+      "extracted_answer": "MMMU"
+    },
+    {
+      "sample_id": "mmlb-0814-7c9e8a97ca",
+      "official_score": 1.0,
+      "extracted_answer": "Inspired"
+    },
+    {
+      "sample_id": "mmlb-0272-00690f8405",
+      "official_score": 0.7857142857142857,
+      "extracted_answer": "Increased or sustained value"
+    },
+    {
+      "sample_id": "mmlb-0110-d620bd236d",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0957-59258dd2b8",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "official_score": 0.0,
+      "extracted_answer": "GPT-4"
+    },
+    {
+      "sample_id": "mmlb-0732-aaf8c13763",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0903-1444437209",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0423-450cb64a89",
+      "official_score": 0.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0549-df23d7e653",
+      "official_score": 0.0,
+      "extracted_answer": "blue"
+    },
+    {
+      "sample_id": "mmlb-0812-9147378e87",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0511-56861e4a71",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0983-88e4b337fb",
+      "official_score": 1.0,
+      "extracted_answer": "Yes"
+    },
+    {
+      "sample_id": "mmlb-0921-ba8cce92a6",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0858-18fc3d03a7",
+      "official_score": 1.0,
+      "extracted_answer": "Touch"
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0253-6e7dccc1a5",
+      "official_score": 0.0,
+      "extracted_answer": "15"
+    },
+    {
+      "sample_id": "mmlb-0765-29e441c9f3",
+      "official_score": 0.0,
+      "extracted_answer": "Consistency"
+    },
+    {
+      "sample_id": "mmlb-0153-decc42fdfd",
+      "official_score": 0.0,
+      "extracted_answer": "What's LinkedIn Recruiter Certification?"
+    },
+    {
+      "sample_id": "mmlb-0032-f45638114b",
+      "official_score": 0.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0684-2e48b4cf9d",
+      "official_score": 0.6,
+      "extracted_answer": "Women"
+    },
+    {
+      "sample_id": "mmlb-0897-413414bd41",
+      "official_score": 0.0,
+      "extracted_answer": "3"
+    },
+    {
+      "sample_id": "mmlb-0843-30bb0c733f",
+      "official_score": 0.0,
+      "extracted_answer": "5"
+    },
+    {
+      "sample_id": "mmlb-0181-747b1bd48b",
+      "official_score": 1.0,
+      "extracted_answer": "2"
+    },
+    {
+      "sample_id": "mmlb-0820-47bb060278",
+      "official_score": 0.0,
+      "extracted_answer": "42"
+    },
+    {
+      "sample_id": "mmlb-0274-fc3e1a8c1f",
+      "official_score": 1.0,
+      "extracted_answer": "Customer Focused"
+    },
+    {
+      "sample_id": "mmlb-0631-3f79c26f78",
+      "official_score": 1.0,
+      "extracted_answer": "4"
+    },
+    {
+      "sample_id": "mmlb-0733-a6f7fdb170",
+      "official_score": 0.0,
+      "extracted_answer": "16:05 CET"
+    },
+    {
+      "sample_id": "mmlb-1050-f3958dd2b5",
+      "official_score": 0.0,
+      "extracted_answer": "['Running', 'NIKE Basketball', 'Jordan Brand', 'Football (Soccer)', 'Training', 'Sportswear']"
+    },
+    {
+      "sample_id": "mmlb-0412-f6e9e2d7ec",
+      "official_score": 1.0,
+      "extracted_answer": "\"milk giving black young buffalo 20 liter per day\""
+    },
+    {
+      "sample_id": "mmlb-0514-2825d5f656",
+      "official_score": 0.0,
+      "extracted_answer": "5"
+    },
+    {
+      "sample_id": "mmlb-0861-8b5d87ecd5",
+      "official_score": 1.0,
+      "extracted_answer": "['Taste', 'Smell', 'Hearing', 'Touch', 'Sight']"
+    },
+    {
+      "sample_id": "mmlb-0876-cda9cc196d",
+      "official_score": 0.0,
+      "extracted_answer": "['Llama 2-7B-chat', 'PaLM-M', 'ChatGPT']"
+    },
+    {
+      "sample_id": "mmlb-0264-5dc6e76ba2",
+      "official_score": 0.0,
+      "extracted_answer": "Not answerable"
+    },
+    {
+      "sample_id": "mmlb-0763-68c615d891",
+      "official_score": 0.0,
+      "extracted_answer": "6"
+    },
+    {
+      "sample_id": "mmlb-0687-dbd6251f69",
+      "official_score": 0.0,
+      "extracted_answer": "Trump"
+    },
+    {
+      "sample_id": "mmlb-0893-f8fe6bf40d",
+      "official_score": 0.0,
+      "extracted_answer": "7"
+    }
+  ]
+}

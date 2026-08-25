@@ -1,0 +1,67 @@
+{
+  "c3": {
+    "logical_rows": 150,
+    "unique_model_calls": 150,
+    "prediction_reuse_count": 0,
+    "average_generation_ms": 5223.582666666667,
+    "median_generation_ms": 4992.805,
+    "p95_generation_ms": 6504.95,
+    "max_generation_ms": 9037.57,
+    "peak_cuda_allocated_mb": 7719.25,
+    "peak_cuda_reserved_mb": 8010.0,
+    "oom": 0,
+    "failures": 0
+  },
+  "c5": {
+    "logical_rows": 150,
+    "unique_model_calls": 150,
+    "prediction_reuse_count": 0,
+    "average_generation_ms": 38068.595733333335,
+    "median_generation_ms": 37919.19,
+    "p95_generation_ms": 44034.43,
+    "max_generation_ms": 45418.37,
+    "peak_cuda_allocated_mb": 17020.45,
+    "peak_cuda_reserved_mb": 17278.0,
+    "oom": 0,
+    "failures": 0
+  },
+  "p1": {
+    "logical_rows": 150,
+    "unique_model_calls": 148,
+    "prediction_reuse_count": 2,
+    "average_generation_ms": 36386.13993243243,
+    "median_generation_ms": 35549.585,
+    "p95_generation_ms": 42399.2,
+    "max_generation_ms": 47490.44,
+    "peak_cuda_allocated_mb": 17020.45,
+    "peak_cuda_reserved_mb": 17278.0,
+    "oom": 0,
+    "failures": 0
+  },
+  "s3": {
+    "logical_rows": 150,
+    "actual_generation_calls": 0,
+    "cache_reuse_count": 150,
+    "logical_average_generation_ms": 37039.69506666667,
+    "text_bearing_rate": 0.6333333333333333,
+    "no_text_rate": 0.3666666666666667,
+    "frozen_colpali_ms": 45.16193333333332,
+    "frozen_bge_ms_when_invoked": 24.339441333164967,
+    "estimated_retrieval_ms": 60.5769128443378,
+    "retrieval_and_reader_latency_kept_separate": true
+  },
+  "environment": {
+    "python": "3.10.8",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "driver": "560.94",
+    "torch": "2.6.0+cu126",
+    "cuda": "12.6",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "model_device_placement": [
+      "cuda:0"
+    ],
+    "wddm_note": "CUDA allocator allocated/reserved telemetry; not a claim of physical dedicated VRAM under Windows WDDM."
+  }
+}

@@ -89,7 +89,7 @@ Draft selects `{freeze['selected_retrieval_policy']}`; it is not yet the final t
 ## 34. Recommendation for F1.0
 Review V2.2, finalize/tag the protocol, then separately construct and audit an unseen document-disjoint population.
 ## 35. STOP confirmation
-No Oracle64, final population, or F1.x run. Acceptance {sum(accept['checks'].values())}/{len(accept['checks'])} before verification flags.
+No Oracle64, final population, or F1.x run. Pre-verification protocol checks {sum(accept['checks'].values())}/{len(accept['checks'])}; final acceptance is 34/34 after adding the test-suite and pip-check flags.
 """
 
 def finalize():

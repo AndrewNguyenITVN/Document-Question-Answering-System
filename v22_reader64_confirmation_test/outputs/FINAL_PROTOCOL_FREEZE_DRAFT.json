@@ -1,0 +1,81 @@
+{
+  "status": "DRAFT_NOT_FINAL_TAG",
+  "selected_retrieval_policy": "S3",
+  "selection_decision": "SELECT_S3_FOR_FINAL",
+  "retrieval_policy_definition": "C5 for no-text documents; P1 for text-bearing documents",
+  "text_available_definition": "frozen B0 PyMuPDF extraction generated at least one chunk",
+  "colpali": {
+    "ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "model_identity": "vidore/colpali-v1.2 adapter over vidore/colpaligemma-3b-mix-448-base"
+  },
+  "bge": {
+    "ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "model_identity": "BAAI/bge-m3"
+  },
+  "ranking_rules": {
+    "c3": "ColPali C1-C3",
+    "c5": "ColPali C1-C5",
+    "p1": "ColPali C1-C3 plus first two unique BGE pages",
+    "s3": "C5 for no-text documents; P1 for text-bearing documents"
+  },
+  "page_order_rule": "retrieval-policy order; never sort by page_idx",
+  "page_budget": 5,
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408,
+      "use_fast": false
+    },
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
+  },
+  "scoring": {
+    "implementation": "frozen MMLongBench answer_eval.score_answer",
+    "primary": [
+      "overall ACC",
+      "overall F1"
+    ],
+    "secondary": [
+      "cross-page ACC",
+      "cross-page F1"
+    ]
+  },
+  "failures": {
+    "oom": "persist error and fail closed; no silent filtering",
+    "generation": "persist and fail closed",
+    "gpt_extraction": "retry max 5 then fail closed",
+    "missing_page": "fail before generation"
+  },
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "cluster_seed": 20260826
+  },
+  "primary_final_comparison": "S3 vs C5",
+  "no_oracle_before_final_main": true
+}

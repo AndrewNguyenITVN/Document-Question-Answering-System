@@ -1,0 +1,146 @@
+{
+  "milestone": "V2.2 Reader64 End-to-End Development Confirmation",
+  "development_only": true,
+  "git": {
+    "branch": "v22-reader64-confirmation",
+    "preregistration_commit": "a239f7887e615a18bf4cee656fed2ed34b7797c2",
+    "result_commit": null
+  },
+  "frozen_inputs": {
+    "validation_population_tag": "validation150-population-v1",
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede",
+    "v20_tag": "v20-protected-fixed-negative-v1",
+    "p1_full_ranking_sha256": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c",
+    "v21_tag": "v21-adaptive-protected-negative-v1",
+    "v21_manifest_sha256": "ec391d5c2d222780946c024cf54d0bebeb579a8e2b2f95e2ca7f26f4df5e0acf",
+    "b1_reader_source_commit": "787864290e615482336777d277769c7e06f5edad",
+    "b1_reader_git_blob": "915814554a9c8c37844320bcc85c4951f7f25ace",
+    "b3_reader_source_commit": "35c8348ab1ea77f27ebf974fe04cc6017f59d0a6",
+    "b3_reader_git_blob": "ebe1676470e341c11c8fc8312a90c30bf3ba40a8"
+  },
+  "verified_hashes": {
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede",
+    "p1_full_ranking_sha256": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c",
+    "v21_manifest_sha256": "ec391d5c2d222780946c024cf54d0bebeb579a8e2b2f95e2ca7f26f4df5e0acf",
+    "b1_reader_git_blob": "915814554a9c8c37844320bcc85c4951f7f25ace",
+    "b3_reader_git_blob": "ebe1676470e341c11c8fc8312a90c30bf3ba40a8"
+  },
+  "population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+  "page_artifact_hashes": {
+    "c3": "a5323874cf9867c25d4de628b0137d5aee0502e2a1e2dd8d5c149f7c082b262b",
+    "c5": "20cb7d3dd954f79d3af740b63bb3828a5affd1f246ee14095156aee67104cce1",
+    "p1": "4862815bbe50369173071435faccf49393550baae191976a3d1187cb519c2338",
+    "s3": "a035800d50638d6a6df367af98099b4602d09a0a313beb60855747bac5b70098"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408,
+      "use_fast": false
+    },
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "reader_prompt_source": {
+    "b1_commit": "787864290e615482336777d277769c7e06f5edad",
+    "b3_commit": "35c8348ab1ea77f27ebf974fe04cc6017f59d0a6"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
+  },
+  "actual_evaluator_models": [
+    "gpt-4o-2024-08-06"
+  ],
+  "decision_rule": {
+    "select_s3_all": [
+      "S3 overall ACC >= C5 overall ACC - 0.02",
+      "S3 overall F1 >= C5 overall F1 - 0.02",
+      "S3 cross-page ACC >= C5 cross-page ACC OR S3 cross-page F1 >= C5 cross-page F1",
+      "no statistically supported overall ACC degradation",
+      "no systematic S3-specific runtime failure"
+    ],
+    "otherwise": "SELECT_C5_FOR_FINAL"
+  },
+  "decision": "SELECT_S3_FOR_FINAL",
+  "final_protocol_draft_sha256": "75ce87001d2a5ccfae2b2442b6c6be705dcaca471826bd5ef931ca370de3cdfb",
+  "hardware_software": {
+    "python": "3.10.8",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "driver": "560.94",
+    "torch": "2.6.0+cu126",
+    "cuda": "12.6",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "model_device_placement": [
+      "cuda:0"
+    ],
+    "wddm_note": "CUDA allocator allocated/reserved telemetry; not a claim of physical dedicated VRAM under Windows WDDM."
+  },
+  "artifact_sha256": {
+    "outputs\\FINAL_PROTOCOL_FREEZE_DRAFT.json": "75ce87001d2a5ccfae2b2442b6c6be705dcaca471826bd5ef931ca370de3cdfb",
+    "outputs\\v22_acceptance_verification.json": "0796647cba9b7c80d3f894a0113963e30ae9b8818af6719816af56fc876425ef",
+    "outputs\\v22_c3_metrics.json": "f7b01d2dcf6a0444279e09404af1efe79bf991deabee3589b36f19104eaa7f13",
+    "outputs\\v22_c3_openai_extracted.jsonl": "f8ce19f71d1189d99a030ee068da57e7a0157dfae8379ae8f3d52d49d8663133",
+    "outputs\\v22_c3_pages.jsonl": "a5323874cf9867c25d4de628b0137d5aee0502e2a1e2dd8d5c149f7c082b262b",
+    "outputs\\v22_c3_raw_predictions.jsonl": "781c50585d39e82c803c05910fe0c73e5e29d3ca7d209af49b8cbc8543069c84",
+    "outputs\\v22_c5_metrics.json": "f12508f02bb2f222e9969d6cfddae5eee52c6482237708cf304ddd213f2a8392",
+    "outputs\\v22_c5_openai_extracted.jsonl": "24776da1947f1b08ba43e35a6d3b875213802235107386f8917c7be34c2a5b36",
+    "outputs\\v22_c5_pages.jsonl": "20cb7d3dd954f79d3af740b63bb3828a5affd1f246ee14095156aee67104cce1",
+    "outputs\\v22_c5_raw_predictions.jsonl": "47b1f29604ad8a7333b222993535c1d553de7cf51b5a170bb0b3e0aa5bcff872",
+    "outputs\\v22_cross_page_conversion.json": "f40fcb0d5a4b00a75df42eb52caf899c6cfe5288b9b9aa2d35588cd04701d899",
+    "outputs\\v22_evaluator_sensitivity.json": "7de2656be6a6a80ca84383d75491c8e3f482a60e8a5aeb8d9612a773da200080",
+    "outputs\\v22_p1_metrics.json": "02551b1dc37b34001ad6818878a7dab5b32a2abe9b8d8bb6cac95530a05de434",
+    "outputs\\v22_p1_openai_extracted.jsonl": "f0b6998981f93a020ded3fe83341251695e7df22bcf9b37e0215d89688b0b73c",
+    "outputs\\v22_p1_pages.jsonl": "4862815bbe50369173071435faccf49393550baae191976a3d1187cb519c2338",
+    "outputs\\v22_p1_raw_predictions.jsonl": "5b2179b33ec9e295171cca12bf9020c4a895b426d7bd8d2bd512ff2c99d9a5c4",
+    "outputs\\v22_page_set_equivalence.json": "38a95b54f0bf4b29e2fcf529bc57b4b6c37ed11ceef2dbe7cdb723cfe816c15c",
+    "outputs\\v22_primary_s3_vs_c5.json": "2a394e5c629f203098accceca8d5e0370c40fb8fce092306595e09c19c8e0e9d",
+    "outputs\\v22_protocol_audit.json": "2a894c4351e07793a3a7538e8ed5b2867a42b4c93aca433fd0168928a343b440",
+    "outputs\\v22_qa_transitions.json": "5afeaea02ab6f3b6cd789a0172d6926365778355eb064b9212d3b65cf1e40c88",
+    "outputs\\v22_resource_telemetry.json": "25ea6e33c8230aa67209441092b7b30fc5fec75e82a6f8fe60c4d3ee33afac98",
+    "outputs\\v22_retrieval_to_qa_analysis.json": "dfa09c5dd145c9ed783d61525902a0902392bc2c697f43a2d2b16b799b2f6a4f",
+    "outputs\\v22_s3_metrics.json": "9d10c78f1b65f8af6b2397d2f430a0a3dd89b632bd64f01e057a95203bc2e8b3",
+    "outputs\\v22_s3_openai_extracted.jsonl": "7402281ff8540264754cb5292e513267e81d8e7edad6059c293a913bb5acb303",
+    "outputs\\v22_s3_pages.jsonl": "a035800d50638d6a6df367af98099b4602d09a0a313beb60855747bac5b70098",
+    "outputs\\v22_s3_raw_predictions.jsonl": "01f95ed95303726e791b16073db0ebebdc858893329d12414b1d1c1a3fa38851",
+    "outputs\\v22_significance.json": "4a745f0d6863b0b9665315dcbf81da5f117d2c621318e36c7e313e7ab6904b42",
+    "V22_READER64_CONFIRMATION_REPORT.md": "42defb7e093b7d46772aabc286db09761c7db58acd8fdc8e1ff998eb7627c5a9"
+  },
+  "manifest_self_hash": "excluded",
+  "verification": {
+    "tests_pass": true,
+    "test_count": 28,
+    "pip_check_pass": true
+  }
+}

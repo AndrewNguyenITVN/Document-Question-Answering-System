@@ -1,0 +1,68 @@
+{
+  "overall_acc": {
+    "delta": -0.006666666666666667,
+    "ci95": [
+      -0.04,
+      0.02
+    ],
+    "draws": 10000,
+    "seed": 20260825,
+    "clusters": null
+  },
+  "overall_f1": {
+    "delta": -0.008245386868953097,
+    "ci95": [
+      -0.040726064517886074,
+      0.024613861460682174
+    ],
+    "draws": 10000,
+    "seed": 20260826,
+    "clusters": null
+  },
+  "cross_page_acc": {
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "draws": 10000,
+    "seed": 20260827,
+    "clusters": null
+  },
+  "cross_page_f1": {
+    "delta": -0.000964187327823704,
+    "ci95": [
+      -0.0048780487804877815,
+      0.002304147465437778
+    ],
+    "draws": 10000,
+    "seed": 20260828,
+    "clusters": null
+  },
+  "mcnemar_positive_vs_zero": {
+    "rescue": 2,
+    "regression": 3,
+    "discordant": 5,
+    "exact_two_sided_p": 1.0
+  },
+  "document_cluster_overall_acc": {
+    "delta": -0.006666666666666667,
+    "ci95": [
+      -0.043478260869565216,
+      0.025974025974025976
+    ],
+    "draws": 10000,
+    "seed": 20260826,
+    "clusters": 29
+  },
+  "document_cluster_overall_f1": {
+    "delta": -0.008245386868953097,
+    "ci95": [
+      -0.04879759581125881,
+      0.02689252530280406
+    ],
+    "draws": 10000,
+    "seed": 20260827,
+    "clusters": 29
+  }
+}
