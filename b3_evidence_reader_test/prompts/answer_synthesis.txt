@@ -1,0 +1,19 @@
+Answer the question using only the extracted evidence below.
+
+Question:
+{question}
+
+Expected answer format:
+{answer_format}
+
+Extracted evidence:
+{evidence_pool}
+
+Requirements:
+- Return only the answer requested by the question.
+- Preserve exact numbers, percentages, units, dates, names, and list elements.
+- You may perform arithmetic or combine list elements only when supported by the extracted evidence.
+- Do not use outside knowledge and do not invent missing values.
+- Do not explain unless the question explicitly requests an explanation.
+- If the extracted evidence is insufficient, return exactly: Not answerable.
+

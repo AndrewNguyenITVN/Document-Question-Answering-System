@@ -1,0 +1,38 @@
+You are reading exactly one evidence page from a long document.
+
+Question:
+{question}
+
+Current zero-based PDF page index:
+{page_idx}
+
+Extract only information visible on this page that directly helps answer the question.
+
+Requirements:
+- Use only the current page. Do not use outside knowledge.
+- Do not answer the complete question when this page alone is insufficient.
+- Do not infer or invent missing information.
+- Preserve exact numbers, percentages, units, dates, names, labels, and list elements.
+- For tables, preserve the row label, column label, value, and their relation.
+- For charts or figures, preserve the relevant legend/axis/category relation.
+- Do not provide chain-of-thought or prose outside JSON.
+
+Return JSON only with exactly this schema:
+{
+  "page_idx": {page_idx},
+  "relevant": true,
+  "evidence": [
+    {
+      "text": "exact question-relevant evidence from this page",
+      "relation_to_question": "brief description of how this evidence relates to the question"
+    }
+  ]
+}
+
+If the current page contains no useful evidence, return:
+{
+  "page_idx": {page_idx},
+  "relevant": false,
+  "evidence": []
+}
+
