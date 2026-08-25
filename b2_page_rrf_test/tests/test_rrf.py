@@ -70,6 +70,11 @@ class RRFTests(unittest.TestCase):
         self.assertEqual(metrics["all_evidence_recall@1"], 0.0)
         self.assertEqual(metrics["all_evidence_recall@3"], 1.0)
 
+    def test_mrr_uses_frozen_top5_cutoff(self):
+        metrics = retrieval_metrics([{"audited_gold_pages": [6], "retrieved_pages": [0, 1, 2, 3, 4, 6]}])
+        self.assertEqual(metrics["mrr"], 0.0)
+        self.assertEqual(metrics["mrr_cutoff"], 5)
+
     def test_fixed_rrf_configuration_in_output(self):
         fused = fuse_rankings(ranking(), ranking())
         self.assertEqual((fused["rrf_k"], fused["weight_bge"], fused["weight_colpali"]), (60, 1.0, 1.0))
