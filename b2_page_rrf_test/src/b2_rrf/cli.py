@@ -90,7 +90,11 @@ def cmd_manifest(args):
             "b2_retrieval": sha256_file(Path(args.b2_input)), "b2_metrics": sha256_file(Path(args.b2_metrics)),
             "three_way": sha256_file(Path(args.comparison)), "capture": sha256_file(Path(args.capture)), "rescue": sha256_file(Path(args.rescue)), "union": sha256_file(Path(args.union)),
         },
-        "metric_implementation": {"path": "src/b2_rrf/metrics.py", "definition": "identical Hit/Recall/AllEvidenceRecall/MRR equations used by frozen B0/B1"},
+        "metric_implementation": {
+            "path": "src/b2_rrf/metrics.py",
+            "definition": "identical Hit/Recall/AllEvidenceRecall equations and frozen B0/B1 top-5-cutoff MRR protocol",
+            "mrr_cutoff": 5,
+        },
         "software": {"python": platform.python_version(), "platform": platform.platform(), "new_runtime_dependencies": []},
         "fusion_telemetry": json.loads(Path(args.fusion_telemetry).read_text(encoding="utf-8")),
         "ranking_regeneration_telemetry": {
@@ -121,4 +125,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
