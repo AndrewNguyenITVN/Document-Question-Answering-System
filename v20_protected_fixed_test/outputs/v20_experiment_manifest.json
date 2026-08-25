@@ -2,7 +2,7 @@
   "milestone": "V2.0 Protected Fixed Multimodal Expansion",
   "branch": "v2-protected-fixed-expansion",
   "preregistration_implementation_commit": "559e5c6d7e5f1d6ef64e96514609c6039098c55f",
-  "final_results_commit": null,
+  "final_results_commit": "10de6fee2529b60bad111656ffd175b7a34a088f",
   "frozen_inputs": {
     "validation_population_tag": "validation150-population-v1",
     "validation_population_commit": "d677a8fa8b5c67279292a1f7eba8e8056b736346",
