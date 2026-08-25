@@ -32,6 +32,16 @@ def git_value(*args: str) -> str:
     return subprocess.check_output(["git", *args], text=True, encoding="utf-8").strip()
 
 
+def nvidia_driver() -> str | None:
+    if not torch.cuda.is_available():
+        return None
+    return subprocess.check_output(
+        ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
+        text=True,
+        encoding="utf-8",
+    ).strip().splitlines()[0]
+
+
 def common(args):
     registry = Path(args.registry)
     b1_retrieval = Path(args.b1_retrieval)
@@ -107,6 +117,7 @@ def cmd_manifest(args):
             "available": torch.cuda.is_available(),
             "runtime": torch.version.cuda,
             "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+            "driver": nvidia_driver(),
         },
         "model": {
             "name": args.model,
@@ -171,4 +182,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

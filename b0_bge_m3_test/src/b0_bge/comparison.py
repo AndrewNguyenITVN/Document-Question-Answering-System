@@ -112,8 +112,18 @@ def controlled_compare(
         })
     hit_partition = partition(eligible_ids)
     all_partition = partition(eligible_ids, all_evidence=True)
+    bge_only_count = hit_partition["bge_only_hit"]["count"]
+    colpali_only_count = hit_partition["colpali_only_hit"]["count"]
+    if bge_only_count >= 2 and colpali_only_count >= 2:
+        decision = "BGE_AND_COLPALI_COMPLEMENTARY"
+    elif b0_metrics["overall"]["hit@3"] > b1_metrics["overall"]["hit@3"] and colpali_only_count <= 1:
+        decision = "BGE_DOMINATES_COLPALI"
+    else:
+        decision = "COLPALI_DOMINATES_BGE"
     complementarity = {
         "population": len(eligible_ids),
+        "decision": decision,
+        "decision_rule": "Complementary when each retriever has at least two exclusive Hit@3 successes; otherwise choose dominance only when the stronger Hit@3 retriever leaves at most one exclusive success to the other.",
         "hit_at_3": hit_partition,
         "all_evidence_at_3": all_partition,
         "categories": category_partitions,
@@ -148,4 +158,3 @@ def qualitative_examples(b0_path: Path, b1_path: Path, complementarity: dict, pe
                 "interpretation": labels[group],
             })
     return selected
-
