@@ -1,0 +1,183 @@
+{
+  "milestone": "B3.0 evidence-aware Oracle reader",
+  "overall_status": "PASS",
+  "passed": 35,
+  "total": 35,
+  "checks": [
+    {
+      "name": "B0 frozen",
+      "status": "PASS",
+      "detail": "c282026218f8247effc6e8ad5402834ceffb398b"
+    },
+    {
+      "name": "no B0 artifact overwritten",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "B1 frozen",
+      "status": "PASS",
+      "detail": "787864290e615482336777d277769c7e06f5edad"
+    },
+    {
+      "name": "no B1 artifact overwritten",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "B2 frozen",
+      "status": "PASS",
+      "detail": "8c0215793631062d4851edd70e00393bd6279cad"
+    },
+    {
+      "name": "no B2 artifact overwritten",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "new branch/project isolated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "exact 37 audited Oracle samples",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same correction registry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same gold pages",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Qwen2.5-VL-3B",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "NF4 4-bit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "512 visual tokens/page",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "deterministic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Direct-Control fairness documented",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "one gold page per evidence extraction call",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "structured JSON saved",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "parse failures preserved",
+      "status": "PASS",
+      "detail": "24/53"
+    },
+    {
+      "name": "synthesis text-only",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no images passed to synthesis",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no gold answer leakage",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same GPT-4o evaluator",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "same scoring implementation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "frozen_direct_32 overall/category ACC/F1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "direct_control overall/category ACC/F1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "structured overall/category ACC/F1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rescue/regression analysis",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "table diagnostic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "cross-page diagnostic",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "error taxonomy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "resource telemetry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "experiment manifest",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "tests pass",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "name": "pip check passes",
+      "status": "PASS",
+      "detail": "No broken requirements found."
+    },
+    {
+      "name": "report written",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

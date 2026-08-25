@@ -1,0 +1,39 @@
+{
+  "direct_control": {
+    "average_generation_ms": 3333.590810810811,
+    "max_generation_ms": 39004.21,
+    "max_cuda_memory_allocated_mb": 15399.31,
+    "max_cuda_memory_reserved_mb": 15666.0,
+    "failures": 0,
+    "oom": 0
+  },
+  "extraction": {
+    "calls": 53,
+    "average_calls_per_question": 1.4324324324324325,
+    "average_gold_pages_per_question": 1.4324324324324325,
+    "average_generation_ms_per_page": 4794.944905660377,
+    "average_generation_ms_per_question": 6868.434594594595,
+    "max_generation_ms": 8722.68,
+    "max_cuda_memory_allocated_mb": 2953.52,
+    "max_cuda_memory_reserved_mb": 3354.0,
+    "parse_failures": 24,
+    "generation_failures": 0,
+    "oom": 0
+  },
+  "synthesis": {
+    "average_ms": 309.13756756756754,
+    "max_ms": 1216.08,
+    "max_cuda_memory_allocated_mb": 2394.75,
+    "max_cuda_memory_reserved_mb": 2624.0,
+    "failures": 0,
+    "oom": 0
+  },
+  "total_structured_per_question": {
+    "average_ms": 7177.5721621621615,
+    "p50_ms": 6107.91,
+    "p95_ms": 25117.980000000003,
+    "max_ms": 38045.22
+  },
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "cuda_metrics_note": "CUDA allocator allocated/reserved metrics; not a claim of physical dedicated VRAM usage under Windows WDDM."
+}

@@ -1,0 +1,407 @@
+{
+  "metric_status": "controlled_gpt4o_extracted_b3_oracle_reader",
+  "population": {
+    "samples": 37,
+    "sample_ids": [
+      "mmlb-0389-1d895469ee",
+      "mmlb-0399-419f43c8da",
+      "mmlb-0386-5af4bc90fc",
+      "mmlb-0396-6b23c66824",
+      "mmlb-0398-c3013cd546",
+      "mmlb-0391-1bddf2ff88",
+      "mmlb-0385-f12df6fe26",
+      "mmlb-0393-936e774ee4",
+      "mmlb-0387-7154dde6d0",
+      "mmlb-0390-462168a678",
+      "mmlb-0383-848ceff0b0",
+      "mmlb-0378-593e38ba91",
+      "mmlb-0375-91ee5a330f",
+      "mmlb-0368-cf57a17280",
+      "mmlb-0366-9354637ad9",
+      "mmlb-0373-f607af1fe1",
+      "mmlb-0379-09afc34221",
+      "mmlb-0371-7ca1088202",
+      "mmlb-0364-618dad6e71",
+      "mmlb-0370-f85b67ca30",
+      "mmlb-0372-af4646bde9",
+      "mmlb-0377-1c21fd497f",
+      "mmlb-0380-cb75d613f4",
+      "mmlb-1080-e7e1038399",
+      "mmlb-1076-a35364edbc",
+      "mmlb-1086-22f6928079",
+      "mmlb-1079-012229f15f",
+      "mmlb-1074-d703ce9752",
+      "mmlb-1075-6aa21d41f0",
+      "mmlb-1072-64416c47d9",
+      "mmlb-1071-c75fb0a1ad",
+      "mmlb-1081-13ea05fd06",
+      "mmlb-1083-a3bca6b891",
+      "mmlb-1082-01eb075bcb",
+      "mmlb-1077-bee6115c0a",
+      "mmlb-1073-83149c21e6",
+      "mmlb-1070-a131fe8085"
+    ]
+  },
+  "metrics": {
+    "overall": {
+      "samples": 37,
+      "acc": 0.13513513513513514,
+      "f1": 0.2173913043478261,
+      "precision": 0.5555555555555556,
+      "recall": 0.13513513513513514
+    },
+    "single_page": {
+      "samples": 26,
+      "acc": 0.19230769230769232,
+      "f1": 0.29411764705882354,
+      "precision": 0.625,
+      "recall": 0.19230769230769232
+    },
+    "cross_page": {
+      "samples": 11,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "text_layout": {
+      "samples": 12,
+      "acc": 0.16666666666666666,
+      "f1": 0.26666666666666666,
+      "precision": 0.6666666666666666,
+      "recall": 0.16666666666666666
+    },
+    "table": {
+      "samples": 19,
+      "acc": 0.10526315789473684,
+      "f1": 0.17391304347826086,
+      "precision": 0.5,
+      "recall": 0.10526315789473684
+    },
+    "chart_figure": {
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "gold_answer": "12",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0399-419f43c8da",
+      "gold_answer": "7",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "gold_answer": "By December 31,2018, reduce the average time to issue a facility license from 60 days (2015) to 45 days",
+      "prediction": "Not answerable",
+      "answer_format": "Str",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "gold_answer": "['23', '21']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0398-c3013cd546",
+      "gold_answer": "5",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "gold_answer": "Leadership, Workforce and Infrastructure",
+      "prediction": "Not answerable",
+      "answer_format": "Str",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0385-f12df6fe26",
+      "gold_answer": "['strategic priority areas', 'strategies', 'objectives']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0393-936e774ee4",
+      "gold_answer": "['LONG,HEALTHY LIFE', 'READINESS FOR EMERGING HEALTH THREATS']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0387-7154dde6d0",
+      "gold_answer": "Rick Scott",
+      "prediction": "Rick Scott",
+      "answer_format": "Str",
+      "score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "gold_answer": "0",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0383-848ceff0b0",
+      "gold_answer": "Florida Department of Health",
+      "prediction": "Florida Department of Health",
+      "answer_format": "Str",
+      "score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "gold_answer": "6",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "gold_answer": "['5.3%', '5.2%']",
+      "prediction": "[5.3, 5.2]",
+      "answer_format": "List",
+      "score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "gold_answer": "['V.K.K. MENON ROAD (SAHAR ROAD),CHAKALA,ANDHERI (EAST),MUMBAI-400099', 'International Tobacco Company Ltd. Delhi- Meerut Road, Guldhar, Ghaziabad']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "gold_answer": "2.4%",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0373-f607af1fe1",
+      "gold_answer": "155.98",
+      "prediction": "155.98",
+      "answer_format": "Float",
+      "score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0379-09afc34221",
+      "gold_answer": "14",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "gold_answer": "30",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "gold_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank N.A.', 'State Bank of Hyderabad', 'State Bank of Travancore', 'The Hongkong and Shanghai Banking Corporation', 'Unioon Bank of India']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0370-f85b67ca30",
+      "gold_answer": "Mr. S.V. Shanbhag",
+      "prediction": "Not answerable",
+      "answer_format": "Str",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0372-af4646bde9",
+      "gold_answer": "['Mr.R.A.Shah', 'Mr.Lalit Bhasin', 'Mr.Anup N.Kothari', 'Mr.C.M.Maniar', 'Mr.O.P.Vaish']",
+      "prediction": "Not answerable",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "gold_answer": "['1981', '1982', '2001', '2002']",
+      "prediction": "['1981', '2001', '2011']",
+      "answer_format": "List",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "gold_answer": "83672770",
+      "prediction": "Not answerable",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "gold_answer": "25%",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1076-a35364edbc",
+      "gold_answer": "1874",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1086-22f6928079",
+      "gold_answer": "13929 ",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "gold_answer": "0.627",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1074-d703ce9752",
+      "gold_answer": "2.91%",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1075-6aa21d41f0",
+      "gold_answer": "29.6%",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1072-64416c47d9",
+      "gold_answer": "0.263 ",
+      "prediction": "15.700",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1071-c75fb0a1ad",
+      "gold_answer": "Operations activities",
+      "prediction": "Not answerable",
+      "answer_format": "Str",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1081-13ea05fd06",
+      "gold_answer": "978",
+      "prediction": "978",
+      "answer_format": "Int",
+      "score": 1.0
+    },
+    {
+      "sample_id": "mmlb-1083-a3bca6b891",
+      "gold_answer": "6.31",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1082-01eb075bcb",
+      "gold_answer": "8802",
+      "prediction": "8602",
+      "answer_format": "Int",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1077-bee6115c0a",
+      "gold_answer": "the lower of cost or net realizable value",
+      "prediction": "Weighted average method",
+      "answer_format": "Str",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1073-83149c21e6",
+      "gold_answer": "0.488",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1070-a131fe8085",
+      "gold_answer": "1.08%",
+      "prediction": "Not answerable",
+      "answer_format": "Float",
+      "score": 0.0
+    }
+  ],
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "config": {
+      "frequency_penalty": 0,
+      "max_tokens": 256,
+      "presence_penalty": 0,
+      "temperature": 0.0,
+      "top_p": 1
+    },
+    "actual_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "request_ids": [
+      "chatcmpl-EGe4UhWJkm9Ci6RrxJQuZU1vPZhbi",
+      "chatcmpl-EGe4V4ospUizVfWAww4RYOjnGLWjL",
+      "chatcmpl-EGe4Whh5Agv7wxHg6xhpAb5K2aDT2",
+      "chatcmpl-EGe4WmJE4XtOlaCUzSPZDkzRQGE6X",
+      "chatcmpl-EGe4XXE0pBvL6LGMf3f2upDqEFISM",
+      "chatcmpl-EGe4YzTsO6DcquUGekFYlxi1KjDLA",
+      "chatcmpl-EGe4YHRj12xu2cUpjhjfAuXEb747r",
+      "chatcmpl-EGe4Zad4IGq4uD5G7meXxnmuvfW1p",
+      "chatcmpl-EGe4alCJQbN97oo55pWyyOciPVcrE",
+      "chatcmpl-EGe4aakj5LxdGFM3PY2sLGZcLb0pj",
+      "chatcmpl-EGe4bUDzG2h7CguxtGMCwSuPK6b7r",
+      "chatcmpl-EGe4cr2OKcRgQOK4nGt3emvknj620",
+      "chatcmpl-EGe4dYlyVwWHEceXSmlPx93mnsxGZ",
+      "chatcmpl-EGe4dK4bBdlc8QUp8iopRIWnzUQbr",
+      "chatcmpl-EGe4elGNzNUs0LMON3BhVSwh8BnOJ",
+      "chatcmpl-EGe4fV6jXewcDAMqC5hSQV2lNoGVw",
+      "chatcmpl-EGe4fCGC6E9ZRwEnktjohQyGfwER9",
+      "chatcmpl-EGe4gliwluyix9k2V7nIFoRASrz1U",
+      "chatcmpl-EGe4hpP8TvN5kgc16r71ML3AcNmr6",
+      "chatcmpl-EGe4h8dsN7Z9b1cryH26oKukIFPUV",
+      "chatcmpl-EGe4ibkzLqKhEehZITjl3zyYCRXoY",
+      "chatcmpl-EGe4jbSM5M3aC5kpUeplRqDOqJojL",
+      "chatcmpl-EGe4j21zGf9NKdLXmmvWGnEGXTeVf",
+      "chatcmpl-EGe4ke6tHQdgmJ0ixKpKVSQ1MXimL",
+      "chatcmpl-EGe4laFPWUxewtVbFjxfTYodPS03x",
+      "chatcmpl-EGe4lYGFDyIsB39tcU2YcMH7Bckj4",
+      "chatcmpl-EGe4mcS3FexNLRvTCslmO5XikS67l",
+      "chatcmpl-EGe4nr8bjPj344pL4hYMMJ74K3gte",
+      "chatcmpl-EGe4omkY7AFrfUpXOcVP7D53fQz7J",
+      "chatcmpl-EGe4oEj8eS1T6YZLG8vOx2IFw2PXl",
+      "chatcmpl-EGe4ptUDEMaTybgSqOHKZEW86lQvv",
+      "chatcmpl-EGe4pgHmDj8mImAGcarkzeQNgfg5j",
+      "chatcmpl-EGe4qN8RO3x6OAOlR6dSo3eMuDC2N",
+      "chatcmpl-EGe4rTFcJfzCxz22Hcmzuyxuyty1H",
+      "chatcmpl-EGe4rrPslKGMokT3Y9egmDY2j5wvW",
+      "chatcmpl-EGe4sYJgbGjWtd2jFJe4pxU6cXYOG",
+      "chatcmpl-EGe4tIDwJXepQIQD8xAaKZFJGCW99"
+    ],
+    "average_ms": 718.8508108108108,
+    "total_prompt_tokens": 28624,
+    "total_completion_tokens": 459,
+    "failures": 0
+  }
+}

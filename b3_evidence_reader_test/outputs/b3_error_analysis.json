@@ -1,0 +1,759 @@
+{
+  "status": "post_hoc_automatic_diagnostic_not_used_for_tuning",
+  "counts": {
+    "F_VISUAL_RECOGNITION_FAILURE": 2,
+    "A_EXTRACTION_FAILURE_OR_G_UNKNOWN": 3,
+    "H_JSON_PARSER_FAILURE": 15,
+    "CORRECT": 5,
+    "C_INCOMPLETE_LIST_EXTRACTION": 2,
+    "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE": 9,
+    "B_EXTRACTION_CORRECT_SYNTHESIS_WRONG": 1
+  },
+  "samples": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "question": "How many people are there in the images on the cover?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Figure"
+      ],
+      "category": "F_VISUAL_RECOGNITION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "12"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0399-419f43c8da",
+      "question": "How many people are there in total in the MQA Executive Leadership and the Prosecution Services Staff?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "A_EXTRACTION_FAILURE_OR_G_UNKNOWN",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "7"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "question": "WHAT IS THE 2nd OBJECTIVE OF REGULATORY EFFICIENCY?",
+      "score": 0.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "by december 312018 reduce the average time to issue a facility license from 60 days 2015 to 45 days"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "question": "How many strengths and weaknesses are metioned in Appendix C? Represent these two numbers as format of list.",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "23",
+        "21"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 2,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0398-c3013cd546",
+      "question": "How many appendices appear in the document?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "5"
+      ],
+      "found_components": [
+        "5"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "question": "What is the title of the diagram on page 9?",
+      "score": 0.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Chart"
+      ],
+      "category": "F_VISUAL_RECOGNITION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "leadership workforce and infrastructure"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0385-f12df6fe26",
+      "question": "What are the words written in the first rectangle on the top of the page two?",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "category": "A_EXTRACTION_FAILURE_OR_G_UNKNOWN",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "strategic priority areas",
+        "strategies",
+        "objectives"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 3,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0393-936e774ee4",
+      "question": "What are the top2 texts of the red words in the document?",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "longhealthy life",
+        "readiness for emerging health threats"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 2,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0387-7154dde6d0",
+      "question": "What is the name of the governor as mentioned on the first page of the document?",
+      "score": 1.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "CORRECT",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "rick scott"
+      ],
+      "found_components": [
+        "rick scott"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "question": "How many cats are there in the images on page 1?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Figure"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "0"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0383-848ceff0b0",
+      "question": "Who produced the document that was revised on May 2016?",
+      "score": 1.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "CORRECT",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "florida department of health"
+      ],
+      "found_components": [
+        "florida department of health"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "question": "How many figures are there in total in the article?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Chart"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "6"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "question": "What were the GDP growth amounts for the first and second quarters respectively?",
+      "score": 1.0,
+      "answer_format": "List",
+      "evidence_sources": [],
+      "category": "CORRECT",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "5 3",
+        "5 2"
+      ],
+      "found_components": [
+        "5 3",
+        "5 2"
+      ],
+      "found_count": 2,
+      "total_components": 2,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "question": "Where are the two plants of GODFREY PHILLIPS INDIA LIMITED located?",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "v k k menon road sahar road chakalaandheri east mumbai 400099",
+        "international tobacco company ltd delhi meerut road guldhar ghaziabad"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 2,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "question": "What was the value of absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast?",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "A_EXTRACTION_FAILURE_OR_G_UNKNOWN",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "2 4"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0373-f607af1fe1",
+      "question": "How much higher was the proposed dividend paid (Rupees in lacs) in 2002 compared to 2001?",
+      "score": 1.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "CORRECT",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "155 98"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0379-09afc34221",
+      "question": "As the Chairman of the Board who serves as the President of the Society of Indian Law Firms (Western Region), how many membership of Board of other companies does he have?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "14"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "question": "How many companies do Mr. R.A. Shah, Mr. S.V. Shanbhag, and Mr. C.M. Maniar collectively hold directorships of the Board?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "30"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "question": "What are the bankers' names associated with GODFREY PHILLIPS INDIA LIMITED? ",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "C_INCOMPLETE_LIST_EXTRACTION",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "state bank of india",
+        "bank of baroda",
+        "bank of india",
+        "citibank n a",
+        "state bank of hyderabad",
+        "state bank of travancore",
+        "the hongkong and shanghai banking corporation",
+        "unioon bank of india"
+      ],
+      "found_components": [
+        "state bank of india",
+        "bank of baroda",
+        "bank of india",
+        "citibank n a",
+        "state bank of hyderabad",
+        "state bank of travancore",
+        "the hongkong and shanghai banking corporation"
+      ],
+      "found_count": 7,
+      "total_components": 8,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0370-f85b67ca30",
+      "question": "Which executive directors have attended Board Meetings more than 6 times?",
+      "score": 0.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "mr s v shanbhag"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0372-af4646bde9",
+      "question": "Who are the non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED? Enumerate all of them in a list.",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "mr r a shah",
+        "mr lalit bhasin",
+        "mr anup n kothari",
+        "mr c m maniar",
+        "mr o p vaish"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 5,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "question": "What are the years specified in the pie chart of the document? Format all of the years in a list like ['2006', '2007', '2011']",
+      "score": 0.0,
+      "answer_format": "List",
+      "evidence_sources": [
+        "Chart"
+      ],
+      "category": "C_INCOMPLETE_LIST_EXTRACTION",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "1981",
+        "1982",
+        "2001",
+        "2002"
+      ],
+      "found_components": [
+        "1981",
+        "2001"
+      ],
+      "found_count": 2,
+      "total_components": 4,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "83672770"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "question": "what proportion does Best Buy have female employees in new, salaried field positions  for the fiscal year ending January 28, 2023?",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "25"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1076-a35364edbc",
+      "question": "what is Cash and cash equivalents for Best Buy for the fiscal year ending January 28, 2023? Answer in million",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "1874"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1086-22f6928079",
+      "question": "what is invested capital  of Best Buy for for the fiscal year ending January 28, 2023? Answer in million.",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "13929"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "question": "what is Gross Profit to Total Assets ratio for Best Buy for the fiscal year ending January 28, 2023? Round Your answer to three decimal places.",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "0 627"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1074-d703ce9752",
+      "question": "What is Interest to Average Total Debt for the fiscal year ending January 28, 2023? Answer in percentage term, round to three decimal places",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "2 91"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1075-6aa21d41f0",
+      "question": "what is capitalization ratio for Best Buy for the fiscal year ending January 28, 2023? Answer in percentage term, round to one decimal places.",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "29 6"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1072-64416c47d9",
+      "question": "what is Return on Capital Employed for the fiscal year ending January 28, 2023? round your answer to three decimal places ",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "0 263"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1071-c75fb0a1ad",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2022?",
+      "score": 0.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "operations activities"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1081-13ea05fd06",
+      "question": "how many Domestic store does Best Buy have in fiscal 2023?",
+      "score": 1.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "CORRECT",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "978"
+      ],
+      "found_components": [
+        "978"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-1083-a3bca6b891",
+      "question": "what is basic earnings per ordinary share in FY2023 for Bestbuy?",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "H_JSON_PARSER_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "6 31"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1082-01eb075bcb",
+      "question": "what is total current assets in FY2023 for Bestbuy? Answer in million.",
+      "score": 0.0,
+      "answer_format": "Int",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "8802"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1077-bee6115c0a",
+      "question": "how does Best Buy record Merchandise inventories?",
+      "score": 0.0,
+      "answer_format": "Str",
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "category": "B_EXTRACTION_CORRECT_SYNTHESIS_WRONG",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "the lower of cost or net realizable value"
+      ],
+      "found_components": [
+        "the lower of cost or net realizable value"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    {
+      "sample_id": "mmlb-1073-83149c21e6",
+      "question": "what is After-tax Return on Average Equity  for the fiscal year ending January 28, 2023? round your answer to three decimal places",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "0 488"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    {
+      "sample_id": "mmlb-1070-a131fe8085",
+      "question": "what is the change of  Best Buy's gross margins change from FY2022 to FY2021? Answer in percentage terms, round to 2 decimal places.",
+      "score": 0.0,
+      "answer_format": "Float",
+      "evidence_sources": [
+        "Table"
+      ],
+      "category": "D_TABLE_VISUAL_OR_ASSOCIATION_FAILURE",
+      "automatic_post_hoc": true,
+      "note": "Diagnostic heuristic only; no prediction or score was altered.",
+      "gold_components": [
+        "1 08"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    }
+  ]
+}

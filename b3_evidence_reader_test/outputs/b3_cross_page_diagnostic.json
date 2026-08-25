@@ -1,0 +1,301 @@
+[
+  {
+    "sample_id": "mmlb-0399-419f43c8da",
+    "question": "How many people are there in total in the MQA Executive Leadership and the Prosecution Services Staff?",
+    "gold_pages": [
+      6,
+      8
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "6": 0,
+      "8": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "7"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0396-6b23c66824",
+    "question": "How many strengths and weaknesses are metioned in Appendix C? Represent these two numbers as format of list.",
+    "gold_pages": [
+      12,
+      13
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "12": 0,
+      "13": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "23",
+        "21"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 2,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0398-c3013cd546",
+    "question": "How many appendices appear in the document?",
+    "gold_pages": [
+      6,
+      10,
+      12,
+      15,
+      16
+    ],
+    "gold_page_count": 5,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "6": 0,
+      "10": 0,
+      "12": 0,
+      "15": 0,
+      "16": 0
+    },
+    "all_gold_components_present_in_pool": true,
+    "component_coverage": {
+      "gold_components": [
+        "5"
+      ],
+      "found_components": [
+        "5"
+      ],
+      "found_count": 1,
+      "total_components": 1,
+      "all_present": true
+    },
+    "direct_score": 1.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0378-593e38ba91",
+    "question": "How many figures are there in total in the article?",
+    "gold_pages": [
+      1,
+      2,
+      3,
+      12
+    ],
+    "gold_page_count": 4,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "12": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "6"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0379-09afc34221",
+    "question": "As the Chairman of the Board who serves as the President of the Society of Indian Law Firms (Western Region), how many membership of Board of other companies does he have?",
+    "gold_pages": [
+      8,
+      9
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "8": 0,
+      "9": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "14"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0371-7ca1088202",
+    "question": "How many companies do Mr. R.A. Shah, Mr. S.V. Shanbhag, and Mr. C.M. Maniar collectively hold directorships of the Board?",
+    "gold_pages": [
+      9,
+      10
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "9": 0,
+      "10": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "30"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-0380-cb75d613f4",
+    "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?",
+    "gold_pages": [
+      17,
+      18
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 1,
+    "evidence_items_per_page": {
+      "17": 1,
+      "18": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "83672770"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-1079-012229f15f",
+    "question": "what is Gross Profit to Total Assets ratio for Best Buy for the fiscal year ending January 28, 2023? Round Your answer to three decimal places.",
+    "gold_pages": [
+      38,
+      39
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "38": 0,
+      "39": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "0 627"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-1074-d703ce9752",
+    "question": "What is Interest to Average Total Debt for the fiscal year ending January 28, 2023? Answer in percentage term, round to three decimal places",
+    "gold_pages": [
+      38,
+      39
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "38": 0,
+      "39": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "2 91"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-1072-64416c47d9",
+    "question": "what is Return on Capital Employed for the fiscal year ending January 28, 2023? round your answer to three decimal places ",
+    "gold_pages": [
+      24,
+      38
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 1,
+    "evidence_items_per_page": {
+      "24": 1,
+      "38": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "0 263"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  },
+  {
+    "sample_id": "mmlb-1073-83149c21e6",
+    "question": "what is After-tax Return on Average Equity  for the fiscal year ending January 28, 2023? round your answer to three decimal places",
+    "gold_pages": [
+      38,
+      39
+    ],
+    "gold_page_count": 2,
+    "pages_marked_relevant": 0,
+    "evidence_items_per_page": {
+      "38": 0,
+      "39": 0
+    },
+    "all_gold_components_present_in_pool": false,
+    "component_coverage": {
+      "gold_components": [
+        "0 488"
+      ],
+      "found_components": [],
+      "found_count": 0,
+      "total_components": 1,
+      "all_present": false
+    },
+    "direct_score": 0.0,
+    "structured_score": 0.0
+  }
+]

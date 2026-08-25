@@ -1,0 +1,181 @@
+{
+  "milestone": "B3.0 evidence-aware Oracle reader diagnostic",
+  "branch": "b3-evidence-aware-reader",
+  "implementation_commit": "35c8348ab1ea77f27ebf974fe04cc6017f59d0a6",
+  "frozen_references": {
+    "b0": {
+      "commit": "c282026218f8247effc6e8ad5402834ceffb398b",
+      "tag": "b0-bge-m3-smoke-v1"
+    },
+    "b1": {
+      "commit": "787864290e615482336777d277769c7e06f5edad",
+      "tag": "b1-m3docrag-smoke-v1"
+    },
+    "b2": {
+      "commit": "8c02157",
+      "tag": "b2-equal-rrf-negative-v1"
+    }
+  },
+  "population": {
+    "samples": 37,
+    "sample_ids": [
+      "mmlb-0389-1d895469ee",
+      "mmlb-0399-419f43c8da",
+      "mmlb-0386-5af4bc90fc",
+      "mmlb-0396-6b23c66824",
+      "mmlb-0398-c3013cd546",
+      "mmlb-0391-1bddf2ff88",
+      "mmlb-0385-f12df6fe26",
+      "mmlb-0393-936e774ee4",
+      "mmlb-0387-7154dde6d0",
+      "mmlb-0390-462168a678",
+      "mmlb-0383-848ceff0b0",
+      "mmlb-0378-593e38ba91",
+      "mmlb-0375-91ee5a330f",
+      "mmlb-0368-cf57a17280",
+      "mmlb-0366-9354637ad9",
+      "mmlb-0373-f607af1fe1",
+      "mmlb-0379-09afc34221",
+      "mmlb-0371-7ca1088202",
+      "mmlb-0364-618dad6e71",
+      "mmlb-0370-f85b67ca30",
+      "mmlb-0372-af4646bde9",
+      "mmlb-0377-1c21fd497f",
+      "mmlb-0380-cb75d613f4",
+      "mmlb-1080-e7e1038399",
+      "mmlb-1076-a35364edbc",
+      "mmlb-1086-22f6928079",
+      "mmlb-1079-012229f15f",
+      "mmlb-1074-d703ce9752",
+      "mmlb-1075-6aa21d41f0",
+      "mmlb-1072-64416c47d9",
+      "mmlb-1071-c75fb0a1ad",
+      "mmlb-1081-13ea05fd06",
+      "mmlb-1083-a3bca6b891",
+      "mmlb-1082-01eb075bcb",
+      "mmlb-1077-bee6115c0a",
+      "mmlb-1073-83149c21e6",
+      "mmlb-1070-a131fe8085"
+    ],
+    "page_counts": [
+      1,
+      2,
+      1,
+      2,
+      5,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1
+    ],
+    "correction_registry_sha256": "9071ee2efe2fa4ebae2893e8a5071743def4e8fb1d80c1cbf16bb4ed2a2b2b30"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "cached snapshot resolved by frozen Hugging Face cache",
+    "bits": 4,
+    "quantization": {
+      "load_in_4bit": true,
+      "type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "visual_tokens_per_page": 512,
+    "max_pixels": 401408,
+    "do_sample": false,
+    "temperature": null,
+    "direct_control_max_new_tokens": 64,
+    "evidence_extraction_max_new_tokens": 128,
+    "synthesis_max_new_tokens": 64,
+    "parameter_devices": [
+      "cuda:0"
+    ]
+  },
+  "prompts": {
+    "extraction_prompt_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b3_evidence_reader_test\\prompts\\evidence_extraction.txt",
+    "extraction_prompt_sha256": "b93edd9c7cf151c1e128364a8319ce9a3f85bc1c49d24823b206aa6443f529a5",
+    "synthesis_prompt_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b3_evidence_reader_test\\prompts\\answer_synthesis.txt",
+    "synthesis_prompt_sha256": "1a4c249e3e8ff4f1babe41e5c1b3b771d72be821253df6f607d661c1767d1a41"
+  },
+  "fairness": {
+    "same_sample_ids": true,
+    "same_gold_pages": true,
+    "same_reader_quantization_image_budget_decoding": true,
+    "same_final_answer_budget": true,
+    "structured_only_independent_variable": "one-page evidence extraction plus text-only synthesis"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "actual_models": [
+      "gpt-4o-2024-08-06"
+    ],
+    "official_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "extraction_prompt_sha256": [
+      "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+    ],
+    "config": {
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "top_p": 1,
+      "frequency_penalty": 0,
+      "presence_penalty": 0
+    }
+  },
+  "software": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.45.3",
+    "openai": "3.3.1"
+  },
+  "gpu_driver": "NVIDIA GeForce RTX 3060, 560.94, 12288 MiB",
+  "artifact_hashes": {
+    "frozen_oracle_predictions": "6e659ee24cbecf75def4e8ea03b1a3faf2d7ea78eb99d8f52f12eff74620f304",
+    "frozen_oracle_openai": "89770d86427d48a788e5ac3796896238b750357df72f4133cb6ad48d87b2bac2",
+    "frozen_oracle_metrics": "462438fb1f77e37b01f8d3c60cc0f826e6a2214888470bf943b14ad47be8871d",
+    "correction_registry": "9071ee2efe2fa4ebae2893e8a5071743def4e8fb1d80c1cbf16bb4ed2a2b2b30",
+    "official_extraction_prompt": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "direct_predictions": "75e31f4e365c0eda23f30effb3a6d5652daf2d77b7b85ded092de0d64d0208d5",
+    "direct_openai": "abe195b090bcbeaa05d405189a62f26fb57f44e4fcb9eb949f1fa10200ea782b",
+    "direct_metrics": "a032cf4757db14d507df2e18ff0a57e07a529161374cfad26fa9813b50aadfb3",
+    "structured_predictions": "8591da3821b8b430daddab6e521d2add05ccd7350666ffd6d8ba7f54d1ca4eb3",
+    "structured_openai": "5142cb9514c48fc2de49788dc321f925dcd99a6cd30161b58f42b57f72c46dba",
+    "structured_metrics": "ed9fe005e41c1945354bc8a057f36625d5bfb29aa17873f46903bd86f680eb3e",
+    "comparison": "8910134dac4860c48715bb88f3c40452e9ed502365c0ae4da3a5ee57fff26e76",
+    "rescue_regression": "c9b04f9de3c4d95a39004b4ed7136030e0c85941b4f51ba8f052a0450cd6553b",
+    "error_analysis": "631a2288c41e7a32f4017eb81a5a7350f56e0b1f4dbb168d82ac5d2b13552d80",
+    "table_diagnostic": "d2ab178c5b499ad3e50d4c837956ffb88251c89f57e6403b20fd158075eeaf0b",
+    "cross_page_diagnostic": "f9bd4e270a78f34873bda90923ab378df577a1d9e0fa90c4789591a43431d782",
+    "resource_telemetry": "5ebef1deec9ff1b110bf38e1bd62c03a443f2aa18bc0cded9425062b1305d430"
+  },
+  "decision_rule": "Improve: F1 delta >= +0.02, rescues > regressions, text/layout F1 delta >= -0.05. Hurt: F1 delta <= -0.02 or regressions >= rescues+2. Otherwise no clear gain."
+}
