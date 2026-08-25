@@ -3,7 +3,7 @@
   "development_only": true,
   "branch": "v21-adaptive-protected-controller",
   "preregistration_commit": "f04293689644511a56a0e178b76667ef233afafc",
-  "results_commit": null,
+  "results_commit": "0b885e453717c4b6f5b94c577acb14324e784511",
   "frozen_inputs": {
     "validation_population_tag": "validation150-population-v1",
     "validation_population_commit": "d677a8fa8b5c67279292a1f7eba8e8056b736346",
