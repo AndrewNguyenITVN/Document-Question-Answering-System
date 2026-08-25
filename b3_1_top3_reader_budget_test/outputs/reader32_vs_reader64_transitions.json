@@ -1,0 +1,876 @@
+{
+  "counts": {
+    "rescue": 2,
+    "regression": 1,
+    "partial_improvement": 0,
+    "partial_regression": 0,
+    "unchanged": 34
+  },
+  "details": [
+    {
+      "sample_id": "mmlb-0389-1d895469ee",
+      "question": "How many people are there in the images on the cover?",
+      "gold_answer": "12",
+      "audited_gold_pages": [
+        0
+      ],
+      "retrieved_top3": [
+        0,
+        9,
+        1
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0399-419f43c8da",
+      "question": "How many people are there in total in the MQA Executive Leadership and the Prosecution Services Staff?",
+      "gold_answer": "7",
+      "audited_gold_pages": [
+        6,
+        8
+      ],
+      "retrieved_top3": [
+        8,
+        6,
+        10
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "There are 14 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "reader64_raw": "There are 14 people in total in the MQA Executive Leadership and the Prosecution Services Staff.",
+      "reader32_extracted": "14",
+      "reader64_extracted": "14",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0386-5af4bc90fc",
+      "question": "WHAT IS THE 2nd OBJECTIVE OF REGULATORY EFFICIENCY?",
+      "gold_answer": "By December 31,2018, reduce the average time to issue a facility license from 60 days (2015) to 45 days",
+      "audited_gold_pages": [
+        4
+      ],
+      "retrieved_top3": [
+        4,
+        5,
+        9
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "reader32_raw": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015)",
+      "reader64_raw": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015) to 45 days.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "By December 31, 2018, reduce the average time to issue a facility license from 65 days (2015) to 45 days.",
+      "reader32_score": 0.0,
+      "reader64_score": 0.9693877551020408,
+      "transition": "rescue"
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "question": "How many strengths and weaknesses are metioned in Appendix C? Represent these two numbers as format of list.",
+      "gold_answer": "['23', '21']",
+      "audited_gold_pages": [
+        12,
+        13
+      ],
+      "retrieved_top3": [
+        12,
+        10,
+        6
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "[4, 6]",
+      "reader64_raw": "[4, 6]",
+      "reader32_extracted": "[4, 6]",
+      "reader64_extracted": "[4, 6]",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0398-c3013cd546",
+      "question": "How many appendices appear in the document?",
+      "gold_answer": "5",
+      "audited_gold_pages": [
+        6,
+        10,
+        12,
+        15,
+        16
+      ],
+      "retrieved_top3": [
+        2,
+        10,
+        16
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "reader32_raw": "5",
+      "reader64_raw": "5",
+      "reader32_extracted": "5",
+      "reader64_extracted": "5",
+      "reader32_score": 1.0,
+      "reader64_score": 1.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0391-1bddf2ff88",
+      "question": "What is the title of the diagram on page 9?",
+      "gold_answer": "Leadership, Workforce and Infrastructure",
+      "audited_gold_pages": [
+        11
+      ],
+      "retrieved_top3": [
+        11,
+        2,
+        4
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "reader32_raw": "Monitoring Summary",
+      "reader64_raw": "Monitoring Summary",
+      "reader32_extracted": "Monitoring Summary",
+      "reader64_extracted": "Monitoring Summary",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0385-f12df6fe26",
+      "question": "What are the words written in the first rectangle on the top of the page two?",
+      "gold_answer": "['strategic priority areas', 'strategies', 'objectives']",
+      "audited_gold_pages": [
+        4
+      ],
+      "retrieved_top3": [
+        4,
+        7,
+        10
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "reader32_raw": "STRATEGIC PRIORITY AREAS",
+      "reader64_raw": "STRATEGIC PRIORITY AREAS",
+      "reader32_extracted": "Fail to answer",
+      "reader64_extracted": "Fail to answer",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0393-936e774ee4",
+      "question": "What are the top2 texts of the red words in the document?",
+      "gold_answer": "['LONG,HEALTHY LIFE', 'READINESS FOR EMERGING HEALTH THREATS']",
+      "audited_gold_pages": [
+        4
+      ],
+      "retrieved_top3": [
+        15,
+        0,
+        12
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0387-7154dde6d0",
+      "question": "What is the name of the governor as mentioned on the first page of the document?",
+      "gold_answer": "Rick Scott",
+      "audited_gold_pages": [
+        0
+      ],
+      "retrieved_top3": [
+        0,
+        8,
+        9
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "Rick Scott",
+      "reader64_raw": "Rick Scott",
+      "reader32_extracted": "Rick Scott",
+      "reader64_extracted": "Rick Scott",
+      "reader32_score": 1.0,
+      "reader64_score": 1.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0390-462168a678",
+      "question": "How many cats are there in the images on page 1?",
+      "gold_answer": "0",
+      "audited_gold_pages": [
+        3
+      ],
+      "retrieved_top3": [
+        0,
+        13,
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0383-848ceff0b0",
+      "question": "Who produced the document that was revised on May 2016?",
+      "gold_answer": "Florida Department of Health",
+      "audited_gold_pages": [
+        1
+      ],
+      "retrieved_top3": [
+        1,
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "The Florida Department of Health produced the document that was revised on May 2016.",
+      "reader64_raw": "The Florida Department of Health produced the document that was revised on May 2016.",
+      "reader32_extracted": "Florida Department of Health",
+      "reader64_extracted": "Florida Department of Health",
+      "reader32_score": 1.0,
+      "reader64_score": 1.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "question": "How many figures are there in total in the article?",
+      "gold_answer": "6",
+      "audited_gold_pages": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "retrieved_top3": [
+        3,
+        11,
+        15
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "reader32_raw": "4",
+      "reader64_raw": "4",
+      "reader32_extracted": "4",
+      "reader64_extracted": "4",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0375-91ee5a330f",
+      "question": "What were the GDP growth amounts for the first and second quarters respectively?",
+      "gold_answer": "['5.3%', '5.2%']",
+      "audited_gold_pages": [
+        0
+      ],
+      "retrieved_top3": [
+        0,
+        12,
+        19
+      ],
+      "evidence_sources": [],
+      "reader32_raw": "The GDP growth amounts for the first and second quarters were 5.3% and 5.2%, respectively.",
+      "reader64_raw": "The GDP growth amounts for the first and second quarters were 5.3% and 5.2%, respectively.",
+      "reader32_extracted": "[5.3, 5.2]",
+      "reader64_extracted": "[5.3, 5.2]",
+      "reader32_score": 1.0,
+      "reader64_score": 1.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0368-cf57a17280",
+      "question": "Where are the two plants of GODFREY PHILLIPS INDIA LIMITED located?",
+      "gold_answer": "['V.K.K. MENON ROAD (SAHAR ROAD),CHAKALA,ANDHERI (EAST),MUMBAI-400099', 'International Tobacco Company Ltd. Delhi- Meerut Road, Guldhar, Ghaziabad']",
+      "audited_gold_pages": [
+        14
+      ],
+      "retrieved_top3": [
+        14,
+        16,
+        7
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and Guldhar (Ghaziaabad).",
+      "reader64_raw": "The two plants of Godfrey Phillips India Limited are located at Andheri (Mumbai) and Guldhar (Ghaziaabad).",
+      "reader32_extracted": "['Andheri (Mumbai)', 'Guldhar (Ghaziaabad)']",
+      "reader64_extracted": "['Andheri (Mumbai)', 'Guldhar (Ghaziaabad)']",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0366-9354637ad9",
+      "question": "What was the value of absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast?",
+      "gold_answer": "2.4%",
+      "audited_gold_pages": [
+        0
+      ],
+      "retrieved_top3": [
+        0,
+        3,
+        15
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "The absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast was 2.7%.",
+      "reader64_raw": "The absolute percentage shortfall in India's GDP growth from 2002 to 2003 compared to the forecast was 2.7%.",
+      "reader32_extracted": "2.7",
+      "reader64_extracted": "2.7",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0373-f607af1fe1",
+      "question": "How much higher was the proposed dividend paid (Rupees in lacs) in 2002 compared to 2001?",
+      "gold_answer": "155.98",
+      "audited_gold_pages": [
+        18
+      ],
+      "retrieved_top3": [
+        3,
+        18,
+        12
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "The proposed dividend paid in 2002 was Rs. 176.80 lacs, while in 2001 it was",
+      "reader64_raw": "The proposed dividend paid in 2002 was Rs. 176.80 lacs, while in 2001 it was Rs. 192.37 lacs. Therefore, the difference between the two years is Rs. 15.57 lacs.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "15.57",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0379-09afc34221",
+      "question": "As the Chairman of the Board who serves as the President of the Society of Indian Law Firms (Western Region), how many membership of Board of other companies does he have?",
+      "gold_answer": "14",
+      "audited_gold_pages": [
+        8,
+        9
+      ],
+      "retrieved_top3": [
+        9,
+        10,
+        8
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable",
+      "reader64_raw": "Not answerable",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0371-7ca1088202",
+      "question": "How many companies do Mr. R.A. Shah, Mr. S.V. Shanbhag, and Mr. C.M. Maniar collectively hold directorships of the Board?",
+      "gold_answer": "30",
+      "audited_gold_pages": [
+        9,
+        10
+      ],
+      "retrieved_top3": [
+        8,
+        9,
+        5
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "14",
+      "reader64_raw": "14",
+      "reader32_extracted": "14",
+      "reader64_extracted": "14",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0364-618dad6e71",
+      "question": "What are the bankers' names associated with GODFREY PHILLIPS INDIA LIMITED? ",
+      "gold_answer": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank N.A.', 'State Bank of Hyderabad', 'State Bank of Travancore', 'The Hongkong and Shanghai Banking Corporation', 'Unioon Bank of India']",
+      "audited_gold_pages": [
+        7
+      ],
+      "retrieved_top3": [
+        7,
+        13,
+        19
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are State Bank of India, Bank of Baroda, Bank of India, Citibank",
+      "reader64_raw": "The bankers associated with GODFREY PHILLIPS INDIA LIMITED are State Bank of India, Bank of Baroda, Bank of India, Citibank N.A., State Bank of Hyderabad, State Bank of Travancore, The Hongkong and Shanghai Banking Corporation, and Union Bank of India.",
+      "reader32_extracted": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank']",
+      "reader64_extracted": "['State Bank of India', 'Bank of Baroda', 'Bank of India', 'Citibank N.A.', 'State Bank of Hyderabad', 'State Bank of Travancore', 'The Hongkong and Shanghai Banking Corporation', 'Union Bank of India']",
+      "reader32_score": 0.0,
+      "reader64_score": 0.95,
+      "transition": "rescue"
+    },
+    {
+      "sample_id": "mmlb-0370-f85b67ca30",
+      "question": "Which executive directors have attended Board Meetings more than 6 times?",
+      "gold_answer": "Mr. S.V. Shanbhag",
+      "audited_gold_pages": [
+        8
+      ],
+      "retrieved_top3": [
+        8,
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Mr. R.A. Shah, Mr. K.K. Modi, Mr. S.V. Shambhag, Mr. Lalti Bhasin",
+      "reader64_raw": "Mr. R.A. Shah, Mr. K.K. Modi, Mr. S.V. Shambhag, Mr. Lalti Bhasin",
+      "reader32_extracted": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. S.V. Shambhag', 'Mr. Lalti Bhasin']",
+      "reader64_extracted": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. S.V. Shambhag', 'Mr. Lalti Bhasin']",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0372-af4646bde9",
+      "question": "Who are the non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED? Enumerate all of them in a list.",
+      "gold_answer": "['Mr.R.A.Shah', 'Mr.Lalit Bhasin', 'Mr.Anup N.Kothari', 'Mr.C.M.Maniar', 'Mr.O.P.Vaish']",
+      "audited_gold_pages": [
+        8
+      ],
+      "retrieved_top3": [
+        10,
+        8,
+        7
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "The non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED are:\n\n1. Mr. R.A. Shah\n2. Mr",
+      "reader64_raw": "The non-executive and independent directors of GODFREY PHILLIPS INDIA LIMITED are:\n\n1. Mr. R.A. Shah\n2. Mr. K.K. Modi\n3. Mr. Lalti Bhasin\n4. Mr. Anup N. Kohari\n5. Mr.",
+      "reader32_extracted": "['Mr. R.A. Shah']",
+      "reader64_extracted": "['Mr. R.A. Shah', 'Mr. K.K. Modi', 'Mr. Lalti Bhasin', 'Mr. Anup N. Kohari']",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0377-1c21fd497f",
+      "question": "What are the years specified in the pie chart of the document? Format all of the years in a list like ['2006', '2007', '2011']",
+      "gold_answer": "['1981', '1982', '2001', '2002']",
+      "audited_gold_pages": [
+        1
+      ],
+      "retrieved_top3": [
+        1,
+        12,
+        3
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "reader32_raw": "['2001', '2002', '2003']",
+      "reader64_raw": "['2001', '2002', '2003']",
+      "reader32_extracted": "['2001', '2002', '2003']",
+      "reader64_extracted": "['2001', '2002', '2003']",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-0380-cb75d613f4",
+      "question": "For the year ended March 31,2003, how much less were the shareholders' funds compared to the income in rupees?",
+      "gold_answer": "83672770",
+      "audited_gold_pages": [
+        17,
+        18
+      ],
+      "retrieved_top3": [
+        17,
+        11,
+        14
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable",
+      "reader64_raw": "Not answerable",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1080-e7e1038399",
+      "question": "what proportion does Best Buy have female employees in new, salaried field positions  for the fiscal year ending January 28, 2023?",
+      "gold_answer": "25%",
+      "audited_gold_pages": [
+        6
+      ],
+      "retrieved_top3": [
+        22,
+        6,
+        70
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "25%",
+      "reader64_raw": "25%",
+      "reader32_extracted": "25",
+      "reader64_extracted": "25",
+      "reader32_score": 1.0,
+      "reader64_score": 1.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1076-a35364edbc",
+      "question": "what is Cash and cash equivalents for Best Buy for the fiscal year ending January 28, 2023? Answer in million",
+      "gold_answer": "1874",
+      "audited_gold_pages": [
+        43
+      ],
+      "retrieved_top3": [
+        43,
+        31,
+        35
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "2,574",
+      "reader64_raw": "2,574",
+      "reader32_extracted": "2,574",
+      "reader64_extracted": "2,574",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1086-22f6928079",
+      "question": "what is invested capital  of Best Buy for for the fiscal year ending January 28, 2023? Answer in million.",
+      "gold_answer": "13929 ",
+      "audited_gold_pages": [
+        38
+      ],
+      "retrieved_top3": [
+        35,
+        21,
+        31
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "$1,158,475",
+      "reader64_raw": "$1,158,475",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1079-012229f15f",
+      "question": "what is Gross Profit to Total Assets ratio for Best Buy for the fiscal year ending January 28, 2023? Round Your answer to three decimal places.",
+      "gold_answer": "0.627",
+      "audited_gold_pages": [
+        38,
+        39
+      ],
+      "retrieved_top3": [
+        0,
+        25,
+        35
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1074-d703ce9752",
+      "question": "What is Interest to Average Total Debt for the fiscal year ending January 28, 2023? Answer in percentage term, round to three decimal places",
+      "gold_answer": "2.91%",
+      "audited_gold_pages": [
+        38,
+        39
+      ],
+      "retrieved_top3": [
+        53,
+        55,
+        58
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "6.91%",
+      "reader64_raw": "6.91%",
+      "reader32_extracted": "6.91",
+      "reader64_extracted": "6.91",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1075-6aa21d41f0",
+      "question": "what is capitalization ratio for Best Buy for the fiscal year ending January 28, 2023? Answer in percentage term, round to one decimal places.",
+      "gold_answer": "29.6%",
+      "audited_gold_pages": [
+        38
+      ],
+      "retrieved_top3": [
+        0,
+        21,
+        31
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1072-64416c47d9",
+      "question": "what is Return on Capital Employed for the fiscal year ending January 28, 2023? round your answer to three decimal places ",
+      "gold_answer": "0.263 ",
+      "audited_gold_pages": [
+        24,
+        38
+      ],
+      "retrieved_top3": [
+        53,
+        61,
+        58
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1071-c75fb0a1ad",
+      "question": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2022?",
+      "gold_answer": "Operations activities",
+      "audited_gold_pages": [
+        41
+      ],
+      "retrieved_top3": [
+        4,
+        43,
+        3
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Investing",
+      "reader64_raw": "Investing",
+      "reader32_extracted": "Investing",
+      "reader64_extracted": "Investing",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1081-13ea05fd06",
+      "question": "how many Domestic store does Best Buy have in fiscal 2023?",
+      "gold_answer": "978",
+      "audited_gold_pages": [
+        18
+      ],
+      "retrieved_top3": [
+        18,
+        25,
+        23
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "956",
+      "reader64_raw": "956",
+      "reader32_extracted": "956",
+      "reader64_extracted": "956",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1083-a3bca6b891",
+      "question": "what is basic earnings per ordinary share in FY2023 for Bestbuy?",
+      "gold_answer": "6.31",
+      "audited_gold_pages": [
+        39
+      ],
+      "retrieved_top3": [
+        7,
+        25,
+        4
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1082-01eb075bcb",
+      "question": "what is total current assets in FY2023 for Bestbuy? Answer in million.",
+      "gold_answer": "8802",
+      "audited_gold_pages": [
+        38
+      ],
+      "retrieved_top3": [
+        26,
+        31,
+        29
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "548",
+      "reader64_raw": "548",
+      "reader32_extracted": "548",
+      "reader64_extracted": "548",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1077-bee6115c0a",
+      "question": "how does Best Buy record Merchandise inventories?",
+      "gold_answer": "the lower of cost or net realizable value",
+      "audited_gold_pages": [
+        44
+      ],
+      "retrieved_top3": [
+        31,
+        36,
+        35
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "reader32_raw": "Best Buy records merchandise inventories at the lower of cost or net realizable value through the settlement of inventory markdown adjustments. Markdown adjustments reflect the excess of cost over",
+      "reader64_raw": "Best Buy records merchandise inventories at the lower of cost or net realizable value through the settlement of inventory markdown adjustments. Markdown adjustments reflect the excess of cost over the net recoveries expected to realize from the ultimate sale or disposal of inventory and establish a new cost basis. No adjustment is recorded for inventory that we expect to",
+      "reader32_extracted": "Lower of cost or net realizable value",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.9024390243902439,
+      "reader64_score": 0.0,
+      "transition": "regression"
+    },
+    {
+      "sample_id": "mmlb-1073-83149c21e6",
+      "question": "what is After-tax Return on Average Equity  for the fiscal year ending January 28, 2023? round your answer to three decimal places",
+      "gold_answer": "0.488",
+      "audited_gold_pages": [
+        38,
+        39
+      ],
+      "retrieved_top3": [
+        58,
+        42,
+        57
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "Not answerable.",
+      "reader64_raw": "Not answerable.",
+      "reader32_extracted": "Not answerable",
+      "reader64_extracted": "Not answerable",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    },
+    {
+      "sample_id": "mmlb-1070-a131fe8085",
+      "question": "what is the change of  Best Buy's gross margins change from FY2022 to FY2021? Answer in percentage terms, round to 2 decimal places.",
+      "gold_answer": "1.08%",
+      "audited_gold_pages": [
+        39
+      ],
+      "retrieved_top3": [
+        25,
+        26,
+        22
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "reader32_raw": "-0.45",
+      "reader64_raw": "-0.45",
+      "reader32_extracted": "-0.45",
+      "reader64_extracted": "-0.45",
+      "reader32_score": 0.0,
+      "reader64_score": 0.0,
+      "transition": "unchanged"
+    }
+  ]
+}

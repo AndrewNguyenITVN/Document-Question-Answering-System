@@ -1,0 +1,45 @@
+{
+  "milestone": "B3.1 B1 top-3 reader32 vs reader64",
+  "population": 37,
+  "frozen_retrieval": {
+    "top_k": 3,
+    "source": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b1_m3docrag_test\\outputs\\smoke50_retrieval.jsonl",
+    "sha256": "285bbc042294c9ab2a1b4c9dc55d8defb47a6eacf2fc652b03036730374524e3"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "bits": 4,
+    "quantization": "NF4 double-quant, bfloat16 compute",
+    "visual_tokens_per_page": 512,
+    "max_pixels": 401408,
+    "do_sample": false,
+    "budgets": [
+      32,
+      64
+    ],
+    "prompt": "Frozen B1 direct top-3 prompt"
+  },
+  "evaluator": {
+    "model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0
+  },
+  "software": {
+    "python": "3.10.8"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060, 560.94, 12288 MiB",
+  "artifact_hashes": {
+    "frozen_retrieval": "285bbc042294c9ab2a1b4c9dc55d8defb47a6eacf2fc652b03036730374524e3",
+    "frozen_population": "6e659ee24cbecf75def4e8ea03b1a3faf2d7ea78eb99d8f52f12eff74620f304",
+    "reader32_openai": "d08dd0ace7fb67629de8cf4ecc3ce44a1092bf78ffd220369352fed3d3594490",
+    "reader64_raw": "eb4e6819964bd26da0129b6f2832f91d09e94935f2a430a4ab1ebd63d7bbf169",
+    "reader64_openai": "e6b1584d20d917fbc1b10733d46ad67534de89cd54799315ba43adddce6f6e6b",
+    "comparison": "101f5476a637946369b9014cb367c9cb02694dedebca836d97671dddc6543dd0",
+    "transitions": "933e5c0e991fe4bceb07d10abae0fbe1d6f13a230385c4cd3bd6ab8aa16cdd22",
+    "official_extraction_prompt": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+  },
+  "commands": {
+    "reader64": ".\\.venv\\Scripts\\python.exe -m b1_m3docrag.cli generate --input ..\\b3_1_top3_reader_budget_test\\outputs\\top3_frozen_retrieval_37.jsonl --output ..\\b3_1_top3_reader_budget_test\\outputs\\reader64_predictions.jsonl --top-k 3 --max-new-tokens 64 --max-pixels 401408",
+    "gpt4o": ".\\.venv\\Scripts\\python.exe -m b1_m3docrag.cli extract-openai-answers --input ..\\b3_1_top3_reader_budget_test\\outputs\\reader64_predictions.jsonl --output ..\\b3_1_top3_reader_budget_test\\outputs\\reader64_openai_extracted.jsonl --model gpt-4o-2024-08-06"
+  }
+}

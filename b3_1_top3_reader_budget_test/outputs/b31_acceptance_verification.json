@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": {
+    "population_37": true,
+    "same_sample_ids": true,
+    "same_frozen_top3": true,
+    "reader64_no_failures": true,
+    "gpt4o_complete": true,
+    "pinned_model": true,
+    "same_prompt_sha": true,
+    "metrics_all_categories": true
+  }
+}
