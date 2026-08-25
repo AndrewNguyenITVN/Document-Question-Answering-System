@@ -1,0 +1,86 @@
+{
+  "total_samples": 150,
+  "unique_pdfs": 29,
+  "average_qa_per_pdf": 5.172413793103448,
+  "min_qa_per_pdf": 2,
+  "max_qa_per_pdf": 6,
+  "qa_per_pdf": {
+    "11-21-16-Updated-Post-Election-Release.pdf": 6,
+    "2005.12872v3.pdf": 5,
+    "2023.findings-emnlp.248.pdf": 6,
+    "2210.02442v1.pdf": 6,
+    "2305.14160v4.pdf": 5,
+    "2307.09288v2.pdf": 6,
+    "2311.16502v3.pdf": 6,
+    "52b3137455e7ca4df65021a200aef724.pdf": 5,
+    "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf": 6,
+    "Bergen-Brochure-en-2022-23.pdf": 5,
+    "Independents-Report.pdf": 4,
+    "NIKE_2021_10K.pdf": 6,
+    "PI_2017.10.04_Automation_FINAL.pdf": 5,
+    "PI_2018.11.19_algorithms_FINAL.pdf": 6,
+    "PWC_opportunity_of_lifetime.pdf": 5,
+    "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf": 4,
+    "bigdatatrends-120723191058-phpapp02_95.pdf": 6,
+    "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf": 4,
+    "competitiveoutcomes-091006065143-phpapp01_95.pdf": 4,
+    "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf": 5,
+    "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf": 4,
+    "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf": 6,
+    "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf": 5,
+    "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf": 6,
+    "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf": 6,
+    "mi_phone.pdf": 6,
+    "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf": 5,
+    "san-francisco-11-contents.pdf": 2,
+    "stereo_headset.pdf": 5
+  },
+  "category_distribution": {
+    "single_page": {
+      "count": 81,
+      "rate": 0.54
+    },
+    "cross_page": {
+      "count": 69,
+      "rate": 0.46
+    },
+    "plain_text": {
+      "count": 54,
+      "rate": 0.36
+    },
+    "layout": {
+      "count": 27,
+      "rate": 0.18
+    },
+    "table": {
+      "count": 35,
+      "rate": 0.23333333333333334
+    },
+    "chart_figure": {
+      "count": 93,
+      "rate": 0.62
+    }
+  },
+  "average_gold_pages_per_question": 1.86,
+  "max_gold_pages_per_question": 9,
+  "document_page_counts": {
+    "mean": 53.41379310344828,
+    "median": 37,
+    "min": 16,
+    "max": 196
+  },
+  "audit": {
+    "selected_candidates_initially": 150,
+    "total_records_reviewed": 162,
+    "unchanged": 12,
+    "corrected": 138,
+    "ambiguous": 2,
+    "invalid_missing": 10,
+    "excluded_total": 12,
+    "replacement_samples_required": 11,
+    "correction_types": {
+      "printed-page/PDF-index mismatch": 135,
+      "multiple-page correction": 3
+    }
+  }
+}

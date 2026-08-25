@@ -1,0 +1,10 @@
+{
+  "pilot_document_overlap": 0,
+  "pilot_sample_overlap": 0,
+  "validation_samples": 150,
+  "validation_unique_documents": 29,
+  "all_samples_answerable": true,
+  "all_gold_pages_audited": true,
+  "all_gold_pages_valid_zero_based_indices": true,
+  "all_assertions_pass": true
+}

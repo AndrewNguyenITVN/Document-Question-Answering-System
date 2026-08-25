@@ -1,0 +1,25 @@
+{
+  "decision": "VALIDATION_POPULATION_FROZEN",
+  "checks": {
+    "previous_baselines_frozen": true,
+    "isolated_project": true,
+    "same_pinned_v1_snapshot": true,
+    "pilot_excluded": true,
+    "seed_recorded": true,
+    "exactly_150_reliable": true,
+    "at_least_20_pdfs": true,
+    "broad_category_coverage": true,
+    "raw_evidence_preserved": true,
+    "all_pages_audited": true,
+    "no_global_offset": true,
+    "registry_hashed": true,
+    "dataset_source_unchanged": true,
+    "audited_indices_valid": true,
+    "ambiguous_excluded": true,
+    "statistics_generated": true,
+    "disjoint_verification_generated": true,
+    "manifest_generated": true,
+    "zero_retrieval_runs": true
+  },
+  "all_pass": true
+}

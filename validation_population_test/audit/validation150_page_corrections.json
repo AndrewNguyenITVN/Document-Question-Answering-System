@@ -1,0 +1,2679 @@
+{
+  "schema_version": 1,
+  "dataset": "MMLongBench-Doc V1",
+  "audit_method": "manual visual inspection of rendered PDF pages with raw-1/raw/raw+1 context and explicit full-document checks where needed",
+  "global_page_transform_applied": false,
+  "record_count": 162,
+  "records": [
+    {
+      "sample_id": "mmlb-0873-d02fd8f6ca",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        65,
+        66,
+        67,
+        70
+      ],
+      "audited_evidence_pages": [
+        64,
+        65,
+        66,
+        69
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0818-7eee2d4196",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        13
+      ],
+      "audited_evidence_pages": [
+        12
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0275-da31714393",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        5
+      ],
+      "audited_evidence_pages": [],
+      "status": "ambiguous",
+      "reason": "Evidence could not be reliably mapped from the image-only slide deck.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "raw_evidence_pages": [
+        32
+      ],
+      "audited_evidence_pages": [
+        31
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 46
+    },
+    {
+      "sample_id": "mmlb-0953-e3c42cfd79",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 65
+    },
+    {
+      "sample_id": "mmlb-0848-bf2dcc22af",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0159-521aad4a20",
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        6
+      ],
+      "audited_evidence_pages": [
+        5
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 27
+    },
+    {
+      "sample_id": "mmlb-0269-b59218e9b1",
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        14
+      ],
+      "audited_evidence_pages": [
+        13
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 31
+    },
+    {
+      "sample_id": "mmlb-0633-50f7327edf",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        6,
+        14
+      ],
+      "audited_evidence_pages": [
+        5,
+        13
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0731-e51cfec2e7",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        7,
+        8
+      ],
+      "audited_evidence_pages": [
+        6,
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-1043-40401fbdc6",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        59,
+        61
+      ],
+      "audited_evidence_pages": [
+        58,
+        60
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0900-156fb58a65",
+      "doc_id": "stereo_headset.pdf",
+      "raw_evidence_pages": [
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        8,
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 151
+    },
+    {
+      "sample_id": "mmlb-0422-571ec5dc38",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        21,
+        22
+      ],
+      "audited_evidence_pages": [
+        20,
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0550-f8cc9674b1",
+      "doc_id": "2005.12872v3.pdf",
+      "raw_evidence_pages": [
+        10,
+        22
+      ],
+      "audited_evidence_pages": [
+        9,
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 26
+    },
+    {
+      "sample_id": "mmlb-0807-03be6e998a",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "raw_evidence_pages": [
+        36
+      ],
+      "audited_evidence_pages": [
+        35
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 61
+    },
+    {
+      "sample_id": "mmlb-0516-5d6b552eaa",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        8,
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0012-f36a050b69",
+      "doc_id": "Independents-Report.pdf",
+      "raw_evidence_pages": [
+        3,
+        6,
+        16,
+        18,
+        19,
+        20,
+        22
+      ],
+      "audited_evidence_pages": [
+        2,
+        5,
+        15,
+        17,
+        18,
+        19,
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0986-186f06c6a2",
+      "doc_id": "2305.14160v4.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 16
+    },
+    {
+      "sample_id": "mmlb-0916-d02e2e139c",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0786-5daf1bc126",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        16,
+        17
+      ],
+      "audited_evidence_pages": [
+        3,
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit required an explicit sample-specific evidence mapping.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "multiple-page correction",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0857-f37f119b7c",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0878-e1d730e24a",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        50
+      ],
+      "audited_evidence_pages": [
+        49
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0260-9683a4bf57",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        34
+      ],
+      "audited_evidence_pages": [
+        33
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0762-4957ac8c10",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        2,
+        16,
+        20
+      ],
+      "audited_evidence_pages": [
+        1,
+        15,
+        19
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0149-bed7dba260",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "raw_evidence_pages": [
+        12
+      ],
+      "audited_evidence_pages": [
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 35
+    },
+    {
+      "sample_id": "mmlb-0031-33b830ce57",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "raw_evidence_pages": [
+        101
+      ],
+      "audited_evidence_pages": [
+        100
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 112
+    },
+    {
+      "sample_id": "mmlb-0625-fcb9eb0062",
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        10,
+        12
+      ],
+      "audited_evidence_pages": [
+        9,
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 48
+    },
+    {
+      "sample_id": "mmlb-0690-8692db1686",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0896-61116c8b6e",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    },
+    {
+      "sample_id": "mmlb-0841-2f8cd65bb9",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        14,
+        15
+      ],
+      "audited_evidence_pages": [
+        13,
+        14
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 36
+    },
+    {
+      "sample_id": "mmlb-0278-378d40f0af",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        95,
+        107
+      ],
+      "audited_evidence_pages": [],
+      "status": "ambiguous",
+      "reason": "One of the two required facts could not be reliably mapped.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0626-73e24b9ce4",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        5,
+        6
+      ],
+      "audited_evidence_pages": [
+        4,
+        5
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0010-1ebf48a284",
+      "doc_id": "Independents-Report.pdf",
+      "raw_evidence_pages": [
+        3,
+        22
+      ],
+      "audited_evidence_pages": [
+        2,
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0862-4d263559a2",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        17,
+        28
+      ],
+      "audited_evidence_pages": [
+        16,
+        27
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0864-9dee4575b4",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        52
+      ],
+      "audited_evidence_pages": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        51
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0183-709b60a4af",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        16,
+        19
+      ],
+      "audited_evidence_pages": [
+        15,
+        18
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0741-9c12e7ddf4",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-1042-b3e7fba486",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        59,
+        61
+      ],
+      "audited_evidence_pages": [
+        58,
+        60
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0545-23af7159da",
+      "doc_id": "2005.12872v3.pdf",
+      "raw_evidence_pages": [
+        26
+      ],
+      "audited_evidence_pages": [
+        25
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 26
+    },
+    {
+      "sample_id": "mmlb-0517-cbfed8c897",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        8,
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0880-c09499b320",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        48,
+        49
+      ],
+      "audited_evidence_pages": [
+        48,
+        49
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0255-c15e0a8759",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0767-a1176a785f",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        14,
+        15
+      ],
+      "audited_evidence_pages": [
+        13,
+        14
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0513-1f88efea65",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        10
+      ],
+      "audited_evidence_pages": [
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0892-0db04749fb",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        4,
+        5
+      ],
+      "audited_evidence_pages": [
+        3,
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    },
+    {
+      "sample_id": "mmlb-1041-e9f4f22330",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        59,
+        61
+      ],
+      "audited_evidence_pages": [
+        58,
+        60
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0874-e08044b154",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "audited_evidence_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0821-3c18d94f47",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        21,
+        29
+      ],
+      "audited_evidence_pages": [
+        20,
+        28
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0259-7fa779f14f",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        11,
+        17
+      ],
+      "audited_evidence_pages": [
+        10,
+        16
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0105-76a3b58443",
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "raw_evidence_pages": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "audited_evidence_pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 46
+    },
+    {
+      "sample_id": "mmlb-1045-196b0da873",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        59,
+        61
+      ],
+      "audited_evidence_pages": [
+        58,
+        60
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "audited_evidence_pages": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 65
+    },
+    {
+      "sample_id": "mmlb-0420-25784f618e",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        11
+      ],
+      "audited_evidence_pages": [
+        10
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0852-975a04ad78",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        40
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0984-b8996e3346",
+      "doc_id": "2305.14160v4.pdf",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        6
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 16
+    },
+    {
+      "sample_id": "mmlb-0160-3fbf03494b",
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        2
+      ],
+      "audited_evidence_pages": [
+        1
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 27
+    },
+    {
+      "sample_id": "mmlb-0151-4f0559745b",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "raw_evidence_pages": [
+        12
+      ],
+      "audited_evidence_pages": [
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 35
+    },
+    {
+      "sample_id": "mmlb-0265-65352687b3",
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        15
+      ],
+      "audited_evidence_pages": [
+        14
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 31
+    },
+    {
+      "sample_id": "mmlb-0623-999b90a11f",
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        4
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 48
+    },
+    {
+      "sample_id": "mmlb-0902-6e6ff61bc2",
+      "doc_id": "stereo_headset.pdf",
+      "raw_evidence_pages": [
+        19
+      ],
+      "audited_evidence_pages": [
+        18
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 151
+    },
+    {
+      "sample_id": "mmlb-0839-895707c924",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        9
+      ],
+      "audited_evidence_pages": [
+        8
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 36
+    },
+    {
+      "sample_id": "mmlb-0810-9be987d0d6",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "raw_evidence_pages": [
+        11
+      ],
+      "audited_evidence_pages": [
+        10
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 61
+    },
+    {
+      "sample_id": "mmlb-0919-4f5c8974c7",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "raw_evidence_pages": [
+        17
+      ],
+      "audited_evidence_pages": [
+        16
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0793-802d85c5d9",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        310
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "Raw page 310 is outside the 40-page PDF snapshot.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0027-5a35d9def9",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "raw_evidence_pages": [
+        10
+      ],
+      "audited_evidence_pages": [
+        10
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 112
+    },
+    {
+      "sample_id": "mmlb-0686-ea678500df",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        3,
+        7,
+        33,
+        34,
+        35
+      ],
+      "audited_evidence_pages": [
+        2,
+        6,
+        32,
+        33,
+        34
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0179-12442232b6",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0816-305d2570de",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "audited_evidence_pages": [
+        3,
+        5,
+        6,
+        8,
+        9
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0280-2f712f1f7f",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        133
+      ],
+      "audited_evidence_pages": [
+        132
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0106-d233ba10db",
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "raw_evidence_pages": [
+        23
+      ],
+      "audited_evidence_pages": [
+        22
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 46
+    },
+    {
+      "sample_id": "mmlb-0956-7290307437",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        2,
+        18,
+        19
+      ],
+      "audited_evidence_pages": [
+        1,
+        17,
+        18
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 65
+    },
+    {
+      "sample_id": "mmlb-0851-cf5bedfa48",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0157-737627b5d1",
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        2
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 27
+    },
+    {
+      "sample_id": "mmlb-0270-9b6f34b804",
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        11
+      ],
+      "audited_evidence_pages": [
+        10
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 31
+    },
+    {
+      "sample_id": "mmlb-0630-f803c27797",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "audited_evidence_pages": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0735-1a1efb30e9",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        8,
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        7,
+        8,
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0905-487fd892e4",
+      "doc_id": "stereo_headset.pdf",
+      "raw_evidence_pages": [
+        51,
+        52,
+        53
+      ],
+      "audited_evidence_pages": [
+        50,
+        51,
+        52
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 151
+    },
+    {
+      "sample_id": "mmlb-0414-94c716d5dd",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        15
+      ],
+      "audited_evidence_pages": [
+        14
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0546-7fce6d09ac",
+      "doc_id": "2005.12872v3.pdf",
+      "raw_evidence_pages": [
+        25
+      ],
+      "audited_evidence_pages": [
+        24
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 26
+    },
+    {
+      "sample_id": "mmlb-0811-75d78665f9",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "raw_evidence_pages": [
+        3,
+        12
+      ],
+      "audited_evidence_pages": [
+        2,
+        12
+      ],
+      "status": "corrected",
+      "reason": "Visual audit required an explicit sample-specific evidence mapping.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "multiple-page correction",
+      "pdf_page_count": 61
+    },
+    {
+      "sample_id": "mmlb-0011-649b166c3b",
+      "doc_id": "Independents-Report.pdf",
+      "raw_evidence_pages": [
+        8,
+        12
+      ],
+      "audited_evidence_pages": [
+        7,
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0982-120913ce4b",
+      "doc_id": "2305.14160v4.pdf",
+      "raw_evidence_pages": [
+        3,
+        4
+      ],
+      "audited_evidence_pages": [
+        2,
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 16
+    },
+    {
+      "sample_id": "mmlb-0918-bc6d046999",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "raw_evidence_pages": [
+        7,
+        9,
+        11,
+        13
+      ],
+      "audited_evidence_pages": [
+        7,
+        9,
+        11,
+        13
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0787-040fa13f29",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        289,
+        290
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "Raw pages 289-290 are outside the 40-page PDF snapshot.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0766-012db4d16f",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        8,
+        24
+      ],
+      "audited_evidence_pages": [
+        7,
+        23
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0155-6a1e0d253f",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "raw_evidence_pages": [
+        22
+      ],
+      "audited_evidence_pages": [
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 35
+    },
+    {
+      "sample_id": "mmlb-0030-443b8c2481",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "raw_evidence_pages": [
+        81
+      ],
+      "audited_evidence_pages": [
+        80
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 112
+    },
+    {
+      "sample_id": "mmlb-0621-77d250ea80",
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        4,
+        5
+      ],
+      "audited_evidence_pages": [
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit required an explicit sample-specific evidence mapping.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "multiple-page correction",
+      "pdf_page_count": 48
+    },
+    {
+      "sample_id": "mmlb-0683-1e89718a7d",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        6
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0894-772b0462c8",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        10
+      ],
+      "audited_evidence_pages": [
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    },
+    {
+      "sample_id": "mmlb-0837-2b7418efd2",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 36
+    },
+    {
+      "sample_id": "mmlb-0872-51317b4e4d",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        96,
+        98,
+        99,
+        100
+      ],
+      "audited_evidence_pages": [
+        95,
+        97,
+        98,
+        99
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0819-4b3966b728",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        9
+      ],
+      "audited_evidence_pages": [
+        8
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0277-71e7cc6245",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        11
+      ],
+      "audited_evidence_pages": [
+        10
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0108-7b5ae357ec",
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "raw_evidence_pages": [
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        8,
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 46
+    },
+    {
+      "sample_id": "mmlb-0951-46be53f8db",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        9
+      ],
+      "audited_evidence_pages": [
+        8
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 65
+    },
+    {
+      "sample_id": "mmlb-0850-547aa6a932",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        19
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0158-58e626b11d",
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        1
+      ],
+      "audited_evidence_pages": [
+        0
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 27
+    },
+    {
+      "sample_id": "mmlb-0267-68dc1d4ca3",
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        19,
+        21,
+        23
+      ],
+      "audited_evidence_pages": [
+        18,
+        20,
+        22
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 31
+    },
+    {
+      "sample_id": "mmlb-0628-31f618c988",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        9,
+        19
+      ],
+      "audited_evidence_pages": [
+        8,
+        18
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0729-9cde371a3b",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0901-2495ac7b2c",
+      "doc_id": "stereo_headset.pdf",
+      "raw_evidence_pages": [
+        11,
+        12
+      ],
+      "audited_evidence_pages": [
+        10,
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 151
+    },
+    {
+      "sample_id": "mmlb-0413-f2ae94ddad",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        8,
+        15
+      ],
+      "audited_evidence_pages": [
+        7,
+        14
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0547-d94b321aa2",
+      "doc_id": "2005.12872v3.pdf",
+      "raw_evidence_pages": [
+        13
+      ],
+      "audited_evidence_pages": [
+        12
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 26
+    },
+    {
+      "sample_id": "mmlb-0813-60c8ea6936",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "raw_evidence_pages": [
+        3,
+        42
+      ],
+      "audited_evidence_pages": [
+        2,
+        41
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 61
+    },
+    {
+      "sample_id": "mmlb-0515-71bb11e295",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        1,
+        2
+      ],
+      "audited_evidence_pages": [
+        0,
+        1
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0007-d05a43a7ad",
+      "doc_id": "Independents-Report.pdf",
+      "raw_evidence_pages": [
+        3,
+        5
+      ],
+      "audited_evidence_pages": [
+        2,
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-0981-79285d61b7",
+      "doc_id": "2305.14160v4.pdf",
+      "raw_evidence_pages": [
+        3,
+        4
+      ],
+      "audited_evidence_pages": [
+        2,
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 16
+    },
+    {
+      "sample_id": "mmlb-0915-a4725cdd4a",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        8
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0788-78210895e8",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        2
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0856-00bcbb634e",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        5
+      ],
+      "audited_evidence_pages": [
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0881-b69e0a07bf",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0262-9d853afe1c",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        31
+      ],
+      "audited_evidence_pages": [
+        31
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0769-cff13433dc",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        22
+      ],
+      "audited_evidence_pages": [
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "raw_evidence_pages": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "audited_evidence_pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 35
+    },
+    {
+      "sample_id": "mmlb-0028-57192d57ce",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "raw_evidence_pages": [
+        47
+      ],
+      "audited_evidence_pages": [
+        46
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 112
+    },
+    {
+      "sample_id": "mmlb-0622-6f8031cbd2",
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        42,
+        43,
+        48
+      ],
+      "audited_evidence_pages": [
+        41,
+        42,
+        47
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 48
+    },
+    {
+      "sample_id": "mmlb-0689-6c4b023c39",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        8,
+        9
+      ],
+      "audited_evidence_pages": [
+        7,
+        8
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0898-b4dbadd5df",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        29
+      ],
+      "audited_evidence_pages": [
+        28
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    },
+    {
+      "sample_id": "mmlb-0838-ce21f4c852",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        4,
+        6
+      ],
+      "audited_evidence_pages": [
+        3,
+        5
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 36
+    },
+    {
+      "sample_id": "mmlb-0869-d8239c24ef",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        4
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0814-7c9e8a97ca",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        22
+      ],
+      "audited_evidence_pages": [
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0272-00690f8405",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        12
+      ],
+      "audited_evidence_pages": [
+        11
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0110-d620bd236d",
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "raw_evidence_pages": [
+        46
+      ],
+      "audited_evidence_pages": [
+        45
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 46
+    },
+    {
+      "sample_id": "mmlb-0957-59258dd2b8",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        21,
+        62
+      ],
+      "audited_evidence_pages": [
+        20,
+        61
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 65
+    },
+    {
+      "sample_id": "mmlb-0854-24c477300c",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        55,
+        58
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        3,
+        5
+      ],
+      "audited_evidence_pages": [
+        2,
+        4
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0732-aaf8c13763",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        7,
+        11,
+        14
+      ],
+      "audited_evidence_pages": [
+        6,
+        10,
+        13
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        61
+      ],
+      "audited_evidence_pages": [
+        60
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0903-1444437209",
+      "doc_id": "stereo_headset.pdf",
+      "raw_evidence_pages": [
+        51,
+        52
+      ],
+      "audited_evidence_pages": [
+        50,
+        51
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 151
+    },
+    {
+      "sample_id": "mmlb-0423-450cb64a89",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        1,
+        26
+      ],
+      "audited_evidence_pages": [
+        0,
+        25
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0549-df23d7e653",
+      "doc_id": "2005.12872v3.pdf",
+      "raw_evidence_pages": [
+        22
+      ],
+      "audited_evidence_pages": [
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 26
+    },
+    {
+      "sample_id": "mmlb-0812-9147378e87",
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "raw_evidence_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "audited_evidence_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 61
+    },
+    {
+      "sample_id": "mmlb-0511-56861e4a71",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        18
+      ],
+      "audited_evidence_pages": [
+        17
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0983-88e4b337fb",
+      "doc_id": "2305.14160v4.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 16
+    },
+    {
+      "sample_id": "mmlb-0921-ba8cce92a6",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "raw_evidence_pages": [
+        17
+      ],
+      "audited_evidence_pages": [
+        16
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0791-50b4edc048",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        317,
+        318
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "Raw pages 317-318 are outside the 40-page PDF snapshot.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0858-18fc3d03a7",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        20
+      ],
+      "audited_evidence_pages": [
+        19
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        49
+      ],
+      "audited_evidence_pages": [
+        48
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0253-6e7dccc1a5",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        2
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0765-29e441c9f3",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        4,
+        17
+      ],
+      "audited_evidence_pages": [
+        3,
+        16
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0153-decc42fdfd",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "raw_evidence_pages": [
+        24,
+        25,
+        26
+      ],
+      "audited_evidence_pages": [
+        24,
+        25,
+        26
+      ],
+      "status": "unchanged",
+      "reason": "Visual audit confirmed the raw values already identify zero-based PDF pages.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "none",
+      "pdf_page_count": 35
+    },
+    {
+      "sample_id": "mmlb-0032-f45638114b",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "raw_evidence_pages": [
+        24,
+        53,
+        56
+      ],
+      "audited_evidence_pages": [
+        23,
+        52,
+        55
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 112
+    },
+    {
+      "sample_id": "mmlb-0684-2e48b4cf9d",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        10
+      ],
+      "audited_evidence_pages": [
+        9
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0897-413414bd41",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        22
+      ],
+      "audited_evidence_pages": [
+        21
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    },
+    {
+      "sample_id": "mmlb-0843-30bb0c733f",
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "raw_evidence_pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "audited_evidence_pages": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 36
+    },
+    {
+      "sample_id": "mmlb-0181-747b1bd48b",
+      "doc_id": "2311.16502v3.pdf",
+      "raw_evidence_pages": [
+        21
+      ],
+      "audited_evidence_pages": [
+        20
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 117
+    },
+    {
+      "sample_id": "mmlb-0820-47bb060278",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "raw_evidence_pages": [
+        15,
+        29
+      ],
+      "audited_evidence_pages": [
+        14,
+        28
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 30
+    },
+    {
+      "sample_id": "mmlb-0274-fc3e1a8c1f",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "raw_evidence_pages": [
+        16
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0853-e59558c7cf",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        48,
+        49
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "The supplied PDF contains unrelated marketing slides, not the annotated emissions evidence.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 196
+    },
+    {
+      "sample_id": "mmlb-0631-3f79c26f78",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        6
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 19
+    },
+    {
+      "sample_id": "mmlb-0733-a6f7fdb170",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        19
+      ],
+      "audited_evidence_pages": [
+        18
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 23
+    },
+    {
+      "sample_id": "mmlb-1050-f3958dd2b5",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        2
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 109
+    },
+    {
+      "sample_id": "mmlb-0412-f6e9e2d7ec",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 28
+    },
+    {
+      "sample_id": "mmlb-0514-2825d5f656",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 18
+    },
+    {
+      "sample_id": "mmlb-0790-cd93e680ba",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "raw_evidence_pages": [
+        288
+      ],
+      "audited_evidence_pages": [],
+      "status": "invalid_missing",
+      "reason": "Reserve raw page 288 is outside the 40-page PDF snapshot.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "unresolved/source mismatch",
+      "pdf_page_count": 40
+    },
+    {
+      "sample_id": "mmlb-0861-8b5d87ecd5",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "raw_evidence_pages": [
+        20
+      ],
+      "audited_evidence_pages": [
+        19
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 53
+    },
+    {
+      "sample_id": "mmlb-0876-cda9cc196d",
+      "doc_id": "2307.09288v2.pdf",
+      "raw_evidence_pages": [
+        4
+      ],
+      "audited_evidence_pages": [
+        3
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 77
+    },
+    {
+      "sample_id": "mmlb-0264-5dc6e76ba2",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "raw_evidence_pages": [
+        18,
+        19,
+        20,
+        21,
+        23,
+        25,
+        26,
+        27,
+        28
+      ],
+      "audited_evidence_pages": [
+        17,
+        18,
+        19,
+        20,
+        22,
+        24,
+        25,
+        26,
+        27
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 38
+    },
+    {
+      "sample_id": "mmlb-0763-68c615d891",
+      "doc_id": "2210.02442v1.pdf",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        6
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 24
+    },
+    {
+      "sample_id": "mmlb-0687-dbd6251f69",
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "raw_evidence_pages": [
+        28,
+        29
+      ],
+      "audited_evidence_pages": [
+        27,
+        28
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 45
+    },
+    {
+      "sample_id": "mmlb-0893-f8fe6bf40d",
+      "doc_id": "mi_phone.pdf",
+      "raw_evidence_pages": [
+        10,
+        11
+      ],
+      "audited_evidence_pages": [
+        9,
+        10
+      ],
+      "status": "corrected",
+      "reason": "Visual audit mapped printed/one-based labels to zero-based PDF indices.",
+      "auditor_note": "Reviewed against rendered source pages; no retrieval or model score was used.",
+      "correction_type": "printed-page/PDF-index mismatch",
+      "pdf_page_count": 37
+    }
+  ]
+}
