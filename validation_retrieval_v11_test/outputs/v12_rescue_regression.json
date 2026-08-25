@@ -1,0 +1,613 @@
+{
+  "b2_vs_b1": {
+    "1": {
+      "hit": {
+        "rescue_count": 12,
+        "rescue_sample_ids": [
+          "mmlb-0731-e51cfec2e7",
+          "mmlb-0900-156fb58a65",
+          "mmlb-0807-03be6e998a",
+          "mmlb-0839-895707c924",
+          "mmlb-0027-5a35d9def9",
+          "mmlb-0956-7290307437",
+          "mmlb-0982-120913ce4b",
+          "mmlb-0918-bc6d046999",
+          "mmlb-0108-7b5ae357ec",
+          "mmlb-0158-58e626b11d",
+          "mmlb-0813-60c8ea6936",
+          "mmlb-0814-7c9e8a97ca"
+        ],
+        "regression_count": 27,
+        "regression_sample_ids": [
+          "mmlb-0818-7eee2d4196",
+          "mmlb-0159-521aad4a20",
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0149-bed7dba260",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0880-c09499b320",
+          "mmlb-0105-76a3b58443",
+          "mmlb-0955-51dea386cf",
+          "mmlb-0160-3fbf03494b",
+          "mmlb-0151-4f0559745b",
+          "mmlb-0265-65352687b3",
+          "mmlb-0816-305d2570de",
+          "mmlb-0270-9b6f34b804",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0011-649b166c3b",
+          "mmlb-0413-f2ae94ddad",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0869-d8239c24ef",
+          "mmlb-0272-00690f8405",
+          "mmlb-0732-aaf8c13763",
+          "mmlb-0858-18fc3d03a7",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -15,
+        "unchanged_count": 111
+      },
+      "all_evidence": {
+        "rescue_count": 5,
+        "rescue_sample_ids": [
+          "mmlb-0807-03be6e998a",
+          "mmlb-0839-895707c924",
+          "mmlb-0027-5a35d9def9",
+          "mmlb-0158-58e626b11d",
+          "mmlb-0814-7c9e8a97ca"
+        ],
+        "regression_count": 16,
+        "regression_sample_ids": [
+          "mmlb-0818-7eee2d4196",
+          "mmlb-0159-521aad4a20",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0149-bed7dba260",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0160-3fbf03494b",
+          "mmlb-0151-4f0559745b",
+          "mmlb-0265-65352687b3",
+          "mmlb-0270-9b6f34b804",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0869-d8239c24ef",
+          "mmlb-0272-00690f8405",
+          "mmlb-0858-18fc3d03a7",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -11,
+        "unchanged_count": 129
+      },
+      "hit_significance": {
+        "delta": -0.1,
+        "bootstrap_95_ci": [
+          -0.18,
+          -0.02
+        ],
+        "draws": 10000,
+        "seed": 20260826,
+        "rescue": 12,
+        "regression": 27,
+        "discordant": 39,
+        "exact_two_sided_p": 0.023702702470473014
+      },
+      "all_evidence_significance": {
+        "delta": -0.07333333333333333,
+        "bootstrap_95_ci": [
+          -0.13333333333333333,
+          -0.013333333333333334
+        ],
+        "draws": 10000,
+        "seed": 20260826,
+        "rescue": 5,
+        "regression": 16,
+        "discordant": 21,
+        "exact_two_sided_p": 0.02660369873046875
+      }
+    },
+    "3": {
+      "hit": {
+        "rescue_count": 6,
+        "rescue_sample_ids": [
+          "mmlb-1045-196b0da873",
+          "mmlb-0956-7290307437",
+          "mmlb-0108-7b5ae357ec",
+          "mmlb-0110-d620bd236d",
+          "mmlb-0511-56861e4a71",
+          "mmlb-0921-ba8cce92a6"
+        ],
+        "regression_count": 22,
+        "regression_sample_ids": [
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0955-51dea386cf",
+          "mmlb-0265-65352687b3",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0267-68dc1d4ca3",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0272-00690f8405",
+          "mmlb-0812-9147378e87",
+          "mmlb-0879-9b610a6f2c",
+          "mmlb-0153-decc42fdfd",
+          "mmlb-0843-30bb0c733f",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -16,
+        "unchanged_count": 122
+      },
+      "all_evidence": {
+        "rescue_count": 9,
+        "rescue_sample_ids": [
+          "mmlb-0550-f8cc9674b1",
+          "mmlb-0982-120913ce4b",
+          "mmlb-0108-7b5ae357ec",
+          "mmlb-0007-d05a43a7ad",
+          "mmlb-0689-6c4b023c39",
+          "mmlb-0110-d620bd236d",
+          "mmlb-0903-1444437209",
+          "mmlb-0511-56861e4a71",
+          "mmlb-0921-ba8cce92a6"
+        ],
+        "regression_count": 22,
+        "regression_sample_ids": [
+          "mmlb-0633-50f7327edf",
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0880-c09499b320",
+          "mmlb-0265-65352687b3",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0735-1a1efb30e9",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0011-649b166c3b",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0413-f2ae94ddad",
+          "mmlb-0272-00690f8405",
+          "mmlb-0732-aaf8c13763",
+          "mmlb-0423-450cb64a89",
+          "mmlb-0879-9b610a6f2c",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -13,
+        "unchanged_count": 119
+      },
+      "hit_significance": {
+        "delta": -0.10666666666666667,
+        "bootstrap_95_ci": [
+          -0.17333333333333334,
+          -0.04
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 6,
+        "regression": 22,
+        "discordant": 28,
+        "exact_two_sided_p": 0.0037191659212112427
+      },
+      "all_evidence_significance": {
+        "delta": -0.08666666666666667,
+        "bootstrap_95_ci": [
+          -0.16,
+          -0.013333333333333334
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 9,
+        "regression": 22,
+        "discordant": 31,
+        "exact_two_sided_p": 0.029449373483657837
+      }
+    },
+    "5": {
+      "hit": {
+        "rescue_count": 4,
+        "rescue_sample_ids": [
+          "mmlb-0183-709b60a4af",
+          "mmlb-1042-b3e7fba486",
+          "mmlb-1041-e9f4f22330",
+          "mmlb-0511-56861e4a71"
+        ],
+        "regression_count": 23,
+        "regression_sample_ids": [
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0916-d02e2e139c",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0762-4957ac8c10",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0955-51dea386cf",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0267-68dc1d4ca3",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0957-59258dd2b8",
+          "mmlb-1044-6bb9298ec5",
+          "mmlb-0812-9147378e87",
+          "mmlb-0879-9b610a6f2c",
+          "mmlb-0153-decc42fdfd",
+          "mmlb-0843-30bb0c733f",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0876-cda9cc196d",
+          "mmlb-0264-5dc6e76ba2"
+        ],
+        "net_gain": -19,
+        "unchanged_count": 123
+      },
+      "all_evidence": {
+        "rescue_count": 7,
+        "rescue_sample_ids": [
+          "mmlb-0550-f8cc9674b1",
+          "mmlb-0982-120913ce4b",
+          "mmlb-0766-012db4d16f",
+          "mmlb-0007-d05a43a7ad",
+          "mmlb-0981-79285d61b7",
+          "mmlb-0903-1444437209",
+          "mmlb-0511-56861e4a71"
+        ],
+        "regression_count": 22,
+        "regression_sample_ids": [
+          "mmlb-0900-156fb58a65",
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0916-d02e2e139c",
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0862-4d263559a2",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0880-c09499b320",
+          "mmlb-0686-ea678500df",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0011-649b166c3b",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0413-f2ae94ddad",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0732-aaf8c13763",
+          "mmlb-1044-6bb9298ec5",
+          "mmlb-0423-450cb64a89",
+          "mmlb-0879-9b610a6f2c",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -15,
+        "unchanged_count": 121
+      },
+      "hit_significance": {
+        "delta": -0.12666666666666668,
+        "bootstrap_95_ci": [
+          -0.19333333333333333,
+          -0.06
+        ],
+        "draws": 10000,
+        "seed": 20260830,
+        "rescue": 4,
+        "regression": 23,
+        "discordant": 27,
+        "exact_two_sided_p": 0.000310748815536499
+      },
+      "all_evidence_significance": {
+        "delta": -0.1,
+        "bootstrap_95_ci": [
+          -0.16666666666666666,
+          -0.03333333333333333
+        ],
+        "draws": 10000,
+        "seed": 20260830,
+        "rescue": 7,
+        "regression": 22,
+        "discordant": 29,
+        "exact_two_sided_p": 0.008130058646202087
+      }
+    }
+  },
+  "b1_vs_b0_at_3": {
+    "hit": {
+      "rescue_count": 58,
+      "rescue_sample_ids": [
+        "mmlb-0818-7eee2d4196",
+        "mmlb-0953-e3c42cfd79",
+        "mmlb-0159-521aad4a20",
+        "mmlb-0731-e51cfec2e7",
+        "mmlb-0422-571ec5dc38",
+        "mmlb-0012-f36a050b69",
+        "mmlb-0857-f37f119b7c",
+        "mmlb-0260-9683a4bf57",
+        "mmlb-0149-bed7dba260",
+        "mmlb-0625-fcb9eb0062",
+        "mmlb-0896-61116c8b6e",
+        "mmlb-0841-2f8cd65bb9",
+        "mmlb-0862-4d263559a2",
+        "mmlb-0864-9dee4575b4",
+        "mmlb-0741-9c12e7ddf4",
+        "mmlb-0880-c09499b320",
+        "mmlb-0255-c15e0a8759",
+        "mmlb-0259-7fa779f14f",
+        "mmlb-0105-76a3b58443",
+        "mmlb-0955-51dea386cf",
+        "mmlb-0420-25784f618e",
+        "mmlb-0151-4f0559745b",
+        "mmlb-0265-65352687b3",
+        "mmlb-0623-999b90a11f",
+        "mmlb-0839-895707c924",
+        "mmlb-0280-2f712f1f7f",
+        "mmlb-0106-d233ba10db",
+        "mmlb-0270-9b6f34b804",
+        "mmlb-0735-1a1efb30e9",
+        "mmlb-0414-94c716d5dd",
+        "mmlb-0011-649b166c3b",
+        "mmlb-0766-012db4d16f",
+        "mmlb-0155-6a1e0d253f",
+        "mmlb-0621-77d250ea80",
+        "mmlb-0837-2b7418efd2",
+        "mmlb-0277-71e7cc6245",
+        "mmlb-0951-46be53f8db",
+        "mmlb-0267-68dc1d4ca3",
+        "mmlb-0628-31f618c988",
+        "mmlb-0729-9cde371a3b",
+        "mmlb-0413-f2ae94ddad",
+        "mmlb-0856-00bcbb634e",
+        "mmlb-0152-a812221bb9",
+        "mmlb-0622-6f8031cbd2",
+        "mmlb-0838-ce21f4c852",
+        "mmlb-0869-d8239c24ef",
+        "mmlb-0272-00690f8405",
+        "mmlb-0732-aaf8c13763",
+        "mmlb-0812-9147378e87",
+        "mmlb-0858-18fc3d03a7",
+        "mmlb-0879-9b610a6f2c",
+        "mmlb-0153-decc42fdfd",
+        "mmlb-0843-30bb0c733f",
+        "mmlb-0274-fc3e1a8c1f",
+        "mmlb-0733-a6f7fdb170",
+        "mmlb-0412-f6e9e2d7ec",
+        "mmlb-0861-8b5d87ecd5",
+        "mmlb-0876-cda9cc196d"
+      ],
+      "regression_count": 10,
+      "regression_sample_ids": [
+        "mmlb-0031-33b830ce57",
+        "mmlb-0874-e08044b154",
+        "mmlb-0179-12442232b6",
+        "mmlb-0956-7290307437",
+        "mmlb-0108-7b5ae357ec",
+        "mmlb-0110-d620bd236d",
+        "mmlb-0511-56861e4a71",
+        "mmlb-0921-ba8cce92a6",
+        "mmlb-0032-f45638114b",
+        "mmlb-0181-747b1bd48b"
+      ],
+      "net_gain": 48,
+      "unchanged_count": 82
+    },
+    "hit_significance": {
+      "delta": 0.32,
+      "bootstrap_95_ci": [
+        0.22666666666666666,
+        0.41333333333333333
+      ],
+      "draws": 10000,
+      "seed": 20260828,
+      "rescue": 58,
+      "regression": 10,
+      "discordant": 68,
+      "exact_two_sided_p": 2.361627111046021e-09
+    }
+  },
+  "b2_vs_b1_categories_at_3": {
+    "single_page": {
+      "hit": {
+        "rescue_count": 3,
+        "rescue_sample_ids": [
+          "mmlb-0110-d620bd236d",
+          "mmlb-0511-56861e4a71",
+          "mmlb-0921-ba8cce92a6"
+        ],
+        "regression_count": 13,
+        "regression_sample_ids": [
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0265-65352687b3",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0272-00690f8405",
+          "mmlb-0879-9b610a6f2c",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -10,
+        "unchanged_count": 65
+      },
+      "hit_significance": {
+        "delta": -0.12345679012345678,
+        "bootstrap_95_ci": [
+          -0.2222222222222222,
+          -0.037037037037037035
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 3,
+        "regression": 13,
+        "discordant": 16,
+        "exact_two_sided_p": 0.021270751953125
+      }
+    },
+    "cross_page": {
+      "hit": {
+        "rescue_count": 3,
+        "rescue_sample_ids": [
+          "mmlb-1045-196b0da873",
+          "mmlb-0956-7290307437",
+          "mmlb-0108-7b5ae357ec"
+        ],
+        "regression_count": 9,
+        "regression_sample_ids": [
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0955-51dea386cf",
+          "mmlb-0267-68dc1d4ca3",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0812-9147378e87",
+          "mmlb-0153-decc42fdfd",
+          "mmlb-0843-30bb0c733f"
+        ],
+        "net_gain": -6,
+        "unchanged_count": 57
+      },
+      "hit_significance": {
+        "delta": -0.08695652173913043,
+        "bootstrap_95_ci": [
+          -0.18840579710144928,
+          0.014492753623188406
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 3,
+        "regression": 9,
+        "discordant": 12,
+        "exact_two_sided_p": 0.14599609375
+      }
+    },
+    "text_layout": {
+      "hit": {
+        "rescue_count": 4,
+        "rescue_sample_ids": [
+          "mmlb-0956-7290307437",
+          "mmlb-0110-d620bd236d",
+          "mmlb-0511-56861e4a71",
+          "mmlb-0921-ba8cce92a6"
+        ],
+        "regression_count": 14,
+        "regression_sample_ids": [
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0955-51dea386cf",
+          "mmlb-0265-65352687b3",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0155-6a1e0d253f",
+          "mmlb-0622-6f8031cbd2",
+          "mmlb-0272-00690f8405",
+          "mmlb-0812-9147378e87",
+          "mmlb-0153-decc42fdfd",
+          "mmlb-0843-30bb0c733f"
+        ],
+        "net_gain": -10,
+        "unchanged_count": 53
+      },
+      "hit_significance": {
+        "delta": -0.14084507042253522,
+        "bootstrap_95_ci": [
+          -0.2535211267605634,
+          -0.028169014084507043
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 4,
+        "regression": 14,
+        "discordant": 18,
+        "exact_two_sided_p": 0.0308837890625
+      }
+    },
+    "table": {
+      "hit": {
+        "rescue_count": 1,
+        "rescue_sample_ids": [
+          "mmlb-1045-196b0da873"
+        ],
+        "regression_count": 5,
+        "regression_sample_ids": [
+          "mmlb-0422-571ec5dc38",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0741-9c12e7ddf4",
+          "mmlb-0729-9cde371a3b",
+          "mmlb-0879-9b610a6f2c"
+        ],
+        "net_gain": -4,
+        "unchanged_count": 29
+      },
+      "hit_significance": {
+        "delta": -0.11428571428571428,
+        "bootstrap_95_ci": [
+          -0.2571428571428571,
+          0.0
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 1,
+        "regression": 5,
+        "discordant": 6,
+        "exact_two_sided_p": 0.21875
+      }
+    },
+    "chart_figure": {
+      "hit": {
+        "rescue_count": 4,
+        "rescue_sample_ids": [
+          "mmlb-0108-7b5ae357ec",
+          "mmlb-0110-d620bd236d",
+          "mmlb-0511-56861e4a71",
+          "mmlb-0921-ba8cce92a6"
+        ],
+        "regression_count": 14,
+        "regression_sample_ids": [
+          "mmlb-0260-9683a4bf57",
+          "mmlb-0841-2f8cd65bb9",
+          "mmlb-0864-9dee4575b4",
+          "mmlb-0265-65352687b3",
+          "mmlb-0280-2f712f1f7f",
+          "mmlb-0106-d233ba10db",
+          "mmlb-0414-94c716d5dd",
+          "mmlb-0267-68dc1d4ca3",
+          "mmlb-0272-00690f8405",
+          "mmlb-0812-9147378e87",
+          "mmlb-0843-30bb0c733f",
+          "mmlb-0733-a6f7fdb170",
+          "mmlb-0861-8b5d87ecd5",
+          "mmlb-0876-cda9cc196d"
+        ],
+        "net_gain": -10,
+        "unchanged_count": 75
+      },
+      "hit_significance": {
+        "delta": -0.10752688172043011,
+        "bootstrap_95_ci": [
+          -0.1935483870967742,
+          -0.021505376344086023
+        ],
+        "draws": 10000,
+        "seed": 20260828,
+        "rescue": 4,
+        "regression": 14,
+        "discordant": 18,
+        "exact_two_sided_p": 0.0308837890625
+      }
+    }
+  }
+}

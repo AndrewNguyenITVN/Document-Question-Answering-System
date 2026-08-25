@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "population_150": true,
+    "same_order": true,
+    "full_rankings": true,
+    "audited_gold_used": true,
+    "closed_document": true,
+    "b0_metrics": true,
+    "b1_metrics": true,
+    "b2_metrics": true,
+    "complementarity": true,
+    "rescue_regression": true,
+    "paired_significance": true,
+    "report_written": true,
+    "reader_runs_zero": true,
+    "api_runs_zero": true
+  },
+  "all_pass": true
+}

@@ -1,0 +1,6 @@
+{
+  "queries": 150,
+  "average_retrieval_ms": 45.16193333333332,
+  "max_retrieval_ms": 263.85,
+  "peak_vram_mb": 5862.0
+}

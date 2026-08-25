@@ -1,0 +1,244 @@
+{
+  "phase": "offline_text_extract_chunk_embed",
+  "model_load_ms": 1500.8060000000114,
+  "total_stage_seconds": 26.084926600000472,
+  "total_embedding_seconds": 16.974134299998695,
+  "documents": [
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "num_pages": 117,
+      "num_chunks": 198,
+      "empty_text_pages": 0,
+      "cache_reused": true,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2311.16502v3-f6f91ce8"
+    },
+    {
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "num_pages": 30,
+      "num_chunks": 43,
+      "empty_text_pages": 0,
+      "cache_reused": true,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\PI_2018.11.19_algorithms_FINAL-56e007df"
+    },
+    {
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "num_pages": 46,
+      "num_chunks": 80,
+      "empty_text_pages": 0,
+      "cache_reused": true,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\Bergen-Brochure-en-2022-23-c61c1b1d"
+    },
+    {
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "num_pages": 65,
+      "num_chunks": 0,
+      "empty_text_pages": 65,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95-d07bf65f"
+    },
+    {
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "num_pages": 27,
+      "num_chunks": 0,
+      "empty_text_pages": 27,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95-7ad5b7eb"
+    },
+    {
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "num_pages": 31,
+      "num_chunks": 0,
+      "empty_text_pages": 31,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\caltraincapacitymountainview1-150701205750-lva1-app6891_95-2aac29c1"
+    },
+    {
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "num_pages": 19,
+      "num_chunks": 55,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2023.findings-emnlp.248-9518505a"
+    },
+    {
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "num_pages": 23,
+      "num_chunks": 0,
+      "empty_text_pages": 23,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95-458a836b"
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "num_pages": 109,
+      "num_chunks": 247,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\NIKE_2021_10K-c62c234b"
+    },
+    {
+      "doc_id": "stereo_headset.pdf",
+      "num_pages": 151,
+      "num_chunks": 160,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\stereo_headset-1f6fc527"
+    },
+    {
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "num_pages": 28,
+      "num_chunks": 0,
+      "empty_text_pages": 28,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\ecommerceopportunityindia-141124010546-conversion-gate01_95-26107855"
+    },
+    {
+      "doc_id": "2005.12872v3.pdf",
+      "num_pages": 26,
+      "num_chunks": 51,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2005.12872v3-d8d2c866"
+    },
+    {
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "num_pages": 61,
+      "num_chunks": 81,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\PI_2017.10.04_Automation_FINAL-5aab7915"
+    },
+    {
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "num_pages": 18,
+      "num_chunks": 27,
+      "empty_text_pages": 1,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\8dfc21ec151fb9d3578fc32d5c4e5df9-1df68298"
+    },
+    {
+      "doc_id": "Independents-Report.pdf",
+      "num_pages": 23,
+      "num_chunks": 24,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\Independents-Report-54c72553"
+    },
+    {
+      "doc_id": "2305.14160v4.pdf",
+      "num_pages": 16,
+      "num_chunks": 39,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2305.14160v4-7181094b"
+    },
+    {
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "num_pages": 18,
+      "num_chunks": 18,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\PWC_opportunity_of_lifetime-49d852c2"
+    },
+    {
+      "doc_id": "san-francisco-11-contents.pdf",
+      "num_pages": 40,
+      "num_chunks": 63,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\san-francisco-11-contents-e5693fcc"
+    },
+    {
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "num_pages": 53,
+      "num_chunks": 0,
+      "empty_text_pages": 53,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\bigdatatrends-120723191058-phpapp02_95-ed156709"
+    },
+    {
+      "doc_id": "2307.09288v2.pdf",
+      "num_pages": 77,
+      "num_chunks": 184,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2307.09288v2-a321cfa1"
+    },
+    {
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "num_pages": 38,
+      "num_chunks": 0,
+      "empty_text_pages": 38,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95-a2c8608c"
+    },
+    {
+      "doc_id": "2210.02442v1.pdf",
+      "num_pages": 24,
+      "num_chunks": 49,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\2210.02442v1-f56a4470"
+    },
+    {
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "num_pages": 35,
+      "num_chunks": 0,
+      "empty_text_pages": 35,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95-97f3d8ea"
+    },
+    {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "num_pages": 112,
+      "num_chunks": 109,
+      "empty_text_pages": 3,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\52b3137455e7ca4df65021a200aef724-3fd23c6f"
+    },
+    {
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "num_pages": 48,
+      "num_chunks": 0,
+      "empty_text_pages": 48,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\competitiveoutcomes-091006065143-phpapp01_95-06e5b110"
+    },
+    {
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "num_pages": 45,
+      "num_chunks": 53,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\11-21-16-Updated-Post-Election-Release-f8df08f0"
+    },
+    {
+      "doc_id": "mi_phone.pdf",
+      "num_pages": 37,
+      "num_chunks": 39,
+      "empty_text_pages": 0,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\mi_phone-881adbed"
+    },
+    {
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "num_pages": 36,
+      "num_chunks": 0,
+      "empty_text_pages": 36,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95-d94a8682"
+    },
+    {
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "num_pages": 196,
+      "num_chunks": 0,
+      "empty_text_pages": 196,
+      "cache_reused": false,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\validation_retrieval_v11_test\\cache\\b0\\bge\\digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95-205d4607"
+    }
+  ],
+  "number_of_chunks": 1520,
+  "device": "NVIDIA GeForce RTX 3060",
+  "max_cuda_memory_allocated_mb": 1116.18,
+  "max_cuda_memory_reserved_mb": 1138.0
+}

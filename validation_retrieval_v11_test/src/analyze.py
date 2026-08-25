@@ -142,6 +142,93 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=WORKSPACE, text=True).strip()
 
 
+def percent(value: float) -> str:
+    return f"{100 * value:.2f}%"
+
+
+def write_report(all_metrics: dict, complementarity: dict, rescue: dict,
+                 comparison: dict, text_availability: dict) -> Path:
+    overall = {name: value["overall"] for name, value in all_metrics.items()}
+    hit3 = complementarity["by_k"]["3"]["hit"]
+    transition3 = rescue["b2_vs_b1"]["3"]["hit"]
+    significance3 = rescue["b2_vs_b1"]["3"]["hit_significance"]
+    b0_query = json.loads((OUTPUTS / "b0_query_telemetry.json").read_text(encoding="utf-8"))
+    b1_query = json.loads((OUTPUTS / "b1_query_telemetry.json").read_text(encoding="utf-8"))
+    b1_embed = json.loads((OUTPUTS / "b1_embedding_telemetry.json").read_text(encoding="utf-8"))
+    labels = {"b0_bge_m3": "B0 BGE-M3", "b1_colpali": "B1 ColPali", "b2_equal_rrf": "B2 equal RRF"}
+    lines = [
+        "# V1.1/V1.2 validation-150 retrieval report", "",
+        "## Outcome", "",
+        "B1 ColPali is the strongest frozen retriever on validation-150. Equal-weight RRF does not improve it; "
+        "the negative pilot result reproduces on the document-disjoint validation population.", "",
+        "| System | Hit@1 | Hit@3 | Hit@5 | Recall@3 | AllEvidenceRecall@3 | MRR@5 |", "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in ("b0_bge_m3", "b1_colpali", "b2_equal_rrf"):
+        row = overall[name]
+        lines.append(f"| {labels[name]} | {percent(row['hit@1'])} | {percent(row['hit@3'])} | "
+                     f"{percent(row['hit@5'])} | {percent(row['recall@3'])} | "
+                     f"{percent(row['all_evidence_recall@3'])} | {percent(row['mrr@5'])} |")
+    lines += ["", "Primary delta B2-B1 at Hit@3: "
+              f"**{100 * comparison['systems']['hit@3']['delta_b2_minus_b1']:.2f} percentage points**.", "",
+              "## Category results at Hit@3", "",
+              "Categories overlap and therefore must not be summed.", "",
+              "| Category (n) | B0 | B1 | B2 | B2-B1 |", "|---|---:|---:|---:|---:|"]
+    for category in CATEGORIES:
+        values = {name: all_metrics[name]["categories"][category] for name in all_metrics}
+        n = values["b0_bge_m3"]["total_samples"]
+        delta = values["b2_equal_rrf"]["hit@3"] - values["b1_colpali"]["hit@3"]
+        lines.append(f"| {category} ({n}) | {percent(values['b0_bge_m3']['hit@3'])} | "
+                     f"{percent(values['b1_colpali']['hit@3'])} | {percent(values['b2_equal_rrf']['hit@3'])} | "
+                     f"{100 * delta:.2f} pp |")
+    lines += ["", "## V1.2 complementarity", "",
+              "| Cutoff | Both hit | BGE only | ColPali only | Both miss | Oracle union hit |", "|---|---:|---:|---:|---:|---:|"]
+    for k in KS:
+        groups = complementarity["by_k"][str(k)]["hit"]
+        union = 1 - groups["both_miss"]["rate"]
+        lines.append(f"| @{k} | {groups['both_hit']['count']} | {groups['bge_only_hit']['count']} | "
+                     f"{groups['colpali_only_hit']['count']} | {groups['both_miss']['count']} | {percent(union)} |")
+    lines += ["", "At @3, BGE contributes 10 unique hits, but ColPali contributes 58. The 86.00% oracle union "
+              "shows exploitable complementarity; equal RRF fails because it treats the weaker signal as equally reliable.", "",
+              "## B2 rescue/regression against B1 at Hit@3", "",
+              f"- Rescue: {transition3['rescue_count']}", f"- Regression: {transition3['regression_count']}",
+              f"- Net gain: {transition3['net_gain']}",
+              f"- Paired bootstrap delta 95% CI: [{percent(significance3['bootstrap_95_ci'][0])}, "
+              f"{percent(significance3['bootstrap_95_ci'][1])}]",
+              f"- Exact McNemar two-sided p: {significance3['exact_two_sided_p']:.6f}", "",
+              "The interval excludes zero and McNemar rejects equal discordant outcomes: the degradation is not just a few accidental transitions.", "",
+              "## Post-hoc text-availability diagnostic", "",
+              "This diagnostic was added after the preregistered analysis and is descriptive only. 'No extractable text' means "
+              "PyMuPDF produced zero BGE chunks; no OCR was introduced.", "",
+              f"- No-extractable-text: {text_availability['groups']['no_extractable_text']['samples']} QA across "
+              f"{text_availability['groups']['no_extractable_text']['documents']} PDFs.",
+              f"- Text-bearing: {text_availability['groups']['text_bearing']['samples']} QA across "
+              f"{text_availability['groups']['text_bearing']['documents']} PDFs.", ""]
+    for group in ("no_extractable_text", "text_bearing"):
+        group_metrics = text_availability["groups"][group]["metrics"]
+        lines.append(f"- {group}: Hit@3 B0 {percent(group_metrics['b0_bge_m3']['hit@3'])}, "
+                     f"B1 {percent(group_metrics['b1_colpali']['hit@3'])}, "
+                     f"B2 {percent(group_metrics['b2_equal_rrf']['hit@3'])}.")
+    lines += ["", "## Resources", "",
+              f"- B0 query average: {b0_query['average_retrieval_ms']:.2f} ms; peak VRAM {b0_query['max_cuda_memory_allocated_mb']:.2f} MB.",
+              f"- B1 query average: {b1_query['average_retrieval_ms']:.2f} ms; peak VRAM {b1_query['peak_vram_mb']:.2f} MB.",
+              f"- B1 indexing peak VRAM: {b1_embed['peak_vram_mb']:.2f} MB; batch size 1.",
+              "- B2 fusion is CPU-only and uses no learned parameters.", "",
+              "## Acceptance and interpretation", "",
+              "All 150 sample IDs match in the same order; each B0/B1/B2 ranking covers every zero-based page of its closed document. "
+              "Only audited gold pages were scored. No Qwen, GPT-4o, OCR, reranker, or agent was run.", "",
+              "Decision: **RRF_HURTS_COLPALI**. Freeze B1 ColPali as the retrieval baseline. Do not use equal-weight RRF as the thesis contribution. "
+              "The next justified direction is selective/adaptive rescue: preserve ColPali by default and invoke BGE only when a predeclared confidence or evidence-sufficiency gate predicts benefit.", "",
+              "## Limitations", "",
+              "- This is retrieval-only; it does not measure downstream answer ACC/F1.",
+              "- The validation population is audited and document-disjoint from the pilot, but remains 150/1,091 QA.",
+              "- Category memberships overlap.",
+              "- The text-availability split is post-hoc and must not be presented as preregistered evidence.",
+              "- For PDFs with zero extractable text, B0 deterministically appends all pages by page index with a sentinel score; this is a defined failure mode, not useful retrieval.", ""]
+    report = ROOT / "VALIDATION_RETRIEVAL_V11_V12_REPORT.md"
+    report.write_text("\n".join(lines), encoding="utf-8")
+    return report
+
+
 def main() -> None:
     bge_full = read_jsonl(OUTPUTS / "b0_bge_full_rankings.jsonl")
     col_full = read_jsonl(OUTPUTS / "b1_colpali_full_rankings.jsonl")
@@ -160,12 +247,22 @@ def main() -> None:
         pairs = [(x, y) for x, y in zip(b0, b1) if in_category(x, category)]
         complementarity["categories_at_3"][category] = partition([x for x,_ in pairs], [y for _,y in pairs], 3)
     write_json(OUTPUTS / "v12_complementarity.json", complementarity)
-    rescue = {"b2_vs_b1": {}}
+    rescue = {"b2_vs_b1": {}, "b1_vs_b0_at_3": {
+        "hit": transition(b0, b1, 3),
+        "hit_significance": {**paired_bootstrap(b0, b1, 3), **exact_mcnemar(b0, b1, 3)},
+    }, "b2_vs_b1_categories_at_3": {}}
     for k in KS:
         rescue["b2_vs_b1"][str(k)] = {
             "hit": transition(b1, b2, k), "all_evidence": transition(b1, b2, k, all_evidence),
             "hit_significance": {**paired_bootstrap(b1, b2, k), **exact_mcnemar(b1, b2, k)},
             "all_evidence_significance": {**paired_bootstrap(b1, b2, k, all_evidence), **exact_mcnemar(b1, b2, k, all_evidence)},
+        }
+    for category in CATEGORIES:
+        pairs = [(x, y) for x, y in zip(b1, b2) if in_category(x, category)]
+        old, new = [x for x, _ in pairs], [y for _, y in pairs]
+        rescue["b2_vs_b1_categories_at_3"][category] = {
+            "hit": transition(old, new, 3),
+            "hit_significance": {**paired_bootstrap(old, new, 3), **exact_mcnemar(old, new, 3)},
         }
     write_json(OUTPUTS / "v12_rescue_regression.json", rescue)
     comparison = {"population": 150, "systems": {}, "decision": None}
@@ -178,9 +275,22 @@ def main() -> None:
     tr = rescue["b2_vs_b1"]["3"]["hit"]
     comparison["decision"] = "RRF_IMPROVES_COLPALI" if hit3 >= .02 and tr["rescue_count"] > tr["regression_count"] else "RRF_HURTS_COLPALI" if hit3 <= -.02 or tr["regression_count"] >= tr["rescue_count"]+2 else "RRF_NO_CLEAR_GAIN"
     write_json(OUTPUTS / "v11_three_way_comparison.json", comparison)
+    index_telemetry = json.loads((OUTPUTS / "b0_index_telemetry.json").read_text(encoding="utf-8"))
+    no_text_docs = {row["doc_id"] for row in index_telemetry["documents"] if row["num_chunks"] == 0}
+    text_availability = {"analysis_status": "post_hoc_exploratory", "definition":
+        "no_extractable_text iff frozen B0 PyMuPDF extraction generated zero chunks for the document", "groups": {}}
+    for label, doc_ids in (("no_extractable_text", no_text_docs),
+                           ("text_bearing", {row["doc_id"] for row in index_telemetry["documents"]} - no_text_docs)):
+        grouped = {name: [row for row in rows if row["doc_id"] in doc_ids] for name, rows in systems.items()}
+        text_availability["groups"][label] = {"documents": len(doc_ids), "samples": len(grouped["b0_bge_m3"]),
+            "doc_ids": sorted(doc_ids), "metrics": {name: metrics(rows) for name, rows in grouped.items()},
+            "b0_b1_complementarity_at_3": partition(grouped["b0_bge_m3"], grouped["b1_colpali"], 3)}
+    write_json(OUTPUTS / "v12_text_availability_diagnostic.json", text_availability)
+    report = write_report(all_metrics, complementarity, rescue, comparison, text_availability)
     artifacts = [OUTPUTS / name for name in ("b0_bge_full_rankings.jsonl", "b1_colpali_full_rankings.jsonl",
         "b2_equal_rrf_full_rankings.jsonl", "v11_retrieval_metrics.json", "v12_complementarity.json",
-        "v12_rescue_regression.json", "v11_three_way_comparison.json")]
+        "v12_rescue_regression.json", "v11_three_way_comparison.json", "v12_text_availability_diagnostic.json")]
+    artifacts.append(report)
     manifest = {"milestone": "V1.1 retrieval validation + V1.2 paired analysis", "branch": git("branch", "--show-current"),
                 "implementation_commit": git("rev-parse", "HEAD"), "population": {"count": 150,
                 "sha256": sha256(POPULATION_PATH), "registry_sha256": sha256(REGISTRY_PATH),
@@ -190,11 +300,27 @@ def main() -> None:
                 "software": {"python": platform.python_version()},
                 "artifact_sha256": {str(path.relative_to(ROOT)): sha256(path) for path in artifacts}}
     write_json(OUTPUTS / "v11_v12_manifest.json", manifest)
+    population = load_population()
+    expected_gold = {row["sample_id"]: row["audited_evidence_pages"] for row in population}
+    all_rankings = [bge_full, col_full, b2]
     acceptance = {"checks": {"population_150": len(b0)==len(b1)==len(b2)==150,
         "same_order": [r["sample_id"] for r in b0]==[r["sample_id"] for r in b1]==[r["sample_id"] for r in b2],
-        "full_rankings": True, "audited_gold_used": True, "closed_document": True,
-        "b0_metrics": True, "b1_metrics": True, "b2_metrics": True, "complementarity": True,
-        "rescue_regression": True, "paired_significance": True, "reader_runs_zero": True, "api_runs_zero": True}}
+        "full_rankings": all(len(row["ranking"]) == row["page_count"] and
+            sorted(item["page_idx"] for item in row["ranking"]) == list(range(row["page_count"]))
+            for rows in all_rankings for row in rows),
+        "audited_gold_used": all(row["audited_gold_pages"] == expected_gold[row["sample_id"]]
+            for rows in all_rankings for row in rows),
+        "closed_document": all(all(0 <= item["page_idx"] < row["page_count"] for item in row["ranking"])
+            for rows in all_rankings for row in rows),
+        "b0_metrics": all_metrics["b0_bge_m3"]["overall"] == metrics(b0),
+        "b1_metrics": all_metrics["b1_colpali"]["overall"] == metrics(b1),
+        "b2_metrics": all_metrics["b2_equal_rrf"]["overall"] == metrics(b2),
+        "complementarity": sum(group["count"] for group in complementarity["by_k"]["3"]["hit"].values()) == 150,
+        "rescue_regression": transition(b1, b2, 3) == rescue["b2_vs_b1"]["3"]["hit"],
+        "paired_significance": rescue["b2_vs_b1"]["3"]["hit_significance"]["draws"] == 10000,
+        "report_written": report.is_file(),
+        "reader_runs_zero": not any("prediction" in path.name.lower() for path in OUTPUTS.iterdir()),
+        "api_runs_zero": not any("openai" in path.name.lower() or "extracted" in path.name.lower() for path in OUTPUTS.iterdir())}}
     acceptance["all_pass"] = all(acceptance["checks"].values())
     write_json(OUTPUTS / "v11_v12_acceptance.json", acceptance)
     print(json.dumps({"decision": comparison["decision"], "hit@3": comparison["systems"]["hit@3"],
@@ -202,4 +328,3 @@ def main() -> None:
 
 
 if __name__ == "__main__": main()
-
