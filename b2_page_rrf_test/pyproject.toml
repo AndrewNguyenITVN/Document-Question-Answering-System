@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b2-page-rrf-test"
+version = "0.1.0"
+description = "Fixed equal-weight page-level RRF over frozen BGE-M3 and ColPali rankings"
+requires-python = ">=3.10,<3.11"
+
+[project.scripts]
+b2-rrf = "b2_rrf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
