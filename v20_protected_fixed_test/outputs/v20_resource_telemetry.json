@@ -1,0 +1,16 @@
+{
+  "ranking_load_excluded_from_construction": true,
+  "queries": 150,
+  "total_construction_ms": 11.314400002447655,
+  "average_construction_ms": 0.061272000117848315,
+  "max_construction_ms": 0.17700000171316788,
+  "python_tracemalloc_peak_mb": 2.0865249633789062,
+  "gpu_used": false,
+  "model_loading": false,
+  "retriever_rerun": false,
+  "ranking_load_ms": 48.67770000055316,
+  "frozen_bge_average_query_ms": 24.339441333164967,
+  "frozen_colpali_average_query_ms": 45.16193333333332,
+  "frozen_bge_query_telemetry_sha256": "1929186a1955da1606544d62078e67f5a79035c489ac750de31aab867afe6eec",
+  "frozen_colpali_query_telemetry_sha256": "d303e6249cab68a08b9b12874da0adaccfe28421e794ad4de898524b98af8dff"
+}

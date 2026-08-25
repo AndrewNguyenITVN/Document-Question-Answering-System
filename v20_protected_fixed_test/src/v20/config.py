@@ -16,8 +16,9 @@ COLPALI_RANKINGS = V11 / "outputs" / "b1_colpali_full_rankings.jsonl"
 RRF_RANKINGS = V11 / "outputs" / "b2_equal_rrf_full_rankings.jsonl"
 V11_MANIFEST = V11 / "outputs" / "v11_v12_manifest.json"
 TEXT_DIAGNOSTIC = V11 / "outputs" / "v12_text_availability_diagnostic.json"
+B0_QUERY_TELEMETRY = V11 / "outputs" / "b0_query_telemetry.json"
+B1_QUERY_TELEMETRY = V11 / "outputs" / "b1_query_telemetry.json"
 
 
 def config() -> dict:
     return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-

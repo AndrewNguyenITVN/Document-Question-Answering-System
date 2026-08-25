@@ -1,0 +1,1208 @@
+{
+  "overall": {
+    "hit@5": {
+      "rescue_count": 4,
+      "regression_count": 6,
+      "net": -2,
+      "rescues": [
+        {
+          "sample_id": "mmlb-0874-e08044b154",
+          "doc_id": "2307.09288v2.pdf",
+          "question": "How many tables are included in Pages 5-10?",
+          "gold_pages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "colpali_top5": [
+            49,
+            48,
+            1,
+            47,
+            37
+          ],
+          "bge_top5": [
+            8,
+            1,
+            74,
+            39,
+            50
+          ],
+          "p1_top5": [
+            49,
+            48,
+            1,
+            8,
+            74
+          ]
+        },
+        {
+          "sample_id": "mmlb-0179-12442232b6",
+          "doc_id": "2311.16502v3.pdf",
+          "question": "How many samples in MMMU belong to sociology subject?",
+          "gold_pages": [
+            3
+          ],
+          "colpali_top5": [
+            2,
+            12,
+            114,
+            109,
+            4
+          ],
+          "bge_top5": [
+            3,
+            2,
+            0,
+            109,
+            17
+          ],
+          "p1_top5": [
+            2,
+            12,
+            114,
+            3,
+            0
+          ]
+        },
+        {
+          "sample_id": "mmlb-0511-56861e4a71",
+          "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+          "question": "What is the Word written in Orange box on page 17?",
+          "gold_pages": [
+            17
+          ],
+          "colpali_top5": [
+            3,
+            9,
+            10,
+            14,
+            7
+          ],
+          "bge_top5": [
+            10,
+            11,
+            17,
+            12,
+            8
+          ],
+          "p1_top5": [
+            3,
+            9,
+            10,
+            11,
+            17
+          ]
+        },
+        {
+          "sample_id": "mmlb-0032-f45638114b",
+          "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+          "question": "How many distinct Netherlands location images does this slide use as examples?",
+          "gold_pages": [
+            23,
+            52,
+            55
+          ],
+          "colpali_top5": [
+            6,
+            7,
+            10,
+            15,
+            111
+          ],
+          "bge_top5": [
+            55,
+            79,
+            63,
+            46,
+            15
+          ],
+          "p1_top5": [
+            6,
+            7,
+            10,
+            55,
+            79
+          ]
+        }
+      ],
+      "regressions": [
+        {
+          "sample_id": "mmlb-0916-d02e2e139c",
+          "doc_id": "PWC_opportunity_of_lifetime.pdf",
+          "question": "How many employees dose PWC Assurance have?",
+          "gold_pages": [
+            7
+          ],
+          "colpali_top5": [
+            6,
+            8,
+            16,
+            7,
+            13
+          ],
+          "bge_top5": [
+            14,
+            6,
+            8,
+            17,
+            1
+          ],
+          "p1_top5": [
+            6,
+            8,
+            16,
+            14,
+            17
+          ]
+        },
+        {
+          "sample_id": "mmlb-0762-4957ac8c10",
+          "doc_id": "2210.02442v1.pdf",
+          "question": "How many figures convey similar messages as the first figure?",
+          "gold_pages": [
+            1,
+            15,
+            19
+          ],
+          "colpali_top5": [
+            23,
+            21,
+            17,
+            19,
+            22
+          ],
+          "bge_top5": [
+            12,
+            7,
+            6,
+            4,
+            20
+          ],
+          "p1_top5": [
+            23,
+            21,
+            17,
+            12,
+            7
+          ]
+        },
+        {
+          "sample_id": "mmlb-1045-196b0da873",
+          "doc_id": "NIKE_2021_10K.pdf",
+          "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold_pages": [
+            58,
+            60
+          ],
+          "colpali_top5": [
+            30,
+            61,
+            36,
+            58,
+            62
+          ],
+          "bge_top5": [
+            61,
+            38,
+            59,
+            34,
+            39
+          ],
+          "p1_top5": [
+            30,
+            61,
+            36,
+            38,
+            59
+          ]
+        },
+        {
+          "sample_id": "mmlb-0957-59258dd2b8",
+          "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+          "question": "what are the overlapped apps between page 21 and 62?",
+          "gold_pages": [
+            20,
+            61
+          ],
+          "colpali_top5": [
+            5,
+            13,
+            7,
+            4,
+            61
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            5,
+            13,
+            7,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-1044-6bb9298ec5",
+          "doc_id": "NIKE_2021_10K.pdf",
+          "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold_pages": [
+            60
+          ],
+          "colpali_top5": [
+            29,
+            58,
+            30,
+            60,
+            40
+          ],
+          "bge_top5": [
+            39,
+            38,
+            33,
+            90,
+            34
+          ],
+          "p1_top5": [
+            29,
+            58,
+            30,
+            39,
+            38
+          ]
+        },
+        {
+          "sample_id": "mmlb-0264-5dc6e76ba2",
+          "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+          "question": "How many website URLs are included in the Section Internet Industry in the slides?",
+          "gold_pages": [
+            17,
+            18,
+            19,
+            20,
+            22,
+            24,
+            25,
+            26,
+            27
+          ],
+          "colpali_top5": [
+            12,
+            5,
+            15,
+            26,
+            37
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            12,
+            5,
+            15,
+            0,
+            1
+          ]
+        }
+      ],
+      "unchanged_count": 140
+    },
+    "all_evidence@5": {
+      "rescue_count": 6,
+      "regression_count": 7,
+      "net": -1,
+      "rescues": [
+        {
+          "sample_id": "mmlb-0550-f8cc9674b1",
+          "doc_id": "2005.12872v3.pdf",
+          "question": "How many multi-head self-attention layers does DETR's default structure have?",
+          "gold_pages": [
+            9,
+            21
+          ],
+          "colpali_top5": [
+            21,
+            1,
+            2,
+            22,
+            16
+          ],
+          "bge_top5": [
+            21,
+            9,
+            5,
+            10,
+            14
+          ],
+          "p1_top5": [
+            21,
+            1,
+            2,
+            9,
+            5
+          ]
+        },
+        {
+          "sample_id": "mmlb-0179-12442232b6",
+          "doc_id": "2311.16502v3.pdf",
+          "question": "How many samples in MMMU belong to sociology subject?",
+          "gold_pages": [
+            3
+          ],
+          "colpali_top5": [
+            2,
+            12,
+            114,
+            109,
+            4
+          ],
+          "bge_top5": [
+            3,
+            2,
+            0,
+            109,
+            17
+          ],
+          "p1_top5": [
+            2,
+            12,
+            114,
+            3,
+            0
+          ]
+        },
+        {
+          "sample_id": "mmlb-0982-120913ce4b",
+          "doc_id": "2305.14160v4.pdf",
+          "question": "Does the  information flow from label words to the target position dominate in all layers? Answer 'yes' or 'no' directly.",
+          "gold_pages": [
+            2,
+            3
+          ],
+          "colpali_top5": [
+            10,
+            11,
+            2,
+            1,
+            4
+          ],
+          "bge_top5": [
+            3,
+            2,
+            0,
+            1,
+            11
+          ],
+          "p1_top5": [
+            10,
+            11,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "sample_id": "mmlb-0007-d05a43a7ad",
+          "doc_id": "Independents-Report.pdf",
+          "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2018?",
+          "gold_pages": [
+            2,
+            4
+          ],
+          "colpali_top5": [
+            2,
+            3,
+            5,
+            13,
+            7
+          ],
+          "bge_top5": [
+            4,
+            21,
+            2,
+            20,
+            3
+          ],
+          "p1_top5": [
+            2,
+            3,
+            5,
+            4,
+            21
+          ]
+        },
+        {
+          "sample_id": "mmlb-0903-1444437209",
+          "doc_id": "stereo_headset.pdf",
+          "question": "How steps are needed to pair and connecting the headset with a computer (Mac)?",
+          "gold_pages": [
+            50,
+            51
+          ],
+          "colpali_top5": [
+            50,
+            104,
+            1,
+            60,
+            62
+          ],
+          "bge_top5": [
+            50,
+            51,
+            60,
+            42,
+            46
+          ],
+          "p1_top5": [
+            50,
+            104,
+            1,
+            51,
+            60
+          ]
+        },
+        {
+          "sample_id": "mmlb-0511-56861e4a71",
+          "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+          "question": "What is the Word written in Orange box on page 17?",
+          "gold_pages": [
+            17
+          ],
+          "colpali_top5": [
+            3,
+            9,
+            10,
+            14,
+            7
+          ],
+          "bge_top5": [
+            10,
+            11,
+            17,
+            12,
+            8
+          ],
+          "p1_top5": [
+            3,
+            9,
+            10,
+            11,
+            17
+          ]
+        }
+      ],
+      "regressions": [
+        {
+          "sample_id": "mmlb-0900-156fb58a65",
+          "doc_id": "stereo_headset.pdf",
+          "question": "How many items are included in the package?",
+          "gold_pages": [
+            8,
+            9
+          ],
+          "colpali_top5": [
+            0,
+            8,
+            15,
+            18,
+            9
+          ],
+          "bge_top5": [
+            8,
+            47,
+            110,
+            11,
+            43
+          ],
+          "p1_top5": [
+            0,
+            8,
+            15,
+            47,
+            110
+          ]
+        },
+        {
+          "sample_id": "mmlb-0916-d02e2e139c",
+          "doc_id": "PWC_opportunity_of_lifetime.pdf",
+          "question": "How many employees dose PWC Assurance have?",
+          "gold_pages": [
+            7
+          ],
+          "colpali_top5": [
+            6,
+            8,
+            16,
+            7,
+            13
+          ],
+          "bge_top5": [
+            14,
+            6,
+            8,
+            17,
+            1
+          ],
+          "p1_top5": [
+            6,
+            8,
+            16,
+            14,
+            17
+          ]
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+          "question": "How many tables are there in the whole slides? ",
+          "gold_pages": [
+            16,
+            27
+          ],
+          "colpali_top5": [
+            47,
+            27,
+            17,
+            16,
+            32
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            47,
+            27,
+            17,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-0259-7fa779f14f",
+          "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+          "question": "What are the Online Games native major internet companies and the Telecom Operator name of the second largest Prepaid ARPU in 2008? Please list the answer in list with reverse alphabetical order.",
+          "gold_pages": [
+            10,
+            16
+          ],
+          "colpali_top5": [
+            10,
+            21,
+            11,
+            13,
+            16
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            10,
+            21,
+            11,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-0686-ea678500df",
+          "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+          "question": "How many line plots are there in the report?",
+          "gold_pages": [
+            2,
+            6,
+            32,
+            33,
+            34
+          ],
+          "colpali_top5": [
+            32,
+            33,
+            34,
+            6,
+            2
+          ],
+          "bge_top5": [
+            43,
+            6,
+            0,
+            44,
+            27
+          ],
+          "p1_top5": [
+            32,
+            33,
+            34,
+            43,
+            6
+          ]
+        },
+        {
+          "sample_id": "mmlb-0622-6f8031cbd2",
+          "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+          "question": "How many website URLs are contained in the slides?",
+          "gold_pages": [
+            41,
+            42,
+            47
+          ],
+          "colpali_top5": [
+            47,
+            41,
+            36,
+            42,
+            37
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            47,
+            41,
+            36,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-1044-6bb9298ec5",
+          "doc_id": "NIKE_2021_10K.pdf",
+          "question": "What is  cash_ratio in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold_pages": [
+            60
+          ],
+          "colpali_top5": [
+            29,
+            58,
+            30,
+            60,
+            40
+          ],
+          "bge_top5": [
+            39,
+            38,
+            33,
+            90,
+            34
+          ],
+          "p1_top5": [
+            29,
+            58,
+            30,
+            39,
+            38
+          ]
+        }
+      ],
+      "unchanged_count": 137
+    }
+  },
+  "cross_page": {
+    "hit@5": {
+      "rescue_count": 2,
+      "regression_count": 4,
+      "net": -2,
+      "rescues": [
+        {
+          "sample_id": "mmlb-0874-e08044b154",
+          "doc_id": "2307.09288v2.pdf",
+          "question": "How many tables are included in Pages 5-10?",
+          "gold_pages": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "colpali_top5": [
+            49,
+            48,
+            1,
+            47,
+            37
+          ],
+          "bge_top5": [
+            8,
+            1,
+            74,
+            39,
+            50
+          ],
+          "p1_top5": [
+            49,
+            48,
+            1,
+            8,
+            74
+          ]
+        },
+        {
+          "sample_id": "mmlb-0032-f45638114b",
+          "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+          "question": "How many distinct Netherlands location images does this slide use as examples?",
+          "gold_pages": [
+            23,
+            52,
+            55
+          ],
+          "colpali_top5": [
+            6,
+            7,
+            10,
+            15,
+            111
+          ],
+          "bge_top5": [
+            55,
+            79,
+            63,
+            46,
+            15
+          ],
+          "p1_top5": [
+            6,
+            7,
+            10,
+            55,
+            79
+          ]
+        }
+      ],
+      "regressions": [
+        {
+          "sample_id": "mmlb-0762-4957ac8c10",
+          "doc_id": "2210.02442v1.pdf",
+          "question": "How many figures convey similar messages as the first figure?",
+          "gold_pages": [
+            1,
+            15,
+            19
+          ],
+          "colpali_top5": [
+            23,
+            21,
+            17,
+            19,
+            22
+          ],
+          "bge_top5": [
+            12,
+            7,
+            6,
+            4,
+            20
+          ],
+          "p1_top5": [
+            23,
+            21,
+            17,
+            12,
+            7
+          ]
+        },
+        {
+          "sample_id": "mmlb-1045-196b0da873",
+          "doc_id": "NIKE_2021_10K.pdf",
+          "question": "What is  cash conversion cycle in FY2021 for Nike? Round your answer to two decimal places.",
+          "gold_pages": [
+            58,
+            60
+          ],
+          "colpali_top5": [
+            30,
+            61,
+            36,
+            58,
+            62
+          ],
+          "bge_top5": [
+            61,
+            38,
+            59,
+            34,
+            39
+          ],
+          "p1_top5": [
+            30,
+            61,
+            36,
+            38,
+            59
+          ]
+        },
+        {
+          "sample_id": "mmlb-0957-59258dd2b8",
+          "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+          "question": "what are the overlapped apps between page 21 and 62?",
+          "gold_pages": [
+            20,
+            61
+          ],
+          "colpali_top5": [
+            5,
+            13,
+            7,
+            4,
+            61
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            5,
+            13,
+            7,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-0264-5dc6e76ba2",
+          "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+          "question": "How many website URLs are included in the Section Internet Industry in the slides?",
+          "gold_pages": [
+            17,
+            18,
+            19,
+            20,
+            22,
+            24,
+            25,
+            26,
+            27
+          ],
+          "colpali_top5": [
+            12,
+            5,
+            15,
+            26,
+            37
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            12,
+            5,
+            15,
+            0,
+            1
+          ]
+        }
+      ],
+      "unchanged_count": 63
+    },
+    "all_evidence@5": {
+      "rescue_count": 4,
+      "regression_count": 5,
+      "net": -1,
+      "rescues": [
+        {
+          "sample_id": "mmlb-0550-f8cc9674b1",
+          "doc_id": "2005.12872v3.pdf",
+          "question": "How many multi-head self-attention layers does DETR's default structure have?",
+          "gold_pages": [
+            9,
+            21
+          ],
+          "colpali_top5": [
+            21,
+            1,
+            2,
+            22,
+            16
+          ],
+          "bge_top5": [
+            21,
+            9,
+            5,
+            10,
+            14
+          ],
+          "p1_top5": [
+            21,
+            1,
+            2,
+            9,
+            5
+          ]
+        },
+        {
+          "sample_id": "mmlb-0982-120913ce4b",
+          "doc_id": "2305.14160v4.pdf",
+          "question": "Does the  information flow from label words to the target position dominate in all layers? Answer 'yes' or 'no' directly.",
+          "gold_pages": [
+            2,
+            3
+          ],
+          "colpali_top5": [
+            10,
+            11,
+            2,
+            1,
+            4
+          ],
+          "bge_top5": [
+            3,
+            2,
+            0,
+            1,
+            11
+          ],
+          "p1_top5": [
+            10,
+            11,
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "sample_id": "mmlb-0007-d05a43a7ad",
+          "doc_id": "Independents-Report.pdf",
+          "question": "What's the percentage of people who are democrats and voted in the last election compared to the entire population in 2018?",
+          "gold_pages": [
+            2,
+            4
+          ],
+          "colpali_top5": [
+            2,
+            3,
+            5,
+            13,
+            7
+          ],
+          "bge_top5": [
+            4,
+            21,
+            2,
+            20,
+            3
+          ],
+          "p1_top5": [
+            2,
+            3,
+            5,
+            4,
+            21
+          ]
+        },
+        {
+          "sample_id": "mmlb-0903-1444437209",
+          "doc_id": "stereo_headset.pdf",
+          "question": "How steps are needed to pair and connecting the headset with a computer (Mac)?",
+          "gold_pages": [
+            50,
+            51
+          ],
+          "colpali_top5": [
+            50,
+            104,
+            1,
+            60,
+            62
+          ],
+          "bge_top5": [
+            50,
+            51,
+            60,
+            42,
+            46
+          ],
+          "p1_top5": [
+            50,
+            104,
+            1,
+            51,
+            60
+          ]
+        }
+      ],
+      "regressions": [
+        {
+          "sample_id": "mmlb-0900-156fb58a65",
+          "doc_id": "stereo_headset.pdf",
+          "question": "How many items are included in the package?",
+          "gold_pages": [
+            8,
+            9
+          ],
+          "colpali_top5": [
+            0,
+            8,
+            15,
+            18,
+            9
+          ],
+          "bge_top5": [
+            8,
+            47,
+            110,
+            11,
+            43
+          ],
+          "p1_top5": [
+            0,
+            8,
+            15,
+            47,
+            110
+          ]
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+          "question": "How many tables are there in the whole slides? ",
+          "gold_pages": [
+            16,
+            27
+          ],
+          "colpali_top5": [
+            47,
+            27,
+            17,
+            16,
+            32
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            47,
+            27,
+            17,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-0259-7fa779f14f",
+          "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+          "question": "What are the Online Games native major internet companies and the Telecom Operator name of the second largest Prepaid ARPU in 2008? Please list the answer in list with reverse alphabetical order.",
+          "gold_pages": [
+            10,
+            16
+          ],
+          "colpali_top5": [
+            10,
+            21,
+            11,
+            13,
+            16
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            10,
+            21,
+            11,
+            0,
+            1
+          ]
+        },
+        {
+          "sample_id": "mmlb-0686-ea678500df",
+          "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+          "question": "How many line plots are there in the report?",
+          "gold_pages": [
+            2,
+            6,
+            32,
+            33,
+            34
+          ],
+          "colpali_top5": [
+            32,
+            33,
+            34,
+            6,
+            2
+          ],
+          "bge_top5": [
+            43,
+            6,
+            0,
+            44,
+            27
+          ],
+          "p1_top5": [
+            32,
+            33,
+            34,
+            43,
+            6
+          ]
+        },
+        {
+          "sample_id": "mmlb-0622-6f8031cbd2",
+          "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+          "question": "How many website URLs are contained in the slides?",
+          "gold_pages": [
+            41,
+            42,
+            47
+          ],
+          "colpali_top5": [
+            47,
+            41,
+            36,
+            42,
+            37
+          ],
+          "bge_top5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "p1_top5": [
+            47,
+            41,
+            36,
+            0,
+            1
+          ]
+        }
+      ],
+      "unchanged_count": 60
+    }
+  }
+}

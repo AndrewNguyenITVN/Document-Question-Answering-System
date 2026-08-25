@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from v20.metrics import metric_set, sample_value
-from v20.analysis import decision, mechanism
+from v20.analysis import decision, document_distribution, mechanism
 from v20.protected import build_full_items, construct_protected
 from v20.statistics import exact_mcnemar, paired_bootstrap, transition_details
 
@@ -107,6 +107,12 @@ class MetricAndStatisticsTests(unittest.TestCase):
         hit = {"bootstrap_95_ci": [-.08, -.01], "exact_two_sided_p": .01, "rescue": 1, "regression": 8}
         outcome, _ = decision(primary, hit, {"rescue_document_count": 3})
         self.assertEqual(outcome, "PROTECTED_FIXED_HURTS")
+
+    def test_document_distribution_keeps_zero_transition_documents(self):
+        result = document_distribution({"rescues": [], "regressions": []},
+                                       [{"doc_id": "a"}, {"doc_id": "b"}, {"doc_id": "b"}])
+        self.assertEqual(len(result["documents"]), 2)
+        self.assertTrue(all(row["rescue_count"] == row["regression_count"] == 0 for row in result["documents"]))
 
 
 if __name__ == "__main__":

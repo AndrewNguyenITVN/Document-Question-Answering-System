@@ -1,0 +1,70 @@
+{
+  "milestone": "V2.0 Protected Fixed Multimodal Expansion",
+  "branch": "v2-protected-fixed-expansion",
+  "preregistration_implementation_commit": "559e5c6d7e5f1d6ef64e96514609c6039098c55f",
+  "final_results_commit": null,
+  "frozen_inputs": {
+    "validation_population_tag": "validation150-population-v1",
+    "validation_population_commit": "d677a8fa8b5c67279292a1f7eba8e8056b736346",
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "v11_v12_tag": "validation-retrieval-v11-v12",
+    "v11_v12_commit": "2cf97f79a19e0154066d1e399f1400ef0315961d",
+    "v11_v12_manifest_sha256": "d3b782019827156b4bcc0e30252629a7f945ad58ede1d653f37e9edf686eb7cb",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "equal_rrf_full_ranking_sha256": "cf1dba1e76ad08795dd0aa229c3663f7a992dde21e165f0cc9fa47710f3ed208",
+    "text_availability_diagnostic_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede"
+  },
+  "verified_input_hashes": {
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "v11_v12_manifest_sha256": "d3b782019827156b4bcc0e30252629a7f945ad58ede1d653f37e9edf686eb7cb",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_diagnostic_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede"
+  },
+  "p1_algorithm": {
+    "protected_k": 3,
+    "total_budget": 5,
+    "bge_extra_slots": 2,
+    "unique_page_key": [
+      "doc_id",
+      "page_idx"
+    ],
+    "fallback": "unused ColPali pages in original rank order",
+    "tail": "all remaining ColPali pages in original rank order"
+  },
+  "primary_metric": "cross_page_all_evidence_recall_at_5",
+  "decision_rule": {
+    "improves": "primary_delta_gt_0 AND primary_rescues_gt_regressions AND rescue_documents_gte_2 AND no_supported_overall_hit5_degradation",
+    "hurts": "(primary_delta_lt_0 AND primary_regressions_gt_rescues) OR supported_overall_hit5_degradation",
+    "otherwise": "PROTECTED_FIXED_NO_CLEAR_GAIN"
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826
+  },
+  "runtime": {
+    "python": "3.10.8",
+    "gpu_used": false,
+    "model_loading": false
+  },
+  "decision": "PROTECTED_FIXED_HURTS",
+  "artifact_sha256": {
+    "outputs\\v20_acceptance_verification.json": "aa36b2d4e816fba3b7a97ff2624dc5af77b59fb6e4689d0444138f30c8977bd8",
+    "outputs\\v20_document_distribution.json": "b0977495b50355ee94075ec1dd8aeef9dbddb1f805cd842fc9101062fc2981d2",
+    "outputs\\v20_protected_full_rankings.jsonl": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c",
+    "outputs\\v20_protected_metrics.json": "db1412ea8a3198c2746e723ef5e6082567b8c0013a3124ff499740d5089df3c3",
+    "outputs\\v20_rescue_regression.json": "a3e195c5b640555273b3e3f5fea4b33c23c098a7112071fe185e937ee8110a06",
+    "outputs\\v20_resource_telemetry.json": "10ffd595ae2a629e8e0cc56a48c6e428e0e4ccfca47927c416a0d679ab6f2194",
+    "outputs\\v20_significance.json": "5d6f84ccaaec5f0a698022ea0dc28905314bb68eb6265bf7244c8880f126aeb1",
+    "outputs\\v20_slot_mechanism_analysis.json": "2c773f30f4fbbc7c766080c479f158c511af106b18b83e3febe04853e8318112",
+    "outputs\\v20_text_availability_diagnostic.json": "1377d2f0f507dc023543bd3f8eea753ade845b5d2695490cc1ee599f0aef2b73",
+    "outputs\\v20_top3_expansion_rescue.json": "ffbeff89f21e93d654f24e851ee3447d1b7ac4bc7b18c663599e492deaaf1a1d",
+    "outputs\\v20_vs_colpali5.json": "734a68b7cc9ced272ee5012c9b5fc1d1c9424f50d117bf806a35cd5ba6c492de",
+    "V20_PROTECTED_FIXED_REPORT.md": "5ee961310fb009973690af0427bc15b7b2bfb74358624737829c63811d7f8904"
+  },
+  "manifest_self_hash": "excluded_to_avoid_self_reference"
+}

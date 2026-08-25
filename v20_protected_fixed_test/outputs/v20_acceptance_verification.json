@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "previous_milestones_immutable": true,
+    "validation_population_unchanged": true,
+    "audited_registry_unchanged": true,
+    "frozen_full_rankings_reused": true,
+    "no_retriever_rerun": true,
+    "no_reader_api_run": true,
+    "exact_protected_rule": true,
+    "colpali_top3_preserved": true,
+    "page_budget_5": true,
+    "full_ranking_deterministic": true,
+    "primary_comparison_p1_vs_colpali5": true,
+    "primary_cross_page_all_evidence_reported": true,
+    "overall_metrics_reported": true,
+    "category_analysis": true,
+    "rescue_regression": true,
+    "expansion_rescue": true,
+    "slot_mechanism": true,
+    "document_distribution": true,
+    "text_availability": true,
+    "paired_ci": true,
+    "mcnemar": true,
+    "gpu_used_false": true,
+    "report": true
+  },
+  "all_pass": true
+}

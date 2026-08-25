@@ -8,7 +8,7 @@ import time
 import tracemalloc
 from collections import defaultdict
 
-from .config import (BGE_RANKINGS, COLPALI_RANKINGS, CONFIG_PATH, OUTPUTS,
+from .config import (B0_QUERY_TELEMETRY, B1_QUERY_TELEMETRY, BGE_RANKINGS, COLPALI_RANKINGS, CONFIG_PATH, OUTPUTS,
                      POPULATION, REGISTRY, ROOT, TEXT_DIAGNOSTIC, V11_MANIFEST,
                      WORKSPACE, config)
 from .io_utils import read_json, read_jsonl, sha256, write_json, write_jsonl
@@ -127,8 +127,10 @@ def mechanism(rows: list[dict]) -> dict:
             "total_evidence_page_delta": sum(row["evidence_page_delta"] for row in records), "records": records}
 
 
-def document_distribution(primary_transition: dict) -> dict:
+def document_distribution(primary_transition: dict, population_rows: list[dict]) -> dict:
     per_doc = defaultdict(lambda: {"rescue_count": 0, "regression_count": 0, "rescue_sample_ids": [], "regression_sample_ids": []})
+    for row in population_rows:
+        per_doc[row["doc_id"]]
     for key, count_key, ids_key in (("rescues", "rescue_count", "rescue_sample_ids"),
                                     ("regressions", "regression_count", "regression_sample_ids")):
         for row in primary_transition[key]:
@@ -203,9 +205,10 @@ def report(metrics: dict, comparison: dict, rescue: dict, expansion: dict, mech:
     lines += ["", "## 17. Statistical analysis", "", f"Primary paired-bootstrap 95% CI: [{percent(sig['bootstrap_95_ci'][0])}, {percent(sig['bootstrap_95_ci'][1])}]; exact McNemar p={sig['exact_two_sided_p']:.6f}. Document-cluster bootstrap is reported as robustness analysis.", "",
               "## 18. Resource cost", "", f"Load time {telemetry['ranking_load_ms']:.2f} ms; construction average {telemetry['average_construction_ms']:.6f} ms/query; total {telemetry['total_construction_ms']:.2f} ms; Python peak {telemetry['python_tracemalloc_peak_mb']:.2f} MB; GPU used: false. Deployment still requires both frozen retrievers.", "",
               "## 19. Reproducibility", "", "Commands and pinned configuration are in README.md and preregistered_config.json.", "",
-              "## 20. Problems/deviations", "", "No algorithmic deviation. Deterministic fallback was implemented but not expected for validation documents, whose minimum page count exceeds five.", "",
+              "## 20. Problems/deviations", "", "No algorithmic or statistical deviation. After results, reporting-only completeness was expanded to retain zero-transition documents and cite frozen query telemetry; metrics and decision were unchanged. Deterministic fallback was implemented but not triggered because validation documents exceed five pages.", "",
               "## 21. Limitations", "", "Development-set result only; no reader ACC/F1; categories overlap; document-cluster inference is descriptive.", "",
-              "## 22. Final decision", "", f"**{outcome}**", "", "## 23. Recommendation for V2.1", "", "Use this fixed P1 as frozen evidence. Any selective routing must be separately preregistered and may use text availability only as a non-gold feature.", "",
+              "## 22. Final decision", "", f"**{outcome}**", "", f"Frozen system context: BGE query average {telemetry['frozen_bge_average_query_ms']:.2f} ms; ColPali query average {telemetry['frozen_colpali_average_query_ms']:.2f} ms. These are not attributed to CPU fusion.", "",
+              "## 23. Recommendation for V2.1", "", "Freeze P1 as a negative fixed-hybrid baseline. A separately preregistered V2.1 may choose among STOP at ColPali3, VISUAL_EXPAND with ColPali4-5, and TEXT_EXPAND with unique BGE pages. Text availability may be used only as a non-gold feature.", "",
               "## 24. STOP confirmation", "", "Stopped before V2.1, adaptive routing, reader inference, API evaluation, or system integration.", ""]
     return "\n".join(lines)
 
@@ -247,7 +250,7 @@ def run() -> dict:
             item["single_or_cross_page"] = "single_page" if len(item["gold_pages"]) == 1 else "cross_page"
     write_json(OUTPUTS / "v20_top3_expansion_rescue.json", expansion)
     mech = mechanism(protected); write_json(OUTPUTS / "v20_slot_mechanism_analysis.json", mech)
-    distribution = document_distribution(rescue["cross_page"]["all_evidence@5"])
+    distribution = document_distribution(rescue["cross_page"]["all_evidence@5"], cross_old)
     write_json(OUTPUTS / "v20_document_distribution.json", distribution)
     text_diag = {"status": "preregistered_descriptive_subgroup_not_used_by_p1", "groups": {}}
     for label, predicate in (("text_bearing", lambda row: row["text_available"]),
@@ -270,6 +273,11 @@ def run() -> dict:
     new_values = [sample_value(row, "all_evidence", 5) for row in cross_new]
     significance["primary_document_cluster_robustness"] = cluster_bootstrap(cross_old, cross_new, old_values, new_values, draws, cluster_seed)
     write_json(OUTPUTS / "v20_significance.json", significance)
+    frozen_b0_telemetry, frozen_b1_telemetry = read_json(B0_QUERY_TELEMETRY), read_json(B1_QUERY_TELEMETRY)
+    telemetry.update({"frozen_bge_average_query_ms": frozen_b0_telemetry["average_retrieval_ms"],
+                      "frozen_colpali_average_query_ms": frozen_b1_telemetry["average_retrieval_ms"],
+                      "frozen_bge_query_telemetry_sha256": sha256(B0_QUERY_TELEMETRY),
+                      "frozen_colpali_query_telemetry_sha256": sha256(B1_QUERY_TELEMETRY)})
     outcome, decision_checks = decision(significance["primary_cross_page_all_evidence@5"], significance["overall_hit@5"], distribution)
     comparison["decision"] = outcome; comparison["decision_checks"] = decision_checks
     write_json(OUTPUTS / "v20_vs_colpali5.json", comparison)
@@ -311,4 +319,3 @@ def run() -> dict:
                 "manifest_self_hash": "excluded_to_avoid_self_reference"}
     write_json(OUTPUTS / "v20_experiment_manifest.json", manifest)
     return {"decision": outcome, "comparison": comparison, "acceptance": acceptance, "telemetry": telemetry}
-

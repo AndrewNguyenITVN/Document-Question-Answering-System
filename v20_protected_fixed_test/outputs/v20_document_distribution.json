@@ -1,0 +1,255 @@
+{
+  "rescue_document_count": 4,
+  "regression_document_count": 5,
+  "rescue_doc_ids": [
+    "2005.12872v3.pdf",
+    "2305.14160v4.pdf",
+    "Independents-Report.pdf",
+    "stereo_headset.pdf"
+  ],
+  "regression_doc_ids": [
+    "11-21-16-Updated-Post-Election-Release.pdf",
+    "bigdatatrends-120723191058-phpapp02_95.pdf",
+    "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+    "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+    "stereo_headset.pdf"
+  ],
+  "max_rescues_from_one_document": 1,
+  "max_regressions_from_one_document": 1,
+  "documents": [
+    {
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "rescue_count": 0,
+      "regression_count": 1,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [
+        "mmlb-0686-ea678500df"
+      ],
+      "net": -1
+    },
+    {
+      "doc_id": "2005.12872v3.pdf",
+      "rescue_count": 1,
+      "regression_count": 0,
+      "rescue_sample_ids": [
+        "mmlb-0550-f8cc9674b1"
+      ],
+      "regression_sample_ids": [],
+      "net": 1
+    },
+    {
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "2210.02442v1.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "2305.14160v4.pdf",
+      "rescue_count": 1,
+      "regression_count": 0,
+      "rescue_sample_ids": [
+        "mmlb-0982-120913ce4b"
+      ],
+      "regression_sample_ids": [],
+      "net": 1
+    },
+    {
+      "doc_id": "2307.09288v2.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "Independents-Report.pdf",
+      "rescue_count": 1,
+      "regression_count": 0,
+      "rescue_sample_ids": [
+        "mmlb-0007-d05a43a7ad"
+      ],
+      "regression_sample_ids": [],
+      "net": 1
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 1,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [
+        "mmlb-0862-4d263559a2"
+      ],
+      "net": -1
+    },
+    {
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 1,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [
+        "mmlb-0622-6f8031cbd2"
+      ],
+      "net": -1
+    },
+    {
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 1,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [
+        "mmlb-0259-7fa779f14f"
+      ],
+      "net": -1
+    },
+    {
+      "doc_id": "mi_phone.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "san-francisco-11-contents.pdf",
+      "rescue_count": 0,
+      "regression_count": 0,
+      "rescue_sample_ids": [],
+      "regression_sample_ids": [],
+      "net": 0
+    },
+    {
+      "doc_id": "stereo_headset.pdf",
+      "rescue_count": 1,
+      "regression_count": 1,
+      "rescue_sample_ids": [
+        "mmlb-0903-1444437209"
+      ],
+      "regression_sample_ids": [
+        "mmlb-0900-156fb58a65"
+      ],
+      "net": 0
+    }
+  ]
+}
