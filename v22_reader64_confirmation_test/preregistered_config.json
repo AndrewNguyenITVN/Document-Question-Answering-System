@@ -1,0 +1,63 @@
+{
+  "milestone": "V2.2 Reader64 End-to-End Development Confirmation",
+  "development_only": true,
+  "research_question": "Does frozen S3 translate into equal or better Reader64 QA than frozen ColPali top-5?",
+  "frozen_inputs": {
+    "validation_population_tag": "validation150-population-v1",
+    "validation_population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "correction_registry_sha256": "eb06b4f3d411f0f5a968766432963bbee362c7203921f14745b3bac01ce04fc9",
+    "bge_full_ranking_sha256": "e2cb0d46bd2d7285e6554e5882325da0d702eff92e58fe613eb468b47e845b5f",
+    "colpali_full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "text_availability_sha256": "235f73c79749e08d62a6cc6f543597fd879fc17081de8caf92ff03ac5ca84ede",
+    "v20_tag": "v20-protected-fixed-negative-v1",
+    "p1_full_ranking_sha256": "85fdda2719babf83c50f823ab73f88db30c081a622c93e77d5d6e0c6e45e2a3c",
+    "v21_tag": "v21-adaptive-protected-negative-v1",
+    "v21_manifest_sha256": "ec391d5c2d222780946c024cf54d0bebeb579a8e2b2f95e2ca7f26f4df5e0acf",
+    "b1_reader_source_commit": "787864290e615482336777d277769c7e06f5edad",
+    "b1_reader_git_blob": "915814554a9c8c37844320bcc85c4951f7f25ace",
+    "b3_reader_source_commit": "35c8348ab1ea77f27ebf974fe04cc6017f59d0a6",
+    "b3_reader_git_blob": "ebe1676470e341c11c8fc8312a90c30bf3ba40a8"
+  },
+  "systems": {
+    "c3": "ColPali C1-C3",
+    "c5": "ColPali C1-C5",
+    "p1": "ColPali C1-C3 plus first two unique BGE pages",
+    "s3": "C5 for no-text documents; P1 for text-bearing documents"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16"},
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
+  },
+  "statistics": {"draws": 10000, "paired_seed": 20260825, "cluster_seed": 20260826},
+  "decision_rule": {
+    "select_s3_all": [
+      "S3 overall ACC >= C5 overall ACC - 0.02",
+      "S3 overall F1 >= C5 overall F1 - 0.02",
+      "S3 cross-page ACC >= C5 cross-page ACC OR S3 cross-page F1 >= C5 cross-page F1",
+      "no statistically supported overall ACC degradation",
+      "no systematic S3-specific runtime failure"
+    ],
+    "otherwise": "SELECT_C5_FOR_FINAL"
+  }
+}

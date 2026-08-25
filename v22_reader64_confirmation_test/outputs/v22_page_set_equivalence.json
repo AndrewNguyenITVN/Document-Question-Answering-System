@@ -1,0 +1,1365 @@
+{
+  "definition": "complete Reader64 input identity equality",
+  "s3_rows": [
+    {
+      "sample_id": "mmlb-0873-d02fd8f6ca",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0818-7eee2d4196",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0953-e3c42cfd79",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0159-521aad4a20",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0269-b59218e9b1",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0633-50f7327edf",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0731-e51cfec2e7",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1043-40401fbdc6",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0900-156fb58a65",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0422-571ec5dc38",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0550-f8cc9674b1",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0807-03be6e998a",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0516-5d6b552eaa",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0012-f36a050b69",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0986-186f06c6a2",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0916-d02e2e139c",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0786-5daf1bc126",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0857-f37f119b7c",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0878-e1d730e24a",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0260-9683a4bf57",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0762-4957ac8c10",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0149-bed7dba260",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0031-33b830ce57",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0625-fcb9eb0062",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0690-8692db1686",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0896-61116c8b6e",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0841-2f8cd65bb9",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0626-73e24b9ce4",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0010-1ebf48a284",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0862-4d263559a2",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0864-9dee4575b4",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0183-709b60a4af",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0741-9c12e7ddf4",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1042-b3e7fba486",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0545-23af7159da",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0517-cbfed8c897",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0880-c09499b320",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0255-c15e0a8759",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0767-a1176a785f",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0513-1f88efea65",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0892-0db04749fb",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1041-e9f4f22330",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0874-e08044b154",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0821-3c18d94f47",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0259-7fa779f14f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0105-76a3b58443",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1045-196b0da873",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0420-25784f618e",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0984-b8996e3346",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0160-3fbf03494b",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0151-4f0559745b",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0265-65352687b3",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0623-999b90a11f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0902-6e6ff61bc2",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0839-895707c924",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0810-9be987d0d6",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0919-4f5c8974c7",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0027-5a35d9def9",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0686-ea678500df",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0179-12442232b6",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0816-305d2570de",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0280-2f712f1f7f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0106-d233ba10db",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0956-7290307437",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0157-737627b5d1",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0270-9b6f34b804",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0630-f803c27797",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0735-1a1efb30e9",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0905-487fd892e4",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0414-94c716d5dd",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0546-7fce6d09ac",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0811-75d78665f9",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0011-649b166c3b",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0982-120913ce4b",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0918-bc6d046999",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0766-012db4d16f",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0155-6a1e0d253f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0030-443b8c2481",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0621-77d250ea80",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0683-1e89718a7d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0894-772b0462c8",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0837-2b7418efd2",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0872-51317b4e4d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0819-4b3966b728",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0277-71e7cc6245",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0108-7b5ae357ec",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0951-46be53f8db",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0158-58e626b11d",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0267-68dc1d4ca3",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0628-31f618c988",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0729-9cde371a3b",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0901-2495ac7b2c",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0413-f2ae94ddad",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0547-d94b321aa2",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0813-60c8ea6936",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0515-71bb11e295",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0007-d05a43a7ad",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0981-79285d61b7",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0915-a4725cdd4a",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0788-78210895e8",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0856-00bcbb634e",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0881-b69e0a07bf",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0262-9d853afe1c",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0769-cff13433dc",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0028-57192d57ce",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0622-6f8031cbd2",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0689-6c4b023c39",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0898-b4dbadd5df",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0838-ce21f4c852",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0869-d8239c24ef",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0814-7c9e8a97ca",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0272-00690f8405",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0110-d620bd236d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0957-59258dd2b8",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0732-aaf8c13763",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0903-1444437209",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0423-450cb64a89",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0549-df23d7e653",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0812-9147378e87",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0511-56861e4a71",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0983-88e4b337fb",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0921-ba8cce92a6",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0858-18fc3d03a7",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0253-6e7dccc1a5",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0765-29e441c9f3",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0153-decc42fdfd",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0032-f45638114b",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0684-2e48b4cf9d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0897-413414bd41",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0843-30bb0c733f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0181-747b1bd48b",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0820-47bb060278",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0274-fc3e1a8c1f",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0631-3f79c26f78",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0733-a6f7fdb170",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-1050-f3958dd2b5",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0412-f6e9e2d7ec",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0514-2825d5f656",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0861-8b5d87ecd5",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0876-cda9cc196d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0264-5dc6e76ba2",
+      "text_available": false,
+      "reuse_source": "c5",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0763-68c615d891",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0687-dbd6251f69",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    },
+    {
+      "sample_id": "mmlb-0893-f8fe6bf40d",
+      "text_available": true,
+      "reuse_source": "p1",
+      "ordered_pages_equal": true,
+      "page_images_equal": true,
+      "reader_input_identity_equal": true,
+      "cache_equivalent": true
+    }
+  ],
+  "s3_reuse_counts": {
+    "c5_no_text": 55,
+    "p1_text_bearing": 95
+  },
+  "p1_equals_c5_sample_ids": [
+    "mmlb-0626-73e24b9ce4",
+    "mmlb-0689-6c4b023c39"
+  ],
+  "p1_equals_c5_count": 2,
+  "all_s3_equivalent": true
+}
