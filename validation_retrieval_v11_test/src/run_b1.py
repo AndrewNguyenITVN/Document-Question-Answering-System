@@ -5,6 +5,8 @@ import json
 import sys
 from pathlib import Path
 
+from huggingface_hub import snapshot_download
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common import CACHE, DATASET_ROOT, OUTPUTS, WORKSPACE, load_population, write_json, write_jsonl
@@ -16,8 +18,21 @@ from b1_m3docrag.pages import load_page_metadata, render_pdf
 
 BACKBONE = "vidore/colpaligemma-3b-pt-448-base"
 ADAPTER = "vidore/colpali-v1.2"
+BACKBONE_REVISION = "30ab955d073de4a91dc5a288e8c97226647e3e5a"
+ADAPTER_REVISION = "6e6cf48566f6fbb8eb429a4bf90f39006d703317"
 PAGES = CACHE / "b1_pages"
 EMBEDDINGS = CACHE / "b1_colpali"
+
+
+def load_runtime() -> ColPaliRuntime:
+    """Load pinned snapshots locally while preserving canonical IDs in cache metadata."""
+    backbone_path = snapshot_download(BACKBONE, revision=BACKBONE_REVISION, local_files_only=True)
+    adapter_path = snapshot_download(ADAPTER, revision=ADAPTER_REVISION, local_files_only=True)
+    runtime = ColPaliRuntime(backbone_path, adapter_path)
+    # Cache compatibility/provenance must use stable model IDs, not machine-local paths.
+    runtime.backbone = BACKBONE
+    runtime.adapter = ADAPTER
+    return runtime
 
 
 def render() -> None:
@@ -32,7 +47,7 @@ def render() -> None:
 
 def embed() -> None:
     docs = list(dict.fromkeys(row["doc_id"] for row in load_population()))
-    runtime = ColPaliRuntime(BACKBONE, ADAPTER)
+    runtime = load_runtime()
     results = []
     for number, doc_id in enumerate(docs, 1):
         metadata = runtime.embed_document(doc_id, PAGES, EMBEDDINGS, batch_size=1, force=False)
@@ -46,7 +61,7 @@ def embed() -> None:
 
 def retrieve() -> None:
     population = load_population()
-    runtime = ColPaliRuntime(BACKBONE, ADAPTER)
+    runtime = load_runtime()
     rows, times = [], []
     for number, sample in enumerate(population, 1):
         page_count = load_page_metadata(sample["doc_id"], PAGES)["number_of_pages"]
@@ -71,4 +86,3 @@ def retrieve() -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(); parser.add_argument("command", choices=("render", "embed", "retrieve"))
     {"render": render, "embed": embed, "retrieve": retrieve}[parser.parse_args().command]()
-

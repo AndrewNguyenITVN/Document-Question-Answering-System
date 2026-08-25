@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from analyze import all_evidence, hit, metrics, partition
 from common import load_population, sha256, POPULATION_PATH
 from run_b0 import complete_page_ranking
+from run_b1 import ADAPTER_REVISION, BACKBONE_REVISION
 
 
 class ProtocolTests(unittest.TestCase):
@@ -31,6 +32,9 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual([row["page_idx"] for row in ranking], [2, 0, 1, 3])
         self.assertEqual([row["rank"] for row in ranking], [1, 2, 3, 4])
         self.assertTrue(all(row["page_score"] == -1.0e9 for row in ranking[1:]))
+    def test_colpali_snapshots_are_pinned(self):
+        self.assertEqual(len(BACKBONE_REVISION), 40)
+        self.assertEqual(len(ADAPTER_REVISION), 40)
 
 
 if __name__ == "__main__": unittest.main()
