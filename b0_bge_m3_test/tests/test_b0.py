@@ -27,6 +27,11 @@ class TinyTokenizer:
         return " ".join(str(x) for x in ids)
 
 
+class ExpandingRoundTripTokenizer(TinyTokenizer):
+    def decode(self, ids, skip_special_tokens=True):
+        return super().decode(ids, skip_special_tokens) + " 99"
+
+
 class B0Tests(unittest.TestCase):
     def test_page_aware_chunking_never_crosses_pages(self):
         pages = [{"doc_id": "d.pdf", "page_idx": 0, "text": "1 2 3 4 5 6"}, {"doc_id": "d.pdf", "page_idx": 1, "text": "7 8 9"}]
@@ -38,6 +43,17 @@ class B0Tests(unittest.TestCase):
     def test_overlap_stays_inside_page(self):
         chunks = chunk_pages([{"doc_id": "d.pdf", "page_idx": 2, "text": "1 2 3 4 5 6 7 8"}], TinyTokenizer(), 6, 1)
         self.assertEqual(chunks[0]["content_token_end"] - chunks[1]["content_token_start"], 1)
+
+    def test_round_trip_expansion_is_shrunk_to_budget(self):
+        chunks = chunk_pages(
+            [{"doc_id": "d.pdf", "page_idx": 0, "text": "1 2 3 4 5 6 7 8"}],
+            ExpandingRoundTripTokenizer(), 6, 1,
+        )
+        self.assertTrue(all(chunk["token_count"] <= 6 for chunk in chunks))
+        self.assertTrue(all(
+            first["content_token_end"] - second["content_token_start"] == 1
+            for first, second in zip(chunks, chunks[1:])
+        ))
 
     def test_max_page_aggregation(self):
         chunks = [{"page_idx": 2, "chunk_idx": 0, "text": "a"}, {"page_idx": 2, "chunk_idx": 1, "text": "b"}, {"page_idx": 3, "chunk_idx": 0, "text": "c"}]
@@ -93,4 +109,3 @@ class B0Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

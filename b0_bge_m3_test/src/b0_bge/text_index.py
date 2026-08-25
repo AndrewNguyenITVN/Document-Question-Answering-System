@@ -58,7 +58,6 @@ def chunk_pages(pages: list[dict], tokenizer, chunk_size: int, chunk_overlap: in
     content_window = chunk_size - special_tokens
     if content_window <= chunk_overlap:
         raise ValueError("Chunk content window must exceed overlap")
-    step = content_window - chunk_overlap
     chunks: list[dict] = []
     for page in pages:
         text = page["text"].strip()
@@ -66,13 +65,22 @@ def chunk_pages(pages: list[dict], tokenizer, chunk_size: int, chunk_overlap: in
             continue
         token_ids = tokenizer.encode(text, add_special_tokens=False)
         chunk_idx = 0
-        for start in range(0, len(token_ids), step):
-            ids = token_ids[start : start + content_window]
+        start = 0
+        while start < len(token_ids):
+            end = min(start + content_window, len(token_ids))
+            ids = token_ids[start:end]
             if not ids:
                 break
             chunk_text = tokenizer.decode(ids, skip_special_tokens=True).strip()
+            token_count = len(tokenizer.encode(chunk_text, add_special_tokens=True)) if chunk_text else 0
+            # SentencePiece decode -> encode is not perfectly length preserving.
+            # Shrink the source-token boundary until the actual model input fits.
+            while chunk_text and token_count > chunk_size and end > start + 1:
+                end -= 1
+                ids = token_ids[start:end]
+                chunk_text = tokenizer.decode(ids, skip_special_tokens=True).strip()
+                token_count = len(tokenizer.encode(chunk_text, add_special_tokens=True)) if chunk_text else 0
             if chunk_text:
-                token_count = len(tokenizer.encode(chunk_text, add_special_tokens=True))
                 if token_count > chunk_size:
                     raise AssertionError(f"Chunk exceeds token budget: {token_count} > {chunk_size}")
                 chunks.append({
@@ -83,14 +91,17 @@ def chunk_pages(pages: list[dict], tokenizer, chunk_size: int, chunk_overlap: in
                     "text": chunk_text,
                     "token_count": token_count,
                     "content_token_start": start,
-                    "content_token_end": start + len(ids),
+                    "content_token_end": end,
                 })
                 chunk_idx += 1
-            if start + content_window >= len(token_ids):
+            if end >= len(token_ids):
                 break
+            next_start = end - chunk_overlap
+            if next_start <= start:
+                raise AssertionError("Chunking made no forward progress")
+            start = next_start
     return chunks
 
 
 def chunk_alignment_sha256(chunks: list[dict]) -> str:
     return sha256_text("\n".join(chunk["chunk_id"] for chunk in chunks))
-
