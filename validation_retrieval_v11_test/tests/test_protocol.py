@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from analyze import all_evidence, hit, metrics, partition
 from common import load_population, sha256, POPULATION_PATH
+from run_b0 import complete_page_ranking
 
 
 class ProtocolTests(unittest.TestCase):
@@ -25,6 +26,11 @@ class ProtocolTests(unittest.TestCase):
         a=[{"sample_id":"x","audited_gold_pages":[1],"retrieved_pages":[1]}]
         b=[{"sample_id":"x","audited_gold_pages":[1],"retrieved_pages":[2]}]
         self.assertEqual(partition(a,b,1)["bge_only_hit"]["count"],1)
+    def test_empty_text_pages_are_appended(self):
+        ranking = complete_page_ranking([{"page_idx": 2, "page_score": 0.7, "rank": 1}], 4)
+        self.assertEqual([row["page_idx"] for row in ranking], [2, 0, 1, 3])
+        self.assertEqual([row["rank"] for row in ranking], [1, 2, 3, 4])
+        self.assertTrue(all(row["page_score"] == -1.0e9 for row in ranking[1:]))
 
 
 if __name__ == "__main__": unittest.main()
