@@ -4,7 +4,7 @@
   "git": {
     "branch": "v22-reader64-confirmation",
     "preregistration_commit": "a239f7887e615a18bf4cee656fed2ed34b7797c2",
-    "result_commit": null
+    "result_commit": "dadf3009c553fe601d080a45323ec4c2b0f44a0e"
   },
   "frozen_inputs": {
     "validation_population_tag": "validation150-population-v1",
