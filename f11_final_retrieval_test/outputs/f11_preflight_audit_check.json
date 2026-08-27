@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only clerical/index integrity spot-check before any F1.1 retrieval",
+  "selection": {
+    "seed": 20260829,
+    "target": 24,
+    "algorithm": "Include every final CORRECTED_NON_OFFSET, CORRECTED_MIXED_CONVENTION, and UNCHANGED record; fill to 24 by ascending SHA256(seed:preflight:sample_id).",
+    "retrieval_or_model_output_used": false,
+    "text_available_computed": false
+  },
+  "record_count": 24,
+  "records": [
+    {
+      "spotcheck_order": 0,
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "Mention Tablet Capture Devices used by some hospitals?",
+      "answer": "['Mircosoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+      "category_tags": [
+        "cross_page"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "audited_evidence_pages": [
+        5
+      ],
+      "audit_reason": "Human visual audit confirmed all six listed items occur together on internal page_idx 5; six duplicate raw page-6 annotations were deduplicated in the overlay.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0936-7c09686aa3\\page_0004.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0936-7c09686aa3\\page_0005.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0936-7c09686aa3\\page_0006.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0936-7c09686aa3\\page_0007.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 5 contains the six named tablet-capture devices; duplicate raw page-6 annotations are correctly deduplicated."
+    },
+    {
+      "spotcheck_order": 1,
+      "sample_id": "mmlb-0960-d6c6c8a968",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "Does CFCs causes skin burn? Directly answer 'yes' or 'no'.",
+      "answer": "Yes",
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_MIXED_CONVENTION",
+      "raw_evidence_pages": [
+        18,
+        20
+      ],
+      "audited_evidence_pages": [
+        19,
+        20
+      ],
+      "audit_reason": "Human visual audit found two numbering conventions in this QA: raw page 18 points to internal page_idx 19 (UV skin-burn evidence), while raw page 20 points to internal page_idx 20 (CFC/ozone evidence).",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0960-d6c6c8a968\\page_0016.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0960-d6c6c8a968\\page_0017.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0960-d6c6c8a968\\page_0018.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0960-d6c6c8a968\\page_0019.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0960-d6c6c8a968\\page_0020.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 19 contains UV skin-burning evidence and page_idx 20 contains CFC/ozone evidence; the mixed mapping [18,20] -> [19,20] is internally consistent."
+    },
+    {
+      "spotcheck_order": 2,
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "Where is the complainant from? Your answer should be formatted as \"[City], [State]\"",
+      "answer": "Las Vegas, Nevada",
+      "category_tags": [
+        "single_page",
+        "table"
+      ],
+      "audit_status": "UNCHANGED",
+      "raw_evidence_pages": [
+        0
+      ],
+      "audited_evidence_pages": [
+        0
+      ],
+      "audit_reason": "Human visual audit confirmed that the raw zero annotation is already the correct zero-based internal page_idx 0 and contains the complainant city and state.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        0,
+        1
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0144-e50d5ca8ea\\page_0000.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0144-e50d5ca8ea\\page_0001.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 0 contains Las Vegas, Nevada for the complainant; raw zero is correctly unchanged."
+    },
+    {
+      "spotcheck_order": 3,
+      "sample_id": "mmlb-0912-23818b3e83",
+      "doc_id": "NYU_graduate.pdf",
+      "question": "List the STAFF MEMBERS IN the RESIDENCE HALL",
+      "answer": "['Residence Hall Director', 'Residence Hall Assistant Director', 'Residence Hall Resource Manager', 'Resident Assistant']",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        21
+      ],
+      "audited_evidence_pages": [
+        22
+      ],
+      "audit_reason": "Human visual audit found the requested residence-hall staff list on internal page_idx 22; the raw annotation 21 follows the brochure printed-page label rather than PDF ordinal.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0912-23818b3e83\\page_0019.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0912-23818b3e83\\page_0020.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0912-23818b3e83\\page_0021.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0912-23818b3e83\\page_0022.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 22 contains the residence-hall staff-member list and bears brochure printed page 21."
+    },
+    {
+      "spotcheck_order": 4,
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "doc_id": "NYU_graduate.pdf",
+      "question": "Where is Office of Residential Life & Housing Services?",
+      "answer": "726 Broadway, 7th Floor New York, NY 10003",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        28
+      ],
+      "audited_evidence_pages": [
+        29
+      ],
+      "audit_reason": "Human visual audit located the Office of Residential Life & Housing Services address on internal page_idx 29; the raw 28 follows the brochure printed-page label.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0908-333b8a1aa2\\page_0026.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0908-333b8a1aa2\\page_0027.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0908-333b8a1aa2\\page_0028.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0908-333b8a1aa2\\page_0029.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 29 contains the Office of Residential Life & Housing Services address and follows brochure printed page 28."
+    },
+    {
+      "spotcheck_order": 5,
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How many steps are needed to apply for housing and themed engagement communities?",
+      "answer": "3",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        25
+      ],
+      "audited_evidence_pages": [
+        26
+      ],
+      "audit_reason": "Human visual audit located the three housing application steps on internal page_idx 26, whose brochure printed-page label is 25.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0907-af206e0f0e\\page_0023.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0907-af206e0f0e\\page_0024.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0907-af206e0f0e\\page_0025.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0907-af206e0f0e\\page_0026.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 26 contains the three housing application steps and bears brochure printed page 25."
+    },
+    {
+      "spotcheck_order": 6,
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "How many \"Redacted\" signals in Page 0286 in all?",
+      "answer": "8",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        17
+      ],
+      "audited_evidence_pages": [
+        15
+      ],
+      "audit_reason": "Human visual audit located scanned page 0286 and its eight redaction marks on internal page_idx 15; neighboring internal page_idx 16 is scanned page 0287.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0147-4bb0ec5e83\\page_0015.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0147-4bb0ec5e83\\page_0016.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0147-4bb0ec5e83\\page_0017.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0147-4bb0ec5e83\\page_0018.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 15 is scanned page 0286 and contains the redaction marks; neighboring pages are 0287-0289."
+    },
+    {
+      "spotcheck_order": 7,
+      "sample_id": "mmlb-0910-a606f0d842",
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How many pictures are shown in Pages 25-28?",
+      "answer": "13",
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ],
+      "audit_status": "CORRECTED_NON_OFFSET",
+      "raw_evidence_pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "audited_evidence_pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "audit_reason": "Human visual audit mapped brochure printed pages 25-28 to internal page_idx 26-29; the raw values are printed-page labels, not PDF ordinals.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0023.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0024.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0025.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0026.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0027.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0028.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0910-a606f0d842\\page_0029.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Rendered internal page_idx 26-29 correspond to brochure printed pages 25-28 and contain the requested picture span."
+    },
+    {
+      "spotcheck_order": 8,
+      "sample_id": "mmlb-0977-998c333914",
+      "doc_id": "2312.04350v3.pdf",
+      "question": "What rung is the second ladder of causation refer to?",
+      "answer": "intervention",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        3
+      ],
+      "audited_evidence_pages": [
+        2
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0977-998c333914\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0977-998c333914\\page_0002.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0977-998c333914\\page_0003.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0977-998c333914\\page_0004.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 9,
+      "sample_id": "mmlb-0948-ba026462d3",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "question": "What company is a plaintiff?",
+      "answer": "LIBERTARIAN PARTY OF GEORGIA, INC",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        1
+      ],
+      "audited_evidence_pages": [
+        0
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        0,
+        1,
+        2
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0948-ba026462d3\\page_0000.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0948-ba026462d3\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0948-ba026462d3\\page_0002.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 10,
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "doc_id": "Macbook_air.pdf",
+      "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+      "answer": "1",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        33
+      ],
+      "audited_evidence_pages": [
+        32
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0200-4cae2fe03f\\page_0031.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0200-4cae2fe03f\\page_0032.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0200-4cae2fe03f\\page_0033.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0200-4cae2fe03f\\page_0034.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 11,
+      "sample_id": "mmlb-0771-c71db64c13",
+      "doc_id": "2405.09818v1.pdf",
+      "question": "Which figures include line plots in the paper?",
+      "answer": "['Figure 5', 'Figure 6']",
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        6,
+        7
+      ],
+      "audited_evidence_pages": [
+        5,
+        6
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0771-c71db64c13\\page_0004.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0771-c71db64c13\\page_0005.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0771-c71db64c13\\page_0006.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0771-c71db64c13\\page_0007.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0771-c71db64c13\\page_0008.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 12,
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "doc_id": "2312.04350v3.pdf",
+      "question": "What subskill does we need to collect the available data?",
+      "answer": "semantic parsing",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        2
+      ],
+      "audited_evidence_pages": [
+        1
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0976-52019dbcd7\\page_0000.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0976-52019dbcd7\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0976-52019dbcd7\\page_0002.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0976-52019dbcd7\\page_0003.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 13,
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "What is the time on the gallery screenshot when demostrating how to set galley watch faces?",
+      "answer": "10:08AM",
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        39,
+        40,
+        41
+      ],
+      "audited_evidence_pages": [
+        38,
+        39,
+        40
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0083-e73f9774a4\\page_0037.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0083-e73f9774a4\\page_0038.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0083-e73f9774a4\\page_0039.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0083-e73f9774a4\\page_0040.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0083-e73f9774a4\\page_0041.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 14,
+      "sample_id": "mmlb-0345-f2db741463",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "What is the percentage difference between the proportion of people who are very confident in Trump's ability to make wise decisions about immigration policy and those who are not confident at all?",
+      "answer": "16%",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        7
+      ],
+      "audited_evidence_pages": [
+        6
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0345-f2db741463\\page_0005.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0345-f2db741463\\page_0006.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0345-f2db741463\\page_0007.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0345-f2db741463\\page_0008.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 15,
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "doc_id": "2310.07609v1.pdf",
+      "question": "How many prompts instruction examples are listed in the main body of the paper? Please writhe down the answer in float format.",
+      "answer": "4",
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        3,
+        4
+      ],
+      "audited_evidence_pages": [
+        2,
+        3
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0287-cdb34901a2\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0287-cdb34901a2\\page_0002.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0287-cdb34901a2\\page_0003.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0287-cdb34901a2\\page_0004.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0287-cdb34901a2\\page_0005.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 16,
+      "sample_id": "mmlb-0338-fe02374923",
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "How many NUSSU constituent clubs and NUSSU committees are there respectively? Please write the answer in list format.",
+      "answer": "['15', '9']",
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        10
+      ],
+      "audited_evidence_pages": [
+        9
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0338-fe02374923\\page_0008.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0338-fe02374923\\page_0009.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0338-fe02374923\\page_0010.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0338-fe02374923\\page_0011.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 17,
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "doc_id": "2310.09158v1.pdf",
+      "question": "According to the definition in the paper, how many possible combinations of relationships can there be between two events?",
+      "answer": "6",
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        1,
+        2,
+        3
+      ],
+      "audited_evidence_pages": [
+        0,
+        1,
+        2
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0970-02af75ff3c\\page_0000.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0970-02af75ff3c\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0970-02af75ff3c\\page_0002.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0970-02af75ff3c\\page_0003.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0970-02af75ff3c\\page_0004.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 18,
+      "sample_id": "mmlb-0973-98791094ed",
+      "doc_id": "2310.09158v1.pdf",
+      "question": "Which baseline did the pre-trained Vicuna-13B perform best on MAVEN-ERE?",
+      "answer": "CoT w. logical constraints ",
+      "category_tags": [
+        "single_page",
+        "table"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        8
+      ],
+      "audited_evidence_pages": [
+        7
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0973-98791094ed\\page_0006.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0973-98791094ed\\page_0007.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0973-98791094ed\\page_0008.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0973-98791094ed\\page_0009.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 19,
+      "sample_id": "mmlb-0203-2390941585",
+      "doc_id": "Macbook_air.pdf",
+      "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+      "answer": "1-800-275-2273",
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        54,
+        55
+      ],
+      "audited_evidence_pages": [
+        53,
+        54
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0203-2390941585\\page_0052.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0203-2390941585\\page_0053.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0203-2390941585\\page_0054.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0203-2390941585\\page_0055.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0203-2390941585\\page_0056.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 20,
+      "sample_id": "mmlb-0802-179c102f26",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "How many faces are shown in this document?",
+      "answer": "10",
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        1,
+        6,
+        9,
+        11,
+        12,
+        18
+      ],
+      "audited_evidence_pages": [
+        0,
+        5,
+        8,
+        10,
+        11,
+        17
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0000.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0001.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0002.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0004.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0005.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0006.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0007.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0008.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0009.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0010.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0011.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0012.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0013.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0016.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0017.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0018.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0802-179c102f26\\page_0019.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 21,
+      "sample_id": "mmlb-0801-2b4505c143",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What are the services of ValueEdge ops?",
+      "answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        17
+      ],
+      "audited_evidence_pages": [
+        16
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0801-2b4505c143\\page_0015.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0801-2b4505c143\\page_0016.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0801-2b4505c143\\page_0017.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0801-2b4505c143\\page_0018.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 22,
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "For the users with the safety approval of UL Listed and CSA , what is the second bullet point for safety?",
+      "answer": "Operate the unit on 100-240V AC only. ",
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        25
+      ],
+      "audited_evidence_pages": [
+        24
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0307-c6007d9e43\\page_0023.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0307-c6007d9e43\\page_0024.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0307-c6007d9e43\\page_0025.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0307-c6007d9e43\\page_0026.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    },
+    {
+      "spotcheck_order": 23,
+      "sample_id": "mmlb-0958-fe9a215e0e",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "What are two examples of reflecting surfaces?",
+      "answer": "['shiny object', 'mirror']",
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ],
+      "audit_status": "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "raw_evidence_pages": [
+        9
+      ],
+      "audited_evidence_pages": [
+        8
+      ],
+      "audit_reason": "Human visual audit confirmed this sample's annotated one-based PDF-page ordinals individually against the rendered evidence; converted here to zero-based internal page_idx.",
+      "audit_notes": "Reviewed the candidate-specific rendered annotation neighborhood listed in reviewed_page_indices; no retrieval, OCR, reader, evaluator, or global transform used.",
+      "reviewed_page_indices": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "rendered_images": [
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0958-fe9a215e0e\\page_0007.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0958-fe9a215e0e\\page_0008.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0958-fe9a215e0e\\page_0009.png",
+        "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\final_heldout_population_f10\\audit\\views\\mmlb-0958-fe9a215e0e\\page_0010.png"
+      ],
+      "integrity_result": "PASS",
+      "integrity_notes": "Visual comparison confirmed that the rendered evidence content matches the stored rationale and audited zero-based page_idx; no clerical transcription mismatch was found."
+    }
+  ],
+  "overall_result": "PASS",
+  "checked_count": 24,
+  "failed_count": 0,
+  "retrieval_executed_before_check": false,
+  "model_output_used": false,
+  "gold_amended": false,
+  "canonical_sha256": "6b525f5912acf129d04ffbeb598b437402e373cce992cc464695e5c298b8ceb9"
+}

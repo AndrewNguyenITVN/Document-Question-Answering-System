@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.1 final held-out retrieval evaluation",
+  "status": "PREREGISTERED_BEFORE_RETRIEVAL",
+  "confirmatory": true,
+  "development_or_tuning": false,
+  "frozen_inputs": {
+    "protocol_tag": "final-protocol-freeze-v1",
+    "protocol_commit": "7b24446901aa5ee3297447c302a147ac1cfe4268",
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_tag": "final-heldout-population-v1",
+    "population_commit": "d1e9ac1ef646eeac941876147d0b7d4d5e0d2344",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_registry_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "exposure_registry_canonical_sha256": "dc43a0fbb7fc53c3a46966eb22e49368c26347f6151ab921e7e2dbbd49dfe807",
+    "final_manifest_canonical_sha256": "20edd20f3aa10162eca0ca206ec02ad960510e4a43973a0c35278c5130016ca1",
+    "dataset_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "dataset_qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "dataset_pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "qa_count": 150,
+    "document_count": 30,
+    "exact_order_frozen": true
+  },
+  "preflight": {
+    "sample_count": 24,
+    "deterministic_seed": 20260829,
+    "must_pass_before_retrieval": true,
+    "retrieval_or_model_output_allowed": false,
+    "gold_amendment_policy": "stop_before_retrieval"
+  },
+  "phase_separation": {
+    "phase_a_allowed_fields": ["sample_id", "doc_id", "question", "PDF"],
+    "phase_a_forbidden_fields": ["audited_gold_pages", "answer", "evidence_sources", "category_tags", "QA_score"],
+    "raw_rankings_must_be_committed_before_phase_b": true,
+    "phase_b_gold_source": "frozen audited correction overlay"
+  },
+  "bge": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dense_only": true,
+    "dimension": 1024,
+    "normalized": true,
+    "similarity": "dot_product_of_l2_normalized_dense_vectors",
+    "query_instruction": null,
+    "text_extraction": "PyMuPDF Page.get_text('text', sort=True)",
+    "ocr": false,
+    "chunk_size_model_tokens": 512,
+    "chunk_overlap_tokens": 64,
+    "cross_page_chunks": false,
+    "page_aggregation": "maximum chunk score",
+    "tie_break": "score descending then page_idx ascending"
+  },
+  "text_available": {
+    "level": "document",
+    "definition": "true iff frozen B0 PyMuPDF extraction produced at least one BGE chunk for the document",
+    "may_not_change_membership": true
+  },
+  "colpali": {
+    "backbone": "vidore/colpaligemma-3b-pt-448-base",
+    "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "adapter": "vidore/colpali-v1.2",
+    "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "render_dpi": 144,
+    "embedding_batch_size": 1,
+    "scoring": "M3DocRAG ColPali processor.score_multi_vector late-interaction MaxSim",
+    "tie_break": "score descending then page_idx ascending",
+    "reranker": false,
+    "query_rewriting": false,
+    "ocr": false
+  },
+  "systems": {
+    "BGE": "first five pages of full BGE ranking for selected-budget reporting",
+    "C3": "first three pages of the one ColPali full ranking",
+    "C5": "first five pages of the same ColPali full ranking",
+    "equal_RRF": "1/(60+one_based_BGE_rank) + 1/(60+one_based_ColPali_rank); tie by best individual rank then page_idx",
+    "P1": "protect ColPali C1-C3; append first two unique BGE pages; fallback to unused ColPali; full tail follows ColPali order",
+    "S3": "if text_available false use C5/full ColPali; if true use P1; no other feature"
+  },
+  "primary_comparison": "S3_vs_C5",
+  "mandatory_context": "C3",
+  "metrics": [
+    "Hit@1", "Hit@3", "Hit@5", "Recall@1", "Recall@3", "Recall@5",
+    "AllEvidenceRecall@3", "AllEvidenceRecall@5", "MRR@5",
+    "cross-page AllEvidenceRecall@5"
+  ],
+  "categories": ["single_page", "cross_page", "text_layout", "table", "chart_figure"],
+  "statistics": {
+    "paired_bootstrap_draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826,
+    "mcnemar": "exact two-sided"
+  },
+  "ranking_output_schema": {
+    "fields": [
+      "sample_id", "doc_id", "question_hash", "page_count", "ordered_pages",
+      "scores", "model_config_sha256", "ranking_sha256", "query_and_scoring_ms"
+    ],
+    "complete_page_permutation": true,
+    "gold_fields_forbidden": true,
+    "checkpoint_interval_questions": 20
+  },
+  "resource_telemetry": [
+    "GPU/driver/torch/CUDA/libraries", "index time/document", "query latency/question",
+    "peak CUDA allocated/reserved", "index size", "chunk/page count", "CPU fusion latency"
+  ],
+  "prohibited": [
+    "Reader64", "Qwen", "GPT-4o/API", "Oracle", "OCR", "agent", "BEAI integration",
+    "retrieval tuning", "new policy selection"
+  ],
+  "stop_condition": "lock F1.1 results and stop before F1.2"
+}
