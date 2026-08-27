@@ -1,0 +1,17 @@
+{
+  "records": [
+    {
+      "sample_id": "mmlb-0245-b0aed58fe9",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "status": "OTHER_EXCLUDED",
+      "reason": "Excluded fail-closed during audit because the gold answer is explicitly 'Not answerable', which violates the preregistered answerable-only final population requirement.",
+      "candidate_role": "PRIMARY"
+    }
+  ],
+  "replacements": [
+    {
+      "replacement_for": "mmlb-0245-b0aed58fe9",
+      "replacement_sample_id": "mmlb-0006-9dac9dbae9"
+    }
+  ]
+}

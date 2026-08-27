@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.0",
+  "status": "FINAL_FROZEN",
+  "decision": "FINAL_HELDOUT_POPULATION_FROZEN",
+  "freeze_date": "2026-08-27",
+  "branch": "final-heldout-population-f10",
+  "git_preregistration": {
+    "protocol_commit": "7b24446901aa5ee3297447c302a147ac1cfe4268",
+    "protocol_tag": "final-protocol-freeze-v1",
+    "protocol_tag_commit": "7b24446901aa5ee3297447c302a147ac1cfe4268",
+    "selection_tooling_commit": "482b339d7a1df3170fe74b93d9be393068f20958"
+  },
+  "protocol": {
+    "status": "FINAL_FROZEN",
+    "selected_retrieval_policy": "S3",
+    "primary_final_comparison": "S3_vs_C5",
+    "mandatory_final_baselines": [
+      "C3",
+      "C5",
+      "S3"
+    ],
+    "sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e"
+  },
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_file": "samples.json",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "pdf_directory_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "checks": {
+      "qa_sha256": true,
+      "qa_count": true,
+      "pdf_count": true,
+      "pdf_aggregate": true
+    }
+  },
+  "exposure_registry": {
+    "document_count": 33,
+    "sample_count": 230,
+    "source_count": 313,
+    "uncertain_reference_count": 0,
+    "canonical_sha256": "dc43a0fbb7fc53c3a46966eb22e49368c26347f6151ab921e7e2dbbd49dfe807",
+    "file_sha256": "f37ba81a05db3712657c3a91da9483933bfe79366e63222c4580519f25503d96"
+  },
+  "eligible_pool": {
+    "document_count": 102,
+    "answerable_qa_count": 613
+  },
+  "selection": {
+    "seed": 20260829,
+    "algorithm": "Seeded shuffle of eligible documents, choose the first target_documents with answerable non-exposed samples, extend document pool only if capped capacity is below target_qa, seeded within-document shuffle, then round-robin QA allocation across frozen document order; reserve continues the same deterministic per-document queues and then eligible document order.",
+    "document_first": true,
+    "answerable_only": true,
+    "qa_per_document_cap": 10,
+    "category_optimization": false,
+    "text_available_used": false,
+    "retrieval_outputs_used": false,
+    "candidate_count": 180,
+    "initial_primary_count": 150,
+    "initial_reserve_count": 30
+  },
+  "population": {
+    "qa_count": 150,
+    "document_count": 30,
+    "exact_order_frozen": true,
+    "qa_per_document": {
+      "min": 3,
+      "average": 5.0,
+      "max": 7
+    },
+    "category_counts_overlapping": {
+      "single_page": 87,
+      "cross_page": 63,
+      "text_layout": 71,
+      "table": 37,
+      "chart_figure": 78
+    },
+    "answerable_count": 150
+  },
+  "audit": {
+    "candidate_count": 180,
+    "status_counts_all_candidates": {
+      "CORRECTED_MIXED_CONVENTION": 1,
+      "CORRECTED_NON_OFFSET": 7,
+      "CORRECTED_PRINTED_TO_PDF_INDEX": 170,
+      "OTHER_EXCLUDED": 1,
+      "UNCHANGED": 1
+    },
+    "status_counts_final_population": {
+      "CORRECTED_MIXED_CONVENTION": 1,
+      "CORRECTED_NON_OFFSET": 6,
+      "CORRECTED_PRINTED_TO_PDF_INDEX": 142,
+      "UNCHANGED": 1
+    },
+    "accepted_statuses": [
+      "CORRECTED_MIXED_CONVENTION",
+      "CORRECTED_NON_OFFSET",
+      "CORRECTED_OFFSET",
+      "CORRECTED_PRINTED_TO_PDF_INDEX",
+      "UNCHANGED"
+    ],
+    "excluded_statuses": [
+      "AMBIGUOUS",
+      "INVALID_DOCUMENT_MISMATCH",
+      "MISSING_EVIDENCE",
+      "OTHER_EXCLUDED"
+    ],
+    "global_page_transform_applied": false,
+    "canonical_sha256": "eed67ee97700182dd91f6bfaf3f625e9252256a45888da8a8b4208dbd790e058",
+    "file_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6"
+  },
+  "exclusions_and_replacements": {
+    "exclusion_count": 1,
+    "replacement_count": 1,
+    "remaining_reserve_count": 29,
+    "records": [
+      {
+        "sample_id": "mmlb-0245-b0aed58fe9",
+        "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+        "status": "OTHER_EXCLUDED",
+        "reason": "Excluded fail-closed during audit because the gold answer is explicitly 'Not answerable', which violates the preregistered answerable-only final population requirement.",
+        "candidate_role": "PRIMARY"
+      }
+    ],
+    "replacements": [
+      {
+        "replacement_for": "mmlb-0245-b0aed58fe9",
+        "replacement_sample_id": "mmlb-0006-9dac9dbae9"
+      }
+    ]
+  },
+  "overlap_verification": {
+    "exposed_document_overlap_count": 0,
+    "prior_sample_overlap_count": 0,
+    "exposed_document_overlap": [],
+    "prior_sample_overlap": []
+  },
+  "anti_leakage_execution_record": {
+    "retrieval_executed": false,
+    "reader_executed": false,
+    "gpt4o_or_api_executed": false,
+    "oracle_executed": false,
+    "ocr_executed": false,
+    "agent_or_controller_executed": false,
+    "s3_executed": false,
+    "text_available_computed": false,
+    "retrieval_artifacts_created_for_final_samples": false
+  },
+  "deviations": [
+    {
+      "id": "ANSWERABLE_FILTER_ASSERTION_GAP",
+      "impact": "Contained before freeze",
+      "description": "The preregistered selector declared answerable_only but did not explicitly reject the literal gold answer 'Not answerable'. Manual audit excluded that one primary candidate fail-closed and the frozen reserve order supplied exactly one replacement. Final membership was not rebalanced and contains 150 answerable QA."
+    }
+  ],
+  "artifact_sha256": {
+    "FINAL_PROTOCOL_FREEZE.json": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "preregistered_population_config.json": "0aba7076f72172f876cba0fa4d42f5df6e623f150fea109d1115e2221a0013be",
+    "audit/exposed_document_registry.json": "f37ba81a05db3712657c3a91da9483933bfe79366e63222c4580519f25503d96",
+    "audit/final_heldout_page_corrections.json": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "outputs/final_candidate_plan.json": "e6a4052b212eb151ddac79492e969ba9e5086a4e406181c4f829f1730f0dbf6c",
+    "outputs/final_heldout_population.json": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "outputs/final_heldout_exclusions.json": "67f3866e90d14411ef3c12a97c50edc7d013525eda74392f52182f2534706ff3",
+    "outputs/final_heldout_reserve.json": "d4f53261b11aef216badc683bccaac9c8601b219f8239a3115b3178281676fb8",
+    "outputs/final_heldout_document_list.json": "c65227f11dbd044dba67ed7c1a759fe3d93df708a507c4c62c8f81a9ee1fc67a"
+  },
+  "manifest_canonical_sha256": "20edd20f3aa10162eca0ca206ec02ad960510e4a43973a0c35278c5130016ca1"
+}

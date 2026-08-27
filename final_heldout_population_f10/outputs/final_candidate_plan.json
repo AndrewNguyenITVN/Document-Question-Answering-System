@@ -1,0 +1,4086 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_file": "samples.json",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "pdf_directory_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "checks": {
+      "qa_sha256": true,
+      "qa_count": true,
+      "pdf_count": true,
+      "pdf_aggregate": true
+    }
+  },
+  "seed": 20260829,
+  "algorithm": "Seeded shuffle of eligible documents, choose the first target_documents with answerable non-exposed samples, extend document pool only if capped capacity is below target_qa, seeded within-document shuffle, then round-robin QA allocation across frozen document order; reserve continues the same deterministic per-document queues and then eligible document order.",
+  "answerable_only": true,
+  "document_first": true,
+  "text_available_used": false,
+  "retrieval_outputs_used": false,
+  "category_optimization": false,
+  "qa_per_document_cap": 10,
+  "target_qa": 150,
+  "target_documents": 30,
+  "eligible_document_count": 102,
+  "eligible_qa_count": 613,
+  "exposed_document_count": 33,
+  "selected_document_order": [
+    "PP_2021.04.22_voting-access_REPORT.pdf",
+    "3M_2018_10K.pdf",
+    "PH_2016.06.08_Economy-Final.pdf",
+    "tacl_a_00660.pdf",
+    "2312.09390v1.pdf",
+    "Macbook_air.pdf",
+    "StudentSupport_Guidebook.pdf",
+    "honor_watch_gs_pro.pdf",
+    "welcome-to-nus.pdf",
+    "PG_2020.03.09_US-Germany_FINAL.pdf",
+    "ADOBE_2015_10K.pdf",
+    "2405.09818v1.pdf",
+    "edb88a99670417f64a6b719646aed326.pdf",
+    "disciplined-agile-business-analysis-160218012713_95.pdf",
+    "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+    "NETFLIX_2015_10K.pdf",
+    "2024.ug.eprospectus.pdf",
+    "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+    "obs-productdesc-en.pdf",
+    "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+    "2310.07609v1.pdf",
+    "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+    "a4f3ced0696009fec3179f493e4f28c4.pdf",
+    "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+    "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+    "transform-software-delivery-with-valueedge-brochure.pdf",
+    "NYU_graduate.pdf",
+    "2312.04350v3.pdf",
+    "2310.09158v1.pdf",
+    "PP_2019.01.17_Trump-economy_FINAL2.pdf"
+  ],
+  "initial_primary": [
+    {
+      "sample_id": "mmlb-0924-656d8781b0",
+      "source_index": 924,
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "question": "What percentage of Republicans strongly favor automatically registering all eligible citizens to vote?",
+      "answer": "14%",
+      "raw_evidence_pages": [
+        9
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 0,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1090-9f01448fd7",
+      "source_index": 1090,
+      "doc_id": "3M_2018_10K.pdf",
+      "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+      "answer": "-3.65%",
+      "raw_evidence_pages": [
+        64
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 1,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0002-2e0634f583",
+      "source_index": 2,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "From this report, which subgroup among Hispanics has gained most confidence from 2008 to 2015? ",
+      "answer": "Some college or more",
+      "raw_evidence_pages": [
+        14
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 2,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0649-09a7be7785",
+      "source_index": 649,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "For all the papers that are listed in Table 1 and Table 2, how many of them are proposed in 2021?",
+      "answer": "1",
+      "raw_evidence_pages": [
+        5,
+        6
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 3,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0887-3dcb35feb2",
+      "source_index": 887,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "List all the sections that discuss about the experiment setup?",
+      "answer": "['Section 4.1', 'Section 4.2', 'Section 4.3', 'Appendix A']",
+      "raw_evidence_pages": [
+        7,
+        8,
+        9,
+        10,
+        28
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 4,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0202-9fc3dad6e5",
+      "source_index": 202,
+      "doc_id": "Macbook_air.pdf",
+      "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+      "answer": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+      "raw_evidence_pages": [
+        66,
+        67,
+        68
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 5,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "source_index": 553,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "What is the bus route number that appears in the figure of this document?",
+      "answer": "179",
+      "raw_evidence_pages": [
+        12
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 6,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "source_index": 83,
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "What is the time on the gallery screenshot when demostrating how to set galley watch faces?",
+      "answer": "10:08AM",
+      "raw_evidence_pages": [
+        39,
+        40,
+        41
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 7,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0341-fa191b19d3",
+      "source_index": 341,
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "How many Halls of Residence,  Residential colleges,  and student residences are there in NUS respectively? Please write the answer in list with ascending order, e.g., [\"1\",\"2\"]",
+      "answer": "['2', '5', '7']",
+      "raw_evidence_pages": [
+        17,
+        18
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 8,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0121-9fd9661520",
+      "source_index": 121,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "Enumerate all chapter names (for example, Sharp divides in German and American views of security issues, from use of force to defense budgeting) that discussed the relationship between Germany or the U.S. with NATO. Your answer should be a list.",
+      "answer": "['Sharp divides in German and American views of security issues, from use of force to defense budgeting', 'Americans and Germans differ in their views of international organizations and leaders']",
+      "raw_evidence_pages": [
+        6,
+        17
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 9,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "source_index": 1066,
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "question": "what is the FY2015 operating cash flow ratio for Adobe?",
+      "answer": "0.66",
+      "raw_evidence_pages": [
+        59,
+        63
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "List",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 10,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0776-0bcfcbd9c5",
+      "source_index": 776,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "Does llama-1 apply qknorm? Directly answer 'yse' or 'no'",
+      "answer": "no",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 11,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0146-be00009431",
+      "source_index": 146,
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "When the complainant applied for return? Format your answer as YYYY-MM-DD.",
+      "answer": "2014-10-06",
+      "raw_evidence_pages": [
+        15
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 12,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0967-98b640f826",
+      "source_index": 967,
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "question": "How many times does \"Barclays\" appear on page 4?",
+      "answer": "5",
+      "raw_evidence_pages": [
+        4
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 13,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0525-5720c0d1e4",
+      "source_index": 525,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "In 2013, what is the total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories on the platform whose metrics include Followers, Tweet Clicks, Video Views, Tweet Reach, Engagement Rate, Completion Rate, Engagement: Mentions, Retweets, Likes, Top Tweet, Top Mention, Top Follower, Top Media Tweet, and Twitter Referral Traffic?",
+      "answer": "32",
+      "raw_evidence_pages": [
+        15,
+        18
+      ],
+      "evidence_sources": [
+        "Table",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 14,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1038-0263f361ad",
+      "source_index": 1038,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what is operating leases occurred in FY 2015 for Netfilx?Answer in million.",
+      "answer": "34.7",
+      "raw_evidence_pages": [
+        54
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 15,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0101-9a98999d6f",
+      "source_index": 101,
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "question": "Student from which major has a picture of playing badminton in this brochure?",
+      "answer": "Medicine",
+      "raw_evidence_pages": [
+        22
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 16,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0960-d6c6c8a968",
+      "source_index": 960,
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "Does CFCs causes skin burn? Directly answer 'yes' or 'no'.",
+      "answer": "Yes",
+      "raw_evidence_pages": [
+        18,
+        20
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 17,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "source_index": 327,
+      "doc_id": "obs-productdesc-en.pdf",
+      "question": "How many common operations supported by each system-defined policy or role of OBS? Write down the answer in int format.",
+      "answer": "42",
+      "raw_evidence_pages": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "evidence_sources": [
+        "Table",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 18,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0305-f1576c2ab5",
+      "source_index": 305,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "A transmitter operating at a frequency of 500 MHz has a rated maximum output power of 10 W. Using the recommended separation distances between portable and mobile RF communications equipment and the M270TF-XXX / M320TF-XXX, calculate the minimum separation distance required for this transmitter. Write down the answer in float format with 2 decimals.",
+      "answer": "2.92",
+      "raw_evidence_pages": [
+        23
+      ],
+      "evidence_sources": [
+        "Table",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 19,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "source_index": 281,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "How many numbers with blue color are mentioned in the example figure of question-guidue reasoning?",
+      "answer": "2",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 20,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0248-a4551fa648",
+      "source_index": 248,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "What is the sum of the number of cars in the figures on page 2 and the number of bars in the figures on page 4? Write the answer in int format.",
+      "answer": "6",
+      "raw_evidence_pages": [
+        2,
+        4
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 21,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "source_index": 950,
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "question": "What is the date of the document? Format your answer as YYYY-MM-DD.",
+      "answer": "2022-01-05",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 22,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "source_index": 496,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "What's the value of the smallest bar in the graph about the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 23,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0827-f998c6a769",
+      "source_index": 827,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "Among the most important applications listed, which one is shown a picture of the interface as an example",
+      "answer": "Electronic Medical Records",
+      "raw_evidence_pages": [
+        7,
+        11
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 24,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0803-7ab3ef0ae2",
+      "source_index": 803,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What is the title of the page that contains a screenshot?",
+      "answer": "ValueEdge insights",
+      "raw_evidence_pages": [
+        10
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 25,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0912-23818b3e83",
+      "source_index": 912,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "List the STAFF MEMBERS IN the RESIDENCE HALL",
+      "answer": "['Residence Hall Director', 'Residence Hall Assistant Director', 'Residence Hall Resource Manager', 'Resident Assistant']",
+      "raw_evidence_pages": [
+        21
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 26,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "source_index": 980,
+      "doc_id": "2312.04350v3.pdf",
+      "question": "Which model performs the best on Cladder?",
+      "answer": "GPT-4",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 27,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "source_index": 969,
+      "doc_id": "2310.09158v1.pdf",
+      "question": "The author mainly conducted experiments on which two tasks?",
+      "answer": "['event relation extraction', 'deductive reasoning']",
+      "raw_evidence_pages": [
+        1,
+        2,
+        3
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 28,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "source_index": 345,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "What is the percentage difference between the proportion of people who are very confident in Trump's ability to make wise decisions about immigration policy and those who are not confident at all?",
+      "answer": "16%",
+      "raw_evidence_pages": [
+        7
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 29,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0925-d734c0993c",
+      "source_index": 925,
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "question": "Among Republicans, which age group has the highest proportion of support for making Election Day a national holiday?",
+      "answer": "18-34",
+      "raw_evidence_pages": [
+        11
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 30,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1089-a907a2b286",
+      "source_index": 1089,
+      "doc_id": "3M_2018_10K.pdf",
+      "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+      "answer": "93",
+      "raw_evidence_pages": [
+        104
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 31,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0001-ff747b3f2e",
+      "source_index": 1,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+      "answer": "Latinos interviewed by cellphone",
+      "raw_evidence_pages": [
+        19,
+        20
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 32,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0647-8370047b19",
+      "source_index": 647,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "For the papers that adopted the Self-Refine strategy in Table 2, how many of them are not mentioned in the \"Self-Correction\" section of page 9? Write the answer in int format.",
+      "answer": "5",
+      "raw_evidence_pages": [
+        6,
+        9
+      ],
+      "evidence_sources": [
+        "Table",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 33,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0882-cbb1fb7658",
+      "source_index": 882,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "In Figure 1, compared the second subfigure, what is the difference of the first subfigure on supervisor-student relationship?",
+      "answer": "\"humans supervise models are weaker than humans\"",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 34,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "source_index": 200,
+      "doc_id": "Macbook_air.pdf",
+      "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+      "answer": "1",
+      "raw_evidence_pages": [
+        33
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 35,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "source_index": 551,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "According to the PDF source, what is the telephone number of Prime Taxi?",
+      "answer": "+65 6778-0808",
+      "raw_evidence_pages": [
+        43
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 36,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0087-95f032b355",
+      "source_index": 87,
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "How many distinct button functions are there during a workout?",
+      "answer": "5",
+      "raw_evidence_pages": [
+        12,
+        13
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 37,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0338-fe02374923",
+      "source_index": 338,
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "How many NUSSU constituent clubs and NUSSU committees are there respectively? Please write the answer in list format.",
+      "answer": "['15', '9']",
+      "raw_evidence_pages": [
+        10
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 38,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "source_index": 122,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "List all titles of the charts (for example, Americans and Germans diverge sharply in their views of bilateral relations) in which the results are grouped by political affiliation.",
+      "answer": "['Republican support for increased defense spending from Europe has waned since 2017', 'Supporters of CDU/CSU more likely to favor increased defense spending', 'Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel', 'Supporters of different parties take alternate stances on U.S.-German cooperation', 'Ideological differences in views of the UN, EU and Russia']",
+      "raw_evidence_pages": [
+        8,
+        12,
+        14,
+        18
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "List",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 39,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1067-32584a3b1f",
+      "source_index": 1067,
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "question": "what is roa for ADBE in FY2015?",
+      "answer": "0.053",
+      "raw_evidence_pages": [
+        59,
+        60
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 40,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0775-2eadfd6058",
+      "source_index": 775,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "How many subplots are related to obvious loss spikies?",
+      "answer": "1",
+      "raw_evidence_pages": [
+        6,
+        7
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 41,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "source_index": 147,
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "How many \"Redacted\" signals in Page 0286 in all?",
+      "answer": "8",
+      "raw_evidence_pages": [
+        17
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 42,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0968-29b00416ae",
+      "source_index": 968,
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "question": "What stages does high level lifecycle have more than basic lifecycle?",
+      "answer": "['concept', 'production']",
+      "raw_evidence_pages": [
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 43,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0529-e94ea9b06e",
+      "source_index": 529,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "Which metrics are NOT included in LinkedIn Metrics: Post Reach, Post Types, Video Views?",
+      "answer": "['Post Reach', 'Video Views']",
+      "raw_evidence_pages": [
+        13,
+        18,
+        23
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 44,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1036-c27a26ee50",
+      "source_index": 1036,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what is sales to stockholder equity ratio  of Neflix in FY 2015? Round your answer to three decimal places.",
+      "answer": "3.049",
+      "raw_evidence_pages": [
+        40,
+        43
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 45,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0104-fafe766c2f",
+      "source_index": 104,
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "question": "How many schools from College of Humanities, Arts, and Social Sciences are not individually introduced in detail?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        12,
+        13
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 46,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0958-fe9a215e0e",
+      "source_index": 958,
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "What are two examples of reflecting surfaces?",
+      "answer": "['shiny object', 'mirror']",
+      "raw_evidence_pages": [
+        9
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 47,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0322-86b02cd01a",
+      "source_index": 322,
+      "doc_id": "obs-productdesc-en.pdf",
+      "question": "What are the compared item with blue color in Table1-1? Write the answer in list format with alphabetical order.",
+      "answer": "['Data restore', 'Designed durability', 'Designed durability (multi-AZ)']",
+      "raw_evidence_pages": [
+        7,
+        8
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Table"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 48,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0309-74145208dc",
+      "source_index": 309,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "In the Section Warning and Cautions, what is the subsection name contains a figure of screen in the guidebook?",
+      "answer": "3.6.8  Flat surface for better maintenance ",
+      "raw_evidence_pages": [
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 49,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0288-5943c00392",
+      "source_index": 288,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "What is the average performance gap between the ProgramFC performance and our proposed system in the HOVER dataset? Please write down the answer in float format with 2 decimals.",
+      "answer": "0.45",
+      "raw_evidence_pages": [
+        6
+      ],
+      "evidence_sources": [
+        "Table",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 50,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "source_index": 242,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "What percentage of land area was rezoned in the Bronx from 2003-2007?",
+      "answer": "18.40%",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 51,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0949-bb6d995500",
+      "source_index": 949,
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "question": "WHAT IS USCA CASE NUMBER?",
+      "answer": "21-13199",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 52,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0497-bc859cca89",
+      "source_index": 497,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "What's the average value of all orange bars in the chart about the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic?",
+      "answer": "21",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 53,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0938-80dfe4328a",
+      "source_index": 938,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "How many times does \"HIT\" appear in slide?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        1,
+        3,
+        4
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 54,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "source_index": 801,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What are the services of ValueEdge ops?",
+      "answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+      "raw_evidence_pages": [
+        17
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 55,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "source_index": 907,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How many steps are needed to apply for housing and themed engagement communities?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        25
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 56,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "source_index": 974,
+      "doc_id": "2312.04350v3.pdf",
+      "question": "how many key steps did the author divide causal inference into?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 57,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0973-98791094ed",
+      "source_index": 973,
+      "doc_id": "2310.09158v1.pdf",
+      "question": "Which baseline did the pre-trained Vicuna-13B perform best on MAVEN-ERE?",
+      "answer": "CoT w. logical constraints ",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 58,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0350-2b6dff002b",
+      "source_index": 350,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "Compared to Trump in January 2019, what higher percentage of Republicans believed that Clinton in February 1995 would be an unsuccessful president in the long run?",
+      "answer": "45%",
+      "raw_evidence_pages": [
+        15
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 59,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "source_index": 922,
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "question": "Compared to October 2018, by how much did the proportion of Democrats who support automatically registering all eligible citizens to vote increase by April 2021?",
+      "answer": "4%",
+      "raw_evidence_pages": [
+        6
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 60,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1087-caad1eea44",
+      "source_index": 1087,
+      "doc_id": "3M_2018_10K.pdf",
+      "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+      "answer": "$1577.00",
+      "raw_evidence_pages": [
+        60
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 61,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0005-35c023a2c5",
+      "source_index": 5,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "According to this report, among the Hispanics shaped by four current personal financial situation, which situation involves the highest percentage that expects their future financial situation to get a lot worse?",
+      "answer": "Poor Financial Condition",
+      "raw_evidence_pages": [
+        16
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 62,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0643-6c21746311",
+      "source_index": 643,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "Among the three correction strategies: training-time correction, generation-time correction, and post-hoc correction, which one has the most representative papers in the survey? ",
+      "answer": "post-hoc correction",
+      "raw_evidence_pages": [
+        5,
+        6
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 63,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0889-269658d320",
+      "source_index": 889,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "In Figure 9 including three subfigures, among six different methods, which one is the best?",
+      "answer": "finetune g.t.",
+      "raw_evidence_pages": [
+        14
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 64,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0199-0d04b9f4c0",
+      "source_index": 199,
+      "doc_id": "Macbook_air.pdf",
+      "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+      "answer": "['Page 45', 'Page 49', 'Page 50']",
+      "raw_evidence_pages": [
+        45,
+        49,
+        50
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 65,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0556-043416f504",
+      "source_index": 556,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "What is the bank names shown in the figure of this document?",
+      "answer": "['OCBC', 'citibank', 'DBS']",
+      "raw_evidence_pages": [
+        34
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 66,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0085-7a250d8096",
+      "source_index": 85,
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "What are the colors of the icons that the users touch to move the app up and remove the app respectively?",
+      "answer": "['gray', 'red']",
+      "raw_evidence_pages": [
+        16
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 67,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0340-85adde78e9",
+      "source_index": 340,
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "How many people are there in the Figure from page 19 to page 21? Please write the answer in float format.",
+      "answer": "8",
+      "raw_evidence_pages": [
+        11,
+        12
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 68,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0118-e1b8a58776",
+      "source_index": 118,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "What's the percentage value of west Germany respondents viewing Germany's relationship with the United States is as important as its relationship with Russia?",
+      "answer": "29%",
+      "raw_evidence_pages": [
+        15
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 69,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1068-fd7dd90eea",
+      "source_index": 1068,
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+      "answer": "0.77",
+      "raw_evidence_pages": [
+        63,
+        99
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 70,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "source_index": 778,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "At which step, the loss spikes when without QK-norm?",
+      "answer": "150k",
+      "raw_evidence_pages": [
+        6
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 71,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "source_index": 144,
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "Where is the complainant from? Your answer should be formatted as \"[City], [State]\"",
+      "answer": "Las Vegas, Nevada",
+      "raw_evidence_pages": [
+        0
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 72,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0962-8506d73d5b",
+      "source_index": 962,
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "question": "How many black arrows are part of the DISCIPLINED AGILE logo?",
+      "answer": "2",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 73,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0526-3ebea1b108",
+      "source_index": 526,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "Which account tweets content tagged #WednesdayWisdom?",
+      "answer": "Target",
+      "raw_evidence_pages": [
+        16
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 74,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1035-1a4dd8875b",
+      "source_index": 1035,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what is research and development expense of Neflix in FY 2015? Answer in thousands.",
+      "answer": "650788.00",
+      "raw_evidence_pages": [
+        24
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 75,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0103-d14209fde7",
+      "source_index": 103,
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "question": "Which colleges/schools/institutes from NTU use year 3 students as cover page student model?",
+      "answer": "['College of Engineering', 'Nanyang Business School', 'National Institute of Education']",
+      "raw_evidence_pages": [
+        10,
+        17,
+        18
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 76,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "source_index": 961,
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "Cold is the catalyst for what reaction?",
+      "answer": "the chemical reaction involving CFCs.",
+      "raw_evidence_pages": [
+        21
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 77,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "source_index": 326,
+      "doc_id": "obs-productdesc-en.pdf",
+      "question": "How many end-use mobile electronic devices are contained in the Enterprise cloud boxes (web disks) in the flow chart? ",
+      "answer": "4",
+      "raw_evidence_pages": [
+        22
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 78,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "source_index": 312,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "Among the tables in Appendix, how many columns does table has the largest layout contain? Write the answer in int format.",
+      "answer": "3",
+      "raw_evidence_pages": [
+        31,
+        32
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)",
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 79,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0286-2bb64efd36",
+      "source_index": 286,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "What is the color of the model rectangle in the figure of page 4 that appears both in QA model and Reasone moduler in the paper?",
+      "answer": "Yellow",
+      "raw_evidence_pages": [
+        2,
+        4,
+        5
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 80,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0245-b0aed58fe9",
+      "source_index": 245,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "What is the color of the bike in the picture on page 2?",
+      "answer": "Not answerable",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "None",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 81,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0948-ba026462d3",
+      "source_index": 948,
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "question": "What company is a plaintiff?",
+      "answer": "LIBERTARIAN PARTY OF GEORGIA, INC",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 82,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0498-a2ea17c5e4",
+      "source_index": 498,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "According to the 2015 National Survey of Latinos details, which group of Latinos has the largest sample size among the 1500 samples in total?",
+      "answer": "Foreign born (excl. PR)",
+      "raw_evidence_pages": [
+        26
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 83,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "source_index": 935,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "TOP security concerns of computerized medical information DIAGRAM DISCUSSED ABOUT WHICH YEAR? List all of them like ['2014', '2018', '2020'].",
+      "answer": "[2005, 2006]",
+      "raw_evidence_pages": [
+        12
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 84,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0802-179c102f26",
+      "source_index": 802,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "How many faces are shown in this document?",
+      "answer": "10",
+      "raw_evidence_pages": [
+        1,
+        6,
+        9,
+        11,
+        12,
+        18
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 85,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0910-a606f0d842",
+      "source_index": 910,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How many pictures are shown in Pages 25-28?",
+      "answer": "13",
+      "raw_evidence_pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 86,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0977-998c333914",
+      "source_index": 977,
+      "doc_id": "2312.04350v3.pdf",
+      "question": "What rung is the second ladder of causation refer to?",
+      "answer": "intervention",
+      "raw_evidence_pages": [
+        3
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 87,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "source_index": 970,
+      "doc_id": "2310.09158v1.pdf",
+      "question": "According to the definition in the paper, how many possible combinations of relationships can there be between two events?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        1,
+        2,
+        3
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 88,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0351-3af9f6dc14",
+      "source_index": 351,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "In 2019, what is the percentage difference between those who are not too confident that Robert Mueller is conducting a fair investigation into Russian involvement in the 2016 election and those who were very confident in January 2018?",
+      "answer": "10%",
+      "raw_evidence_pages": [
+        16,
+        17
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 89,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "source_index": 1088,
+      "doc_id": "3M_2018_10K.pdf",
+      "question": "what kinds of business or segment does 3M have in FY2018?",
+      "answer": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+      "raw_evidence_pages": [
+        4,
+        5
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 90,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "source_index": 4,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "Among all charts in this report, how many compare between the general public with the Latinos/Hispanics? A few small charts sharing the same chart title is considered one chart. ",
+      "answer": "6",
+      "raw_evidence_pages": [
+        4,
+        7,
+        9,
+        10,
+        13,
+        14
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 91,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0650-ff581409f0",
+      "source_index": 650,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "Does Section 3.3 cite more papers than Section 3.1? Directly answer 'yes' or 'no'.",
+      "answer": "Yes",
+      "raw_evidence_pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 92,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "source_index": 886,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "How many subfigures are in Figure 3?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 93,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "source_index": 201,
+      "doc_id": "Macbook_air.pdf",
+      "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+      "answer": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+      "raw_evidence_pages": [
+        30
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 94,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0555-4eb7e7d723",
+      "source_index": 555,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "What is the coffee brand name shown in figure of the document?",
+      "answer": "STARBUCKS",
+      "raw_evidence_pages": [
+        34
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 95,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0084-af11087e51",
+      "source_index": 84,
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "What is the color on the watch that shows the aerobic zone?",
+      "answer": "yellow",
+      "raw_evidence_pages": [
+        23
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 96,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0342-7736e222d4",
+      "source_index": 342,
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "For the learning resources, which facilities are opened on Saturday in NUS Kent Ridge Campus? Give me a list.",
+      "answer": "['Computing Commons', 'Central Library', 'Medical Library', 'Chinese Library', 'Science Library', 'Hon Sui Sen Memorial Library']",
+      "raw_evidence_pages": [
+        19,
+        20
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 97,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0123-dde7ce7a98",
+      "source_index": 123,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "According to this report,  what percentage of Germany respondent view China or Japan as the top economic power? Give me a percantage value.",
+      "answer": "59%",
+      "raw_evidence_pages": [
+        16
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 98,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1069-c6ed3485a9",
+      "source_index": 1069,
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "question": "what channel  is the majority of ADBE product sold by in FY2015?",
+      "answer": "a software subscription model",
+      "raw_evidence_pages": [
+        13
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 99,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0772-a076aa03fd",
+      "source_index": 772,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "What do the green squares denote in Fig 1?",
+      "answer": "text tokens",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 100,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "source_index": 148,
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "question": "What is the zip code of the address to which the attached consumer complaint form send?",
+      "answer": "89706",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 101,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0964-19ce752a64",
+      "source_index": 964,
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "question": "How many different twitter accounts are shown in slide?",
+      "answer": "2",
+      "raw_evidence_pages": [
+        2,
+        3,
+        38
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 102,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0522-d865bc0997",
+      "source_index": 522,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "How many likes does the post by Disneyland have on the platform with an audience of 10.6 for Age 65+?",
+      "answer": "4257",
+      "raw_evidence_pages": [
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 103,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1034-e8579a9e5d",
+      "source_index": 1034,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+      "answer": "0.105",
+      "raw_evidence_pages": [
+        40,
+        47
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 104,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0100-54190b859a",
+      "source_index": 100,
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "question": "Among the top 10 reasons why NTU smart campus is for you, which is the reason that does not include any person in the corresponding figure?",
+      "answer": "Most Beautiful Campus",
+      "raw_evidence_pages": [
+        3
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 105,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0959-c17fd0ca50",
+      "source_index": 959,
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "question": "What are used for long-distance communication as introduced in this slide?",
+      "answer": "['radiowaves', 'microwaves']",
+      "raw_evidence_pages": [
+        17,
+        18
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 106,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0324-4d55c033c7",
+      "source_index": 324,
+      "doc_id": "obs-productdesc-en.pdf",
+      "question": "What is the benefit of level-2 in the system has passed TRUCS in Page 8?",
+      "answer": "Multi-AZ storage",
+      "raw_evidence_pages": [
+        12
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 107,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0311-06c1016260",
+      "source_index": 311,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "In the table at page 28,  which signal has the least frequency in the guidebook?",
+      "answer": "\"3840 x 2160\" at 30 Hz",
+      "raw_evidence_pages": [
+        29
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 108,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0285-3ceaa7fe73",
+      "source_index": 285,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "In the figure that locates at the top of page 5, what is the final step? Please write down the answer in string format.",
+      "answer": "4. The final prediction result with rationale.",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)",
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 109,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0244-9608a533e3",
+      "source_index": 244,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "What is the first subdivision topic in the title of the Areas for future research?",
+      "answer": "The impact of rezonings",
+      "raw_evidence_pages": [
+        15
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 110,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0499-3b9fd85c18",
+      "source_index": 499,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "According to the Pew Research Center 2015 National Survey of Latinos, what is the percentages of Foreign born Latinos most often uses the name of their origin country to describe themselves?",
+      "answer": "65%",
+      "raw_evidence_pages": [
+        9,
+        10
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 111,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "source_index": 936,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "Mention Tablet Capture Devices used by some hospitals?",
+      "answer": "['Mircosoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+      "raw_evidence_pages": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "evidence_sources": [],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 112,
+      "category_tags": [
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "source_index": 805,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What is the name of the workspace shown as an example?",
+      "answer": "default_workspace",
+      "raw_evidence_pages": [
+        10
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 113,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "source_index": 908,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "Where is Office of Residential Life & Housing Services?",
+      "answer": "726 Broadway, 7th Floor New York, NY 10003",
+      "raw_evidence_pages": [
+        28
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 114,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0979-a30e045ea2",
+      "source_index": 979,
+      "doc_id": "2312.04350v3.pdf",
+      "question": "According to the definition in the paper, how many directed edges are there in a chain-type causal graph?",
+      "answer": "2",
+      "raw_evidence_pages": [
+        4
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 115,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "source_index": 348,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "In the year when 58% of people thought it was too early to tell if Trump was a successful president, how many people believed that his economic policies had not much effect on the economic situation?",
+      "answer": "49%",
+      "raw_evidence_pages": [
+        13,
+        14
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 116,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "source_index": 0,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?",
+      "answer": "Less well-off",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 117,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0648-658522e3d6",
+      "source_index": 648,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "For the papers that adopted the Model Debate strategy in Table 2, how many of them are not mentioned in Section 3.4? Write the answer in float format.",
+      "answer": "2",
+      "raw_evidence_pages": [
+        6,
+        10
+      ],
+      "evidence_sources": [
+        "Table",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 118,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0884-2cb7610240",
+      "source_index": 884,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "How many figures are in this paper from Page 3 to Page 10? ",
+      "answer": "5",
+      "raw_evidence_pages": [
+        3,
+        6,
+        8,
+        9,
+        10
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 119,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0203-2390941585",
+      "source_index": 203,
+      "doc_id": "Macbook_air.pdf",
+      "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+      "answer": "1-800-275-2273",
+      "raw_evidence_pages": [
+        54,
+        55
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 120,
+      "category_tags": [
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0554-7402658c7f",
+      "source_index": 554,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "According to the document, how many SG University Holidays from 15 May 2016 to 15 Jan 2017?",
+      "answer": "5",
+      "raw_evidence_pages": [
+        28
+      ],
+      "evidence_sources": [
+        "Table",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 121,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0088-26320f1987",
+      "source_index": 88,
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "question": "If \"--\" is displayed as the resting heart rate reading, what kind of environment should the user stay in?",
+      "answer": "a quiet and relaxed environment ",
+      "raw_evidence_pages": [
+        20,
+        21
+      ],
+      "evidence_sources": [],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 122,
+      "category_tags": [
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "source_index": 336,
+      "doc_id": "welcome-to-nus.pdf",
+      "question": "How many people with red shirt are there in the Page 14?",
+      "answer": "1",
+      "raw_evidence_pages": [
+        9
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 123,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0119-caee88e5b7",
+      "source_index": 119,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "List all countries, except U.S. and German, that are mentioned in some illustrated surveys of this report. Note that we do not count EU as a single country.",
+      "answer": "['UK', 'Israel', 'China', 'Canada', 'Mexico', 'Japan', 'France', 'Austria', 'Russia']",
+      "raw_evidence_pages": [
+        11,
+        13
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 124,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0771-c71db64c13",
+      "source_index": 771,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "Which figures include line plots in the paper?",
+      "answer": "['Figure 5', 'Figure 6']",
+      "raw_evidence_pages": [
+        6,
+        7
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "List",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 125,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0965-1d9d866b5f",
+      "source_index": 965,
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "question": "How many different Chinese characters are shown in slide?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        39
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 126,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0519-3a7f27e391",
+      "source_index": 519,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "What is the Source of the data for the audience of the platform whose metrics are page likes, post clicks, video views, post reach, hide, report as spam, unlikes, 30-second views++, post types, engagement: reactions, shares, comments, and FB referral traffic?",
+      "answer": "eMarketer",
+      "raw_evidence_pages": [
+        10,
+        13
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 127,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1033-460a2da851",
+      "source_index": 1033,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what is advertsing expense of Neflix in FY 2015? Answer in millions",
+      "answer": "714.3",
+      "raw_evidence_pages": [
+        47
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 128,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0099-c6fcf5fa4a",
+      "source_index": 99,
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "question": "Which groups of applicants have the lastest end of application period according to this brochure?",
+      "answer": "[\"Singapore-Cambridge GCE 'A' Level\", 'International Baccalaureate (IB) Diploma']",
+      "raw_evidence_pages": [
+        25
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 129,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0320-6bbd6e022d",
+      "source_index": 320,
+      "doc_id": "obs-productdesc-en.pdf",
+      "question": "How many \"objects\" with black color does the figure in Page 2 contains?",
+      "answer": "7",
+      "raw_evidence_pages": [
+        6
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 130,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "source_index": 307,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "For the users with the safety approval of UL Listed and CSA , what is the second bullet point for safety?",
+      "answer": "Operate the unit on 100-240V AC only. ",
+      "raw_evidence_pages": [
+        25
+      ],
+      "evidence_sources": [
+        "Table",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 131,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0283-72f7d02bbe",
+      "source_index": 283,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "In the proposed system, how many modules are implemented with Large Language Models backbone?",
+      "answer": "5",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 132,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0243-50e0895eaf",
+      "source_index": 243,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "What is the residential capacity of Staten Island from 2003 to 2007? Give me an integer.",
+      "answer": "435000000",
+      "raw_evidence_pages": [
+        8
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 133,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0500-81601fc54c",
+      "source_index": 500,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "What's the color of the Third of higher generation bar in the chart about Immigrant generations and U.S. Latinos?",
+      "answer": "Gray",
+      "raw_evidence_pages": [
+        9
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 134,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "source_index": 828,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "How many slides include more than one figure? Here don't consider the charts.  ",
+      "answer": "1",
+      "raw_evidence_pages": [
+        20
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 135,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0806-400615fd84",
+      "source_index": 806,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What are the five steps of ValueEdge Insights?",
+      "answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+      "raw_evidence_pages": [
+        17
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 136,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0913-4cf42b8822",
+      "source_index": 913,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How many people can be found in the figures in Pages 18-19?",
+      "answer": "9",
+      "raw_evidence_pages": [
+        18,
+        19
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 137,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "source_index": 976,
+      "doc_id": "2312.04350v3.pdf",
+      "question": "What subskill does we need to collect the available data?",
+      "answer": "semantic parsing",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 138,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0347-6d4fcfa5b6",
+      "source_index": 347,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "How many Republicans are not confident at all that Trump keeps his own business interests separate from the decisions he makes as president?",
+      "answer": "10%",
+      "raw_evidence_pages": [
+        9
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 139,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0003-0b5599d36a",
+      "source_index": 3,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "Among all 12 references in this report, how many are from its own research center?",
+      "answer": "8",
+      "raw_evidence_pages": [
+        2,
+        22,
+        23
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 140,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0645-9edc6e4e8f",
+      "source_index": 645,
+      "doc_id": "tacl_a_00660.pdf",
+      "question": "How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]",
+      "answer": "['3', '2', '3']",
+      "raw_evidence_pages": [
+        6,
+        7,
+        9
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 141,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0888-9a14f62bb7",
+      "source_index": 888,
+      "doc_id": "2312.09390v1.pdf",
+      "question": "For the paper by Long Ouyang published in 2022, how many times has it been cited? \n",
+      "answer": "6",
+      "raw_evidence_pages": [
+        1,
+        2,
+        5,
+        7,
+        32,
+        47
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 142,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0204-3825891cf1",
+      "source_index": 204,
+      "doc_id": "Macbook_air.pdf",
+      "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+      "answer": "Ambient light sensor",
+      "raw_evidence_pages": [
+        26
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 143,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0120-1f9575b15d",
+      "source_index": 120,
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "question": "Among people who age 30-49, what is the difference of percentage value between Americen and Germen having positive view on their bilateral relationship?",
+      "answer": "37%",
+      "raw_evidence_pages": [
+        5
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 144,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0774-3589ed0605",
+      "source_index": 774,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "How many pictures are used in the chat example figures, excluding the Appendix?",
+      "answer": "18",
+      "raw_evidence_pages": [
+        3,
+        4,
+        5,
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 145,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0524-b27d0d6703",
+      "source_index": 524,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "In the two years 2013-2014, in which year is there a lower percentage of users from rural locations on the platform whose measurement tools include Twitter Analytics, Followerwonk, Buffer, and TweetReach?",
+      "answer": "2013",
+      "raw_evidence_pages": [
+        15,
+        19
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 146,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1030-171972a7ca",
+      "source_index": 1030,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "What is Netflix working capital in FY2015?Answer in thousands.",
+      "answer": "1902216.00",
+      "raw_evidence_pages": [
+        43
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 147,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "source_index": 287,
+      "doc_id": "2310.07609v1.pdf",
+      "question": "How many prompts instruction examples are listed in the main body of the paper? Please writhe down the answer in float format.",
+      "answer": "4",
+      "raw_evidence_pages": [
+        3,
+        4
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 148,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0250-016ef56118",
+      "source_index": 250,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "How many research questions does this paper answer?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        6,
+        8,
+        10,
+        11
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Generalized-text (Layout)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "PRIMARY",
+      "candidate_order": 149,
+      "category_tags": [
+        "cross_page",
+        "text_layout"
+      ]
+    }
+  ],
+  "reserve": [
+    {
+      "sample_id": "mmlb-0006-9dac9dbae9",
+      "source_index": 6,
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "question": "According to this report, from 2014 to 2015, one group has the most significant drop of percentage of households claiming their income was falling behind cost of living.\nWhich group is this, and what is the percentage droped?",
+      "answer": "['White', '10%']",
+      "raw_evidence_pages": [
+        11
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "List",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 0,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0527-42aa8b3b3d",
+      "source_index": 527,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "What is the total percentage of `college graduate` and `high school or less` on the platform whose measurement tools include Google Analytics?",
+      "answer": "62%",
+      "raw_evidence_pages": [
+        20,
+        24
+      ],
+      "evidence_sources": [
+        "Figure",
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 1,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1040-b9c69900b6",
+      "source_index": 1040,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what profit  did Memberships contribute to in Domestic Streaming Segment in FY2015? Answer in thousands.",
+      "answer": "1375500.00",
+      "raw_evidence_pages": [
+        21
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "RESERVE",
+      "candidate_order": 2,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0249-3ba7ad5ef9",
+      "source_index": 249,
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "question": "List the number of the people in the figure in page 6, the number of buildings in page 14,  and the number of legends in figure A in page 3. Write the answer in the list format, for example, [\"1\",\"2\"]",
+      "answer": "['1', '2', '5']",
+      "raw_evidence_pages": [
+        3,
+        6,
+        14
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 3,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0501-2cfbc0483d",
+      "source_index": 501,
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "question": "What's the averaged percentage of Latinos (Foreign born, Second generation, Third or higher generation) say all or most of their friends are Latinos?",
+      "answer": "56.34%",
+      "raw_evidence_pages": [
+        21
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 4,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0932-7e87646966",
+      "source_index": 932,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "What is the title of the slide?",
+      "answer": "Medical Informatics and HIT Systems",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 5,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0914-e8da19174d",
+      "source_index": 914,
+      "doc_id": "NYU_graduate.pdf",
+      "question": "How large student community center can be which residents have access? Give me a number of its square.",
+      "answer": "8300",
+      "raw_evidence_pages": [
+        18
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Brochure",
+      "candidate_role": "RESERVE",
+      "candidate_order": 6,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0343-c994f912ee",
+      "source_index": 343,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "What is the proportion of people who say they are very confident in Trump's ability to handle an international crisis?",
+      "answer": "26%",
+      "raw_evidence_pages": [
+        7
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 7,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0530-144ac4220b",
+      "source_index": 530,
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "question": "What is the total percentage of income > 75k for the LinkedIn platform?",
+      "answer": "44%",
+      "raw_evidence_pages": [
+        20
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 8,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1039-5ec1f7d33f",
+      "source_index": 1039,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what percentage did Global streaming memberships increase from 2014 to 2015?Answer in percentage term, round to one decimal places.",
+      "answer": "30.3%",
+      "raw_evidence_pages": [
+        19
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "RESERVE",
+      "candidate_order": 9,
+      "category_tags": [
+        "single_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0933-c4bc504b5b",
+      "source_index": 933,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "who is the presenter of this slide?",
+      "answer": "David Lubliner",
+      "raw_evidence_pages": [
+        1
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 10,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0352-54268878e8",
+      "source_index": 352,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "In 2019, by what percentage is the total proportion of people who say they expect their personal financial situation to improve some or a lot over the course of the next year higher than the proportion of those saying jobs are difficult to find in their community?",
+      "answer": "37%",
+      "raw_evidence_pages": [
+        20,
+        21
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 11,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1032-341e0bec9d",
+      "source_index": 1032,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "What amount did  personnel-related costs increase for Netfilx in 2015? Answer in millions.",
+      "answer": "253.3",
+      "raw_evidence_pages": [
+        24
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Float",
+      "doc_type": "Financial report",
+      "candidate_role": "RESERVE",
+      "candidate_order": 12,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0826-614dab0cb5",
+      "source_index": 826,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "Which application software interfaces are displayed in the slides? ",
+      "answer": "['Microsoft Office OneNote', 'SOAPWare']",
+      "raw_evidence_pages": [
+        6,
+        7
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 13,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-1037-ac93d4e4b2",
+      "source_index": 1037,
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "question": "what method did netflix use to pay the dividend to shareholders in FY2015.",
+      "answer": "seven-for-one stock split",
+      "raw_evidence_pages": [
+        55
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Financial report",
+      "candidate_role": "RESERVE",
+      "candidate_order": 14,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0937-d28db605b5",
+      "source_index": 937,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "What are the HIT applications?",
+      "answer": "['Patient registration/ demographics', 'Insurance validation', 'Billing systems', 'Appointment systems', 'Computerized Physician Order Entry (CPOE)', 'EMR/EHR/CPR', 'Pharmacy systems', 'Lab systems', 'Imaging systems', 'Telemedicine', 'Patient education', 'Decision Support', 'Library resources', 'Sensors']",
+      "raw_evidence_pages": [
+        4
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 15,
+      "category_tags": [
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0934-b10d5b0458",
+      "source_index": 934,
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "question": "How many lateral bar graphs are present in the document?",
+      "answer": "10",
+      "raw_evidence_pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18
+      ],
+      "evidence_sources": [
+        "Chart"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 16,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0299-f0532c061d",
+      "source_index": 299,
+      "doc_id": "2305.13186v3.pdf",
+      "question": "How many reasoning steps are involved in the figure 1 in the paper? ",
+      "answer": "5",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Academic paper",
+      "candidate_role": "RESERVE",
+      "candidate_order": 17,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0824-fc2cc605cb",
+      "source_index": 824,
+      "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "question": "how many tables are included in the document?",
+      "answer": "3",
+      "raw_evidence_pages": [
+        12,
+        14,
+        17
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 18,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0753-e269a7d33c",
+      "source_index": 753,
+      "doc_id": "2306.05425v1.pdf",
+      "question": "What task is on the top of the planning branch of the tree?",
+      "answer": "egocentric planning",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "RESERVE",
+      "candidate_order": 19,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0319-c4bde2b79d",
+      "source_index": 319,
+      "doc_id": "bdf54dxa.pdf",
+      "question": "How many possible problems does the diswasher may encounter before calling for service?",
+      "answer": "17",
+      "raw_evidence_pages": [
+        30,
+        31,
+        32
+      ],
+      "evidence_sources": [
+        "Table"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "RESERVE",
+      "candidate_order": 20,
+      "category_tags": [
+        "cross_page",
+        "table"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0024-e695dae371",
+      "source_index": 24,
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "question": "Of the four missions of Indian Space Program's space mission from 2012 to 2017, which mission includes the launch of least number of satellites?",
+      "answer": "Space Science & Planetary Exploration Satellites.",
+      "raw_evidence_pages": [
+        2
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 21,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0613-490cc48e01",
+      "source_index": 613,
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "question": "What part of the esophagus is just above the cardioesophageal junction as seen in the figure?",
+      "answer": "Lower thoracic esophagus",
+      "raw_evidence_pages": [
+        19
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 22,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0993-04889b18ae",
+      "source_index": 993,
+      "doc_id": "Guide-for-international-students-web.pdf",
+      "question": "How many social media accounts does NTU have?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        3
+      ],
+      "evidence_sources": [
+        "Generalized-text (Layout)",
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Guidebook",
+      "candidate_role": "RESERVE",
+      "candidate_order": 23,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0235-d8d19e8973",
+      "source_index": 235,
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "question": "Among all the pictures, how many of them contain only one person?",
+      "answer": "6",
+      "raw_evidence_pages": [
+        2,
+        4,
+        5,
+        14,
+        15
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Administration/Industry file",
+      "candidate_role": "RESERVE",
+      "candidate_order": 24,
+      "category_tags": [
+        "chart_figure",
+        "cross_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0438-d449e9335a",
+      "source_index": 438,
+      "doc_id": "SnapNTell.pdf",
+      "question": "In the SnapNTell model architecture, what is the image used as an example input in the paper?",
+      "answer": "Eiffel Tower",
+      "raw_evidence_pages": [
+        6
+      ],
+      "evidence_sources": [
+        "Figure"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Academic paper",
+      "candidate_role": "RESERVE",
+      "candidate_order": 25,
+      "category_tags": [
+        "chart_figure",
+        "single_page"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0749-9808c38458",
+      "source_index": 749,
+      "doc_id": "efis-140411041451-phpapp01_95.pdf",
+      "question": "What temperature sensors are illustrated with figures in the slides?",
+      "answer": "['Engine temperature sensor', 'Inlet air temperature sensor']",
+      "raw_evidence_pages": [
+        25,
+        27
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Figure"
+      ],
+      "answer_format": "List",
+      "doc_type": "Tutorial/Workshop",
+      "candidate_role": "RESERVE",
+      "candidate_order": 26,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0682-6f1ec7a66c",
+      "source_index": 682,
+      "doc_id": "ISEP_student_handbook_2020.pdf",
+      "question": "What is the deadline  month of the January intake ISEP students need to nominate supervisors and nominations of tac? Write the answer in list format, e.g., [\"Jan\",\"Feb\"]",
+      "answer": "['Jun', 'Aug']",
+      "raw_evidence_pages": [
+        13
+      ],
+      "evidence_sources": [
+        "Chart",
+        "Pure-text (Plain-text)"
+      ],
+      "answer_format": "List",
+      "doc_type": "Brochure",
+      "candidate_role": "RESERVE",
+      "candidate_order": 27,
+      "category_tags": [
+        "chart_figure",
+        "single_page",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0659-34bba9c5a8",
+      "source_index": 659,
+      "doc_id": "DSA-278777.pdf",
+      "question": "Which port has the alternative function that capture Trigger from port 0-3?",
+      "answer": "P1.1",
+      "raw_evidence_pages": [
+        4
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table"
+      ],
+      "answer_format": "Str",
+      "doc_type": "Guidebook",
+      "candidate_role": "RESERVE",
+      "candidate_order": 28,
+      "category_tags": [
+        "single_page",
+        "table",
+        "text_layout"
+      ]
+    },
+    {
+      "sample_id": "mmlb-0225-dd85ce4834",
+      "source_index": 225,
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "question": "How many 65+ age group people go online 3-5 times per week or Every day in the Pew Research Center’s Internet Project July 18-September 30, 2013 tracking survey?",
+      "answer": "1251",
+      "raw_evidence_pages": [
+        4,
+        16
+      ],
+      "evidence_sources": [
+        "Pure-text (Plain-text)",
+        "Table",
+        "Chart"
+      ],
+      "answer_format": "Int",
+      "doc_type": "Research report / Introduction",
+      "candidate_role": "RESERVE",
+      "candidate_order": 29,
+      "category_tags": [
+        "chart_figure",
+        "cross_page",
+        "table",
+        "text_layout"
+      ]
+    }
+  ]
+}

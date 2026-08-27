@@ -1,0 +1,52 @@
+{
+  "mmlb-0960-d6c6c8a968": {
+    "pages": [19, 20],
+    "status": "CORRECTED_MIXED_CONVENTION",
+    "reason": "Human visual audit found two numbering conventions in this QA: raw page 18 points to internal page_idx 19 (UV skin-burn evidence), while raw page 20 points to internal page_idx 20 (CFC/ozone evidence)."
+  },
+  "mmlb-0912-23818b3e83": {
+    "pages": [22],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit found the requested residence-hall staff list on internal page_idx 22; the raw annotation 21 follows the brochure printed-page label rather than PDF ordinal."
+  },
+  "mmlb-0147-4bb0ec5e83": {
+    "pages": [15],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit located scanned page 0286 and its eight redaction marks on internal page_idx 15; neighboring internal page_idx 16 is scanned page 0287."
+  },
+  "mmlb-0907-af206e0f0e": {
+    "pages": [26],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit located the three housing application steps on internal page_idx 26, whose brochure printed-page label is 25."
+  },
+  "mmlb-0144-e50d5ca8ea": {
+    "pages": [0],
+    "status": "UNCHANGED",
+    "reason": "Human visual audit confirmed that the raw zero annotation is already the correct zero-based internal page_idx 0 and contains the complainant city and state."
+  },
+  "mmlb-0245-b0aed58fe9": {
+    "pages": [],
+    "status": "OTHER_EXCLUDED",
+    "reason": "Excluded fail-closed during audit because the gold answer is explicitly 'Not answerable', which violates the preregistered answerable-only final population requirement."
+  },
+  "mmlb-0910-a606f0d842": {
+    "pages": [26, 27, 28, 29],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit mapped brochure printed pages 25-28 to internal page_idx 26-29; the raw values are printed-page labels, not PDF ordinals."
+  },
+  "mmlb-0936-7c09686aa3": {
+    "pages": [5],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit confirmed all six listed items occur together on internal page_idx 5; six duplicate raw page-6 annotations were deduplicated in the overlay."
+  },
+  "mmlb-0908-333b8a1aa2": {
+    "pages": [29],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit located the Office of Residential Life & Housing Services address on internal page_idx 29; the raw 28 follows the brochure printed-page label."
+  },
+  "mmlb-0914-e8da19174d": {
+    "pages": [19],
+    "status": "CORRECTED_NON_OFFSET",
+    "reason": "Human visual audit located the 8,300-square-foot student community center statement on internal page_idx 19; the raw 18 follows the brochure printed-page label."
+  }
+}
