@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "seed": 20260829,
+  "target_qa": 150,
+  "target_documents": 30,
+  "minimum_documents": 25,
+  "qa_per_document_cap": 10,
+  "reserve_qa": 30,
+  "answerable_only": true,
+  "document_first": true,
+  "selection_algorithm": "Seeded shuffle of eligible documents, choose the first target_documents with answerable non-exposed samples, extend document pool only if capped capacity is below target_qa, seeded within-document shuffle, then round-robin QA allocation across frozen document order; reserve continues the same deterministic per-document queues and then eligible document order.",
+  "category_optimization": false,
+  "text_available_used": false,
+  "retrieval_outputs_used": false,
+  "audit_replacement": "Traverse the pre-generated reserve order; accept only the next confidently audited sample; never alter the seed, cap, or membership using model behavior.",
+  "dataset": {
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "pdf_directory_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34"
+  },
+  "prohibited_selection_features": [
+    "text_available",
+    "retrieval scores",
+    "retrieved pages",
+    "reader predictions",
+    "S3 branch allocation",
+    "model performance"
+  ]
+}
