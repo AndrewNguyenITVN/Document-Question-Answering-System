@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "RAW_RANKINGS_LOCKED_BEFORE_GOLD_EVALUATION",
+  "timestamp_utc": "2026-08-27T08:12:15.619517+00:00",
+  "preregistration_git_commit": "1d0f5b260a637b1dc85a86fcefc0c54ab7e27278",
+  "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+  "raw_artifact_sha256": {
+    "f11_text_availability.json": "dabfb148f4fbd50ff1550a1cc7a25c3306a77c0dea636da169a4279b88193b34",
+    "f11_bge_full_rankings.jsonl": "d08a20ad23c6b91bfc71594e1de33bd2ffb0d50655f89cb78c7dec88fbcc6133",
+    "f11_colpali_full_rankings.jsonl": "c2f057eb5968ef9ff627f356975c88152387b69742fbf6fd026e529c0ad00a10",
+    "f11_c3_pages.jsonl": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages.jsonl": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "f11_equal_rrf_full_rankings.jsonl": "ad9a2831234fcb9ffb58154694f659a61c85f839c2ab467c2c768c5027b4eff1",
+    "f11_p1_full_rankings.jsonl": "c0f7379356edc94c2261d98a7be2b2f900562186b8b32b770745345142585de8",
+    "f11_p1_pages.jsonl": "349e388daa404300e65f3e74da2813de41d0ce9f2d042de5ac4620870c365d0c",
+    "f11_s3_full_rankings.jsonl": "45ece634e5789325eae8cf0c4b0b8df2a4af5cd55d4239d287133dfa1160b42d",
+    "f11_s3_pages.jsonl": "de9a4bab5387f0d1d9a7149580d4edbacf509789c84f8c442228c9daa19303df"
+  },
+  "gold_fields_loaded_during_phase_a": false,
+  "rankings_complete": true
+}

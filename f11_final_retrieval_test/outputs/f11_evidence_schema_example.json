@@ -1,0 +1,11 @@
+{
+  "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+  "page_idx": 3,
+  "page_number": 4,
+  "retriever": "s3",
+  "rank": 1,
+  "score": null,
+  "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0003.png",
+  "text_available": true,
+  "convention": "page_idx is canonical zero-based; page_number is display-only one-based"
+}

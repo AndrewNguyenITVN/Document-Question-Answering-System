@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "definition": "true iff frozen B0 PyMuPDF extraction produced at least one BGE chunk for the document",
+  "computed_after_population_freeze": true,
+  "population_membership_changed": false,
+  "documents": [
+    {
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "text_available": true,
+      "chunk_count": 31
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "text_available": true,
+      "chunk_count": 356
+    },
+    {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "chunk_count": 28
+    },
+    {
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "chunk_count": 70
+    },
+    {
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "chunk_count": 111
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "chunk_count": 73
+    },
+    {
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "chunk_count": 51
+    },
+    {
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "chunk_count": 53
+    },
+    {
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "chunk_count": 29
+    },
+    {
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "chunk_count": 23
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "text_available": true,
+      "chunk_count": 259
+    },
+    {
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "chunk_count": 57
+    },
+    {
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "chunk_count": 14
+    },
+    {
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "chunk_count": 0
+    },
+    {
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "chunk_count": 0
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "chunk_count": 143
+    },
+    {
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "chunk_count": 45
+    },
+    {
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "text_available": false,
+      "chunk_count": 0
+    },
+    {
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "chunk_count": 67
+    },
+    {
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "chunk_count": 50
+    },
+    {
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "chunk_count": 27
+    },
+    {
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "chunk_count": 31
+    },
+    {
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "text_available": true,
+      "chunk_count": 17
+    },
+    {
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "chunk_count": 53
+    },
+    {
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "chunk_count": 20
+    },
+    {
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "chunk_count": 19
+    },
+    {
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "chunk_count": 29
+    },
+    {
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "chunk_count": 77
+    },
+    {
+      "doc_id": "2310.09158v1.pdf",
+      "text_available": true,
+      "chunk_count": 67
+    },
+    {
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "chunk_count": 30
+    }
+  ],
+  "text_bearing_document_count": 27,
+  "no_text_document_count": 3,
+  "text_bearing_qa_count": 135,
+  "no_text_qa_count": 15
+}

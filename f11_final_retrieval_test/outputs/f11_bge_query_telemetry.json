@@ -1,0 +1,8 @@
+{
+  "queries": 150,
+  "average_query_ms": 31.22187399998893,
+  "max_query_ms": 462.9410000000007,
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "peak_cuda_allocated_mb": 1095.63427734375,
+  "peak_cuda_reserved_mb": 1114.0
+}

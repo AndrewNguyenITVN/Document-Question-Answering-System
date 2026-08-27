@@ -1,0 +1,12 @@
+{
+  "gpu_used": false,
+  "model_loaded": false,
+  "queries": 150,
+  "rrf_average_ms": 0.05283866668226741,
+  "rrf_max_ms": 0.6969999999455467,
+  "p1_average_ms": 0.011664666650782843,
+  "p1_max_ms": 0.06649999977526022,
+  "s3_average_ms": 0.0034753333178135413,
+  "s3_max_ms": 0.012800000149582047,
+  "python_tracemalloc_peak_mb": 1.0472841262817383
+}

@@ -1,0 +1,309 @@
+{
+  "documents": [
+    {
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_count": 24,
+      "chunk_count": 31,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.3842603000000508,
+      "embedding_seconds": 1.0631616000000577,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PP_2021.04.22_voting-access_REPORT-4f2fa716"
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "page_count": 160,
+      "chunk_count": 356,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 8.633930599999985,
+      "embedding_seconds": 5.555956299999934,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\3M_2018_10K-137e90dc"
+    },
+    {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "page_count": 23,
+      "chunk_count": 28,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.7111207000000377,
+      "embedding_seconds": 0.4109654999999748,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PH_2016.06.08_Economy-Final-1a77fbf1"
+    },
+    {
+      "doc_id": "tacl_a_00660.pdf",
+      "page_count": 23,
+      "chunk_count": 70,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.6731084000000465,
+      "embedding_seconds": 1.1903184000000238,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\tacl_a_00660-34d2a844"
+    },
+    {
+      "doc_id": "2312.09390v1.pdf",
+      "page_count": 49,
+      "chunk_count": 111,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 2.848838399999977,
+      "embedding_seconds": 1.8483968999998979,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2312.09390v1-a19c4afb"
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "page_count": 76,
+      "chunk_count": 73,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.2149409000001015,
+      "embedding_seconds": 0.7297752000001765,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\Macbook_air-67282b62"
+    },
+    {
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "page_count": 44,
+      "chunk_count": 51,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.0262058999999226,
+      "embedding_seconds": 0.6684141999999156,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\StudentSupport_Guidebook-ef6899c4"
+    },
+    {
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "page_count": 42,
+      "chunk_count": 53,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.201745800000026,
+      "embedding_seconds": 0.7285259000000224,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\honor_watch_gs_pro-e617ad03"
+    },
+    {
+      "doc_id": "welcome-to-nus.pdf",
+      "page_count": 24,
+      "chunk_count": 29,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.6424792000000252,
+      "embedding_seconds": 0.4394936000001053,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\welcome-to-nus-7e8b97ff"
+    },
+    {
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "page_count": 21,
+      "chunk_count": 23,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.5167381999999634,
+      "embedding_seconds": 0.35210639999991145,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PG_2020.03.09_US-Germany_FINAL-9fa115a9"
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "page_count": 116,
+      "chunk_count": 259,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 6.423305699999901,
+      "embedding_seconds": 4.279190299999982,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\ADOBE_2015_10K-dddbc31e"
+    },
+    {
+      "doc_id": "2405.09818v1.pdf",
+      "page_count": 27,
+      "chunk_count": 57,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.4634808000000703,
+      "embedding_seconds": 0.96007510000004,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2405.09818v1-1abffb79"
+    },
+    {
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "page_count": 20,
+      "chunk_count": 14,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.10269480000010844,
+      "embedding_seconds": 0.08197009999980764,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\edb88a99670417f64a6b719646aed326-1fc592f3"
+    },
+    {
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "page_count": 41,
+      "chunk_count": 0,
+      "text_available": false,
+      "cache_reused": false,
+      "extract_index_seconds": 0.0074826000000030035,
+      "embedding_seconds": 3.609999998843705e-05,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\disciplined-agile-business-analysis-160218012713_95-7d04503c"
+    },
+    {
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "page_count": 25,
+      "chunk_count": 0,
+      "text_available": false,
+      "cache_reused": false,
+      "extract_index_seconds": 0.008403000000043903,
+      "embedding_seconds": 2.679999988686177e-05,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\measuringsuccessonfacebooktwitterlinkedin-160317142140_95-1bf0e68b"
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "page_count": 72,
+      "chunk_count": 143,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 3.260844299999917,
+      "embedding_seconds": 2.1716758000000027,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\NETFLIX_2015_10K-4d3892c6"
+    },
+    {
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "page_count": 27,
+      "chunk_count": 45,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.093632800000023,
+      "embedding_seconds": 0.7194041000000198,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2024.ug.eprospectus-68ca91e2"
+    },
+    {
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "page_count": 21,
+      "chunk_count": 0,
+      "text_available": false,
+      "cache_reused": false,
+      "extract_index_seconds": 0.007331199999953242,
+      "embedding_seconds": 2.8199999860589742e-05,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95-a8659261"
+    },
+    {
+      "doc_id": "obs-productdesc-en.pdf",
+      "page_count": 65,
+      "chunk_count": 67,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.372233000000051,
+      "embedding_seconds": 0.8847558999998455,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\obs-productdesc-en-82892192"
+    },
+    {
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "page_count": 40,
+      "chunk_count": 50,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.0804219999999987,
+      "embedding_seconds": 0.6312491999999565,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\91521110100M_4K_UHD_Display_User_Manual_V1.1-3b243074"
+    },
+    {
+      "doc_id": "2310.07609v1.pdf",
+      "page_count": 10,
+      "chunk_count": 27,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.7569071000000349,
+      "embedding_seconds": 0.47644070000001193,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2310.07609v1-1570e9ce"
+    },
+    {
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "page_count": 17,
+      "chunk_count": 31,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.0194312000000991,
+      "embedding_seconds": 0.5282639000001836,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\8e7c4cb542ad160f80fb3d795ada35d8-e223b44d"
+    },
+    {
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "page_count": 17,
+      "chunk_count": 17,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.4513226000001396,
+      "embedding_seconds": 0.31249430000002576,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\a4f3ced0696009fec3179f493e4f28c4-93697907"
+    },
+    {
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "page_count": 32,
+      "chunk_count": 53,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.1840952999998535,
+      "embedding_seconds": 0.751687499999889,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\Pew-Research-Center_Hispanic-Identity-Report_12.20.2017-82954153"
+    },
+    {
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "page_count": 20,
+      "chunk_count": 20,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.19790080000007038,
+      "embedding_seconds": 0.15036459999987528,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\c31e6580d0175ab3f9d99d1ff0bfa000-563e707b"
+    },
+    {
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "page_count": 20,
+      "chunk_count": 19,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.23796200000015233,
+      "embedding_seconds": 0.15420779999999468,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\transform-software-delivery-with-valueedge-brochure-952c88d7"
+    },
+    {
+      "doc_id": "NYU_graduate.pdf",
+      "page_count": 30,
+      "chunk_count": 29,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.547627299999931,
+      "embedding_seconds": 0.3271455999999944,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\NYU_graduate-9fffadc8"
+    },
+    {
+      "doc_id": "2312.04350v3.pdf",
+      "page_count": 28,
+      "chunk_count": 77,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.8921247999999196,
+      "embedding_seconds": 1.2466133000000355,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2312.04350v3-e5295f8e"
+    },
+    {
+      "doc_id": "2310.09158v1.pdf",
+      "page_count": 23,
+      "chunk_count": 67,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 1.741578200000049,
+      "embedding_seconds": 1.2152859000000262,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2310.09158v1-99c6d112"
+    },
+    {
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "page_count": 28,
+      "chunk_count": 30,
+      "text_available": true,
+      "cache_reused": false,
+      "extract_index_seconds": 0.7801263999999719,
+      "embedding_seconds": 0.4106512000000748,
+      "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PP_2019.01.17_Trump-economy_FINAL2-74e35280"
+    }
+  ],
+  "chunk_count": 1830,
+  "elapsed_seconds": 43.53506880000009,
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "peak_cuda_allocated_mb": 1116.18115234375,
+  "peak_cuda_reserved_mb": 1138.0
+}
