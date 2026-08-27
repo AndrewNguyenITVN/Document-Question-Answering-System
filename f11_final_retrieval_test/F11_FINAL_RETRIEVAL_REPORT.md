@@ -180,7 +180,10 @@ Use the preregistered config, blind input, two pinned environments, raw-ranking 
 
 ## 35. Problems/deviations
 
-Any runtime warnings and deviations are recorded in the manifest. No algorithmic/statistical deviation or post-result tuning was permitted.
+- PyMuPDF emitted non-fatal color-space parse warnings on some PDF objects during native-text extraction/rendering. All 30 documents retained valid page counts, page images, metadata, and complete rankings.
+- The upstream PaliGemma processor emitted its informational automatic `<image>`-token insertion warning. The frozen ColPali processor and `score_multi_vector` path were unchanged.
+- The first test run exposed a test-only false positive because substring `ocr` occurs inside `m3docrag`. The matcher was restricted to an exact import-name component; no retrieval, metric, or statistical code changed.
+- Final verification: 66/66 tests PASS; `pip check` PASS in both pinned environments. No algorithmic/statistical deviation or post-result tuning occurred.
 
 ## 36. Limitations
 

@@ -33,9 +33,31 @@
     "persistence_restart_verified": true,
     "no_reader_qwen_gpt_oracle_ocr_agent_beai": true,
     "no_policy_change_or_winner_selection": true,
-    "report_created": true
+    "report_created": true,
+    "bge_full_rankings_saved": true,
+    "colpali_full_rankings_saved": true,
+    "no_reader64": true,
+    "no_gpt4o_or_api": true,
+    "no_oracle": true,
+    "no_ocr": true,
+    "no_agent": true,
+    "no_beai_modification": true,
+    "tests_pass_66_of_66": true,
+    "pip_check_bge_environment": true,
+    "pip_check_colpali_environment": true
   },
   "all_pass": true,
   "final_interpretation": "The development retrieval advantage of S3 did not generalize to the final held-out population.",
-  "next_step": "F1.2 C3/C5/S3 Reader64; not started"
+  "next_step": "F1.2 C3/C5/S3 Reader64; not started",
+  "test_verification": {
+    "command": "python -m unittest discover -s f11_final_retrieval_test\\tests -v",
+    "tests_run": 66,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "pip_check": {
+    "bge_environment": "PASS: No broken requirements found.",
+    "colpali_environment": "PASS: No broken requirements found."
+  }
 }

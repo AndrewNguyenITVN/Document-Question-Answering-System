@@ -4,7 +4,7 @@
   "branch": "f11-final-retrieval",
   "preregistration_commit": "1d0f5b260a637b1dc85a86fcefc0c54ab7e27278",
   "raw_ranking_lock_commit": "5dde3b269bfd124807275c61ffd0d7f35e8efeec",
-  "results_commit": null,
+  "results_commit": "b7fa947d0fb5f00567fe0436a0d5cd4daead0098",
   "frozen_inputs": {
     "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
     "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
@@ -92,7 +92,18 @@
     "paired_bootstrap_draws": 10000,
     "paired_seed": 20260825,
     "document_cluster_seed": 20260826,
-    "mcnemar": "exact two-sided"
+    "mcnemar": "exact two-sided",
+    "test_suite": {
+      "command": "python -m unittest discover -s f11_final_retrieval_test\\tests -v",
+      "tests_run": 66,
+      "failures": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    "pip_check": {
+      "bge_environment": "PASS: No broken requirements found.",
+      "colpali_environment": "PASS: No broken requirements found."
+    }
   },
   "resources": {
     "environment": {
@@ -938,9 +949,25 @@
   },
   "final_interpretation": "The development retrieval advantage of S3 did not generalize to the final held-out population.",
   "algorithm_or_protocol_changed": false,
-  "problems_deviations": [],
+  "problems_deviations": [
+    {
+      "kind": "runtime_warning",
+      "scope": "PyMuPDF native extraction/render",
+      "impact": "non-fatal; 30/30 documents and complete page rankings persisted"
+    },
+    {
+      "kind": "runtime_warning",
+      "scope": "PaliGemmaProcessor automatic image-token insertion",
+      "impact": "informational; frozen processor and MaxSim scoring unchanged"
+    },
+    {
+      "kind": "test_only_bugfix",
+      "scope": "OCR forbidden-import matcher",
+      "impact": "substring false positive fixed; retrieval, metrics, and statistics unchanged"
+    }
+  ],
   "artifact_sha256": {
-    "outputs/f11_acceptance_verification.json": "b3db42b312f7f50932cf2276d9a44d4a5f25f8f6e157ed6a1ac62bc4b942f4a6",
+    "outputs/f11_acceptance_verification.json": "b5fc1d6b3f11b093f7e57f303f07dcd56c7d30ab4c91d169888fc2af11e8bab7",
     "outputs/f11_bge_full_rankings.jsonl": "d08a20ad23c6b91bfc71594e1de33bd2ffb0d50655f89cb78c7dec88fbcc6133",
     "outputs/f11_bge_index_telemetry.json": "dfdcf20c8f96ba8acbf85d9f658fe6586a8069b303f598191e49a4374ced463a",
     "outputs/f11_bge_query_telemetry.json": "42befb2243870c690f04782928ea6e61886ab735504c038593964cbec8724bd4",
@@ -971,7 +998,7 @@
     "outputs/f11_text_availability.json": "dabfb148f4fbd50ff1550a1cc7a25c3306a77c0dea636da169a4279b88193b34",
     "outputs/f11_text_availability_diagnostic.json": "f62f15e974755a268820ceb91b751022cc78b23a5d14a7d53229bc1729047a0f",
     "F11_PREREGISTERED_CONFIG.json": "a775636015bb7f2f68f09ad2d375b845951d9b439fa9345a248657c7bc441e17",
-    "F11_FINAL_RETRIEVAL_REPORT.md": "2425bdae2b0f1c3e5486868be864ae466e210dfdb963377494c616c3e69e1415"
+    "F11_FINAL_RETRIEVAL_REPORT.md": "e6cdd69101167a309a016a2dbf492678b281e8a37746413514748f4c52773f8c"
   },
-  "manifest_canonical_sha256": "f45312f14f3139721d86b33a936b7ef71248223fe8a784bceeefa20a73f0d5c0"
+  "manifest_canonical_sha256": "2964510c55c9d447bec8524b5d7775f1ddcaf1141403b36b5a9629992df36aa3"
 }
