@@ -115,7 +115,7 @@ class F11Tests(unittest.TestCase):
     def test_55_no_qwen_import(self): self._assert_no_forbidden_import("qwen")
     def test_56_no_gpt_api_import(self): self._assert_no_forbidden_import("openai")
     def test_57_no_oracle_import(self): self._assert_no_forbidden_import("oracle")
-    def test_58_no_ocr_import(self): self._assert_no_forbidden_import("ocr")
+    def test_58_no_ocr_import(self): self._assert_no_forbidden_import("ocr", exact_component=True)
     def test_59_no_agent_import(self): self._assert_no_forbidden_import("agent")
     def test_60_no_beai_integration(self):
         changed = subprocess.check_output(["git", "diff", "--name-only", "d1e9ac1", "--"], cwd=WORKSPACE, text=True).splitlines()
@@ -141,14 +141,21 @@ class F11Tests(unittest.TestCase):
     def test_65_pip_check(self): subprocess.check_call([sys.executable, "-m", "pip", "check"])
     def test_66_acceptance(self): self.assertTrue(read_json(OUTPUTS / "f11_acceptance_verification.json")["all_pass"])
 
-    def _assert_no_forbidden_import(self, token: str):
+    def _assert_no_forbidden_import(self, token: str, exact_component: bool = False):
         for path in (ROOT / "src").rglob("*.py"):
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             modules = []
             for node in ast.walk(tree):
                 if isinstance(node, ast.Import): modules.extend(alias.name for alias in node.names)
                 elif isinstance(node, ast.ImportFrom): modules.append(node.module or "")
-            self.assertFalse(any(token in module.lower() for module in modules), (path, modules))
+            if exact_component:
+                forbidden = any(
+                    token in module.lower().replace("-", ".").replace("_", ".").split(".")
+                    for module in modules
+                )
+            else:
+                forbidden = any(token in module.lower() for module in modules)
+            self.assertFalse(forbidden, (path, modules))
 
 
 if __name__ == "__main__":

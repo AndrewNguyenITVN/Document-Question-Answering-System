@@ -1,0 +1,218 @@
+{
+  "documents_with_all_evidence_rescues": 6,
+  "documents_with_all_evidence_regressions": 11,
+  "max_fraction_all_evidence_rescues_one_pdf": 0.3,
+  "max_fraction_all_evidence_regressions_one_pdf": 0.16666666666666666,
+  "documents": [
+    {
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "2310.07609v1.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "2310.09158v1.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "2312.04350v3.pdf",
+      "hit_rescues": 1,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 1,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "2312.09390v1.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "2405.09818v1.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "hit_rescues": 2,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 2,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "hit_rescues": 1,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 1,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "hit_rescues": 4,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 3,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "NYU_graduate.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 2,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 1,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 2,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 2
+    },
+    {
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "obs-productdesc-en.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "tacl_a_00660.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 1,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    },
+    {
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 0
+    },
+    {
+      "doc_id": "welcome-to-nus.pdf",
+      "hit_rescues": 0,
+      "hit_regressions": 0,
+      "all_evidence_rescues": 0,
+      "all_evidence_regressions": 1
+    }
+  ]
+}

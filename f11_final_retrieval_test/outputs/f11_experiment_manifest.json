@@ -1,0 +1,977 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.1",
+  "branch": "f11-final-retrieval",
+  "preregistration_commit": "1d0f5b260a637b1dc85a86fcefc0c54ab7e27278",
+  "raw_ranking_lock_commit": "5dde3b269bfd124807275c61ffd0d7f35e8efeec",
+  "results_commit": null,
+  "frozen_inputs": {
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "exposure_canonical_sha256": "dc43a0fbb7fc53c3a46966eb22e49368c26347f6151ab921e7e2dbbd49dfe807",
+    "manifest_canonical_sha256": "20edd20f3aa10162eca0ca206ec02ad960510e4a43973a0c35278c5130016ca1",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "population_count": 150,
+    "document_count": 30,
+    "protocol_tag_commit": "7b24446901aa5ee3297447c302a147ac1cfe4268",
+    "population_tag_commit": "d1e9ac1ef646eeac941876147d0b7d4d5e0d2344",
+    "checks_passed": true
+  },
+  "models": {
+    "BGE": {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "chunk_size": 512,
+      "chunk_overlap": 64,
+      "cross_page_chunks": false,
+      "normalized": true,
+      "similarity": "dot_product_of_l2_normalized_dense_vectors",
+      "query_instruction": null,
+      "page_aggregation": "max_chunk_score",
+      "batch_size": 2
+    },
+    "ColPali": {
+      "backbone": "vidore/colpaligemma-3b-pt-448-base",
+      "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+      "adapter": "vidore/colpali-v1.2",
+      "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+      "dpi": 144,
+      "batch_size": 1,
+      "scoring": "score_multi_vector_late_interaction_maxsim",
+      "tie_break": "score_desc_then_page_idx_asc"
+    }
+  },
+  "configuration": {
+    "RRF": {
+      "k": 60,
+      "bge_weight": 1.0,
+      "colpali_weight": 1.0,
+      "rank_base": 1,
+      "tie_break": "rrf_desc_then_best_individual_rank_asc_then_page_idx_asc"
+    },
+    "P1": {
+      "protected_colpali_pages": 3,
+      "unique_bge_pages": 2,
+      "selected_budget": 5,
+      "fallback": "remaining_unused_colpali_in_original_order",
+      "score_fusion": false
+    },
+    "S3": {
+      "text_available_false": "C5",
+      "text_available_true": "P1",
+      "selected_budget": 5,
+      "additional_features": []
+    }
+  },
+  "population": {
+    "qa_count": 150,
+    "document_count": 30,
+    "text_bearing_document_count": 27,
+    "no_text_document_count": 3,
+    "text_bearing_qa_count": 135,
+    "no_text_qa_count": 15
+  },
+  "metrics": [
+    "Hit@1",
+    "Hit@3",
+    "Hit@5",
+    "Recall@1",
+    "Recall@3",
+    "Recall@5",
+    "AllEvidenceRecall@3",
+    "AllEvidenceRecall@5",
+    "MRR@5",
+    "cross-page AllEvidenceRecall@5"
+  ],
+  "statistics": {
+    "paired_bootstrap_draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826,
+    "mcnemar": "exact two-sided"
+  },
+  "resources": {
+    "environment": {
+      "python": "3.10.8",
+      "nvidia_smi": "NVIDIA GeForce RTX 3060, 560.94, 12288 MiB",
+      "torch_evaluation_process": "2.6.0+cu126",
+      "transformers_evaluation_process": "4.49.0",
+      "FlagEmbedding_bge_environment": "recorded in BGE cache metadata/requirements lock",
+      "colpali_engine": "0.3.1"
+    },
+    "BGE": {
+      "index": {
+        "documents": [
+          {
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "page_count": 24,
+            "chunk_count": 31,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.3842603000000508,
+            "embedding_seconds": 1.0631616000000577,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PP_2021.04.22_voting-access_REPORT-4f2fa716"
+          },
+          {
+            "doc_id": "3M_2018_10K.pdf",
+            "page_count": 160,
+            "chunk_count": 356,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 8.633930599999985,
+            "embedding_seconds": 5.555956299999934,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\3M_2018_10K-137e90dc"
+          },
+          {
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "page_count": 23,
+            "chunk_count": 28,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.7111207000000377,
+            "embedding_seconds": 0.4109654999999748,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PH_2016.06.08_Economy-Final-1a77fbf1"
+          },
+          {
+            "doc_id": "tacl_a_00660.pdf",
+            "page_count": 23,
+            "chunk_count": 70,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.6731084000000465,
+            "embedding_seconds": 1.1903184000000238,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\tacl_a_00660-34d2a844"
+          },
+          {
+            "doc_id": "2312.09390v1.pdf",
+            "page_count": 49,
+            "chunk_count": 111,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 2.848838399999977,
+            "embedding_seconds": 1.8483968999998979,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2312.09390v1-a19c4afb"
+          },
+          {
+            "doc_id": "Macbook_air.pdf",
+            "page_count": 76,
+            "chunk_count": 73,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.2149409000001015,
+            "embedding_seconds": 0.7297752000001765,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\Macbook_air-67282b62"
+          },
+          {
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "page_count": 44,
+            "chunk_count": 51,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.0262058999999226,
+            "embedding_seconds": 0.6684141999999156,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\StudentSupport_Guidebook-ef6899c4"
+          },
+          {
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "page_count": 42,
+            "chunk_count": 53,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.201745800000026,
+            "embedding_seconds": 0.7285259000000224,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\honor_watch_gs_pro-e617ad03"
+          },
+          {
+            "doc_id": "welcome-to-nus.pdf",
+            "page_count": 24,
+            "chunk_count": 29,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.6424792000000252,
+            "embedding_seconds": 0.4394936000001053,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\welcome-to-nus-7e8b97ff"
+          },
+          {
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "page_count": 21,
+            "chunk_count": 23,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.5167381999999634,
+            "embedding_seconds": 0.35210639999991145,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PG_2020.03.09_US-Germany_FINAL-9fa115a9"
+          },
+          {
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "page_count": 116,
+            "chunk_count": 259,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 6.423305699999901,
+            "embedding_seconds": 4.279190299999982,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\ADOBE_2015_10K-dddbc31e"
+          },
+          {
+            "doc_id": "2405.09818v1.pdf",
+            "page_count": 27,
+            "chunk_count": 57,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.4634808000000703,
+            "embedding_seconds": 0.96007510000004,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2405.09818v1-1abffb79"
+          },
+          {
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "page_count": 20,
+            "chunk_count": 14,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.10269480000010844,
+            "embedding_seconds": 0.08197009999980764,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\edb88a99670417f64a6b719646aed326-1fc592f3"
+          },
+          {
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "page_count": 41,
+            "chunk_count": 0,
+            "text_available": false,
+            "cache_reused": false,
+            "extract_index_seconds": 0.0074826000000030035,
+            "embedding_seconds": 3.609999998843705e-05,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\disciplined-agile-business-analysis-160218012713_95-7d04503c"
+          },
+          {
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "page_count": 25,
+            "chunk_count": 0,
+            "text_available": false,
+            "cache_reused": false,
+            "extract_index_seconds": 0.008403000000043903,
+            "embedding_seconds": 2.679999988686177e-05,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\measuringsuccessonfacebooktwitterlinkedin-160317142140_95-1bf0e68b"
+          },
+          {
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "page_count": 72,
+            "chunk_count": 143,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 3.260844299999917,
+            "embedding_seconds": 2.1716758000000027,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\NETFLIX_2015_10K-4d3892c6"
+          },
+          {
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "page_count": 27,
+            "chunk_count": 45,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.093632800000023,
+            "embedding_seconds": 0.7194041000000198,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2024.ug.eprospectus-68ca91e2"
+          },
+          {
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "page_count": 21,
+            "chunk_count": 0,
+            "text_available": false,
+            "cache_reused": false,
+            "extract_index_seconds": 0.007331199999953242,
+            "embedding_seconds": 2.8199999860589742e-05,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95-a8659261"
+          },
+          {
+            "doc_id": "obs-productdesc-en.pdf",
+            "page_count": 65,
+            "chunk_count": 67,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.372233000000051,
+            "embedding_seconds": 0.8847558999998455,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\obs-productdesc-en-82892192"
+          },
+          {
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "page_count": 40,
+            "chunk_count": 50,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.0804219999999987,
+            "embedding_seconds": 0.6312491999999565,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\91521110100M_4K_UHD_Display_User_Manual_V1.1-3b243074"
+          },
+          {
+            "doc_id": "2310.07609v1.pdf",
+            "page_count": 10,
+            "chunk_count": 27,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.7569071000000349,
+            "embedding_seconds": 0.47644070000001193,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2310.07609v1-1570e9ce"
+          },
+          {
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "page_count": 17,
+            "chunk_count": 31,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.0194312000000991,
+            "embedding_seconds": 0.5282639000001836,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\8e7c4cb542ad160f80fb3d795ada35d8-e223b44d"
+          },
+          {
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "page_count": 17,
+            "chunk_count": 17,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.4513226000001396,
+            "embedding_seconds": 0.31249430000002576,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\a4f3ced0696009fec3179f493e4f28c4-93697907"
+          },
+          {
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "page_count": 32,
+            "chunk_count": 53,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.1840952999998535,
+            "embedding_seconds": 0.751687499999889,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\Pew-Research-Center_Hispanic-Identity-Report_12.20.2017-82954153"
+          },
+          {
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "page_count": 20,
+            "chunk_count": 20,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.19790080000007038,
+            "embedding_seconds": 0.15036459999987528,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\c31e6580d0175ab3f9d99d1ff0bfa000-563e707b"
+          },
+          {
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "page_count": 20,
+            "chunk_count": 19,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.23796200000015233,
+            "embedding_seconds": 0.15420779999999468,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\transform-software-delivery-with-valueedge-brochure-952c88d7"
+          },
+          {
+            "doc_id": "NYU_graduate.pdf",
+            "page_count": 30,
+            "chunk_count": 29,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.547627299999931,
+            "embedding_seconds": 0.3271455999999944,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\NYU_graduate-9fffadc8"
+          },
+          {
+            "doc_id": "2312.04350v3.pdf",
+            "page_count": 28,
+            "chunk_count": 77,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.8921247999999196,
+            "embedding_seconds": 1.2466133000000355,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2312.04350v3-e5295f8e"
+          },
+          {
+            "doc_id": "2310.09158v1.pdf",
+            "page_count": 23,
+            "chunk_count": 67,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 1.741578200000049,
+            "embedding_seconds": 1.2152859000000262,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\2310.09158v1-99c6d112"
+          },
+          {
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "page_count": 28,
+            "chunk_count": 30,
+            "text_available": true,
+            "cache_reused": false,
+            "extract_index_seconds": 0.7801263999999719,
+            "embedding_seconds": 0.4106512000000748,
+            "cache_dir": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\bge\\PP_2019.01.17_Trump-economy_FINAL2-74e35280"
+          }
+        ],
+        "chunk_count": 1830,
+        "elapsed_seconds": 43.53506880000009,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "peak_cuda_allocated_mb": 1116.18115234375,
+        "peak_cuda_reserved_mb": 1138.0
+      },
+      "query": {
+        "queries": 150,
+        "average_query_ms": 31.22187399998893,
+        "max_query_ms": 462.9410000000007,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "peak_cuda_allocated_mb": 1095.63427734375,
+        "peak_cuda_reserved_mb": 1114.0
+      },
+      "index_size_bytes": 10802678
+    },
+    "ColPali": {
+      "render": {
+        "documents": [
+          {
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "page_count": 24,
+            "render_seconds": 1.1329987000001438,
+            "source_sha256": "192f585da0105856e0b56f286049fa5a23ae36b81bf54ae87ed2bb08b6f9778f",
+            "dpi": 144
+          },
+          {
+            "doc_id": "3M_2018_10K.pdf",
+            "page_count": 160,
+            "render_seconds": 6.4591038999999455,
+            "source_sha256": "faf10c53fc6f1a8aa346ec3db79145e3ae6fbb3753c8064924e174d0a973934d",
+            "dpi": 144
+          },
+          {
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "page_count": 23,
+            "render_seconds": 0.9948056999999153,
+            "source_sha256": "10e57152f44d1a2b2d5325c4aafec4970b573b672ab253fb233731f327e7856c",
+            "dpi": 144
+          },
+          {
+            "doc_id": "tacl_a_00660.pdf",
+            "page_count": 23,
+            "render_seconds": 1.2158739000001333,
+            "source_sha256": "40b3ef43cd3a003e5f9ed00426ee681d6d83cfa9c4a175f676d80b8fafd8c0cf",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2312.09390v1.pdf",
+            "page_count": 49,
+            "render_seconds": 2.5144608999999036,
+            "source_sha256": "720656b49d4c00dac26d6ebe10dad0d8482d3bcc87640a66b73867730b89515f",
+            "dpi": 144
+          },
+          {
+            "doc_id": "Macbook_air.pdf",
+            "page_count": 76,
+            "render_seconds": 1.1766367000000173,
+            "source_sha256": "d99de99131b4d8a5471d3e3d96befaa1e6152560d12a93f854c5dd95e54225aa",
+            "dpi": 144
+          },
+          {
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "page_count": 44,
+            "render_seconds": 3.674561199999971,
+            "source_sha256": "7515cd264f0a33a782169d938a291e9ec4fc81a094a30a4ecf951d4cfa7ff336",
+            "dpi": 144
+          },
+          {
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "page_count": 42,
+            "render_seconds": 1.8287646000001132,
+            "source_sha256": "2d5559e514dc54f616ffea8d8e054117e32da672bdbf9797883dd815fa990ee5",
+            "dpi": 144
+          },
+          {
+            "doc_id": "welcome-to-nus.pdf",
+            "page_count": 24,
+            "render_seconds": 3.3048535000000356,
+            "source_sha256": "7dea5266e6c8eaa3e3549c6796dfab684cc7fa808e14386d6cf1e413479a61b3",
+            "dpi": 144
+          },
+          {
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "page_count": 21,
+            "render_seconds": 0.8703906999999163,
+            "source_sha256": "538faebdf5ff106946523de5cf66c2a55dfd5f5cf1fa77558bf8bfad88ba4a86",
+            "dpi": 144
+          },
+          {
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "page_count": 116,
+            "render_seconds": 5.266465200000084,
+            "source_sha256": "f9ddba652f19e20752d98b1b4cedcebcb1a9a6d11dd23ab2e2f00f009a164c24",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2405.09818v1.pdf",
+            "page_count": 27,
+            "render_seconds": 1.5537824999998975,
+            "source_sha256": "60cc0caec7637ebd490e927f861500a9e191582f5babf1686d08ac454201ab6c",
+            "dpi": 144
+          },
+          {
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "page_count": 20,
+            "render_seconds": 2.2440687000000707,
+            "source_sha256": "c7ff0cf6af8e08ec6075f7bae1c4272e170058ac308bb43faa64194a38c6369f",
+            "dpi": 144
+          },
+          {
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "page_count": 41,
+            "render_seconds": 3.2250294999998914,
+            "source_sha256": "1d2c0cb82cb55ae00a8121bc6fa476cb16057bd7c291cdd34323852ba125736c",
+            "dpi": 144
+          },
+          {
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "page_count": 25,
+            "render_seconds": 2.0090818999999556,
+            "source_sha256": "8d5e3496c76816158c84abc2155284bae16f713c7501bf8da10e58a2bf871374",
+            "dpi": 144
+          },
+          {
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "page_count": 72,
+            "render_seconds": 3.1530857000000196,
+            "source_sha256": "b22ca874ef08f383bd0b1071677d44f4a242af668f855f00dc9c6d4ac94148e2",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "page_count": 27,
+            "render_seconds": 3.8918888999999126,
+            "source_sha256": "c99d936c7f64f74a7d62b99120eae3c005e0f3dc69d67a07569cc1730570cadc",
+            "dpi": 144
+          },
+          {
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "page_count": 21,
+            "render_seconds": 1.599852300000066,
+            "source_sha256": "43be9592854c7da10bf011335faec017b726ff2e23bb4ccae7e8fe88d7801f22",
+            "dpi": 144
+          },
+          {
+            "doc_id": "obs-productdesc-en.pdf",
+            "page_count": 65,
+            "render_seconds": 2.8199869999998555,
+            "source_sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+            "dpi": 144
+          },
+          {
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "page_count": 40,
+            "render_seconds": 1.8211039000000255,
+            "source_sha256": "a3dfbac95e5c99ea9aa9fb830bd5f338d3278c7df28a775bc314acedc22b20d5",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2310.07609v1.pdf",
+            "page_count": 10,
+            "render_seconds": 0.7246890999999778,
+            "source_sha256": "d42888b4f18c3838dddf1d72e977fb500fea77354246b2f8d1c0a62f92b46bd2",
+            "dpi": 144
+          },
+          {
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "page_count": 17,
+            "render_seconds": 1.2870540999999776,
+            "source_sha256": "b5c5a7769d5fbcaf0ffc5bd7d67df17ce0c6c92dcadfa60cf34fff6d2c9161b0",
+            "dpi": 144
+          },
+          {
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "page_count": 17,
+            "render_seconds": 0.7025605999999698,
+            "source_sha256": "702351312f3241cc51d140064ba02ac63ec50581c3a8a664c9249908d8c0c30b",
+            "dpi": 144
+          },
+          {
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "page_count": 32,
+            "render_seconds": 1.4619826999999077,
+            "source_sha256": "29502cf5dbeeed56204d62786c9a6e8c55579d72bce57b84d370c9fff503d164",
+            "dpi": 144
+          },
+          {
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "page_count": 20,
+            "render_seconds": 0.927127100000007,
+            "source_sha256": "972056ce39de67fc3eef402099a8f58fa3388a5142b4314a286968e7999bbc74",
+            "dpi": 144
+          },
+          {
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "page_count": 20,
+            "render_seconds": 3.319261200000028,
+            "source_sha256": "659e609bbae0bd631b18a1f20e58cbcaab083a4e99b5475797e95958308cdb85",
+            "dpi": 144
+          },
+          {
+            "doc_id": "NYU_graduate.pdf",
+            "page_count": 30,
+            "render_seconds": 2.642612900000131,
+            "source_sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2312.04350v3.pdf",
+            "page_count": 28,
+            "render_seconds": 1.4864010000001144,
+            "source_sha256": "6020ba90c4f16fb632cae4f698e565b25f713a58f13ebbdbd330ca5943b2fc24",
+            "dpi": 144
+          },
+          {
+            "doc_id": "2310.09158v1.pdf",
+            "page_count": 23,
+            "render_seconds": 1.3513322999999673,
+            "source_sha256": "45e8a907fb0c10450be68cd1711548df85f806d66a8bfea9eb7adf51f4a3e227",
+            "dpi": 144
+          },
+          {
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "page_count": 28,
+            "render_seconds": 1.2859505999999783,
+            "source_sha256": "35450aabe044f8af225c0ef26cb770a4e36e87623ed1185aed25853bc3ba90bb",
+            "dpi": 144
+          }
+        ]
+      },
+      "embedding": {
+        "documents": [
+          {
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "page_count": 24,
+            "embedding_seconds": 10.37627,
+            "embedding_bytes": 6329515,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "3M_2018_10K.pdf",
+            "page_count": 160,
+            "embedding_seconds": 66.29359,
+            "embedding_bytes": 42189995,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "page_count": 23,
+            "embedding_seconds": 9.47033,
+            "embedding_bytes": 6065835,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "tacl_a_00660.pdf",
+            "page_count": 23,
+            "embedding_seconds": 9.497729999999999,
+            "embedding_bytes": 6065835,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2312.09390v1.pdf",
+            "page_count": 49,
+            "embedding_seconds": 20.04985,
+            "embedding_bytes": 12921515,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "Macbook_air.pdf",
+            "page_count": 76,
+            "embedding_seconds": 30.29273,
+            "embedding_bytes": 20040875,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "page_count": 44,
+            "embedding_seconds": 17.865029999999997,
+            "embedding_bytes": 11603115,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "page_count": 42,
+            "embedding_seconds": 17.36967,
+            "embedding_bytes": 11075755,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "welcome-to-nus.pdf",
+            "page_count": 24,
+            "embedding_seconds": 9.94716,
+            "embedding_bytes": 6329515,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "page_count": 21,
+            "embedding_seconds": 8.67833,
+            "embedding_bytes": 5538475,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "page_count": 116,
+            "embedding_seconds": 47.9559,
+            "embedding_bytes": 30588075,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2405.09818v1.pdf",
+            "page_count": 27,
+            "embedding_seconds": 11.064680000000001,
+            "embedding_bytes": 7120555,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "page_count": 20,
+            "embedding_seconds": 8.21208,
+            "embedding_bytes": 5274795,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "page_count": 41,
+            "embedding_seconds": 16.72251,
+            "embedding_bytes": 10812075,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "page_count": 25,
+            "embedding_seconds": 10.256870000000001,
+            "embedding_bytes": 6593195,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "page_count": 72,
+            "embedding_seconds": 29.78074,
+            "embedding_bytes": 18986155,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "page_count": 27,
+            "embedding_seconds": 11.57132,
+            "embedding_bytes": 7120555,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "page_count": 21,
+            "embedding_seconds": 8.5534,
+            "embedding_bytes": 5538475,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "obs-productdesc-en.pdf",
+            "page_count": 65,
+            "embedding_seconds": 26.893,
+            "embedding_bytes": 17140395,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "page_count": 40,
+            "embedding_seconds": 16.4359,
+            "embedding_bytes": 10548395,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2310.07609v1.pdf",
+            "page_count": 10,
+            "embedding_seconds": 4.12947,
+            "embedding_bytes": 2637995,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "page_count": 17,
+            "embedding_seconds": 7.01462,
+            "embedding_bytes": 4483755,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "page_count": 17,
+            "embedding_seconds": 6.9636700000000005,
+            "embedding_bytes": 4483755,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "page_count": 32,
+            "embedding_seconds": 13.18206,
+            "embedding_bytes": 8438955,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "page_count": 20,
+            "embedding_seconds": 8.12453,
+            "embedding_bytes": 5274795,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "page_count": 20,
+            "embedding_seconds": 8.23383,
+            "embedding_bytes": 5274795,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "NYU_graduate.pdf",
+            "page_count": 30,
+            "embedding_seconds": 12.10462,
+            "embedding_bytes": 7911595,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2312.04350v3.pdf",
+            "page_count": 28,
+            "embedding_seconds": 11.477030000000001,
+            "embedding_bytes": 7384235,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "2310.09158v1.pdf",
+            "page_count": 23,
+            "embedding_seconds": 9.46875,
+            "embedding_bytes": 6065835,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          },
+          {
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "page_count": 28,
+            "embedding_seconds": 11.513860000000001,
+            "embedding_bytes": 7384235,
+            "cache_hit": false,
+            "peak_vram_mb": 6546.0
+          }
+        ],
+        "total_embedding_bytes": 307223050,
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "peak_cuda_allocated_mb": 6285.75830078125,
+        "peak_cuda_reserved_mb": 6546.0
+      },
+      "query": {
+        "queries": 150,
+        "average_query_ms": 56.71636600003391,
+        "max_query_ms": 312.9926000001433,
+        "torch": "2.6.0+cu126",
+        "cuda": "12.6",
+        "transformers": "4.49.0",
+        "colpali_engine": "0.3.1",
+        "gpu_name": "NVIDIA GeForce RTX 3060",
+        "peak_cuda_allocated_mb": 5729.18212890625,
+        "peak_cuda_reserved_mb": 5908.0
+      },
+      "embedding_size_bytes": 307223050
+    },
+    "CPU_fusion": {
+      "gpu_used": false,
+      "model_loaded": false,
+      "queries": 150,
+      "rrf_average_ms": 0.05283866668226741,
+      "rrf_max_ms": 0.6969999999455467,
+      "p1_average_ms": 0.011664666650782843,
+      "p1_max_ms": 0.06649999977526022,
+      "s3_average_ms": 0.0034753333178135413,
+      "s3_max_ms": 0.012800000149582047,
+      "python_tracemalloc_peak_mb": 1.0472841262817383
+    },
+    "S3_deployment": {
+      "colpali_query_always_required": true,
+      "logical_bge_query_invocation_rate": 0.9,
+      "logical_bge_query_count": 135,
+      "experimental_bge_query_count": 150,
+      "cost_interpretation": "benchmark generated BGE for all QA because BGE is mandatory; deployment S3 logically invokes BGE only for text-bearing documents"
+    },
+    "persistence_restart": {
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "new_process_cpu_reload": true,
+      "bge_embedding_reload_identical": true,
+      "colpali_embedding_reload_identical": true,
+      "ranking_reload_identical": true,
+      "bge_embedding_shape": [
+        31,
+        1024
+      ],
+      "colpali_embedding_shape": [
+        24,
+        1030,
+        128
+      ]
+    }
+  },
+  "final_interpretation": "The development retrieval advantage of S3 did not generalize to the final held-out population.",
+  "algorithm_or_protocol_changed": false,
+  "problems_deviations": [],
+  "artifact_sha256": {
+    "outputs/f11_acceptance_verification.json": "b3db42b312f7f50932cf2276d9a44d4a5f25f8f6e157ed6a1ac62bc4b942f4a6",
+    "outputs/f11_bge_full_rankings.jsonl": "d08a20ad23c6b91bfc71594e1de33bd2ffb0d50655f89cb78c7dec88fbcc6133",
+    "outputs/f11_bge_index_telemetry.json": "dfdcf20c8f96ba8acbf85d9f658fe6586a8069b303f598191e49a4374ced463a",
+    "outputs/f11_bge_query_telemetry.json": "42befb2243870c690f04782928ea6e61886ab735504c038593964cbec8724bd4",
+    "outputs/f11_c3_context.json": "2a53f3ade1a7fefacde9144a01546257500873e8f54e84b5eb5807adf0140cc5",
+    "outputs/f11_c3_pages.jsonl": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "outputs/f11_c5_pages.jsonl": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "outputs/f11_category_metrics.json": "6edd7511b8b1bf06cf11528c4fe954c01a0de92f7dc841b215ceffc98d91f1bb",
+    "outputs/f11_colpali_embedding_telemetry.json": "5dd3551fc7216da373c85265141919c00ce9c10a48f5b06f951f861318a01194",
+    "outputs/f11_colpali_full_rankings.jsonl": "c2f057eb5968ef9ff627f356975c88152387b69742fbf6fd026e529c0ad00a10",
+    "outputs/f11_colpali_query_telemetry.json": "7cf2d181a87888e6b44580dfa3209b90c43074a3ff3904faef473e0d9b74d850",
+    "outputs/f11_colpali_render_telemetry.json": "a0bd403756abb3863fbf34ea7da67354b5aadaed5ad8969e020430db8e1cef8f",
+    "outputs/f11_document_distribution.json": "7ca60e4e4b69a8ae2c66a1b1e14c3568f28f14f2e84f064e6b4729a2bcd87b4a",
+    "outputs/f11_equal_rrf_full_rankings.jsonl": "ad9a2831234fcb9ffb58154694f659a61c85f839c2ab467c2c768c5027b4eff1",
+    "outputs/f11_evidence_schema_example.json": "d4ccbb2f3456c7158fbe3c371615707742b14b69b7471d3b46842e321ac29edb",
+    "outputs/f11_fusion_telemetry.json": "f82f42f85a7e7386e682cc479d947110bba9bb416dacb4bd017b28933313b814",
+    "outputs/f11_p1_full_rankings.jsonl": "c0f7379356edc94c2261d98a7be2b2f900562186b8b32b770745345142585de8",
+    "outputs/f11_p1_pages.jsonl": "349e388daa404300e65f3e74da2813de41d0ce9f2d042de5ac4620870c365d0c",
+    "outputs/f11_preflight_audit_check.json": "ab8b850d87bfd92aa523ea78bcf120c8e865e5c0814a745833628b6fc38350bd",
+    "outputs/f11_primary_s3_vs_c5.json": "51852f63a5427507aa5557f0a56adedf5ce2dd8ad532501a5451f46c9f1bf3a1",
+    "outputs/F11_RAW_RANKINGS_LOCK.json": "bed15cb5f3cbfcc2e4aa006f8fafee4a901cbab42fbc7ac86a640259f42a004b",
+    "outputs/f11_resource_telemetry.json": "2afd2dc0188b94e01fcb724300c002e73896ac8bcc909ca23d0b8b65a098ab5b",
+    "outputs/f11_retrieval_metrics.json": "83dd6729f7f8119433ef3d06ba929bd3810ce83ef6f41f291334806cf39550b0",
+    "outputs/f11_s3_full_rankings.jsonl": "45ece634e5789325eae8cf0c4b0b8df2a4af5cd55d4239d287133dfa1160b42d",
+    "outputs/f11_s3_pages.jsonl": "de9a4bab5387f0d1d9a7149580d4edbacf509789c84f8c442228c9daa19303df",
+    "outputs/f11_s3_vs_c5_rescue_regression.json": "28c014d0908c4afc83b7a2ed875f87e2a65ceeaf81c07caf3b40e526cf9a120d",
+    "outputs/f11_significance.json": "96a75bde1c6c5fbe0933a3ac9b56be906dec68d8bd0a34313b96069e02712fc6",
+    "outputs/f11_slot_mechanism_analysis.json": "f4601feedadf89b84fdd053d3a1236db12d621906629d75f5a2179b01e4b4fda",
+    "outputs/f11_text_availability.json": "dabfb148f4fbd50ff1550a1cc7a25c3306a77c0dea636da169a4279b88193b34",
+    "outputs/f11_text_availability_diagnostic.json": "f62f15e974755a268820ceb91b751022cc78b23a5d14a7d53229bc1729047a0f",
+    "F11_PREREGISTERED_CONFIG.json": "a775636015bb7f2f68f09ad2d375b845951d9b439fa9345a248657c7bc441e17",
+    "F11_FINAL_RETRIEVAL_REPORT.md": "2425bdae2b0f1c3e5486868be864ae466e210dfdb963377494c616c3e69e1415"
+  },
+  "manifest_canonical_sha256": "f45312f14f3139721d86b33a936b7ef71248223fe8a784bceeefa20a73f0d5c0"
+}

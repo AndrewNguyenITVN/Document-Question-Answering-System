@@ -1,0 +1,4529 @@
+{
+  "text_bearing_samples": 135,
+  "counts": {
+    "useful_bge_only": 23,
+    "displaced_colpali_only": 19,
+    "both": 2,
+    "neither": 91
+  },
+  "total_evidence_page_delta": -8,
+  "records": [
+    {
+      "sample_id": "mmlb-0924-656d8781b0",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "gold_pages": [
+        8
+      ],
+      "C1_C5": [
+        3,
+        9,
+        5,
+        8,
+        0
+      ],
+      "S3_slots": [
+        3,
+        9,
+        5,
+        10,
+        4
+      ],
+      "BGE_top5": [
+        9,
+        5,
+        10,
+        3,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        8
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-1090-9f01448fd7",
+      "doc_id": "3M_2018_10K.pdf",
+      "gold_pages": [
+        63
+      ],
+      "C1_C5": [
+        27,
+        29,
+        63,
+        36,
+        26
+      ],
+      "S3_slots": [
+        27,
+        29,
+        63,
+        26,
+        37
+      ],
+      "BGE_top5": [
+        27,
+        26,
+        37,
+        36,
+        6
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0002-2e0634f583",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        13
+      ],
+      "C1_C5": [
+        3,
+        8,
+        5,
+        13,
+        12
+      ],
+      "S3_slots": [
+        3,
+        8,
+        5,
+        9,
+        13
+      ],
+      "BGE_top5": [
+        9,
+        13,
+        3,
+        5,
+        6
+      ],
+      "useful_bge_additions": [
+        13
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0649-09a7be7785",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        4,
+        5
+      ],
+      "C1_C5": [
+        5,
+        14,
+        4,
+        17,
+        22
+      ],
+      "S3_slots": [
+        5,
+        14,
+        4,
+        20,
+        19
+      ],
+      "BGE_top5": [
+        20,
+        19,
+        14,
+        15,
+        16
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0887-3dcb35feb2",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        6,
+        7,
+        8,
+        9,
+        27
+      ],
+      "C1_C5": [
+        41,
+        16,
+        5,
+        27,
+        17
+      ],
+      "S3_slots": [
+        41,
+        16,
+        5,
+        27,
+        45
+      ],
+      "BGE_top5": [
+        27,
+        41,
+        45,
+        34,
+        20
+      ],
+      "useful_bge_additions": [
+        27
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0202-9fc3dad6e5",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        65,
+        66,
+        67
+      ],
+      "C1_C5": [
+        5,
+        64,
+        67,
+        65,
+        74
+      ],
+      "S3_slots": [
+        5,
+        64,
+        67,
+        54,
+        65
+      ],
+      "BGE_top5": [
+        54,
+        65,
+        5,
+        74,
+        56
+      ],
+      "useful_bge_additions": [
+        65
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "gold_pages": [
+        11
+      ],
+      "C1_C5": [
+        9,
+        36,
+        11,
+        8,
+        42
+      ],
+      "S3_slots": [
+        9,
+        36,
+        11,
+        4,
+        42
+      ],
+      "BGE_top5": [
+        4,
+        42,
+        16,
+        34,
+        43
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold_pages": [
+        38,
+        39,
+        40
+      ],
+      "C1_C5": [
+        40,
+        38,
+        37,
+        39,
+        36
+      ],
+      "S3_slots": [
+        40,
+        38,
+        37,
+        12,
+        13
+      ],
+      "BGE_top5": [
+        37,
+        40,
+        12,
+        13,
+        32
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        39
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0341-fa191b19d3",
+      "doc_id": "welcome-to-nus.pdf",
+      "gold_pages": [
+        16,
+        17
+      ],
+      "C1_C5": [
+        11,
+        16,
+        3,
+        10,
+        5
+      ],
+      "S3_slots": [
+        11,
+        16,
+        3,
+        15,
+        1
+      ],
+      "BGE_top5": [
+        15,
+        1,
+        16,
+        11,
+        9
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0121-9fd9661520",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        5,
+        16
+      ],
+      "C1_C5": [
+        3,
+        5,
+        7,
+        16,
+        13
+      ],
+      "S3_slots": [
+        3,
+        5,
+        7,
+        16,
+        6
+      ],
+      "BGE_top5": [
+        5,
+        16,
+        6,
+        3,
+        8
+      ],
+      "useful_bge_additions": [
+        16
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "gold_pages": [
+        58,
+        62
+      ],
+      "C1_C5": [
+        28,
+        38,
+        85,
+        15,
+        6
+      ],
+      "S3_slots": [
+        28,
+        38,
+        85,
+        101,
+        39
+      ],
+      "BGE_top5": [
+        101,
+        39,
+        38,
+        62,
+        102
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0776-0bcfcbd9c5",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        6,
+        5,
+        7,
+        15,
+        14
+      ],
+      "S3_slots": [
+        6,
+        5,
+        7,
+        20,
+        13
+      ],
+      "BGE_top5": [
+        6,
+        20,
+        5,
+        13,
+        12
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0146-be00009431",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold_pages": [
+        14
+      ],
+      "C1_C5": [
+        14,
+        13,
+        6,
+        5,
+        15
+      ],
+      "S3_slots": [
+        14,
+        13,
+        6,
+        18,
+        19
+      ],
+      "BGE_top5": [
+        18,
+        19,
+        4,
+        1,
+        12
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1038-0263f361ad",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        53
+      ],
+      "C1_C5": [
+        39,
+        44,
+        71,
+        66,
+        41
+      ],
+      "S3_slots": [
+        39,
+        44,
+        71,
+        41,
+        53
+      ],
+      "BGE_top5": [
+        41,
+        53,
+        39,
+        42,
+        18
+      ],
+      "useful_bge_additions": [
+        53
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0101-9a98999d6f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold_pages": [
+        21
+      ],
+      "C1_C5": [
+        21,
+        11,
+        20,
+        13,
+        19
+      ],
+      "S3_slots": [
+        21,
+        11,
+        20,
+        0,
+        17
+      ],
+      "BGE_top5": [
+        0,
+        17,
+        21,
+        2,
+        16
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "C1_C5": [
+        40,
+        39,
+        38,
+        45,
+        23
+      ],
+      "S3_slots": [
+        40,
+        39,
+        38,
+        23,
+        28
+      ],
+      "BGE_top5": [
+        23,
+        39,
+        40,
+        28,
+        44
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0305-f1576c2ab5",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        22
+      ],
+      "C1_C5": [
+        22,
+        21,
+        19,
+        24,
+        20
+      ],
+      "S3_slots": [
+        22,
+        21,
+        19,
+        20,
+        24
+      ],
+      "BGE_top5": [
+        22,
+        21,
+        19,
+        20,
+        24
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        0
+      ],
+      "C1_C5": [
+        0,
+        1,
+        5,
+        4,
+        9
+      ],
+      "S3_slots": [
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "BGE_top5": [
+        5,
+        1,
+        0,
+        6,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0248-a4551fa648",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold_pages": [
+        1,
+        3
+      ],
+      "C1_C5": [
+        8,
+        2,
+        6,
+        3,
+        9
+      ],
+      "S3_slots": [
+        8,
+        2,
+        6,
+        5,
+        3
+      ],
+      "BGE_top5": [
+        5,
+        2,
+        3,
+        14,
+        16
+      ],
+      "useful_bge_additions": [
+        3
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "gold_pages": [
+        0
+      ],
+      "C1_C5": [
+        0,
+        1,
+        3,
+        2,
+        8
+      ],
+      "S3_slots": [
+        0,
+        1,
+        3,
+        14,
+        9
+      ],
+      "BGE_top5": [
+        3,
+        14,
+        9,
+        1,
+        5
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        20,
+        15,
+        4,
+        18,
+        11
+      ],
+      "S3_slots": [
+        20,
+        15,
+        4,
+        11,
+        5
+      ],
+      "BGE_top5": [
+        11,
+        5,
+        4,
+        18,
+        24
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0827-f998c6a769",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        6,
+        10
+      ],
+      "C1_C5": [
+        10,
+        3,
+        5,
+        19,
+        14
+      ],
+      "S3_slots": [
+        10,
+        3,
+        5,
+        9,
+        2
+      ],
+      "BGE_top5": [
+        10,
+        5,
+        3,
+        9,
+        2
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0803-7ab3ef0ae2",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        9
+      ],
+      "C1_C5": [
+        9,
+        5,
+        10,
+        19,
+        18
+      ],
+      "S3_slots": [
+        9,
+        5,
+        10,
+        17,
+        8
+      ],
+      "BGE_top5": [
+        17,
+        8,
+        4,
+        19,
+        15
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0912-23818b3e83",
+      "doc_id": "NYU_graduate.pdf",
+      "gold_pages": [
+        22
+      ],
+      "C1_C5": [
+        22,
+        25,
+        21,
+        2,
+        23
+      ],
+      "S3_slots": [
+        22,
+        25,
+        21,
+        15,
+        11
+      ],
+      "BGE_top5": [
+        22,
+        21,
+        15,
+        11,
+        17
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "doc_id": "2312.04350v3.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        1,
+        7,
+        23,
+        0,
+        24
+      ],
+      "S3_slots": [
+        1,
+        7,
+        23,
+        24,
+        5
+      ],
+      "BGE_top5": [
+        24,
+        7,
+        5,
+        3,
+        0
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "gold_pages": [
+        0,
+        1,
+        2
+      ],
+      "C1_C5": [
+        1,
+        2,
+        10,
+        5,
+        0
+      ],
+      "S3_slots": [
+        1,
+        2,
+        10,
+        4,
+        3
+      ],
+      "BGE_top5": [
+        4,
+        3,
+        20,
+        10,
+        5
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        0
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        6
+      ],
+      "C1_C5": [
+        6,
+        3,
+        7,
+        8,
+        15
+      ],
+      "S3_slots": [
+        6,
+        3,
+        7,
+        8,
+        13
+      ],
+      "BGE_top5": [
+        6,
+        7,
+        3,
+        8,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0925-d734c0993c",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "gold_pages": [
+        10
+      ],
+      "C1_C5": [
+        10,
+        3,
+        8,
+        12,
+        9
+      ],
+      "S3_slots": [
+        10,
+        3,
+        8,
+        12,
+        9
+      ],
+      "BGE_top5": [
+        10,
+        12,
+        8,
+        9,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1089-a907a2b286",
+      "doc_id": "3M_2018_10K.pdf",
+      "gold_pages": [
+        103
+      ],
+      "C1_C5": [
+        105,
+        102,
+        48,
+        40,
+        0
+      ],
+      "S3_slots": [
+        105,
+        102,
+        48,
+        103,
+        107
+      ],
+      "BGE_top5": [
+        103,
+        107,
+        108,
+        40,
+        105
+      ],
+      "useful_bge_additions": [
+        103
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0001-ff747b3f2e",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        18,
+        19
+      ],
+      "C1_C5": [
+        4,
+        9,
+        18,
+        13,
+        14
+      ],
+      "S3_slots": [
+        4,
+        9,
+        18,
+        19,
+        20
+      ],
+      "BGE_top5": [
+        18,
+        19,
+        4,
+        20,
+        13
+      ],
+      "useful_bge_additions": [
+        19
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0647-8370047b19",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        5,
+        8
+      ],
+      "C1_C5": [
+        8,
+        4,
+        5,
+        13,
+        3
+      ],
+      "S3_slots": [
+        8,
+        4,
+        5,
+        11,
+        10
+      ],
+      "BGE_top5": [
+        8,
+        4,
+        11,
+        5,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0882-cbb1fb7658",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        1
+      ],
+      "C1_C5": [
+        31,
+        44,
+        11,
+        30,
+        32
+      ],
+      "S3_slots": [
+        31,
+        44,
+        11,
+        12,
+        4
+      ],
+      "BGE_top5": [
+        31,
+        12,
+        44,
+        4,
+        6
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        32
+      ],
+      "C1_C5": [
+        32,
+        33,
+        31,
+        61,
+        71
+      ],
+      "S3_slots": [
+        32,
+        33,
+        31,
+        71,
+        72
+      ],
+      "BGE_top5": [
+        32,
+        71,
+        33,
+        31,
+        72
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "gold_pages": [
+        42
+      ],
+      "C1_C5": [
+        42,
+        11,
+        20,
+        34,
+        30
+      ],
+      "S3_slots": [
+        42,
+        11,
+        20,
+        16,
+        19
+      ],
+      "BGE_top5": [
+        42,
+        16,
+        19,
+        24,
+        23
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0087-95f032b355",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold_pages": [
+        11,
+        12
+      ],
+      "C1_C5": [
+        11,
+        2,
+        10,
+        29,
+        17
+      ],
+      "S3_slots": [
+        11,
+        2,
+        10,
+        17,
+        18
+      ],
+      "BGE_top5": [
+        17,
+        18,
+        11,
+        19,
+        20
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0338-fe02374923",
+      "doc_id": "welcome-to-nus.pdf",
+      "gold_pages": [
+        9
+      ],
+      "C1_C5": [
+        9,
+        11,
+        5,
+        2,
+        14
+      ],
+      "S3_slots": [
+        9,
+        11,
+        5,
+        10,
+        1
+      ],
+      "BGE_top5": [
+        9,
+        11,
+        10,
+        1,
+        0
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        7,
+        11,
+        13,
+        17
+      ],
+      "C1_C5": [
+        11,
+        10,
+        3,
+        12,
+        5
+      ],
+      "S3_slots": [
+        11,
+        10,
+        3,
+        13,
+        17
+      ],
+      "BGE_top5": [
+        3,
+        11,
+        13,
+        17,
+        2
+      ],
+      "useful_bge_additions": [
+        13,
+        17
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 2
+    },
+    {
+      "sample_id": "mmlb-1067-32584a3b1f",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "gold_pages": [
+        58,
+        59
+      ],
+      "C1_C5": [
+        32,
+        38,
+        85,
+        29,
+        3
+      ],
+      "S3_slots": [
+        32,
+        38,
+        85,
+        69,
+        95
+      ],
+      "BGE_top5": [
+        32,
+        69,
+        95,
+        98,
+        94
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0775-2eadfd6058",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        5,
+        6
+      ],
+      "C1_C5": [
+        10,
+        26,
+        22,
+        11,
+        25
+      ],
+      "S3_slots": [
+        10,
+        26,
+        22,
+        11,
+        25
+      ],
+      "BGE_top5": [
+        11,
+        26,
+        25,
+        6,
+        5
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold_pages": [
+        15
+      ],
+      "C1_C5": [
+        9,
+        13,
+        10,
+        15,
+        12
+      ],
+      "S3_slots": [
+        9,
+        13,
+        10,
+        18,
+        19
+      ],
+      "BGE_top5": [
+        18,
+        19,
+        4,
+        1,
+        5
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        15
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-1036-c27a26ee50",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        39,
+        42
+      ],
+      "C1_C5": [
+        66,
+        33,
+        15,
+        37,
+        14
+      ],
+      "S3_slots": [
+        66,
+        33,
+        15,
+        14,
+        42
+      ],
+      "BGE_top5": [
+        14,
+        42,
+        43,
+        41,
+        3
+      ],
+      "useful_bge_additions": [
+        42
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0104-fafe766c2f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold_pages": [
+        11,
+        12
+      ],
+      "C1_C5": [
+        11,
+        1,
+        12,
+        13,
+        10
+      ],
+      "S3_slots": [
+        11,
+        1,
+        12,
+        10,
+        13
+      ],
+      "BGE_top5": [
+        12,
+        11,
+        1,
+        10,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0322-86b02cd01a",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "C1_C5": [
+        7,
+        6,
+        9,
+        22,
+        52
+      ],
+      "S3_slots": [
+        7,
+        6,
+        9,
+        51,
+        3
+      ],
+      "BGE_top5": [
+        51,
+        3,
+        54,
+        37,
+        64
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0309-74145208dc",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "C1_C5": [
+        1,
+        23,
+        2,
+        19,
+        25
+      ],
+      "S3_slots": [
+        1,
+        23,
+        2,
+        18,
+        0
+      ],
+      "BGE_top5": [
+        2,
+        1,
+        18,
+        0,
+        23
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        25
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0288-5943c00392",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C1_C5": [
+        5,
+        4,
+        1,
+        7,
+        3
+      ],
+      "S3_slots": [
+        5,
+        4,
+        1,
+        7,
+        6
+      ],
+      "BGE_top5": [
+        5,
+        4,
+        1,
+        7,
+        6
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        7,
+        2,
+        3,
+        16,
+        8
+      ],
+      "S3_slots": [
+        7,
+        2,
+        3,
+        13,
+        8
+      ],
+      "BGE_top5": [
+        7,
+        2,
+        13,
+        8,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0949-bb6d995500",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "gold_pages": [
+        0
+      ],
+      "C1_C5": [
+        0,
+        1,
+        5,
+        3,
+        8
+      ],
+      "S3_slots": [
+        0,
+        1,
+        5,
+        7,
+        12
+      ],
+      "BGE_top5": [
+        0,
+        5,
+        7,
+        12,
+        2
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0497-bc859cca89",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        11,
+        20,
+        4,
+        18,
+        15
+      ],
+      "S3_slots": [
+        11,
+        20,
+        4,
+        5,
+        24
+      ],
+      "BGE_top5": [
+        11,
+        5,
+        24,
+        18,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0938-80dfe4328a",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        0,
+        2,
+        3
+      ],
+      "C1_C5": [
+        3,
+        2,
+        0,
+        18,
+        17
+      ],
+      "S3_slots": [
+        3,
+        2,
+        0,
+        1,
+        4
+      ],
+      "BGE_top5": [
+        3,
+        1,
+        2,
+        0,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        16
+      ],
+      "C1_C5": [
+        16,
+        9,
+        18,
+        5,
+        7
+      ],
+      "S3_slots": [
+        16,
+        9,
+        18,
+        6,
+        7
+      ],
+      "BGE_top5": [
+        16,
+        6,
+        7,
+        10,
+        15
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "doc_id": "NYU_graduate.pdf",
+      "gold_pages": [
+        26
+      ],
+      "C1_C5": [
+        26,
+        4,
+        3,
+        23,
+        14
+      ],
+      "S3_slots": [
+        26,
+        4,
+        3,
+        25,
+        8
+      ],
+      "BGE_top5": [
+        26,
+        4,
+        3,
+        25,
+        8
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "doc_id": "2312.04350v3.pdf",
+      "gold_pages": [
+        1
+      ],
+      "C1_C5": [
+        5,
+        2,
+        12,
+        15,
+        21
+      ],
+      "S3_slots": [
+        5,
+        2,
+        12,
+        6,
+        14
+      ],
+      "BGE_top5": [
+        6,
+        2,
+        5,
+        14,
+        0
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0973-98791094ed",
+      "doc_id": "2310.09158v1.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        7,
+        5,
+        6,
+        4,
+        2
+      ],
+      "S3_slots": [
+        7,
+        5,
+        6,
+        10,
+        3
+      ],
+      "BGE_top5": [
+        6,
+        7,
+        10,
+        5,
+        3
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0350-2b6dff002b",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        14
+      ],
+      "C1_C5": [
+        4,
+        14,
+        13,
+        11,
+        24
+      ],
+      "S3_slots": [
+        4,
+        14,
+        13,
+        2,
+        10
+      ],
+      "BGE_top5": [
+        13,
+        14,
+        4,
+        2,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C1_C5": [
+        9,
+        5,
+        4,
+        3,
+        8
+      ],
+      "S3_slots": [
+        9,
+        5,
+        4,
+        3,
+        7
+      ],
+      "BGE_top5": [
+        5,
+        9,
+        3,
+        4,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1087-caad1eea44",
+      "doc_id": "3M_2018_10K.pdf",
+      "gold_pages": [
+        59
+      ],
+      "C1_C5": [
+        46,
+        48,
+        38,
+        0,
+        128
+      ],
+      "S3_slots": [
+        46,
+        48,
+        38,
+        43,
+        59
+      ],
+      "BGE_top5": [
+        43,
+        59,
+        46,
+        48,
+        38
+      ],
+      "useful_bge_additions": [
+        59
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0005-35c023a2c5",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        15
+      ],
+      "C1_C5": [
+        15,
+        3,
+        7,
+        8,
+        13
+      ],
+      "S3_slots": [
+        15,
+        3,
+        7,
+        13,
+        12
+      ],
+      "BGE_top5": [
+        15,
+        13,
+        7,
+        12,
+        8
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0643-6c21746311",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        4,
+        5
+      ],
+      "C1_C5": [
+        1,
+        9,
+        3,
+        4,
+        5
+      ],
+      "S3_slots": [
+        1,
+        9,
+        3,
+        7,
+        8
+      ],
+      "BGE_top5": [
+        7,
+        8,
+        4,
+        5,
+        9
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        4,
+        5
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -2
+    },
+    {
+      "sample_id": "mmlb-0889-269658d320",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        13
+      ],
+      "C1_C5": [
+        12,
+        13,
+        33,
+        2,
+        7
+      ],
+      "S3_slots": [
+        12,
+        13,
+        33,
+        45,
+        27
+      ],
+      "BGE_top5": [
+        45,
+        27,
+        37,
+        15,
+        2
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0199-0d04b9f4c0",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        44,
+        48,
+        49
+      ],
+      "C1_C5": [
+        46,
+        5,
+        48,
+        44,
+        14
+      ],
+      "S3_slots": [
+        46,
+        5,
+        48,
+        70,
+        71
+      ],
+      "BGE_top5": [
+        5,
+        70,
+        71,
+        72,
+        69
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        44
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0556-043416f504",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "gold_pages": [
+        33
+      ],
+      "C1_C5": [
+        12,
+        2,
+        31,
+        33,
+        34
+      ],
+      "S3_slots": [
+        12,
+        2,
+        31,
+        34,
+        17
+      ],
+      "BGE_top5": [
+        12,
+        34,
+        2,
+        17,
+        14
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        33
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0085-7a250d8096",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold_pages": [
+        15
+      ],
+      "C1_C5": [
+        15,
+        33,
+        14,
+        20,
+        30
+      ],
+      "S3_slots": [
+        15,
+        33,
+        14,
+        12,
+        40
+      ],
+      "BGE_top5": [
+        15,
+        12,
+        40,
+        14,
+        11
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0340-85adde78e9",
+      "doc_id": "welcome-to-nus.pdf",
+      "gold_pages": [
+        10,
+        11
+      ],
+      "C1_C5": [
+        11,
+        14,
+        6,
+        10,
+        12
+      ],
+      "S3_slots": [
+        11,
+        14,
+        6,
+        0,
+        15
+      ],
+      "BGE_top5": [
+        0,
+        15,
+        23,
+        2,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        10
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0118-e1b8a58776",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        14
+      ],
+      "C1_C5": [
+        14,
+        13,
+        4,
+        3,
+        2
+      ],
+      "S3_slots": [
+        14,
+        13,
+        4,
+        10,
+        11
+      ],
+      "BGE_top5": [
+        14,
+        10,
+        11,
+        13,
+        12
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1068-fd7dd90eea",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "gold_pages": [
+        62,
+        98
+      ],
+      "C1_C5": [
+        32,
+        85,
+        38,
+        28,
+        77
+      ],
+      "S3_slots": [
+        32,
+        85,
+        38,
+        98,
+        58
+      ],
+      "BGE_top5": [
+        32,
+        98,
+        58,
+        62,
+        74
+      ],
+      "useful_bge_additions": [
+        98
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C1_C5": [
+        6,
+        5,
+        21,
+        7,
+        11
+      ],
+      "S3_slots": [
+        6,
+        5,
+        21,
+        25,
+        26
+      ],
+      "BGE_top5": [
+        5,
+        6,
+        25,
+        26,
+        11
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold_pages": [
+        0
+      ],
+      "C1_C5": [
+        10,
+        8,
+        12,
+        0,
+        7
+      ],
+      "S3_slots": [
+        10,
+        8,
+        12,
+        18,
+        19
+      ],
+      "BGE_top5": [
+        18,
+        19,
+        2,
+        6,
+        9
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        0
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-1035-1a4dd8875b",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        23
+      ],
+      "C1_C5": [
+        39,
+        41,
+        40,
+        43,
+        42
+      ],
+      "S3_slots": [
+        39,
+        41,
+        40,
+        42,
+        23
+      ],
+      "BGE_top5": [
+        41,
+        39,
+        40,
+        42,
+        23
+      ],
+      "useful_bge_additions": [
+        23
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0103-d14209fde7",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold_pages": [
+        9,
+        16,
+        17
+      ],
+      "C1_C5": [
+        5,
+        7,
+        0,
+        6,
+        23
+      ],
+      "S3_slots": [
+        5,
+        7,
+        0,
+        21,
+        24
+      ],
+      "BGE_top5": [
+        21,
+        5,
+        24,
+        25,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        21
+      ],
+      "C1_C5": [
+        20,
+        21,
+        14,
+        19,
+        3
+      ],
+      "S3_slots": [
+        20,
+        21,
+        14,
+        36,
+        10
+      ],
+      "BGE_top5": [
+        20,
+        21,
+        36,
+        10,
+        46
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        30,
+        31
+      ],
+      "C1_C5": [
+        34,
+        36,
+        2,
+        37,
+        30
+      ],
+      "S3_slots": [
+        34,
+        36,
+        2,
+        30,
+        15
+      ],
+      "BGE_top5": [
+        36,
+        30,
+        15,
+        2,
+        34
+      ],
+      "useful_bge_additions": [
+        30
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0286-2bb64efd36",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        1,
+        3,
+        4
+      ],
+      "C1_C5": [
+        1,
+        4,
+        2,
+        0,
+        3
+      ],
+      "S3_slots": [
+        1,
+        4,
+        2,
+        5,
+        3
+      ],
+      "BGE_top5": [
+        5,
+        2,
+        1,
+        3,
+        4
+      ],
+      "useful_bge_additions": [
+        3
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0006-9dac9dbae9",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        10
+      ],
+      "C1_C5": [
+        10,
+        11,
+        5,
+        8,
+        13
+      ],
+      "S3_slots": [
+        10,
+        11,
+        5,
+        2,
+        8
+      ],
+      "BGE_top5": [
+        11,
+        10,
+        5,
+        2,
+        8
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0948-ba026462d3",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "gold_pages": [
+        0
+      ],
+      "C1_C5": [
+        0,
+        14,
+        6,
+        1,
+        16
+      ],
+      "S3_slots": [
+        0,
+        14,
+        6,
+        5,
+        11
+      ],
+      "BGE_top5": [
+        0,
+        5,
+        11,
+        4,
+        3
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0498-a2ea17c5e4",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        25
+      ],
+      "C1_C5": [
+        25,
+        24,
+        21,
+        19,
+        15
+      ],
+      "S3_slots": [
+        25,
+        24,
+        21,
+        23,
+        6
+      ],
+      "BGE_top5": [
+        24,
+        25,
+        23,
+        6,
+        20
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        11
+      ],
+      "C1_C5": [
+        11,
+        8,
+        12,
+        9,
+        4
+      ],
+      "S3_slots": [
+        11,
+        8,
+        12,
+        19,
+        7
+      ],
+      "BGE_top5": [
+        11,
+        19,
+        7,
+        3,
+        8
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0802-179c102f26",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        0,
+        5,
+        8,
+        10,
+        11,
+        17
+      ],
+      "C1_C5": [
+        8,
+        5,
+        10,
+        11,
+        0
+      ],
+      "S3_slots": [
+        8,
+        5,
+        10,
+        4,
+        17
+      ],
+      "BGE_top5": [
+        8,
+        4,
+        17,
+        9,
+        19
+      ],
+      "useful_bge_additions": [
+        17
+      ],
+      "displaced_useful_colpali_C4_C5": [
+        0,
+        11
+      ],
+      "condition": "both",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0910-a606f0d842",
+      "doc_id": "NYU_graduate.pdf",
+      "gold_pages": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "C1_C5": [
+        0,
+        28,
+        13,
+        27,
+        26
+      ],
+      "S3_slots": [
+        0,
+        28,
+        13,
+        18,
+        20
+      ],
+      "BGE_top5": [
+        18,
+        20,
+        11,
+        9,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        26,
+        27
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -2
+    },
+    {
+      "sample_id": "mmlb-0977-998c333914",
+      "doc_id": "2312.04350v3.pdf",
+      "gold_pages": [
+        2
+      ],
+      "C1_C5": [
+        2,
+        22,
+        13,
+        15,
+        3
+      ],
+      "S3_slots": [
+        2,
+        22,
+        13,
+        3,
+        1
+      ],
+      "BGE_top5": [
+        22,
+        2,
+        3,
+        1,
+        19
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "doc_id": "2310.09158v1.pdf",
+      "gold_pages": [
+        0,
+        1,
+        2
+      ],
+      "C1_C5": [
+        13,
+        4,
+        11,
+        17,
+        19
+      ],
+      "S3_slots": [
+        13,
+        4,
+        11,
+        10,
+        19
+      ],
+      "BGE_top5": [
+        10,
+        19,
+        11,
+        20,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0351-3af9f6dc14",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        15,
+        16
+      ],
+      "C1_C5": [
+        16,
+        5,
+        15,
+        3,
+        9
+      ],
+      "S3_slots": [
+        16,
+        5,
+        15,
+        10,
+        8
+      ],
+      "BGE_top5": [
+        16,
+        15,
+        10,
+        8,
+        5
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "doc_id": "3M_2018_10K.pdf",
+      "gold_pages": [
+        3,
+        4
+      ],
+      "C1_C5": [
+        4,
+        14,
+        3,
+        0,
+        31
+      ],
+      "S3_slots": [
+        4,
+        14,
+        3,
+        27,
+        124
+      ],
+      "BGE_top5": [
+        3,
+        27,
+        124,
+        31,
+        36
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        13
+      ],
+      "C1_C5": [
+        3,
+        13,
+        12,
+        8,
+        9
+      ],
+      "S3_slots": [
+        3,
+        13,
+        12,
+        21,
+        2
+      ],
+      "BGE_top5": [
+        21,
+        2,
+        22,
+        9,
+        8
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        8,
+        9
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -2
+    },
+    {
+      "sample_id": "mmlb-0650-ff581409f0",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "C1_C5": [
+        3,
+        4,
+        17,
+        2,
+        20
+      ],
+      "S3_slots": [
+        3,
+        4,
+        17,
+        13,
+        7
+      ],
+      "BGE_top5": [
+        13,
+        7,
+        10,
+        5,
+        18
+      ],
+      "useful_bge_additions": [
+        7
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        42,
+        44,
+        30,
+        36,
+        7
+      ],
+      "S3_slots": [
+        42,
+        44,
+        30,
+        27,
+        43
+      ],
+      "BGE_top5": [
+        30,
+        27,
+        43,
+        31,
+        20
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        7
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        29
+      ],
+      "C1_C5": [
+        29,
+        30,
+        4,
+        9,
+        60
+      ],
+      "S3_slots": [
+        29,
+        30,
+        4,
+        7,
+        9
+      ],
+      "BGE_top5": [
+        29,
+        30,
+        7,
+        9,
+        35
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0555-4eb7e7d723",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "gold_pages": [
+        33
+      ],
+      "C1_C5": [
+        33,
+        31,
+        23,
+        14,
+        25
+      ],
+      "S3_slots": [
+        33,
+        31,
+        23,
+        34,
+        17
+      ],
+      "BGE_top5": [
+        34,
+        17,
+        7,
+        14,
+        18
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0084-af11087e51",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold_pages": [
+        22
+      ],
+      "C1_C5": [
+        22,
+        17,
+        20,
+        2,
+        21
+      ],
+      "S3_slots": [
+        22,
+        17,
+        20,
+        26,
+        23
+      ],
+      "BGE_top5": [
+        22,
+        20,
+        26,
+        17,
+        23
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0342-7736e222d4",
+      "doc_id": "welcome-to-nus.pdf",
+      "gold_pages": [
+        18,
+        19
+      ],
+      "C1_C5": [
+        3,
+        11,
+        9,
+        19,
+        5
+      ],
+      "S3_slots": [
+        3,
+        11,
+        9,
+        5,
+        19
+      ],
+      "BGE_top5": [
+        11,
+        3,
+        5,
+        19,
+        22
+      ],
+      "useful_bge_additions": [
+        19
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0123-dde7ce7a98",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        15
+      ],
+      "C1_C5": [
+        15,
+        11,
+        14,
+        10,
+        13
+      ],
+      "S3_slots": [
+        15,
+        11,
+        14,
+        10,
+        12
+      ],
+      "BGE_top5": [
+        15,
+        10,
+        12,
+        14,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1069-c6ed3485a9",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "gold_pages": [
+        12
+      ],
+      "C1_C5": [
+        32,
+        38,
+        3,
+        12,
+        10
+      ],
+      "S3_slots": [
+        32,
+        38,
+        3,
+        80,
+        101
+      ],
+      "BGE_top5": [
+        32,
+        80,
+        101,
+        102,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        12
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0772-a076aa03fd",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        1
+      ],
+      "C1_C5": [
+        1,
+        3,
+        6,
+        10,
+        12
+      ],
+      "S3_slots": [
+        1,
+        3,
+        6,
+        9,
+        20
+      ],
+      "BGE_top5": [
+        3,
+        9,
+        20,
+        8,
+        21
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        10,
+        12,
+        4,
+        1,
+        11
+      ],
+      "S3_slots": [
+        10,
+        12,
+        4,
+        18,
+        1
+      ],
+      "BGE_top5": [
+        18,
+        1,
+        6,
+        9,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1034-e8579a9e5d",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        39,
+        46
+      ],
+      "C1_C5": [
+        39,
+        14,
+        42,
+        0,
+        15
+      ],
+      "S3_slots": [
+        39,
+        14,
+        42,
+        41,
+        20
+      ],
+      "BGE_top5": [
+        39,
+        41,
+        20,
+        46,
+        40
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0100-54190b859a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold_pages": [
+        2
+      ],
+      "C1_C5": [
+        2,
+        4,
+        20,
+        22,
+        21
+      ],
+      "S3_slots": [
+        2,
+        4,
+        20,
+        1,
+        21
+      ],
+      "BGE_top5": [
+        1,
+        20,
+        2,
+        21,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0324-4d55c033c7",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        11
+      ],
+      "C1_C5": [
+        11,
+        36,
+        12,
+        35,
+        26
+      ],
+      "S3_slots": [
+        11,
+        36,
+        12,
+        26,
+        34
+      ],
+      "BGE_top5": [
+        11,
+        26,
+        34,
+        24,
+        56
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0311-06c1016260",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        28
+      ],
+      "C1_C5": [
+        28,
+        35,
+        2,
+        22,
+        34
+      ],
+      "S3_slots": [
+        28,
+        35,
+        2,
+        33,
+        22
+      ],
+      "BGE_top5": [
+        28,
+        33,
+        35,
+        22,
+        21
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0285-3ceaa7fe73",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        5,
+        4,
+        3,
+        1,
+        0
+      ],
+      "S3_slots": [
+        5,
+        4,
+        3,
+        1,
+        0
+      ],
+      "BGE_top5": [
+        5,
+        1,
+        4,
+        0,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0244-9608a533e3",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold_pages": [
+        14
+      ],
+      "C1_C5": [
+        14,
+        10,
+        15,
+        13,
+        3
+      ],
+      "S3_slots": [
+        14,
+        10,
+        15,
+        13,
+        2
+      ],
+      "BGE_top5": [
+        14,
+        15,
+        13,
+        2,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0499-3b9fd85c18",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        8,
+        9
+      ],
+      "C1_C5": [
+        9,
+        8,
+        12,
+        14,
+        7
+      ],
+      "S3_slots": [
+        9,
+        8,
+        12,
+        21,
+        16
+      ],
+      "BGE_top5": [
+        9,
+        8,
+        21,
+        16,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C1_C5": [
+        5,
+        19,
+        6,
+        8,
+        3
+      ],
+      "S3_slots": [
+        5,
+        19,
+        6,
+        3,
+        14
+      ],
+      "BGE_top5": [
+        5,
+        3,
+        19,
+        6,
+        14
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        9
+      ],
+      "C1_C5": [
+        11,
+        5,
+        10,
+        0,
+        4
+      ],
+      "S3_slots": [
+        11,
+        5,
+        10,
+        16,
+        8
+      ],
+      "BGE_top5": [
+        16,
+        8,
+        4,
+        9,
+        17
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "doc_id": "NYU_graduate.pdf",
+      "gold_pages": [
+        29
+      ],
+      "C1_C5": [
+        29,
+        0,
+        22,
+        10,
+        3
+      ],
+      "S3_slots": [
+        29,
+        0,
+        22,
+        19,
+        25
+      ],
+      "BGE_top5": [
+        29,
+        22,
+        19,
+        25,
+        11
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0979-a30e045ea2",
+      "doc_id": "2312.04350v3.pdf",
+      "gold_pages": [
+        3
+      ],
+      "C1_C5": [
+        18,
+        19,
+        22,
+        6,
+        3
+      ],
+      "S3_slots": [
+        18,
+        19,
+        22,
+        2,
+        1
+      ],
+      "BGE_top5": [
+        22,
+        19,
+        2,
+        1,
+        18
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        3
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        12,
+        13
+      ],
+      "C1_C5": [
+        3,
+        12,
+        4,
+        6,
+        2
+      ],
+      "S3_slots": [
+        3,
+        12,
+        4,
+        13,
+        14
+      ],
+      "BGE_top5": [
+        13,
+        12,
+        3,
+        4,
+        14
+      ],
+      "useful_bge_additions": [
+        13
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        2,
+        4,
+        16,
+        12,
+        13
+      ],
+      "S3_slots": [
+        2,
+        4,
+        16,
+        12,
+        14
+      ],
+      "BGE_top5": [
+        4,
+        12,
+        2,
+        14,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0648-658522e3d6",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        5,
+        9
+      ],
+      "C1_C5": [
+        9,
+        4,
+        5,
+        8,
+        14
+      ],
+      "S3_slots": [
+        9,
+        4,
+        5,
+        20,
+        11
+      ],
+      "BGE_top5": [
+        4,
+        9,
+        20,
+        11,
+        19
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0884-2cb7610240",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        2,
+        5,
+        7,
+        8,
+        9
+      ],
+      "C1_C5": [
+        31,
+        33,
+        12,
+        29,
+        19
+      ],
+      "S3_slots": [
+        31,
+        33,
+        12,
+        30,
+        41
+      ],
+      "BGE_top5": [
+        30,
+        41,
+        37,
+        27,
+        36
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0203-2390941585",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        53,
+        54
+      ],
+      "C1_C5": [
+        53,
+        42,
+        40,
+        52,
+        24
+      ],
+      "S3_slots": [
+        53,
+        42,
+        40,
+        35,
+        54
+      ],
+      "BGE_top5": [
+        53,
+        35,
+        54,
+        24,
+        6
+      ],
+      "useful_bge_additions": [
+        54
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0554-7402658c7f",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "gold_pages": [
+        27
+      ],
+      "C1_C5": [
+        26,
+        27,
+        2,
+        25,
+        12
+      ],
+      "S3_slots": [
+        26,
+        27,
+        2,
+        25,
+        35
+      ],
+      "BGE_top5": [
+        27,
+        26,
+        25,
+        2,
+        35
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0088-26320f1987",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold_pages": [
+        19,
+        20
+      ],
+      "C1_C5": [
+        23,
+        24,
+        22,
+        21,
+        19
+      ],
+      "S3_slots": [
+        23,
+        24,
+        22,
+        27,
+        26
+      ],
+      "BGE_top5": [
+        23,
+        24,
+        27,
+        26,
+        22
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        19
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "doc_id": "welcome-to-nus.pdf",
+      "gold_pages": [
+        8
+      ],
+      "C1_C5": [
+        15,
+        9,
+        2,
+        14,
+        10
+      ],
+      "S3_slots": [
+        15,
+        9,
+        2,
+        1,
+        13
+      ],
+      "BGE_top5": [
+        1,
+        13,
+        23,
+        20,
+        10
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0119-caee88e5b7",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        10,
+        12
+      ],
+      "C1_C5": [
+        10,
+        7,
+        2,
+        12,
+        3
+      ],
+      "S3_slots": [
+        10,
+        7,
+        2,
+        15,
+        16
+      ],
+      "BGE_top5": [
+        15,
+        10,
+        16,
+        12,
+        13
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        12
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0771-c71db64c13",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        5,
+        6
+      ],
+      "C1_C5": [
+        6,
+        5,
+        0,
+        11,
+        12
+      ],
+      "S3_slots": [
+        6,
+        5,
+        0,
+        23,
+        26
+      ],
+      "BGE_top5": [
+        23,
+        26,
+        16,
+        1,
+        20
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-1033-460a2da851",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        46
+      ],
+      "C1_C5": [
+        39,
+        42,
+        44,
+        40,
+        15
+      ],
+      "S3_slots": [
+        39,
+        42,
+        44,
+        41,
+        40
+      ],
+      "BGE_top5": [
+        39,
+        41,
+        40,
+        42,
+        43
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0099-c6fcf5fa4a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold_pages": [
+        24
+      ],
+      "C1_C5": [
+        24,
+        25,
+        23,
+        7,
+        16
+      ],
+      "S3_slots": [
+        24,
+        25,
+        23,
+        0,
+        15
+      ],
+      "BGE_top5": [
+        24,
+        25,
+        0,
+        23,
+        15
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0320-6bbd6e022d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C1_C5": [
+        12,
+        55,
+        3,
+        11,
+        9
+      ],
+      "S3_slots": [
+        12,
+        55,
+        3,
+        54,
+        23
+      ],
+      "BGE_top5": [
+        54,
+        23,
+        51,
+        3,
+        27
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        24
+      ],
+      "C1_C5": [
+        24,
+        37,
+        0,
+        18,
+        31
+      ],
+      "S3_slots": [
+        24,
+        37,
+        0,
+        18,
+        2
+      ],
+      "BGE_top5": [
+        18,
+        24,
+        37,
+        2,
+        1
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0283-72f7d02bbe",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        1
+      ],
+      "C1_C5": [
+        6,
+        8,
+        1,
+        0,
+        3
+      ],
+      "S3_slots": [
+        6,
+        8,
+        1,
+        5,
+        7
+      ],
+      "BGE_top5": [
+        8,
+        6,
+        5,
+        1,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0243-50e0895eaf",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold_pages": [
+        7
+      ],
+      "C1_C5": [
+        2,
+        7,
+        8,
+        4,
+        16
+      ],
+      "S3_slots": [
+        2,
+        7,
+        8,
+        13,
+        16
+      ],
+      "BGE_top5": [
+        7,
+        2,
+        8,
+        13,
+        16
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0500-81601fc54c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        8
+      ],
+      "C1_C5": [
+        8,
+        15,
+        14,
+        9,
+        6
+      ],
+      "S3_slots": [
+        8,
+        15,
+        14,
+        9,
+        7
+      ],
+      "BGE_top5": [
+        9,
+        7,
+        16,
+        12,
+        21
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        19
+      ],
+      "C1_C5": [
+        16,
+        3,
+        19,
+        10,
+        8
+      ],
+      "S3_slots": [
+        16,
+        3,
+        19,
+        1,
+        5
+      ],
+      "BGE_top5": [
+        1,
+        5,
+        4,
+        2,
+        19
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0806-400615fd84",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        16
+      ],
+      "C1_C5": [
+        16,
+        9,
+        7,
+        12,
+        5
+      ],
+      "S3_slots": [
+        16,
+        9,
+        7,
+        6,
+        10
+      ],
+      "BGE_top5": [
+        6,
+        9,
+        7,
+        10,
+        18
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0913-4cf42b8822",
+      "doc_id": "NYU_graduate.pdf",
+      "gold_pages": [
+        17,
+        18
+      ],
+      "C1_C5": [
+        20,
+        16,
+        19,
+        14,
+        17
+      ],
+      "S3_slots": [
+        20,
+        16,
+        19,
+        11,
+        15
+      ],
+      "BGE_top5": [
+        11,
+        15,
+        20,
+        18,
+        9
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        17
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "doc_id": "2312.04350v3.pdf",
+      "gold_pages": [
+        1
+      ],
+      "C1_C5": [
+        21,
+        5,
+        26,
+        6,
+        19
+      ],
+      "S3_slots": [
+        21,
+        5,
+        26,
+        1,
+        4
+      ],
+      "BGE_top5": [
+        5,
+        1,
+        26,
+        4,
+        2
+      ],
+      "useful_bge_additions": [
+        1
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0347-6d4fcfa5b6",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        8
+      ],
+      "C1_C5": [
+        8,
+        7,
+        3,
+        21,
+        15
+      ],
+      "S3_slots": [
+        8,
+        7,
+        3,
+        6,
+        2
+      ],
+      "BGE_top5": [
+        8,
+        7,
+        6,
+        2,
+        4
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0003-0b5599d36a",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold_pages": [
+        1,
+        21,
+        22
+      ],
+      "C1_C5": [
+        21,
+        2,
+        17,
+        22,
+        0
+      ],
+      "S3_slots": [
+        21,
+        2,
+        17,
+        1,
+        22
+      ],
+      "BGE_top5": [
+        17,
+        1,
+        22,
+        21,
+        2
+      ],
+      "useful_bge_additions": [
+        1,
+        22
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0645-9edc6e4e8f",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold_pages": [
+        5,
+        6,
+        8
+      ],
+      "C1_C5": [
+        3,
+        1,
+        5,
+        8,
+        4
+      ],
+      "S3_slots": [
+        3,
+        1,
+        5,
+        4,
+        8
+      ],
+      "BGE_top5": [
+        4,
+        8,
+        7,
+        6,
+        5
+      ],
+      "useful_bge_additions": [
+        8
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0888-9a14f62bb7",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        0,
+        1,
+        4,
+        6,
+        31,
+        46
+      ],
+      "C1_C5": [
+        25,
+        23,
+        20,
+        26,
+        22
+      ],
+      "S3_slots": [
+        25,
+        23,
+        20,
+        19,
+        22
+      ],
+      "BGE_top5": [
+        25,
+        23,
+        19,
+        22,
+        24
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0204-3825891cf1",
+      "doc_id": "Macbook_air.pdf",
+      "gold_pages": [
+        25
+      ],
+      "C1_C5": [
+        1,
+        25,
+        41,
+        44,
+        9
+      ],
+      "S3_slots": [
+        1,
+        25,
+        41,
+        26,
+        33
+      ],
+      "BGE_top5": [
+        26,
+        25,
+        33,
+        0,
+        35
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0120-1f9575b15d",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C1_C5": [
+        4,
+        9,
+        14,
+        3,
+        17
+      ],
+      "S3_slots": [
+        4,
+        9,
+        14,
+        3,
+        13
+      ],
+      "BGE_top5": [
+        3,
+        4,
+        14,
+        13,
+        12
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0774-3589ed0605",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        2,
+        3,
+        4,
+        9,
+        10
+      ],
+      "C1_C5": [
+        22,
+        11,
+        9,
+        10,
+        6
+      ],
+      "S3_slots": [
+        22,
+        11,
+        9,
+        16,
+        8
+      ],
+      "BGE_top5": [
+        16,
+        8,
+        15,
+        4,
+        9
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [
+        10
+      ],
+      "condition": "displaced_colpali_only",
+      "evidence_page_delta": -1
+    },
+    {
+      "sample_id": "mmlb-1030-171972a7ca",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold_pages": [
+        42
+      ],
+      "C1_C5": [
+        51,
+        43,
+        18,
+        15,
+        39
+      ],
+      "S3_slots": [
+        51,
+        43,
+        18,
+        41,
+        42
+      ],
+      "BGE_top5": [
+        41,
+        42,
+        39,
+        40,
+        43
+      ],
+      "useful_bge_additions": [
+        42
+      ],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "useful_bge_only",
+      "evidence_page_delta": 1
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        2,
+        3
+      ],
+      "C1_C5": [
+        3,
+        2,
+        4,
+        5,
+        9
+      ],
+      "S3_slots": [
+        3,
+        2,
+        4,
+        5,
+        1
+      ],
+      "BGE_top5": [
+        5,
+        2,
+        1,
+        6,
+        7
+      ],
+      "useful_bge_additions": [],
+      "displaced_useful_colpali_C4_C5": [],
+      "condition": "neither",
+      "evidence_page_delta": 0
+    },
+    {
+      "sample_id": "mmlb-0250-016ef56118",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold_pages": [
+        5,
+        7,
+        9,
+        10
+      ],
+      "C1_C5": [
+        0,
+        9,
+        14,
+        15,
+        10
+      ],
+      "S3_slots": [
+        0,
+        9,
+        14,
+        5,
+        15
+      ],
+      "BGE_top5": [
+        0,
+        5,
+        15,
+        14,
+        7
+      ],
+      "useful_bge_additions": [
+        5
+      ],
+      "displaced_useful_colpali_C4_C5": [
+        10
+      ],
+      "condition": "both",
+      "evidence_page_delta": 0
+    }
+  ]
+}
