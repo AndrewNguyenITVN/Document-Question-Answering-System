@@ -1,0 +1,1061 @@
+{
+  "status": "PRE_GENERATION_IDENTITY_AUDIT",
+  "identity_definition": "sample_id + question + ordered pages + ordered PNG hashes + reader config + reader prompt",
+  "C3_unique_calls": 150,
+  "C5_unique_calls": 150,
+  "S3_potential_unique_calls": 132,
+  "S3_potential_reused_from_C5": 18,
+  "other_exact_identity_reuse_count": 0,
+  "records": [
+    {
+      "sample_id": "mmlb-0924-656d8781b0",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1090-9f01448fd7",
+      "doc_id": "3M_2018_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0002-2e0634f583",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0649-09a7be7785",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0887-3dcb35feb2",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0202-9fc3dad6e5",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0341-fa191b19d3",
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0121-9fd9661520",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0776-0bcfcbd9c5",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0146-be00009431",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0967-98b640f826",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0525-5720c0d1e4",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1038-0263f361ad",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0101-9a98999d6f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0960-d6c6c8a968",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0305-f1576c2ab5",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0248-a4551fa648",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0827-f998c6a769",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0803-7ab3ef0ae2",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0912-23818b3e83",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0925-d734c0993c",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "text_available": true,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1089-a907a2b286",
+      "doc_id": "3M_2018_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0001-ff747b3f2e",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0647-8370047b19",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0882-cbb1fb7658",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0087-95f032b355",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0338-fe02374923",
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1067-32584a3b1f",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0775-2eadfd6058",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0968-29b00416ae",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0529-e94ea9b06e",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1036-c27a26ee50",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0104-fafe766c2f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0958-fe9a215e0e",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0322-86b02cd01a",
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0309-74145208dc",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0288-5943c00392",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0949-bb6d995500",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0497-bc859cca89",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0938-80dfe4328a",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0973-98791094ed",
+      "doc_id": "2310.09158v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0350-2b6dff002b",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1087-caad1eea44",
+      "doc_id": "3M_2018_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0005-35c023a2c5",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0643-6c21746311",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0889-269658d320",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0199-0d04b9f4c0",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0556-043416f504",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0085-7a250d8096",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0340-85adde78e9",
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0118-e1b8a58776",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1068-fd7dd90eea",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0962-8506d73d5b",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0526-3ebea1b108",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1035-1a4dd8875b",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0103-d14209fde7",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0286-2bb64efd36",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0006-9dac9dbae9",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0948-ba026462d3",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0498-a2ea17c5e4",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0802-179c102f26",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0910-a606f0d842",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0977-998c333914",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "doc_id": "2310.09158v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0351-3af9f6dc14",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "doc_id": "3M_2018_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0650-ff581409f0",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0555-4eb7e7d723",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0084-af11087e51",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0342-7736e222d4",
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0123-dde7ce7a98",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1069-c6ed3485a9",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0772-a076aa03fd",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0964-19ce752a64",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0522-d865bc0997",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1034-e8579a9e5d",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0100-54190b859a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0959-c17fd0ca50",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0324-4d55c033c7",
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0311-06c1016260",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0285-3ceaa7fe73",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0244-9608a533e3",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0499-3b9fd85c18",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0979-a30e045ea2",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0648-658522e3d6",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0884-2cb7610240",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0203-2390941585",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0554-7402658c7f",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0088-26320f1987",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "doc_id": "welcome-to-nus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0119-caee88e5b7",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0771-c71db64c13",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0965-1d9d866b5f",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0519-3a7f27e391",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1033-460a2da851",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0099-c6fcf5fa4a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0320-6bbd6e022d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0283-72f7d02bbe",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0243-50e0895eaf",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0500-81601fc54c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0806-400615fd84",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0913-4cf42b8822",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0347-6d4fcfa5b6",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0003-0b5599d36a",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0645-9edc6e4e8f",
+      "doc_id": "tacl_a_00660.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0888-9a14f62bb7",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0204-3825891cf1",
+      "doc_id": "Macbook_air.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0120-1f9575b15d",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0774-3589ed0605",
+      "doc_id": "2405.09818v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0524-b27d0d6703",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "text_available": false,
+      "identical_to_c5": true,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-1030-171972a7ca",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "doc_id": "2310.07609v1.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    },
+    {
+      "sample_id": "mmlb-0250-016ef56118",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "text_available": true,
+      "identical_to_c5": false,
+      "identical_to_c3": false
+    }
+  ]
+}
