@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.0 Final Protocol Freeze and Unseen Document-Disjoint Held-Out Population",
+  "status": "FINAL_FROZEN",
+  "freeze_date": "2026-08-27",
+  "development_phase_closed": true,
+  "development_set_must_not_be_used_for_further_tuning": true,
+  "v22_input": {
+    "draft_path": "v22_reader64_confirmation_test/outputs/FINAL_PROTOCOL_FREEZE_DRAFT.json",
+    "draft_sha256": "75ce87001d2a5ccfae2b2442b6c6be705dcaca471826bd5ef931ca370de3cdfb",
+    "selection": "SELECT_S3_FOR_FINAL",
+    "tag": "v22-reader64-select-s3-v1",
+    "result_commit": "dadf3009c553fe601d080a45323ec4c2b0f44a0e",
+    "manifest_commit": "0a71742"
+  },
+  "selected_retrieval_policy": "S3",
+  "selection_rationale": "Passed the preregistered V2.2 development gate; not a claim that S3 had higher development QA than C5.",
+  "primary_final_comparison": "S3_vs_C5",
+  "primary_final_comparator": "C5",
+  "mandatory_final_baselines": ["C3", "C5", "S3"],
+  "mandatory_secondary_comparisons": ["C3_vs_C5", "C3_vs_S3"],
+  "final_retrieval_systems": ["BGE", "C3", "C5", "equal_RRF", "P1", "S3"],
+  "final_reader_systems": ["C3", "C5", "S3"],
+  "retrieval": {
+    "scope": "closed-document exact page ranking within the sample doc_id",
+    "page_index": "zero-based PDF page index after correction overlay",
+    "BGE": {
+      "definition": "BGE-M3 dense-only text retrieval with max chunk-score page aggregation",
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "embedding_dimension": 1024,
+      "normalized": true,
+      "similarity": "dot_product_of_l2_normalized_dense_vectors",
+      "query_instruction": null,
+      "text_extraction": "PyMuPDF",
+      "chunk_size": 512,
+      "chunk_overlap": 64,
+      "cross_page_chunks": false,
+      "page_aggregation": "max"
+    },
+    "ColPali": {
+      "definition": "M3DocRAG visual multi-vector page retrieval with ColPali query encoding and MaxSim/score_multi_vector",
+      "backbone": "vidore/colpaligemma-3b-pt-448-base",
+      "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+      "adapter": "vidore/colpali-v1.2",
+      "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+      "render_dpi": 144,
+      "embedding_batch_size": 1,
+      "scoring": "late-interaction multi-vector MaxSim via score_multi_vector",
+      "ranking_tie_policy": "score descending then page_idx ascending, with frozen top ranks preserved when regenerating from frozen embeddings"
+    },
+    "C3": "first three ColPali pages in ranking order",
+    "C5": "first five ColPali pages in ranking order",
+    "equal_RRF": {
+      "definition": "equal-weight page-level reciprocal-rank fusion of full BGE and ColPali rankings",
+      "formula": "1/(60+rank_bge) + 1/(60+rank_colpali)",
+      "k": 60,
+      "weights": {"BGE": 1.0, "ColPali": 1.0},
+      "rank_convention": "one-based",
+      "missing_rank_behavior": "zero contribution",
+      "tie_breaking": "descending fused score, ascending best individual rank, ascending page_idx",
+      "raw_scores_used": false
+    },
+    "P1": {
+      "definition": "ColPali C1-C3 followed by the first two unique BGE pages",
+      "protected_colpali_pages": 3,
+      "bge_unique_slots": 2,
+      "total_page_budget": 5,
+      "deduplication_key": ["doc_id", "page_idx"],
+      "fallback": "unused ColPali pages in original rank order"
+    },
+    "S3": {
+      "definition": "if text_available is false use C5; if text_available is true use P1",
+      "false_branch": "C5",
+      "true_branch": "P1",
+      "text_available_definition": "Frozen B0 PyMuPDF text extraction generated at least one BGE chunk for the document."
+    }
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2",
+    "page_order_rule": "exact retrieval-policy order; never sort by page_idx before reader inference"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "scoring_implementation": "frozen MMLongBench answer_eval.score_answer"
+  },
+  "metrics": {
+    "retrieval": ["Hit@1", "Hit@3", "Hit@5", "Recall@1", "Recall@3", "Recall@5", "AllEvidenceRecall@3", "AllEvidenceRecall@5", "MRR@5"],
+    "primary_retrieval_diagnostic": "cross-page AllEvidenceRecall@5",
+    "qa_primary": ["overall ACC", "overall F1"],
+    "qa_secondary": ["cross-page ACC", "cross-page F1"],
+    "qa_categories": ["single-page", "text/layout", "table", "chart/figure"]
+  },
+  "failure_policy": {
+    "behavior": "fail-closed with no silent filtering",
+    "oom": "persist failure; do not alter reader settings, page count, or resolution",
+    "generation": "persist failure and fail closed",
+    "gpt_extraction": "retry frozen request at most five attempts, then persist failure; no manual score replacement",
+    "missing_pdf_or_page": "fail before generation",
+    "evidence_audit_ambiguity": "exclude before retrieval and replace deterministically from the frozen reserve pool"
+  },
+  "statistics": {
+    "paired_bootstrap_draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_bootstrap": true,
+    "cluster_key": "doc_id",
+    "cluster_seed": 20260826,
+    "mcnemar": "exact two-sided for appropriate paired binary Hit, AllEvidence, and ACC-positive/zero transitions"
+  },
+  "final_analysis_plan": {
+    "F1.1": {"systems": ["BGE", "C3", "C5", "equal_RRF", "P1", "S3"], "primary": "S3_vs_C5", "mandatory_context": "C3"},
+    "F1.2": {"reader_systems": ["C3", "C5", "S3"], "primary": "S3_vs_C5", "mandatory_secondary": ["C3_vs_C5", "C3_vs_S3"]},
+    "F1.3_after_main_results_locked": {
+      "oracle64": true,
+      "conditioned_qa": ["ALL_EVIDENCE_RETRIEVED", "PARTIAL_EVIDENCE_RETRIEVED", "NO_GOLD_EVIDENCE_RETRIEVED", "ORACLE_GOLD_PAGES"],
+      "error_classes": ["retrieval miss", "partial-evidence miss", "all evidence retrieved plus reader wrong", "Oracle reader failure", "evaluator/extraction anomaly", "runtime/OOM failure"]
+    }
+  },
+  "dataset_snapshot": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_file": "samples.json",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "pdf_directory_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34"
+  },
+  "no_oracle_before_main_final": true,
+  "no_final_result_may_tune_protocol": true
+}
