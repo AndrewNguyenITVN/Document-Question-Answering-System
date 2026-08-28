@@ -14,6 +14,10 @@ def _pct(value):
     return "N/A" if value is None else f"{100 * value:.2f}%"
 
 
+def _ci(value):
+    return f"[{100 * value[0]:.2f}, {100 * value[1]:.2f}] pp"
+
+
 def _interpret(results: dict) -> dict:
     metrics = results["metrics"]
     old = metrics["old_qwen2_5_3b"]["C3"]
@@ -103,12 +107,18 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
     res = results["resources"]
     feasibility = read_json(FEASIBILITY)
     model = read_json(MODEL_VERIFICATION)
+    environment = read_json(ENVIRONMENT)
+    prereg = preregistered()
+    stats = results["statistics"]["comparisons"]
+    subgroups = results["subgroups"]
+    c3_stats = stats["Qwen3_C3_minus_old_C3"]
+    c4_stats = stats["Qwen3_C4_minus_Qwen3_C3"]
     lines = [
         "# R1 Qwen3-VL-8B Reader Upgrade Report",
         "",
         "## 1. Scope and scientific status",
         "",
-        "R1 is SUPPLEMENTARY and POST-CONFIRMATORY. It does not modify F1.0–F1.3, PC4, D1, or BFULL. Retrieval and page inputs were frozen; only the reader changed.",
+        "R1 is SUPPLEMENTARY and POST-CONFIRMATORY. It does not modify F1.0-F1.3, PC4, D1, or BFULL. Retrieval and page inputs were frozen; only the reader changed.",
         "",
         "## 2. Frozen provenance and page verification",
         "",
@@ -120,6 +130,9 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
         f"- Revision: `{model['revision']}`",
         f"- Snapshot: `{model['snapshot_path']}`",
         "- Official BF16 weights loaded with runtime bitsandbytes NF4 double quantization; BF16 compute; SDPA; batch size 1.",
+        f"- Python {environment['python']}; PyTorch {environment['packages']['torch']}; CUDA runtime {environment['torch_cuda_runtime']}; Transformers {environment['packages']['transformers']}; bitsandbytes {environment['packages']['bitsandbytes']}; accelerate {environment['packages']['accelerate']}.",
+        f"- Frozen processor: min_pixels={prereg['reader']['processor']['min_pixels']}, max_pixels={prereg['reader']['processor']['max_pixels']}; max_new_tokens=64; do_sample=false.",
+        f"- Semantic prompt SHA-256: `{prereg['prompt']['semantic_prompt_sha256']}`; Qwen3 chat-template SHA-256: `{model['chat_template_sha256']}`.",
         "- The Qwen3 processor uses its own vision tokenization. Per-call `image_grid_thw` and estimated post-merge visual tokens were recorded; no exact Qwen2.5 512-token claim is made.",
         "",
         "## 4. RTX 3060 feasibility gate",
@@ -143,11 +156,30 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
         "",
         "## 6. Paired statistics",
         "",
-        "All tests use the preregistered 10,000 draws and exact same-sample pairing. See `outputs/qwen3_paired_statistics.json` for paired and document-cluster intervals plus exact McNemar tests.",
+        "All tests use the preregistered 10,000 draws and exact same-sample pairing.",
+        "",
+        "| Comparison | Metric | Delta | Paired 95% CI | Document-cluster 95% CI |",
+        "|---|---|---:|---:|---:|",
+        f"| Qwen3 C3 - old C3 | ACC | {100*c3_stats['paired_bootstrap']['acc']['delta']:.2f} pp | {_ci(c3_stats['paired_bootstrap']['acc']['ci95'])} | {_ci(c3_stats['document_cluster_bootstrap']['acc']['ci95'])} |",
+        f"| Qwen3 C3 - old C3 | F1 | {100*c3_stats['paired_bootstrap']['f1']['delta']:.2f} pp | {_ci(c3_stats['paired_bootstrap']['f1']['ci95'])} | {_ci(c3_stats['document_cluster_bootstrap']['f1']['ci95'])} |",
+        f"| Qwen3 C4 - Qwen3 C3 | ACC | {100*c4_stats['paired_bootstrap']['acc']['delta']:.2f} pp | {_ci(c4_stats['paired_bootstrap']['acc']['ci95'])} | {_ci(c4_stats['document_cluster_bootstrap']['acc']['ci95'])} |",
+        f"| Qwen3 C4 - Qwen3 C3 | F1 | {100*c4_stats['paired_bootstrap']['f1']['delta']:.2f} pp | {_ci(c4_stats['paired_bootstrap']['f1']['ci95'])} | {_ci(c4_stats['document_cluster_bootstrap']['f1']['ci95'])} |",
+        "",
+        f"McNemar old C3 -> Qwen3 C3: rescue={c3_stats['mcnemar']['rescue']}, regression={c3_stats['mcnemar']['regression']}, exact p={c3_stats['mcnemar']['exact_two_sided_p']:.6f}. Qwen3 C3 -> C4: rescue={c4_stats['mcnemar']['rescue']}, regression={c4_stats['mcnemar']['regression']}, exact p={c4_stats['mcnemar']['exact_two_sided_p']:.6f}.",
         "",
         "## 7. Frozen subgroups",
         "",
-        "Single-page, cross-page, text/layout, table, and chart/figure metrics are stored in `outputs/qwen3_subgroup_metrics.json`; no subgroup-specific tuning was performed.",
+        "| Category | n | Old C3 ACC/F1 | Qwen3 C3 ACC/F1 | Qwen3 C4 ACC/F1 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for category in ("single_page", "cross_page", "text_layout", "table", "chart_figure"):
+        old_cat = subgroups["old_qwen2_5_3b"]["C3"][category]
+        c3_cat = subgroups["new_qwen3_8b"]["C3"][category]
+        c4_cat = subgroups["new_qwen3_8b"]["C4"][category]
+        lines.append(f"| {category} | {c3_cat['n']} | {_pct(old_cat['acc'])} / {_pct(old_cat['f1'])} | {_pct(c3_cat['acc'])} / {_pct(c3_cat['f1'])} | {_pct(c4_cat['acc'])} / {_pct(c4_cat['f1'])} |")
+    lines += [
+        "",
+        "Subgroups are secondary and overlapping; no subgroup-specific tuning was performed.",
         "",
         "## 8. Resource telemetry",
         "",
@@ -159,10 +191,11 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
         if row["status"] == "COMPLETE":
             lines.append(f"| {system} | {row['mean_latency_ms']:.2f} ms | {row['median_latency_ms']:.2f} ms | {row['p95_latency_ms']:.2f} ms | {row['max_latency_ms']:.2f} ms | {row['peak_cuda_allocated_mb']:.2f} MB | {row['peak_cuda_reserved_mb']:.2f} MB | {row['oom']}/{row['failures']} |")
         else:
-            lines.append(f"| {system} | HARDWARE-INFEASIBLE | — | — | — | — | — | — |")
+            lines.append(f"| {system} | HARDWARE-INFEASIBLE | - | - | - | - | - | - |")
     lines += [
         "",
         "CUDA allocator telemetry is not interpreted as physical dedicated VRAM under Windows WDDM. CPU offload and the exact device map are reported in the resource artifact.",
+        f"Both systems used device map `{res['C3']['device_maps'][0]}` with CPU offload={str(res['C3']['cpu_offload']).lower()}. C3/C4 process restart counts were zero within their respective phases.",
         "",
         "## 9. Interpretation",
         "",
@@ -172,11 +205,15 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
         "",
         "This study does not claim that all remaining errors are reader-caused, and it does not change the frozen D1 deployment policy.",
         "",
-        "## 10. Acceptance and STOP",
+        "## 10. Raw locks, evaluator, and reproducibility",
+        "",
+        f"C3 raw SHA-256: `{sha256_file(raw_path('C3'))}`. C4 raw SHA-256: `{sha256_file(raw_path('C4'))}`. Both raw locks were committed before GPT extraction. Extraction used `gpt-4o-2024-08-06`, prompt SHA `{prereg['evaluator']['prompt_sha256']}`, temperature 0, max_tokens 256, and the unchanged frozen MMLongBench scorer. All 300 persisted rows include raw prediction, extracted answer, completion/request identifier, returned model version, and official sample score.",
+        "",
+        "## 11. Acceptance and STOP",
         "",
         f"Acceptance: **{acceptance['status']} ({acceptance['pass_count']}/{acceptance['total']})**. R1 stops here. No ROI, agent, OCR, C5/S3, deployment revision, or BEAI integration was run.",
         "",
-        "## 11. Problems and deviations",
+        "## 12. Problems and deviations",
         "",
         "The first evaluator attempt made one GPT extraction request and then stopped before persisting an extracted row because the frozen scorer was initially loaded as a standalone file, which broke its package-relative import. The implementation-only import path was corrected to load `b1_m3docrag.answer_eval` as a package. Raw predictions, API model, extraction prompt/configuration, scorer source, gold data, and scientific configuration were unchanged. The affected first extraction was repeated, so total billable API requests may exceed persisted rows by one.",
         "",
@@ -211,12 +248,13 @@ def finalize() -> dict:
     report = _report(results, interpretation, acceptance)
     (ROOT / "QWEN3_READER_UPGRADE_REPORT.md").write_text(report, encoding="utf-8")
     key_paths = [
-        PREREGISTERED, MODEL_VERIFICATION, FEASIBILITY, PAGE_VERIFICATION,
+        PREREGISTERED, MODEL_VERIFICATION, ENVIRONMENT, FEASIBILITY, PAGE_VERIFICATION,
         raw_path("C3"), raw_lock_path("C3"), raw_lock_path("C4"), EXTRACTED,
         OUTPUTS / "qwen3_metrics.json", OUTPUTS / "qwen3_subgroup_metrics.json",
         OUTPUTS / "qwen3_paired_statistics.json", OUTPUTS / "qwen3_resource_telemetry.json",
-        OUTPUTS / "qwen3_interpretation.json", OUTPUTS / "qwen3_reader_upgrade_manifest.json",
+        OUTPUTS / "qwen3_interpretation.json", OUTPUTS / "qwen3_evaluator_deviations.json", OUTPUTS / "qwen3_reader_upgrade_manifest.json",
         OUTPUTS / "qwen3_acceptance_verification.json", ROOT / "QWEN3_READER_UPGRADE_REPORT.md",
+        OUTPUTS / "qwen3_pip_freeze.txt",
     ]
     if raw_path("C4").is_file():
         key_paths.insert(5, raw_path("C4"))

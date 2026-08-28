@@ -1,0 +1,109 @@
+{
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY",
+  "comparisons": {
+    "Qwen3_C3_minus_old_C3": {
+      "paired_bootstrap": {
+        "acc": {
+          "delta": 0.06524836036832934,
+          "ci95": [
+            0.007764447884416881,
+            0.12607142857142856
+          ],
+          "draws": 10000,
+          "seed": 20260825,
+          "clusters": null
+        },
+        "f1": {
+          "delta": 0.09174608885907637,
+          "ci95": [
+            0.02742670209010989,
+            0.15955772001643087
+          ],
+          "draws": 10000,
+          "seed": 20260825,
+          "clusters": null
+        }
+      },
+      "document_cluster_bootstrap": {
+        "acc": {
+          "delta": 0.06524836036832934,
+          "ci95": [
+            0.005364813725740852,
+            0.12551384903792284
+          ],
+          "draws": 10000,
+          "seed": 20260826,
+          "clusters": 30
+        },
+        "f1": {
+          "delta": 0.09174608885907637,
+          "ci95": [
+            0.025364637082903263,
+            0.15948413884708149
+          ],
+          "draws": 10000,
+          "seed": 20260826,
+          "clusters": 30
+        }
+      },
+      "mcnemar": {
+        "rescue": 16,
+        "regression": 6,
+        "discordant": 22,
+        "exact_two_sided_p": 0.052478790283203125
+      }
+    },
+    "Qwen3_C4_minus_Qwen3_C3": {
+      "paired_bootstrap": {
+        "acc": {
+          "delta": 0.0014939198178745006,
+          "ci95": [
+            -0.03382276603633666,
+            0.03637254901960785
+          ],
+          "draws": 10000,
+          "seed": 20260825,
+          "clusters": null
+        },
+        "f1": {
+          "delta": -0.01572899299330288,
+          "ci95": [
+            -0.058227310558663536,
+            0.02543741954780332
+          ],
+          "draws": 10000,
+          "seed": 20260825,
+          "clusters": null
+        }
+      },
+      "document_cluster_bootstrap": {
+        "acc": {
+          "delta": 0.0014939198178745006,
+          "ci95": [
+            -0.03480306682393969,
+            0.03679434156107583
+          ],
+          "draws": 10000,
+          "seed": 20260826,
+          "clusters": 30
+        },
+        "f1": {
+          "delta": -0.01572899299330288,
+          "ci95": [
+            -0.058329524248475206,
+            0.0272493726568363
+          ],
+          "draws": 10000,
+          "seed": 20260826,
+          "clusters": 30
+        }
+      },
+      "mcnemar": {
+        "rescue": 4,
+        "regression": 4,
+        "discordant": 8,
+        "exact_two_sided_p": 1.0
+      }
+    }
+  }
+}

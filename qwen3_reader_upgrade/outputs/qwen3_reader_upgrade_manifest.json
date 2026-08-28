@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "milestone": "R1",
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY",
+  "branch": "r1-qwen3-vl-8b-reader-upgrade",
+  "created_utc": "2026-08-28T12:41:05.321796+00:00",
+  "preregistration_sha256": "032f29c1593dfd2c4143edc53c071b40827162887e769e5fe0c617f566d6e377",
+  "model_verification_sha256": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd",
+  "feasibility_sha256": "1ed71015a9fe5688889bab5fad926d64d06d2f4b98b9a2cfd790d5712294e2be",
+  "page_verification_sha256": "57cf594699ca646d4ef849aa5e6193215d042afd1a925884528d4848be25d6ba",
+  "raw": {
+    "C3": {
+      "schema_version": 1,
+      "status": "RAW_PREDICTIONS_LOCKED_BEFORE_GPT_EVALUATION",
+      "system": "C3",
+      "created_utc": "2026-08-28T12:21:25.818756+00:00",
+      "logical_predictions": 150,
+      "raw_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+      "page_inputs_sha256": "874b27979c5a24af2f703f8fa9cb693bd0ecb41f41d227721892968d007e9d54",
+      "preregistration_sha256": "032f29c1593dfd2c4143edc53c071b40827162887e769e5fe0c617f566d6e377",
+      "scientific_config_sha256": "a5a9b8d34b0f1618e804f5d07902a8834df5b79d8618f4d9b115390b9709acfa",
+      "gold_or_evaluator_loaded_during_generation": false,
+      "git_commit_before_lock": "b3980f16cd4488b30a5308f93f6948c7d538058a"
+    },
+    "C4": {
+      "schema_version": 1,
+      "status": "RAW_PREDICTIONS_LOCKED_BEFORE_GPT_EVALUATION",
+      "system": "C4",
+      "created_utc": "2026-08-28T12:29:26.865679+00:00",
+      "logical_predictions": 150,
+      "raw_sha256": "428b58dc593aa2f5872122fecda9f74793a119391f872f0d522be0fd82a7f666",
+      "page_inputs_sha256": "1351c29d922a6f2dfd88de897147e6b5c14a4349f547361330a6d7a0bb3c1528",
+      "preregistration_sha256": "032f29c1593dfd2c4143edc53c071b40827162887e769e5fe0c617f566d6e377",
+      "scientific_config_sha256": "a5a9b8d34b0f1618e804f5d07902a8834df5b79d8618f4d9b115390b9709acfa",
+      "gold_or_evaluator_loaded_during_generation": false,
+      "git_commit_before_lock": "424b86b0a7f7283baf3b5c7212a7b936da1e83e7"
+    }
+  },
+  "extracted_sha256": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+  "interpretation": {
+    "reader_bottleneck": "SUPPORTED",
+    "c4_result": "NO_BENEFIT_ON_BOTH_ACC_AND_F1",
+    "recommendation": "PROCEED_TO_REGION_OR_EVIDENCE_LOCALIZATION_AFTER_REVIEW",
+    "deployment_policy_changed": false
+  },
+  "deployment_policy_changed": false,
+  "historical_results_changed": false,
+  "deviations": {
+    "deviations": [
+      {
+        "id": "FROZEN_SCORER_PACKAGE_IMPORT_FIX",
+        "stage": "first evaluator attempt before any extracted checkpoint was persisted",
+        "observed": "One GPT extraction request completed, then standalone-file loading of answer_eval.py failed on its package-relative .gpu import.",
+        "fix": "Import the exact unchanged b1_m3docrag.answer_eval module through its package root.",
+        "scientific_configuration_changed": false,
+        "raw_predictions_changed": false,
+        "evaluator_model_prompt_or_parameters_changed": false,
+        "frozen_scorer_source_changed": false,
+        "persisted_rows_before_fix": 0,
+        "possible_extra_billable_api_requests": 1
+      }
+    ]
+  }
+}

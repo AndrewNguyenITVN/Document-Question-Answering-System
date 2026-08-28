@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "QWEN3_READER_UPGRADE_RESULTS_LOCKED",
+  "created_utc": "2026-08-28T12:41:05.327797+00:00",
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY",
+  "artifacts": {
+    "R1_PREREGISTERED_CONFIG.json": "032f29c1593dfd2c4143edc53c071b40827162887e769e5fe0c617f566d6e377",
+    "outputs/qwen3_model_verification.json": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd",
+    "outputs/qwen3_environment.json": "7181c6ae51002b70cb61d0cc5efcabb66a58b160752fc3ce75b42cdfc1425810",
+    "outputs/qwen3_feasibility.json": "1ed71015a9fe5688889bab5fad926d64d06d2f4b98b9a2cfd790d5712294e2be",
+    "outputs/frozen_page_input_verification.json": "57cf594699ca646d4ef849aa5e6193215d042afd1a925884528d4848be25d6ba",
+    "outputs/qwen3_c4_raw_predictions.jsonl": "428b58dc593aa2f5872122fecda9f74793a119391f872f0d522be0fd82a7f666",
+    "outputs/qwen3_c3_raw_predictions.jsonl": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+    "outputs/QWEN3_C3_RAW_LOCK.json": "f0254514586ede50f9811a1c97434ee7b28c086e9a62992fd677714e670a7afb",
+    "outputs/QWEN3_C4_RAW_LOCK.json": "876d76519514cbc1a499785b3b1e2726b950f5484feaae674e44de435aada878",
+    "outputs/qwen3_extracted_predictions.jsonl": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+    "outputs/qwen3_metrics.json": "7535fdd2c2066be90f185aa7c7172e7f2017f7c2988cd750acf0681b515a7df9",
+    "outputs/qwen3_subgroup_metrics.json": "33dd1e179f0f6a3c3a08fa3320c12901e3a1cbf6a9780acceacd54b159b747d9",
+    "outputs/qwen3_paired_statistics.json": "11dd1dd71fda05e63602fc1700519ba9c8692cf6dae6dbfbc06e678000a599f8",
+    "outputs/qwen3_resource_telemetry.json": "59492a3a3662151461da4b44e3c49c4abdc8967076356400da04a0331a4505eb",
+    "outputs/qwen3_interpretation.json": "21d0440cd54ad8083b6e34018374b4aff1faec8633097ad4f33e7ab953f6671d",
+    "outputs/qwen3_evaluator_deviations.json": "630d0c68c7b034256af61b888a0c52b5e56f8c4dbb26da4f221db0a451d6a6af",
+    "outputs/qwen3_reader_upgrade_manifest.json": "41ca408fd81ed86689147f37b55ac456f7c1cce2af3c6f7421b545389ed6c285",
+    "outputs/qwen3_acceptance_verification.json": "06acdfb6da1c51eb4066df8b7b0593b16afe4a0599db8a7876a03b3c19346d20",
+    "QWEN3_READER_UPGRADE_REPORT.md": "57656cf7d04e62121fa347f98f7bf5637ee2fe37d2be448699e72a1ac280f87e",
+    "outputs/qwen3_pip_freeze.txt": "8ac7e08aeffe125d1d9d3c84e40a3b32e37310a089957c23761bfef588d107ff"
+  },
+  "interpretation": {
+    "reader_bottleneck": "SUPPORTED",
+    "c4_result": "NO_BENEFIT_ON_BOTH_ACC_AND_F1",
+    "recommendation": "PROCEED_TO_REGION_OR_EVIDENCE_LOCALIZATION_AFTER_REVIEW",
+    "deployment_policy_changed": false
+  },
+  "frozen_conclusions_modified": false,
+  "deployment_policy_modified": false,
+  "canonical_sha256": "2bbb626a09d72a6b73f764f17f3276c1dee2d561c0856ebda014f344f2e99f36"
+}

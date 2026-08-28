@@ -1,0 +1,6 @@
+{
+  "reader_bottleneck": "SUPPORTED",
+  "c4_result": "NO_BENEFIT_ON_BOTH_ACC_AND_F1",
+  "recommendation": "PROCEED_TO_REGION_OR_EVIDENCE_LOCALIZATION_AFTER_REVIEW",
+  "deployment_policy_changed": false
+}
