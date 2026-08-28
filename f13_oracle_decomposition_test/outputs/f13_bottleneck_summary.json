@@ -1,0 +1,66 @@
+{
+  "system_wrong_answer_conditions": {
+    "C3": {
+      "wrong_answers": 113,
+      "NONE": {
+        "count": 33,
+        "fraction_of_wrong": 0.2920353982300885
+      },
+      "PARTIAL": {
+        "count": 23,
+        "fraction_of_wrong": 0.20353982300884957
+      },
+      "COMPLETE": {
+        "count": 57,
+        "fraction_of_wrong": 0.504424778761062
+      }
+    },
+    "C5": {
+      "wrong_answers": 117,
+      "NONE": {
+        "count": 20,
+        "fraction_of_wrong": 0.17094017094017094
+      },
+      "PARTIAL": {
+        "count": 23,
+        "fraction_of_wrong": 0.19658119658119658
+      },
+      "COMPLETE": {
+        "count": 74,
+        "fraction_of_wrong": 0.6324786324786325
+      }
+    },
+    "S3": {
+      "wrong_answers": 115,
+      "NONE": {
+        "count": 19,
+        "fraction_of_wrong": 0.16521739130434782
+      },
+      "PARTIAL": {
+        "count": 23,
+        "fraction_of_wrong": 0.2
+      },
+      "COMPLETE": {
+        "count": 73,
+        "fraction_of_wrong": 0.6347826086956522
+      }
+    }
+  },
+  "oracle_failure_rate": 0.66,
+  "oracle_failure_count": 99,
+  "continuous_gaps": {
+    "C3": {
+      "acc": 0.0966491175376474,
+      "f1": 0.09917877912946366
+    },
+    "C5": {
+      "acc": 0.12008049008666702,
+      "f1": 0.13078353414168153
+    },
+    "S3": {
+      "acc": 0.10816074544462415,
+      "f1": 0.1219311448560692
+    }
+  },
+  "threshold_used": false
+}

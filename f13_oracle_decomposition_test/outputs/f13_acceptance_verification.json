@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.3",
+  "checks": {
+    "f12_main_result_lock_verified": true,
+    "exact_final_population": true,
+    "audited_oracle_inputs": true,
+    "variable_page_count_no_padding_truncation": true,
+    "frozen_reader64": true,
+    "safe_oracle_reuse": true,
+    "exactly_150_logical_oracle_records_or_explicit_failures": true,
+    "raw_locked_before_gpt": true,
+    "frozen_evaluator": true,
+    "oracle_metrics": true,
+    "retrieval_conditions": true,
+    "conditioned_qa": true,
+    "error_decomposition": true,
+    "context_burden_and_expansion_candidates": true,
+    "c3_s3_analysis": true,
+    "s3_c5_analysis": true,
+    "evaluator_sensitivity": true,
+    "bootstrap_and_cluster": true,
+    "telemetry": true,
+    "no_manual_score_change": true,
+    "no_c4_full_benchmark_deployment_selection_or_beai": true,
+    "main_analysis_lock": true
+  },
+  "all_pass": true,
+  "tests_pending_final_commit": true,
+  "pip_check_pending": true,
+  "interpretation": "Oracle64 continuous ACC/F1 gaps versus C3, C5, S3 were 9.66%/9.92%, 12.01%/13.08%, and 10.82%/12.19%. Across frozen systems, wrong answers occurred under NONE/PARTIAL as well as COMPLETE evidence (C3 COMPLETE-wrong 57; C5 74; S3 73). Thus retrieval incompleteness/context composition and reader-side evidence utilization both remained observable contributors; no post-hoc bottleneck threshold or causal claim was used.",
+  "next_step": "Review before optional PC4; not started"
+}

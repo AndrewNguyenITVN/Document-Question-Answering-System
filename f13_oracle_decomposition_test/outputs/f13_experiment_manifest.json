@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.3",
+  "branch": "f13-oracle-decomposition",
+  "preregistration_commit": "fa32a09d3569d1459315b4fc374afc416f94abbc",
+  "raw_lock_commit": "d4849b90e6030434536a56147f2b7b48131e0c3b",
+  "results_commit": null,
+  "result_lock_commit": null,
+  "frozen_inputs": {
+    "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
+    "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+    "f12_canonical_lock_sha256": "913f8afebf3485e893cc22b37ed78d7674e00e1fa3cd4dd396f967df65e104f4",
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "frozen_answer_eval_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "f11_c3_pages_sha256": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "f11_s3_pages_sha256": "de9a4bab5387f0d1d9a7149580d4edbacf509789c84f8c442228c9daa19303df",
+    "f12_artifacts_verified": 14,
+    "population_count": 150,
+    "document_count": 30,
+    "sample_order_sha256": "99ae2465343d67ec3a5914d7aa4863999165c9e338f7ef104a4e524d8c3e90dd",
+    "all_checks_passed": true
+  },
+  "oracle_rule": {
+    "source": "final frozen population audited_evidence_pages, cross-checked against correction registry",
+    "order": "exact audited stored order",
+    "page_index": "zero-based PDF page_idx",
+    "variable_page_count": true,
+    "padding": false,
+    "truncation": false,
+    "retrieval_pages_added": false
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408,
+      "use_fast": false
+    },
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "scoring": {
+    "implementation": "MMLongBench answer_eval.score_answer",
+    "manual_score_replacement": false,
+    "correctness_rule": "official_score > 0"
+  },
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "cluster_seed": 20260826
+  },
+  "resource": {
+    "logical_predictions": 150,
+    "unique_reader_calls": 150,
+    "reused_calls": 0,
+    "average_latency_ms": 4890.965533333333,
+    "median_latency_ms": 1795.455,
+    "p95_latency_ms": 32290.79,
+    "max_latency_ms": 74038.47,
+    "peak_cuda_allocated_mb": 22560.8,
+    "peak_cuda_reserved_mb": 22834.0,
+    "oom_count": 0,
+    "failure_count": 0,
+    "generation_process_starts": 1,
+    "restart_count": 0,
+    "gold_page_count_vs_latency": {
+      "1": {
+        "n": 88,
+        "average_ms": 1334.9827272727273,
+        "median_ms": 1071.325
+      },
+      "2": {
+        "n": 38,
+        "average_ms": 2879.923157894737,
+        "median_ms": 2577.1949999999997
+      },
+      "3": {
+        "n": 12,
+        "average_ms": 5238.99,
+        "median_ms": 5104.11
+      },
+      "4": {
+        "n": 4,
+        "average_ms": 8410.57,
+        "median_ms": 8405.415
+      },
+      "5": {
+        "n": 4,
+        "average_ms": 33262.9,
+        "median_ms": 32964.535
+      },
+      "6": {
+        "n": 4,
+        "average_ms": 69291.8775,
+        "median_ms": 69695.67000000001
+      }
+    },
+    "environment": {
+      "torch": "2.6.0+cu126",
+      "cuda": "12.6",
+      "transformers": "4.49.0",
+      "bitsandbytes": "0.45.3",
+      "accelerate": "1.4.0",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "model_parameter_devices": [
+        "cuda:0"
+      ]
+    },
+    "wddm_note": "CUDA allocator allocated/reserved values are not physical dedicated VRAM usage under Windows WDDM.",
+    "diagnostic_only": true
+  },
+  "interpretation": "Oracle64 continuous ACC/F1 gaps versus C3, C5, S3 were 9.66%/9.92%, 12.01%/13.08%, and 10.82%/12.19%. Across frozen systems, wrong answers occurred under NONE/PARTIAL as well as COMPLETE evidence (C3 COMPLETE-wrong 57; C5 74; S3 73). Thus retrieval incompleteness/context composition and reader-side evidence utilization both remained observable contributors; no post-hoc bottleneck threshold or causal claim was used.",
+  "problems_deviations": [],
+  "scientific_configuration_changed": false,
+  "artifact_sha256": {
+    "outputs/f13_acceptance_verification.json": "9dd515edd8617f20687d5595019bfcb7a4d886eaf50b8e19a9c4b242338dd65a",
+    "outputs/f13_bottleneck_summary.json": "eb9401d0e5b1ec2270a3dcaf67701e87197c9d0935e2cb2a21d6254271577abf",
+    "outputs/f13_c3_c5_context_burden.json": "63c9e2b8dfe7f23fb90ac51e9a66319af3f89d0bda04f5d4ee5c0f2b6427c51f",
+    "outputs/f13_c3_s3_context_analysis.json": "cfc37834ce2f6571fc4fc5d838368d7538d30a8048c3f8d4e24c5190e7528e32",
+    "outputs/f13_error_decomposition.json": "84f652551e76fe80e9d740d5bb179aa54cf7e5f96e69f6d936def80c94f9974b",
+    "outputs/f13_evaluator_sensitivity.json": "2b87404040dbaefe6439224021b4a13ddef81f603e1ad671ae7a46d2e8cc9a6a",
+    "outputs/f13_frozen_input_verification.json": "3527e94767ad87196964d3fb745a0390f54cdb7348fe7e65b154aea7e8705f39",
+    "outputs/f13_generation_runs.jsonl": "c50a34feb206686c67f7bc4659d67f40deefbdee257ba53032a0dc3199a9d46b",
+    "outputs/F13_MAIN_ANALYSIS_LOCK.json": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+    "outputs/f13_oracle_metrics.json": "16fa69a64ef0cd1841ff4c9e3ade35670da2008c5a245a5a949172be3521e342",
+    "outputs/f13_oracle_openai_extracted.jsonl": "35a7d7ea6ca7ca548ce4f49b17c14a197c72937d087c9303245e1fc7546253d2",
+    "outputs/f13_oracle_page_count_distribution.json": "e114f44a8361e04411220a87af6fb2478950329d711cbd7b49a49fa4cb73c8f1",
+    "outputs/f13_oracle_page_inputs.jsonl": "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+    "outputs/F13_ORACLE_RAW_LOCK.json": "65be75fbf738ba0d365297ebdfb7922acadf8dcd166d162d2ef8682a9259ce45",
+    "outputs/f13_oracle_raw_predictions.jsonl": "4728799160689f1d3a4a7380068c8882bd93191ee66f892355b83fd5ca036762",
+    "outputs/f13_oracle_reuse_audit.json": "17f4bb1639a6ed8f0d64f6ceab670585aae75d7a794f93a8d16cf66e658938d8",
+    "outputs/f13_oracle_significance.json": "39418f29b288814e609f11b143b8b59fcdd010cc888f4b99052f2e3e5bcf0bff",
+    "outputs/f13_preregistration_record.json": "080e62848fab1437f9430c5806dc0feb21ea379ef33320b8debe9467f6613c69",
+    "outputs/f13_resource_telemetry.json": "e0c8fa2fe50b89560469d158a2602c43141bad1d9c33e15d8ef2f1f3861fba0d",
+    "outputs/f13_retrieval_conditioned_qa.json": "c11e6e33af2df3e3ca4e5abdc02dd4403671d67c0b16d982fbd1ca5c29c7f177",
+    "outputs/f13_retrieval_conditions.jsonl": "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
+    "outputs/f13_s3_c5_transition_analysis.json": "a7a021fc6dd72202ed2e16b52048f7f9f2b8b2f14d15ac11129a68aa4cc5d49a",
+    "F13_PREREGISTERED_CONFIG.json": "af8bf58acbde7e89deaef364d7b59f6ea9885fc2c19866cf8963253febd00b2d",
+    "F13_ORACLE_DECOMPOSITION_REPORT.md": "5862b47b5ef4b730331b6ba6db940bfd7644ed7478381aea57d2d2ee969ace9e"
+  },
+  "manifest_canonical_sha256": "62890cc87348920aeb916ef7004889566b3f8f2ddfc3195f8eca11c4132758db"
+}

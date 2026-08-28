@@ -1,0 +1,299 @@
+{
+  "frozen_counts_verified": {
+    "RESCUE": 4,
+    "REGRESSION": 2,
+    "PARTIAL_IMPROVEMENT": 1,
+    "PARTIAL_REGRESSION": 1,
+    "UNCHANGED": 142
+  },
+  "diagnostic_records": [
+    {
+      "class": "RESCUE",
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "text_available": true,
+      "gold_pages": [
+        11
+      ],
+      "C5_pages": [
+        9,
+        36,
+        11,
+        8,
+        42
+      ],
+      "S3_pages": [
+        9,
+        36,
+        11,
+        4,
+        42
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "association": "same_exact_evidence_sufficiency_different_or_same_context",
+      "C5_raw": "Not answerable.",
+      "S3_raw": "The bus route number that appears in the figure of this document is 179.",
+      "C5_extracted": "Not answerable",
+      "S3_extracted": "179",
+      "C5_score": 0.0,
+      "S3_score": 1.0,
+      "oracle_raw": "179",
+      "oracle_extracted": "179",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "RESCUE",
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "text_available": true,
+      "gold_pages": [
+        0,
+        1,
+        2
+      ],
+      "C5_pages": [
+        1,
+        2,
+        10,
+        5,
+        0
+      ],
+      "S3_pages": [
+        1,
+        2,
+        10,
+        4,
+        3
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "PARTIAL",
+      "association": "retrieval_condition_regression",
+      "C5_raw": "The author mainly conducted experiments on the tasks of Event Relation Extraction (ERE) and Event Timebank (ETB).",
+      "S3_raw": "The author mainly conducted experiments on the tasks of event relation extraction and deductive reasoning.",
+      "C5_extracted": "['Event Relation Extraction (ERE)', 'Event Timebank (ETB)']",
+      "S3_extracted": "['event relation extraction', 'deductive reasoning']",
+      "C5_score": 0.0,
+      "S3_score": 1.0,
+      "oracle_raw": "The author mainly conducted experiments on two tasks: Event Relation Extraction and Deductive Reasoning.",
+      "oracle_extracted": "['Event Relation Extraction', 'Deductive Reasoning']",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "REGRESSION",
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "doc_id": "2312.04350v3.pdf",
+      "text_available": true,
+      "gold_pages": [
+        1
+      ],
+      "C5_pages": [
+        5,
+        2,
+        12,
+        15,
+        21
+      ],
+      "S3_pages": [
+        5,
+        2,
+        12,
+        6,
+        14
+      ],
+      "C5_condition": "NONE",
+      "S3_condition": "NONE",
+      "association": "same_exact_evidence_sufficiency_different_or_same_context",
+      "C5_raw": "The author divided causal inference into six key steps:\n\n1. **Rung 1 (\"seeing\")**: This step involves identifying statistical associations and causal dependencies within the data.\n\n2. **Rung 2 (\"doing\")**: This step deals with counterfactual reasoning, considering what would happen if certain conditions were different.",
+      "S3_raw": "The author divided causal inference into five key steps:\n\n1. Identifying the causal graph structure.\n2. Determining the causal query type.\n3. Formulating the query symbolically precisely.\n4. Extracting relevant data from the preparation stage.\n5. Evaluating the answer to the question.",
+      "C5_extracted": "6",
+      "S3_extracted": "5",
+      "C5_score": 1.0,
+      "S3_score": 0.0,
+      "oracle_raw": "The author divided causal inference into three key steps:\n\n1. **Generate the causal query**: This involves constructing a symbolic causal query based on the input data and the causal model.\n\n2. **Derive the explanatory causal inference**: This step involves deriving an explanation for the causal effect in terms of the causal model.\n\n3.",
+      "oracle_extracted": "3",
+      "oracle_score": 0.0
+    },
+    {
+      "class": "PARTIAL_REGRESSION",
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "text_available": true,
+      "gold_pages": [
+        0
+      ],
+      "C5_pages": [
+        10,
+        8,
+        12,
+        0,
+        7
+      ],
+      "S3_pages": [
+        10,
+        8,
+        12,
+        18,
+        19
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "NONE",
+      "association": "retrieval_condition_regression",
+      "C5_raw": "Las Vegas, Nevada",
+      "S3_raw": "Las Vegas, NV",
+      "C5_extracted": "Las Vegas, Nevada",
+      "S3_extracted": "Las Vegas, NV",
+      "C5_score": 1.0,
+      "S3_score": 0.7647058823529411,
+      "oracle_raw": "Las Vegas, Nevada",
+      "oracle_extracted": "Las Vegas, Nevada",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "REGRESSION",
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "text_available": true,
+      "gold_pages": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        13
+      ],
+      "C5_pages": [
+        3,
+        13,
+        12,
+        8,
+        9
+      ],
+      "S3_pages": [
+        3,
+        13,
+        12,
+        21,
+        2
+      ],
+      "C5_condition": "PARTIAL",
+      "S3_condition": "PARTIAL",
+      "association": "same_retrieval_condition_different_context_composition",
+      "C5_raw": "6",
+      "S3_raw": "4",
+      "C5_extracted": "6",
+      "S3_extracted": "4",
+      "C5_score": 1.0,
+      "S3_score": 0.0,
+      "oracle_raw": "6",
+      "oracle_extracted": "6",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "RESCUE",
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "text_available": true,
+      "gold_pages": [
+        7
+      ],
+      "C5_pages": [
+        42,
+        44,
+        30,
+        36,
+        7
+      ],
+      "S3_pages": [
+        42,
+        44,
+        30,
+        27,
+        43
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "NONE",
+      "association": "retrieval_condition_regression",
+      "C5_raw": "There are five subfigures in Figure 3.",
+      "S3_raw": "6",
+      "C5_extracted": "5",
+      "S3_extracted": "6",
+      "C5_score": 0.0,
+      "S3_score": 1.0,
+      "oracle_raw": "There are six subfigures in Figure 3.",
+      "oracle_extracted": "6",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "PARTIAL_IMPROVEMENT",
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "doc_id": "NYU_graduate.pdf",
+      "text_available": true,
+      "gold_pages": [
+        29
+      ],
+      "C5_pages": [
+        29,
+        0,
+        22,
+        10,
+        3
+      ],
+      "S3_pages": [
+        29,
+        0,
+        22,
+        19,
+        25
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "association": "same_exact_evidence_sufficiency_different_or_same_context",
+      "C5_raw": "726 Broadway, 7th Floor, New York, NY 10003",
+      "S3_raw": "726 Broadway, 7th Floor New York, NY 10003",
+      "C5_extracted": "726 Broadway, 7th Floor, New York, NY 10003",
+      "S3_extracted": "726 Broadway, 7th Floor New York, NY 10003",
+      "C5_score": 0.9767441860465116,
+      "S3_score": 1.0,
+      "oracle_raw": "726 Broadway, 7th Floor New York, NY 10003",
+      "oracle_extracted": "726 Broadway, 7th Floor New York, NY 10003",
+      "oracle_score": 1.0
+    },
+    {
+      "class": "RESCUE",
+      "sample_id": "mmlb-0828-bd7b803237",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "text_available": true,
+      "gold_pages": [
+        19
+      ],
+      "C5_pages": [
+        16,
+        3,
+        19,
+        10,
+        8
+      ],
+      "S3_pages": [
+        16,
+        3,
+        19,
+        1,
+        5
+      ],
+      "C5_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "association": "same_exact_evidence_sufficiency_different_or_same_context",
+      "C5_raw": "Not answerable",
+      "S3_raw": "1",
+      "C5_extracted": "Not answerable",
+      "S3_extracted": "1",
+      "C5_score": 0.0,
+      "S3_score": 1.0,
+      "oracle_raw": "1",
+      "oracle_extracted": "1",
+      "oracle_score": 1.0
+    }
+  ],
+  "causal_claim": false
+}

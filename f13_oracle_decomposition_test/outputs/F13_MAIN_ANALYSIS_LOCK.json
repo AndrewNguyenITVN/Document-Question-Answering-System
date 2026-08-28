@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "F13_MAIN_ANALYSIS_LOCKED",
+  "created_utc": "2026-08-28T05:01:47.477767+00:00",
+  "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
+  "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+  "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+  "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "raw_lock_commit": "d4849b90e6030434536a56147f2b7b48131e0c3b",
+  "git_commit_before_analysis_lock": "d4849b90e6030434536a56147f2b7b48131e0c3b",
+  "artifact_sha256": {
+    "outputs/f13_oracle_raw_predictions.jsonl": "4728799160689f1d3a4a7380068c8882bd93191ee66f892355b83fd5ca036762",
+    "outputs/f13_oracle_openai_extracted.jsonl": "35a7d7ea6ca7ca548ce4f49b17c14a197c72937d087c9303245e1fc7546253d2",
+    "outputs/f13_oracle_metrics.json": "16fa69a64ef0cd1841ff4c9e3ade35670da2008c5a245a5a949172be3521e342",
+    "outputs/f13_retrieval_conditions.jsonl": "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
+    "outputs/f13_retrieval_conditioned_qa.json": "c11e6e33af2df3e3ca4e5abdc02dd4403671d67c0b16d982fbd1ca5c29c7f177",
+    "outputs/f13_error_decomposition.json": "84f652551e76fe80e9d740d5bb179aa54cf7e5f96e69f6d936def80c94f9974b",
+    "outputs/f13_bottleneck_summary.json": "eb9401d0e5b1ec2270a3dcaf67701e87197c9d0935e2cb2a21d6254271577abf",
+    "outputs/f13_c3_c5_context_burden.json": "63c9e2b8dfe7f23fb90ac51e9a66319af3f89d0bda04f5d4ee5c0f2b6427c51f",
+    "outputs/f13_c3_s3_context_analysis.json": "cfc37834ce2f6571fc4fc5d838368d7538d30a8048c3f8d4e24c5190e7528e32",
+    "outputs/f13_s3_c5_transition_analysis.json": "a7a021fc6dd72202ed2e16b52048f7f9f2b8b2f14d15ac11129a68aa4cc5d49a",
+    "outputs/f13_evaluator_sensitivity.json": "2b87404040dbaefe6439224021b4a13ddef81f603e1ad671ae7a46d2e8cc9a6a",
+    "outputs/f13_oracle_significance.json": "39418f29b288814e609f11b143b8b59fcdd010cc888f4b99052f2e3e5bcf0bff",
+    "outputs/f13_resource_telemetry.json": "e0c8fa2fe50b89560469d158a2602c43141bad1d9c33e15d8ef2f1f3861fba0d"
+  },
+  "frozen_results_modified": false,
+  "deployment_selected": false,
+  "pc4_started": false,
+  "bfull_started": false,
+  "lock_canonical_sha256": "4009b85ea5aa9ea0e9e9b9d0eefdee658569e460317d120051a9197e9aa30766"
+}

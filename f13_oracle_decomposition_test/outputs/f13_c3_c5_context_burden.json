@@ -1,0 +1,575 @@
+{
+  "prefix_verified": true,
+  "counts": {
+    "C3_correct_C5_wrong": 9,
+    "C5_correct_C3_wrong": 5,
+    "both_correct": 28,
+    "both_wrong": 108
+  },
+  "CONTEXT_BURDEN_CANDIDATES": {
+    "count": 9,
+    "records": [
+      {
+        "sample_id": "mmlb-0553-65e7af5e2e",
+        "doc_id": "StudentSupport_Guidebook.pdf",
+        "gold_pages": [
+          11
+        ],
+        "C3_pages": [
+          9,
+          36,
+          11
+        ],
+        "C5_pages": [
+          9,
+          36,
+          11,
+          8,
+          42
+        ],
+        "additional_pages": [
+          8,
+          42
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The bus route number that appears in the figure of this document is 179.",
+        "C5_raw_answer": "Not answerable.",
+        "C3_extracted_answer": "179",
+        "C5_extracted_answer": "Not answerable",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 19,
+        "C5_output_tokens": 5,
+        "C3_latency_ms": 5508.21,
+        "C5_latency_ms": 44018.29,
+        "oracle_raw_answer": "179",
+        "oracle_extracted_answer": "179",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0496-3b92805b4c",
+        "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+        "gold_pages": [
+          4
+        ],
+        "C3_pages": [
+          20,
+          15,
+          4
+        ],
+        "C5_pages": [
+          20,
+          15,
+          4,
+          18,
+          11
+        ],
+        "additional_pages": [
+          18,
+          11
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- For Hispanics, the smallest bar shows that 3% identify as Non-Hispanic.\n- For non-Hispanics, the smallest",
+        "C5_raw_answer": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- Among those who identify as Hispanic, 97% self-identify as Hispanic.\n- Among those who identify as non-Hispanic,",
+        "C3_extracted_answer": "3",
+        "C5_extracted_answer": "97",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 64,
+        "C5_output_tokens": 64,
+        "C3_latency_ms": 6952.49,
+        "C5_latency_ms": 36417.35,
+        "oracle_raw_answer": "3",
+        "oracle_extracted_answer": "3",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0801-2b4505c143",
+        "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+        "gold_pages": [
+          16
+        ],
+        "C3_pages": [
+          16,
+          9,
+          18
+        ],
+        "C5_pages": [
+          16,
+          9,
+          18,
+          5,
+          7
+        ],
+        "additional_pages": [
+          5,
+          7
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+        "C5_raw_answer": "The services of ValueEdge ops include Plan, Build, Test, Deliver, and Run.",
+        "C3_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+        "C5_extracted_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 23,
+        "C5_output_tokens": 19,
+        "C3_latency_ms": 5769.12,
+        "C5_latency_ms": 40550.37,
+        "oracle_raw_answer": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+        "oracle_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0778-7595d5f4cb",
+        "doc_id": "2405.09818v1.pdf",
+        "gold_pages": [
+          5
+        ],
+        "C3_pages": [
+          6,
+          5,
+          21
+        ],
+        "C5_pages": [
+          6,
+          5,
+          21,
+          7,
+          11
+        ],
+        "additional_pages": [
+          7,
+          11
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The loss spikes at approximately 50k steps when training Chameleon-7B with QK-Norm and dropout.",
+        "C5_raw_answer": "The loss spikes at approximately 60k steps when training Chameleon-7B with QK-Norm and dropout.",
+        "C3_extracted_answer": "50k",
+        "C5_extracted_answer": "60k",
+        "C3_score": 0.75,
+        "C5_score": 0.0,
+        "C3_output_tokens": 26,
+        "C5_output_tokens": 26,
+        "C3_latency_ms": 5432.59,
+        "C5_latency_ms": 33504.09,
+        "oracle_raw_answer": "The loss spikes at approximately 200k steps when without QK-norm.",
+        "oracle_extracted_answer": "200000",
+        "oracle_score": 0.0
+      },
+      {
+        "sample_id": "mmlb-0935-a1da8ab5af",
+        "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+        "gold_pages": [
+          11
+        ],
+        "C3_pages": [
+          11,
+          8,
+          12
+        ],
+        "C5_pages": [
+          11,
+          8,
+          12,
+          9,
+          4
+        ],
+        "additional_pages": [
+          9,
+          4
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "['2005', '2006']",
+        "C5_raw_answer": "['2006']",
+        "C3_extracted_answer": "['2005', '2006']",
+        "C5_extracted_answer": "['2006']",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 13,
+        "C5_output_tokens": 7,
+        "C3_latency_ms": 5268.85,
+        "C5_latency_ms": 41380.44,
+        "oracle_raw_answer": "['2005', '2006']",
+        "oracle_extracted_answer": "['2005', '2006']",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0348-b229a35472",
+        "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+        "gold_pages": [
+          12,
+          13
+        ],
+        "C3_pages": [
+          3,
+          12,
+          4
+        ],
+        "C5_pages": [
+          3,
+          12,
+          4,
+          6,
+          2
+        ],
+        "additional_pages": [
+          6,
+          2
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "PARTIAL",
+        "C5_condition": "PARTIAL",
+        "C3_raw_answer": "49",
+        "C5_raw_answer": "29",
+        "C3_extracted_answer": "49",
+        "C5_extracted_answer": "29",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 3,
+        "C5_output_tokens": 3,
+        "C3_latency_ms": 4598.49,
+        "C5_latency_ms": 32948.4,
+        "oracle_raw_answer": "49",
+        "oracle_extracted_answer": "49",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0307-c6007d9e43",
+        "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+        "gold_pages": [
+          24
+        ],
+        "C3_pages": [
+          24,
+          37,
+          0
+        ],
+        "C5_pages": [
+          24,
+          37,
+          0,
+          18,
+          31
+        ],
+        "additional_pages": [
+          18,
+          31
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+        "C5_raw_answer": "The second bullet point for safety is \"This unit is heavy. Make sure to unpack and move the unit with two or more people.\"",
+        "C3_extracted_answer": "Operate the unit on 100-240V AC only.",
+        "C5_extracted_answer": "This unit is heavy. Make sure to unpack and move the unit with two or more people.",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 26,
+        "C5_output_tokens": 28,
+        "C3_latency_ms": 5431.57,
+        "C5_latency_ms": 34572.69,
+        "oracle_raw_answer": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+        "oracle_extracted_answer": "Operate the unit on 100-240V AC only.",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0524-b27d0d6703",
+        "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+        "gold_pages": [
+          14,
+          18
+        ],
+        "C3_pages": [
+          14,
+          18,
+          19
+        ],
+        "C5_pages": [
+          14,
+          18,
+          19,
+          17,
+          7
+        ],
+        "additional_pages": [
+          17,
+          7
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "2013",
+        "C5_raw_answer": "2014",
+        "C3_extracted_answer": "2013",
+        "C5_extracted_answer": "2014",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 5,
+        "C5_output_tokens": 5,
+        "C3_latency_ms": 4948.53,
+        "C5_latency_ms": 40291.6,
+        "oracle_raw_answer": "2013",
+        "oracle_extracted_answer": "2013",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0287-cdb34901a2",
+        "doc_id": "2310.07609v1.pdf",
+        "gold_pages": [
+          2,
+          3
+        ],
+        "C3_pages": [
+          3,
+          2,
+          4
+        ],
+        "C5_pages": [
+          3,
+          2,
+          4,
+          5,
+          9
+        ],
+        "additional_pages": [
+          5,
+          9
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "4",
+        "C5_raw_answer": "6",
+        "C3_extracted_answer": "4.0",
+        "C5_extracted_answer": "6.0",
+        "C3_score": 1.0,
+        "C5_score": 0.0,
+        "C3_output_tokens": 2,
+        "C5_output_tokens": 2,
+        "C3_latency_ms": 4847.26,
+        "C5_latency_ms": 38620.38,
+        "oracle_raw_answer": "3",
+        "oracle_extracted_answer": "3.0",
+        "oracle_score": 0.0
+      }
+    ]
+  },
+  "EXPANSION_BENEFIT_CANDIDATES": {
+    "count": 5,
+    "records": [
+      {
+        "sample_id": "mmlb-0525-5720c0d1e4",
+        "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+        "gold_pages": [
+          14,
+          17
+        ],
+        "C3_pages": [
+          17,
+          14,
+          22
+        ],
+        "C5_pages": [
+          17,
+          14,
+          22,
+          12,
+          18
+        ],
+        "additional_pages": [
+          12,
+          18
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "Not answerable.",
+        "C5_raw_answer": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories on the platform whose metrics include the specified items is 32%.",
+        "C3_extracted_answer": "Not answerable",
+        "C5_extracted_answer": "32",
+        "C3_score": 0.0,
+        "C5_score": 1.0,
+        "C3_output_tokens": 5,
+        "C5_output_tokens": 38,
+        "C3_latency_ms": 4955.91,
+        "C5_latency_ms": 43225.17,
+        "oracle_raw_answer": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories in 2013 was 32%.",
+        "oracle_extracted_answer": "32",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0281-da46d5a916",
+        "doc_id": "2310.07609v1.pdf",
+        "gold_pages": [
+          0
+        ],
+        "C3_pages": [
+          0,
+          1,
+          5
+        ],
+        "C5_pages": [
+          0,
+          1,
+          5,
+          4,
+          9
+        ],
+        "additional_pages": [
+          4,
+          9
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "4",
+        "C5_raw_answer": "There are two numbers with blue color mentioned in the example figure of question-guided reasoning.",
+        "C3_extracted_answer": "4",
+        "C5_extracted_answer": "2",
+        "C3_score": 0.0,
+        "C5_score": 1.0,
+        "C3_output_tokens": 2,
+        "C5_output_tokens": 19,
+        "C3_latency_ms": 4826.38,
+        "C5_latency_ms": 42491.22,
+        "oracle_raw_answer": "2",
+        "oracle_extracted_answer": "2",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0974-c7ae94911b",
+        "doc_id": "2312.04350v3.pdf",
+        "gold_pages": [
+          1
+        ],
+        "C3_pages": [
+          5,
+          2,
+          12
+        ],
+        "C5_pages": [
+          5,
+          2,
+          12,
+          15,
+          21
+        ],
+        "additional_pages": [
+          15,
+          21
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "NONE",
+        "C5_condition": "NONE",
+        "C3_raw_answer": "The author divided causal inference into three key steps: \"seeing\", \"doing\", and \"imagining\".",
+        "C5_raw_answer": "The author divided causal inference into six key steps:\n\n1. **Rung 1 (\"seeing\")**: This step involves identifying statistical associations and causal dependencies within the data.\n\n2. **Rung 2 (\"doing\")**: This step deals with counterfactual reasoning, considering what would happen if certain conditions were different.",
+        "C3_extracted_answer": "3",
+        "C5_extracted_answer": "6",
+        "C3_score": 0.0,
+        "C5_score": 1.0,
+        "C3_output_tokens": 22,
+        "C5_output_tokens": 64,
+        "C3_latency_ms": 5357.42,
+        "C5_latency_ms": 37136.28,
+        "oracle_raw_answer": "The author divided causal inference into three key steps:\n\n1. **Generate the causal query**: This involves constructing a symbolic causal query based on the input data and the causal model.\n\n2. **Derive the explanatory causal inference**: This step involves deriving an explanation for the causal effect in terms of the causal model.\n\n3.",
+        "oracle_extracted_answer": "3",
+        "oracle_score": 0.0
+      },
+      {
+        "sample_id": "mmlb-0326-6fd4656cb8",
+        "doc_id": "obs-productdesc-en.pdf",
+        "gold_pages": [
+          21
+        ],
+        "C3_pages": [
+          20,
+          21,
+          14
+        ],
+        "C5_pages": [
+          20,
+          21,
+          14,
+          19,
+          3
+        ],
+        "additional_pages": [
+          19,
+          3
+        ],
+        "additional_pages_contain_gold": false,
+        "C3_condition": "COMPLETE",
+        "C5_condition": "COMPLETE",
+        "C3_raw_answer": "The flow chart shows that there are four types of mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+        "C5_raw_answer": "The flow chart shows that there are four types of end-use mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+        "C3_extracted_answer": "Not answerable",
+        "C5_extracted_answer": "4",
+        "C3_score": 0.0,
+        "C5_score": 1.0,
+        "C3_output_tokens": 27,
+        "C5_output_tokens": 29,
+        "C3_latency_ms": 5816.61,
+        "C5_latency_ms": 43165.92,
+        "oracle_raw_answer": "The flow chart shows that there are four end-use mobile electronic devices contained in the Enterprise cloud boxes (web disks): Mobile phones, PCs, Tablets, and Cloud desktops.",
+        "oracle_extracted_answer": "4",
+        "oracle_score": 1.0
+      },
+      {
+        "sample_id": "mmlb-0004-b7ef2aa43d",
+        "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+        "gold_pages": [
+          3,
+          6,
+          8,
+          9,
+          12,
+          13
+        ],
+        "C3_pages": [
+          3,
+          13,
+          12
+        ],
+        "C5_pages": [
+          3,
+          13,
+          12,
+          8,
+          9
+        ],
+        "additional_pages": [
+          8,
+          9
+        ],
+        "additional_pages_contain_gold": true,
+        "C3_condition": "PARTIAL",
+        "C5_condition": "PARTIAL",
+        "C3_raw_answer": "4",
+        "C5_raw_answer": "6",
+        "C3_extracted_answer": "4",
+        "C5_extracted_answer": "6",
+        "C3_score": 0.0,
+        "C5_score": 1.0,
+        "C3_output_tokens": 2,
+        "C5_output_tokens": 2,
+        "C3_latency_ms": 4535.22,
+        "C5_latency_ms": 35356.73,
+        "oracle_raw_answer": "6",
+        "oracle_extracted_answer": "6",
+        "oracle_score": 1.0
+      }
+    ]
+  },
+  "interpretation": "descriptive association only; not proof that extra pages cause distraction"
+}

@@ -1,0 +1,524 @@
+{
+  "superset_assumed": false,
+  "counts": {
+    "C3_correct_S3_wrong": 8,
+    "S3_correct_C3_wrong": 6,
+    "both_correct": 29,
+    "both_wrong": 107
+  },
+  "C3_correct_S3_wrong": [
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold_pages": [
+        4
+      ],
+      "C3_pages": [
+        20,
+        15,
+        4
+      ],
+      "S3_pages": [
+        20,
+        15,
+        4,
+        11,
+        5
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- For Hispanics, the smallest bar shows that 3% identify as Non-Hispanic.\n- For non-Hispanics, the smallest",
+      "S3_raw_answer": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as non-Hispanic. According to the data provided:\n\n- Among self-identified Hispanics, 16% identify as non-Hispanics.\n- Among self-identified non-Hispanics,",
+      "C3_extracted_answer": "3",
+      "S3_extracted_answer": "16",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 64,
+      "S3_output_tokens": 64,
+      "C3_latency_ms": 6952.49,
+      "S3_latency_ms": 35418.35,
+      "oracle_raw_answer": "3",
+      "oracle_extracted_answer": "3",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "gold_pages": [
+        16
+      ],
+      "C3_pages": [
+        16,
+        9,
+        18
+      ],
+      "S3_pages": [
+        16,
+        9,
+        18,
+        6,
+        7
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+      "S3_raw_answer": "The services of ValueEdge ops include Plan, Build, Test, Deliver, and Run.",
+      "C3_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+      "S3_extracted_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 23,
+      "S3_output_tokens": 19,
+      "C3_latency_ms": 5769.12,
+      "S3_latency_ms": 42518.61,
+      "oracle_raw_answer": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+      "oracle_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "doc_id": "2405.09818v1.pdf",
+      "gold_pages": [
+        5
+      ],
+      "C3_pages": [
+        6,
+        5,
+        21
+      ],
+      "S3_pages": [
+        6,
+        5,
+        21,
+        25,
+        26
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "The loss spikes at approximately 50k steps when training Chameleon-7B with QK-Norm and dropout.",
+      "S3_raw_answer": "The loss spikes at approximately 60k steps when training Chameleon-7B with QK-Norm and dropout.",
+      "C3_extracted_answer": "50k",
+      "S3_extracted_answer": "60k",
+      "C3_score": 0.75,
+      "S3_score": 0.0,
+      "C3_output_tokens": 26,
+      "S3_output_tokens": 26,
+      "C3_latency_ms": 5432.59,
+      "S3_latency_ms": 35775.05,
+      "oracle_raw_answer": "The loss spikes at approximately 200k steps when without QK-norm.",
+      "oracle_extracted_answer": "200000",
+      "oracle_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        11
+      ],
+      "C3_pages": [
+        11,
+        8,
+        12
+      ],
+      "S3_pages": [
+        11,
+        8,
+        12,
+        19,
+        7
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "['2005', '2006']",
+      "S3_raw_answer": "['2006']",
+      "C3_extracted_answer": "['2005', '2006']",
+      "S3_extracted_answer": "['2006']",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 13,
+      "S3_output_tokens": 7,
+      "C3_latency_ms": 5268.85,
+      "S3_latency_ms": 41974.78,
+      "oracle_raw_answer": "['2005', '2006']",
+      "oracle_extracted_answer": "['2005', '2006']",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "gold_pages": [
+        12,
+        13
+      ],
+      "C3_pages": [
+        3,
+        12,
+        4
+      ],
+      "S3_pages": [
+        3,
+        12,
+        4,
+        13,
+        14
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "PARTIAL",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "49",
+      "S3_raw_answer": "29",
+      "C3_extracted_answer": "49",
+      "S3_extracted_answer": "29",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 3,
+      "S3_output_tokens": 3,
+      "C3_latency_ms": 4598.49,
+      "S3_latency_ms": 33350.31,
+      "oracle_raw_answer": "49",
+      "oracle_extracted_answer": "49",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "gold_pages": [
+        24
+      ],
+      "C3_pages": [
+        24,
+        37,
+        0
+      ],
+      "S3_pages": [
+        24,
+        37,
+        0,
+        18,
+        2
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+      "S3_raw_answer": "The second bullet point for safety is \"This unit is heavy. Make sure to unpack and move the unit with two or more people.\"",
+      "C3_extracted_answer": "Operate the unit on 100-240V AC only.",
+      "S3_extracted_answer": "\"This unit is heavy. Make sure to unpack and move the unit with two or more people.\"",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 26,
+      "S3_output_tokens": 28,
+      "C3_latency_ms": 5431.57,
+      "S3_latency_ms": 35165.71,
+      "oracle_raw_answer": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+      "oracle_extracted_answer": "Operate the unit on 100-240V AC only.",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0524-b27d0d6703",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "gold_pages": [
+        14,
+        18
+      ],
+      "C3_pages": [
+        14,
+        18,
+        19
+      ],
+      "S3_pages": [
+        14,
+        18,
+        19,
+        17,
+        7
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "2013",
+      "S3_raw_answer": "2014",
+      "C3_extracted_answer": "2013",
+      "S3_extracted_answer": "2014",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 5,
+      "S3_output_tokens": 5,
+      "C3_latency_ms": 4948.53,
+      "S3_latency_ms": 40291.6,
+      "oracle_raw_answer": "2013",
+      "oracle_extracted_answer": "2013",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        2,
+        3
+      ],
+      "C3_pages": [
+        3,
+        2,
+        4
+      ],
+      "S3_pages": [
+        3,
+        2,
+        4,
+        5,
+        1
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "C3_condition": "COMPLETE",
+      "S3_condition": "COMPLETE",
+      "C3_raw_answer": "4",
+      "S3_raw_answer": "6",
+      "C3_extracted_answer": "4.0",
+      "S3_extracted_answer": "6.0",
+      "C3_score": 1.0,
+      "S3_score": 0.0,
+      "C3_output_tokens": 2,
+      "S3_output_tokens": 2,
+      "C3_latency_ms": 4847.26,
+      "S3_latency_ms": 40704.57,
+      "oracle_raw_answer": "3",
+      "oracle_extracted_answer": "3.0",
+      "oracle_score": 0.0
+    }
+  ],
+  "S3_correct_C3_wrong": [
+    {
+      "sample_id": "mmlb-0525-5720c0d1e4",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "gold_pages": [
+        14,
+        17
+      ],
+      "S3_pages": [
+        17,
+        14,
+        22,
+        12,
+        18
+      ],
+      "C3_pages": [
+        17,
+        14,
+        22
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "COMPLETE",
+      "C3_condition": "COMPLETE",
+      "S3_raw_answer": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories on the platform whose metrics include the specified items is 32%.",
+      "C3_raw_answer": "Not answerable.",
+      "S3_extracted_answer": "32",
+      "C3_extracted_answer": "Not answerable",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 38,
+      "C3_output_tokens": 5,
+      "S3_latency_ms": 43225.17,
+      "C3_latency_ms": 4955.91,
+      "oracle_raw_answer": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories in 2013 was 32%.",
+      "oracle_extracted_answer": "32",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "doc_id": "2310.07609v1.pdf",
+      "gold_pages": [
+        0
+      ],
+      "S3_pages": [
+        0,
+        1,
+        5,
+        6,
+        4
+      ],
+      "C3_pages": [
+        0,
+        1,
+        5
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "COMPLETE",
+      "C3_condition": "COMPLETE",
+      "S3_raw_answer": "There are two numbers with blue color mentioned in the example figure of question-guided reasoning.",
+      "C3_raw_answer": "4",
+      "S3_extracted_answer": "2",
+      "C3_extracted_answer": "4",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 19,
+      "C3_output_tokens": 2,
+      "S3_latency_ms": 41182.07,
+      "C3_latency_ms": 4826.38,
+      "oracle_raw_answer": "2",
+      "oracle_extracted_answer": "2",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "gold_pages": [
+        0,
+        1,
+        2
+      ],
+      "S3_pages": [
+        1,
+        2,
+        10,
+        4,
+        3
+      ],
+      "C3_pages": [
+        1,
+        2,
+        10
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "PARTIAL",
+      "C3_condition": "PARTIAL",
+      "S3_raw_answer": "The author mainly conducted experiments on the tasks of event relation extraction and deductive reasoning.",
+      "C3_raw_answer": "The author mainly conducted experiments on the tasks of \"MAVEN-ERE\" and \"ProofWriter.\"",
+      "S3_extracted_answer": "['event relation extraction', 'deductive reasoning']",
+      "C3_extracted_answer": "['MAVEN-ERE', 'ProofWriter']",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 18,
+      "C3_output_tokens": 21,
+      "S3_latency_ms": 34151.37,
+      "C3_latency_ms": 5291.06,
+      "oracle_raw_answer": "The author mainly conducted experiments on two tasks: Event Relation Extraction and Deductive Reasoning.",
+      "oracle_extracted_answer": "['Event Relation Extraction', 'Deductive Reasoning']",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "doc_id": "obs-productdesc-en.pdf",
+      "gold_pages": [
+        21
+      ],
+      "S3_pages": [
+        20,
+        21,
+        14,
+        36,
+        10
+      ],
+      "C3_pages": [
+        20,
+        21,
+        14
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "COMPLETE",
+      "C3_condition": "COMPLETE",
+      "S3_raw_answer": "The flow chart shows that there are four end-use mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+      "C3_raw_answer": "The flow chart shows that there are four types of mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+      "S3_extracted_answer": "4",
+      "C3_extracted_answer": "Not answerable",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 27,
+      "C3_output_tokens": 27,
+      "S3_latency_ms": 43832.73,
+      "C3_latency_ms": 5816.61,
+      "oracle_raw_answer": "The flow chart shows that there are four end-use mobile electronic devices contained in the Enterprise cloud boxes (web disks): Mobile phones, PCs, Tablets, and Cloud desktops.",
+      "oracle_extracted_answer": "4",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "gold_pages": [
+        7
+      ],
+      "S3_pages": [
+        42,
+        44,
+        30,
+        27,
+        43
+      ],
+      "C3_pages": [
+        42,
+        44,
+        30
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "NONE",
+      "C3_condition": "NONE",
+      "S3_raw_answer": "6",
+      "C3_raw_answer": "4",
+      "S3_extracted_answer": "6",
+      "C3_extracted_answer": "4",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 2,
+      "C3_output_tokens": 2,
+      "S3_latency_ms": 35694.64,
+      "C3_latency_ms": 4545.73,
+      "oracle_raw_answer": "There are six subfigures in Figure 3.",
+      "oracle_extracted_answer": "6",
+      "oracle_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "gold_pages": [
+        19
+      ],
+      "S3_pages": [
+        16,
+        3,
+        19,
+        1,
+        5
+      ],
+      "C3_pages": [
+        16,
+        3,
+        19
+      ],
+      "additional_pages": [],
+      "additional_pages_contain_gold": false,
+      "S3_condition": "COMPLETE",
+      "C3_condition": "COMPLETE",
+      "S3_raw_answer": "1",
+      "C3_raw_answer": "Not answerable",
+      "S3_extracted_answer": "1",
+      "C3_extracted_answer": "Not answerable",
+      "S3_score": 1.0,
+      "C3_score": 0.0,
+      "S3_output_tokens": 2,
+      "C3_output_tokens": 4,
+      "S3_latency_ms": 40725.74,
+      "C3_latency_ms": 4922.59,
+      "oracle_raw_answer": "1",
+      "oracle_extracted_answer": "1",
+      "oracle_score": 1.0
+    }
+  ],
+  "interpretation": "descriptive page-composition analysis only"
+}

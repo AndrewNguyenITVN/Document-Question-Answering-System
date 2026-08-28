@@ -1,0 +1,25 @@
+{
+  "policy": "conservative deterministic flags; diagnostic only",
+  "official_scores_modified": false,
+  "flag_count": 2,
+  "flags": [
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "system": "C5",
+      "flag": "RAW_CONTAINS_NORMALIZED_GOLD_BUT_EXTRACTED_DOES_NOT",
+      "raw": "The cold is a catalyst for the chemical reaction involving CFCs.",
+      "extracted": "CFCs",
+      "gold": "the chemical reaction involving CFCs.",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "system": "S3",
+      "flag": "RAW_CONTAINS_NORMALIZED_GOLD_BUT_EXTRACTED_DOES_NOT",
+      "raw": "The cold is a catalyst for the chemical reaction involving CFCs.",
+      "extracted": "CFCs",
+      "gold": "the chemical reaction involving CFCs.",
+      "official_score": 0.0
+    }
+  ]
+}

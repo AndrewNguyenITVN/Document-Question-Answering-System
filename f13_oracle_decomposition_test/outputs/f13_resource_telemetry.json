@@ -1,0 +1,60 @@
+{
+  "logical_predictions": 150,
+  "unique_reader_calls": 150,
+  "reused_calls": 0,
+  "average_latency_ms": 4890.965533333333,
+  "median_latency_ms": 1795.455,
+  "p95_latency_ms": 32290.79,
+  "max_latency_ms": 74038.47,
+  "peak_cuda_allocated_mb": 22560.8,
+  "peak_cuda_reserved_mb": 22834.0,
+  "oom_count": 0,
+  "failure_count": 0,
+  "generation_process_starts": 1,
+  "restart_count": 0,
+  "gold_page_count_vs_latency": {
+    "1": {
+      "n": 88,
+      "average_ms": 1334.9827272727273,
+      "median_ms": 1071.325
+    },
+    "2": {
+      "n": 38,
+      "average_ms": 2879.923157894737,
+      "median_ms": 2577.1949999999997
+    },
+    "3": {
+      "n": 12,
+      "average_ms": 5238.99,
+      "median_ms": 5104.11
+    },
+    "4": {
+      "n": 4,
+      "average_ms": 8410.57,
+      "median_ms": 8405.415
+    },
+    "5": {
+      "n": 4,
+      "average_ms": 33262.9,
+      "median_ms": 32964.535
+    },
+    "6": {
+      "n": 4,
+      "average_ms": 69291.8775,
+      "median_ms": 69695.67000000001
+    }
+  },
+  "environment": {
+    "torch": "2.6.0+cu126",
+    "cuda": "12.6",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "model_parameter_devices": [
+      "cuda:0"
+    ]
+  },
+  "wddm_note": "CUDA allocator allocated/reserved values are not physical dedicated VRAM usage under Windows WDDM.",
+  "diagnostic_only": true
+}
