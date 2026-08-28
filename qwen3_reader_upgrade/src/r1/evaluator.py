@@ -2,21 +2,21 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import time
 from datetime import datetime, timezone
 
-from .config import ANSWER_EVAL, ENV_PATH, EXTRACTED, EXTRACTION_PROMPT, POPULATION, PREREGISTERED, raw_lock_path, raw_path, preregistered
+from .config import ANSWER_EVAL, B1, ENV_PATH, EXTRACTED, EXTRACTION_PROMPT, POPULATION, PREREGISTERED, raw_lock_path, raw_path, preregistered
 from .frozen import git, verify_frozen
 from .io_utils import canonical_sha, read_json, read_jsonl, sha256_file, write_jsonl
 
 
 def _score_answer(gold: str, prediction: str, answer_format: str) -> float:
-    import importlib.util
-    spec = importlib.util.spec_from_file_location("r1_frozen_answer_eval", ANSWER_EVAL)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return float(module.score_answer(gold, prediction, answer_format))
+    source_root = str(B1 / "src")
+    if source_root not in sys.path:
+        sys.path.insert(0, source_root)
+    from b1_m3docrag.answer_eval import score_answer
+    return float(score_answer(gold, prediction, answer_format))
 
 
 def parse_extraction(text: str) -> tuple[str, str]:
@@ -161,4 +161,3 @@ def extract() -> dict:
         if sha256_file(raw_path(system)) != locks[system]["raw_sha256"]:
             raise RuntimeError(f"{system} raw file mutated during GPT extraction")
     return {"systems": systems, "rows": len(ordered), "api_calls": len(ordered), "sha256": sha256_file(EXTRACTED)}
-

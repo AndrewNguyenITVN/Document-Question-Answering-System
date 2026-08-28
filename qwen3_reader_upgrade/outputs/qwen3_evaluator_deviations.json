@@ -1,0 +1,16 @@
+{
+  "deviations": [
+    {
+      "id": "FROZEN_SCORER_PACKAGE_IMPORT_FIX",
+      "stage": "first evaluator attempt before any extracted checkpoint was persisted",
+      "observed": "One GPT extraction request completed, then standalone-file loading of answer_eval.py failed on its package-relative .gpu import.",
+      "fix": "Import the exact unchanged b1_m3docrag.answer_eval module through its package root.",
+      "scientific_configuration_changed": false,
+      "raw_predictions_changed": false,
+      "evaluator_model_prompt_or_parameters_changed": false,
+      "frozen_scorer_source_changed": false,
+      "persisted_rows_before_fix": 0,
+      "possible_extra_billable_api_requests": 1
+    }
+  ]
+}

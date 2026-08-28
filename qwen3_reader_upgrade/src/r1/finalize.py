@@ -176,6 +176,10 @@ def _report(results: dict, interpretation: dict, acceptance: dict) -> str:
         "",
         f"Acceptance: **{acceptance['status']} ({acceptance['pass_count']}/{acceptance['total']})**. R1 stops here. No ROI, agent, OCR, C5/S3, deployment revision, or BEAI integration was run.",
         "",
+        "## 11. Problems and deviations",
+        "",
+        "The first evaluator attempt made one GPT extraction request and then stopped before persisting an extracted row because the frozen scorer was initially loaded as a standalone file, which broke its package-relative import. The implementation-only import path was corrected to load `b1_m3docrag.answer_eval` as a package. Raw predictions, API model, extraction prompt/configuration, scorer source, gold data, and scientific configuration were unchanged. The affected first extraction was repeated, so total billable API requests may exceed persisted rows by one.",
+        "",
     ]
     return "\n".join(lines)
 
@@ -201,6 +205,7 @@ def finalize() -> dict:
         "interpretation": interpretation,
         "deployment_policy_changed": False,
         "historical_results_changed": False,
+        "deviations": read_json(OUTPUTS / "qwen3_evaluator_deviations.json"),
     }
     write_json(OUTPUTS / "qwen3_reader_upgrade_manifest.json", manifest)
     report = _report(results, interpretation, acceptance)
@@ -228,4 +233,3 @@ def finalize() -> dict:
     lock["canonical_sha256"] = canonical_sha(lock)
     write_json(OUTPUTS / "QWEN3_READER_UPGRADE_RESULTS_LOCK.json", lock)
     return lock
-
