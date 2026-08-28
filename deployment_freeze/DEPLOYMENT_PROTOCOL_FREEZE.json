@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "milestone": "D1 deployment policy freeze",
+  "created_before_bfull": true,
+  "scientific_history_unchanged": true,
+  "deployment": {
+    "default_fast": "C3",
+    "optional_evidence_expanded_balanced": "C4",
+    "automatic_fallback": false,
+    "adaptive_routing": false,
+    "research_only": ["C5", "S3", "BGE", "equal_RRF", "P1", "P2"]
+  },
+  "retriever": {
+    "name": "ColPali",
+    "backbone": "vidore/colpaligemma-3b-pt-448-base",
+    "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "adapter": "vidore/colpali-v1.2",
+    "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "render_dpi": 144,
+    "embedding_batch_size": 1,
+    "scoring": "score_multi_vector late-interaction MaxSim",
+    "ranking_tie_break": ["score descending", "page_idx ascending"],
+    "scope": "closed-document",
+    "selected_pages": ["C1", "C2", "C3"],
+    "reader_page_order": "exact retrieval rank order"
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": "NF4 4-bit double-quantization BF16 compute",
+    "device_map": "auto",
+    "attention": "sdpa",
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "production_disabled": {
+    "agent": true,
+    "OCR": true,
+    "BGE_default": true,
+    "adaptive_retrieval": true,
+    "automatic_C3_to_C4": true,
+    "multi_document_global_retrieval": true,
+    "GPT_4o_user_answer_component": true
+  },
+  "evaluator_note": "GPT-4o is benchmark evaluator only and is not a production component.",
+  "next_policy_review": "human review after secondary BFULL; BFULL cannot mutate this freeze"
+}
+

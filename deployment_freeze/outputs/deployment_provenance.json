@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_tags": {
+    "f13-oracle-decomposition-v1": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+    "pc4-top4-paper-comparability-v1": "20b61fdd76724774074c62c3217019be503d6982"
+  },
+  "source_hashes": {
+    "f13_main_lock_sha256": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+    "pc4_main_lock_sha256": "023ae42b71fb1152a3ac7af48cd3b843b227c289fd7942fcce802a82dc1e3ee4",
+    "final_protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e"
+  },
+  "deployment_evidence": {
+    "C3": {"pages": 3, "acc": 0.23804351435447293, "f1": 0.2811537571115822, "mean_reader_ms": 5100.970533333333},
+    "C4": {"pages": 4, "acc": 0.22794547513878663, "f1": 0.2660842122242646, "mean_reader_ms": 8672.383533333334},
+    "C5": {"pages": 5, "acc": 0.21461214180545332, "f1": 0.24954900209936431, "mean_reader_ms": 37517.793},
+    "S3": {"pages": 5, "acc": 0.2265318864474962, "f1": 0.25840139138497664, "mean_reader_ms": 37683.752400000005}
+  },
+  "historical_scientific_policy": "S3 remains historically selected in the confirmatory scientific experiment",
+  "deployment_policy": "C3 default selected for observed final150 quality-cost trade-off",
+  "bfull_may_change_policy": false,
+  "planned_tag": "deployment-c3-freeze-v1"
+}
+

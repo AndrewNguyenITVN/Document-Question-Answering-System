@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "persistent document-local ColPali page embedding cache",
+  "identity_required": [
+    "document_id",
+    "pdf_sha256",
+    "page_count",
+    "render_dpi",
+    "colpali_backbone_revision",
+    "colpali_adapter_revision",
+    "processor_configuration_sha256",
+    "scoring_configuration_sha256",
+    "embedding_schema_version"
+  ],
+  "page_index_convention": "zero-based PDF page index",
+  "reuse_rule": "reuse only when every identity field matches exactly",
+  "mismatch_rule": "re-render/re-embed; never silently reuse stale embeddings",
+  "required_manifest_fields": ["cache_hit", "cache_miss", "cache_source", "cache_sha256", "embedding_shape", "render_ms", "embedding_ms"]
+}
+

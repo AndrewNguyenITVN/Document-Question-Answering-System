@@ -1,0 +1,24 @@
+{
+  "milestone": "D1 deployment freeze",
+  "status": "PASS",
+  "checks": {
+    "all_experiment_locks_verified": "PASS",
+    "default_C3": "PASS",
+    "optional_C4_documented": "PASS",
+    "C5_S3_research_only": "PASS",
+    "exact_ColPali_revisions": "PASS",
+    "exact_Reader64": "PASS",
+    "retrieval_rank_page_order": "PASS",
+    "citation_schema": "PASS",
+    "embedding_cache_identity": "PASS",
+    "GPT_evaluator_excluded_from_production": "PASS",
+    "agent_disabled": "PASS",
+    "BEAI_unchanged": "PASS",
+    "scientific_results_unchanged": "PASS",
+    "deployment_artifacts_ready_for_commit_and_tag": "PASS"
+  },
+  "default": "C3",
+  "optional": "C4",
+  "policy_frozen_before_bfull": true
+}
+

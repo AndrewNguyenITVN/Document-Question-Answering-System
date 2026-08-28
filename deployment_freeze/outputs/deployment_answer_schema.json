@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "answer": "string",
+  "citations": {
+    "semantics": "retrieved evidence pages supplied to Reader64; not sentence-level attribution",
+    "items": {
+      "document_id": "string",
+      "page_idx": "integer, zero-based",
+      "page_number": "integer, page_idx + 1 for UI",
+      "rank": "integer, retrieval rank",
+      "retriever": "colpali",
+      "score": "number",
+      "page_image_path": "string",
+      "page_image_sha256": "sha256"
+    }
+  },
+  "required_runtime_fields": ["retrieved_pages", "retrieval_ms", "generation_ms", "peak_cuda_allocated_mb", "peak_cuda_reserved_mb"]
+}
+
