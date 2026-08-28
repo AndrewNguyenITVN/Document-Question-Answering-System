@@ -1,5 +1,5 @@
 {
-  "status": "PRE_GENERATION_IDENTITY_AUDIT",
+  "status": "RAW_GENERATION_COMPLETE",
   "identity_definition": "sample_id + question + ordered pages + ordered PNG hashes + reader config + reader prompt",
   "C3_unique_calls": 150,
   "C5_unique_calls": 150,
@@ -1057,5 +1057,8 @@
       "identical_to_c5": false,
       "identical_to_c3": false
     }
-  ]
+  ],
+  "S3_unique_calls": 132,
+  "S3_reused_from_C5": 18,
+  "all_reuse_identity_verified": true
 }
