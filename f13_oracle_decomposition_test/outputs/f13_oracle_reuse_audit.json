@@ -1,0 +1,911 @@
+{
+  "identity_rule": "exact order-sensitive reader_input_identity",
+  "logical_oracle_predictions": 150,
+  "unique_oracle_reader_calls": 150,
+  "reuse_from_C3": 0,
+  "reuse_from_C5": 0,
+  "reuse_from_S3": 0,
+  "no_reuse_count": 150,
+  "records": [
+    {
+      "sample_id": "mmlb-0924-656d8781b0",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "9af7eb6770347814e2086a0f6eceb8ebf93359e6d4bb2628a5f707a54d40b32d"
+    },
+    {
+      "sample_id": "mmlb-1090-9f01448fd7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b84ef767d7417781acf61261669990c6c48970d850f77073ebc030f2f43c01e1"
+    },
+    {
+      "sample_id": "mmlb-0002-2e0634f583",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "433bd6eb6f11cf346e86795d628ab666b2dc665800251c09082eabf97495a02b"
+    },
+    {
+      "sample_id": "mmlb-0649-09a7be7785",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c2a1ad717ab58f0a257fbfc3c8043f14a9dd53ead61508d22dd7b9b7b01ce55d"
+    },
+    {
+      "sample_id": "mmlb-0887-3dcb35feb2",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e080e97e04be0e063d550c30fdef9702aa1ef15dd746c368f1f93cfe119cb9ee"
+    },
+    {
+      "sample_id": "mmlb-0202-9fc3dad6e5",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "938072287d879af32c96869576cec812d808c8da417f054ec538b58ed0e0ef17"
+    },
+    {
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "71bd32efc31f13ab27c340b71b1bdd9e8dfa33f36b6bf2ef34eee6f36f44aa3c"
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "4b380a4b5aa4db5ce2f58a79b75f25991fff0f620a7d1afff38e45fe3ef1454b"
+    },
+    {
+      "sample_id": "mmlb-0341-fa191b19d3",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "81fcbb2d71e0d2a1a44f1db0378117892db443212992c34b49f4a3bb65b15a87"
+    },
+    {
+      "sample_id": "mmlb-0121-9fd9661520",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "9036778a547823b5b875f71d51ec4668c0e5b51a0e00440ee8833e7cb3ffd08f"
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "10bd16652baada5b986dc62917de2c6059173a2a93df625d97703b9f2dc58c45"
+    },
+    {
+      "sample_id": "mmlb-0776-0bcfcbd9c5",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "500fa4a7ac71eb0c7655530c7cb9ed874bbb3f1ca0e737d2da7c0d7fd2ebcd84"
+    },
+    {
+      "sample_id": "mmlb-0146-be00009431",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "d40585b68801d006c7ca2b871b24abdd1fd10d77c4ffa6a72cb351442d0d395d"
+    },
+    {
+      "sample_id": "mmlb-0967-98b640f826",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3de339f1d0efbe0cbf55da2b57de307c32270e470f0671024640ea0db8331e8b"
+    },
+    {
+      "sample_id": "mmlb-0525-5720c0d1e4",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e02aec3ae6913343e9ebc80481808555aba4fe8278ea1fedc08d19f79183622a"
+    },
+    {
+      "sample_id": "mmlb-1038-0263f361ad",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "141db2599f7ee660c4a6faed7d5b2d105b0c7cfe4857dd3ddf67a7dbe47de344"
+    },
+    {
+      "sample_id": "mmlb-0101-9a98999d6f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "29d289f8b599d9d3243a9fef442dfc85b9f4392b9d3ebacdc797e7f5872fa267"
+    },
+    {
+      "sample_id": "mmlb-0960-d6c6c8a968",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "af922f60cec56912f10e78623069db329b8fbd1eb32bc2f2ce03018ebab42103"
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3f649f2032e028f73cc00dbedcaa12d50add8b2d65828172665823707aac2bb8"
+    },
+    {
+      "sample_id": "mmlb-0305-f1576c2ab5",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0d9dca5203049ea86022509c8d5cb07740683f56b2f060253714c9c1d2118dd1"
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f1e0d1a8d22e58115b55e2126788cc0dd2c9bb434a959ad07e1abe8cd32ffac5"
+    },
+    {
+      "sample_id": "mmlb-0248-a4551fa648",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "6c85543f99218bb9c800208f2d3ebed67a165814e510a375e3e72c44f5cdfdff"
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3bbfee8e1167eef648877f76362e72e1e06496ec503d68d013fc585a0454cf23"
+    },
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c24fc480228067b2161f90e7a07e75c23330393b38f140380467a3dc4b2ed054"
+    },
+    {
+      "sample_id": "mmlb-0827-f998c6a769",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "60fb23c00a3728feca82728f6d61071626a669973f87b35451c4fb9ce7de07a3"
+    },
+    {
+      "sample_id": "mmlb-0803-7ab3ef0ae2",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "40d0add40ca4748e567ef1cdd4abf2bce0d4c130836da579aa170569e8251c86"
+    },
+    {
+      "sample_id": "mmlb-0912-23818b3e83",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "34d6c9d9e34d1756694077508c9d84ed63b0bb91b3d3a1e054d0688c8fb17be2"
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8afca3e81909ec60e473ab33736c4b5ebe7ba597107cc169d54634cd01717736"
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "932c3ad7a7b3265cf2f67fab66f63ef5f8d11d396c988ddd7b7da44054e21030"
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b371c6b201ab1c31c132fc5d3a77b0f3ae365df6c3307b16f377675db6870455"
+    },
+    {
+      "sample_id": "mmlb-0925-d734c0993c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8477a6c0460315845172d7474174414aaaf851be7e60b26143361af127ce1b49"
+    },
+    {
+      "sample_id": "mmlb-1089-a907a2b286",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "ac91bb2a2a2e4f4ad2c80fe25280dfb9c3136694ad38b8c26eecfa5d0c6fa95e"
+    },
+    {
+      "sample_id": "mmlb-0001-ff747b3f2e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "54456bc5ec87685ceaa610618007d1152b5ef19539c4faf845cf5c611dd62a37"
+    },
+    {
+      "sample_id": "mmlb-0647-8370047b19",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "4a501bcb4b5b9de13c9abb2a75c398ba05ebd8e34ce6bf69de551df6464f5e91"
+    },
+    {
+      "sample_id": "mmlb-0882-cbb1fb7658",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "afff3e49a0bc87979304436834a84916f4761ad0e97b6598efb51d5c553f0f81"
+    },
+    {
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "5e3fa0192d9bc0a9742e6985f7ffdaa4bdb58e8da2c3307d20c77353e32ca539"
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "10217ccd2de89f341ff06c610aedeeae81eab8ffe809204883577dac239a339e"
+    },
+    {
+      "sample_id": "mmlb-0087-95f032b355",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "fd842f9a71f65cdb2b5d02619eb4d528d440e614f7ecacf613ed4ea22c478016"
+    },
+    {
+      "sample_id": "mmlb-0338-fe02374923",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "56787eecb9002ac071a5684979c33c7427b13dad67bb624c12693b5aa44274f5"
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "bc32821a661443fd725e8952275d803c523e2bc4ee938ee80dae96bf636cf7a3"
+    },
+    {
+      "sample_id": "mmlb-1067-32584a3b1f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "1a6a21fbed633b818f7ff8ad84dc88c029c9d6ca0aee5e54e4bb88aa8eb1a922"
+    },
+    {
+      "sample_id": "mmlb-0775-2eadfd6058",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "56e278192bb0b27c806195b0b01364e959f57e16b027d2f72dba54d6937c15f0"
+    },
+    {
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c87eca8d059713a84982c4ac8aeb4e5d1f57367b625e93e532df0f233ce308a7"
+    },
+    {
+      "sample_id": "mmlb-0968-29b00416ae",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f78b5493c8fdad030c32d73c330a1671774ddf258c5535b060b1d16f89ed4dee"
+    },
+    {
+      "sample_id": "mmlb-0529-e94ea9b06e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8804d3929b013dc3506f67d845f6ff3a88b8e8053beb0c6a74943032cc457001"
+    },
+    {
+      "sample_id": "mmlb-1036-c27a26ee50",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "9294d4c851fa9aad35b4815d8ae57b77f7e34c45272dff11a86121a04a14792d"
+    },
+    {
+      "sample_id": "mmlb-0104-fafe766c2f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "425b884a1c059c9b0bb7d8d0a74220e06101bc88957869479504cc7592507389"
+    },
+    {
+      "sample_id": "mmlb-0958-fe9a215e0e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "df405311a3c346b663f5cf20e6aa7a6c6490bd9d6a1490a1c59d1a033c342bee"
+    },
+    {
+      "sample_id": "mmlb-0322-86b02cd01a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "22aec63330a110e31620fc25a8ed69034dab00c3a4d3d8d20ea74b7e06eacc83"
+    },
+    {
+      "sample_id": "mmlb-0309-74145208dc",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0151b36d20249b62a93204083c0695ae08242cb05938f292a4fd30e7ff3ce674"
+    },
+    {
+      "sample_id": "mmlb-0288-5943c00392",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3b25b1f80b47d851893e4e8883e3364657dc0d95261d5f0cde2c3f31f6834a5a"
+    },
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "ac0ef15e31e1513c2a25f8078a348cf4354338c3d921ae1f75846f89cba96154"
+    },
+    {
+      "sample_id": "mmlb-0949-bb6d995500",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2500e719a427c7028c4a82159319829c3c23634bdadd39750bc5d35e60e65dd2"
+    },
+    {
+      "sample_id": "mmlb-0497-bc859cca89",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "a96bebb96ccd6eb5ec64ed37932e2fb562c34f17916e22a53d708dccce50ea4a"
+    },
+    {
+      "sample_id": "mmlb-0938-80dfe4328a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "93af607ccbf9cb90fcbe07fb0f87d2eb5120c4a2e6b7216677e859632ff872fb"
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "72cdd7c2820b07c51f9bed9851239469b80078bafbf9514b1b665ef987e706f1"
+    },
+    {
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e15bc3c18f962c2865930f16d8274a82e21034d6968440c6b150bb313951aa1b"
+    },
+    {
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "ba1f38eec168dee12c4938ed35343fdfa1bc43559767ea68468fc1b14e83fcaa"
+    },
+    {
+      "sample_id": "mmlb-0973-98791094ed",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b288538a07d62dc5d80ade0754746775dd832f271c85ccbe0e6b520b234ef37f"
+    },
+    {
+      "sample_id": "mmlb-0350-2b6dff002b",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "95959157921bc400aeeb37b4135b0d91e5186eec00c4fcdc567c140f27a31792"
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "9cf15d0569a034a8fec71b1accca572b40c27e414a4ee3450b01ae02fae1e166"
+    },
+    {
+      "sample_id": "mmlb-1087-caad1eea44",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "417d06a7e1d126b83462e4000e01ebe06462436d218f0d8d0485e9aef0a91d68"
+    },
+    {
+      "sample_id": "mmlb-0005-35c023a2c5",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3a559142e3df71c774ddd7d5be6b6e7d11fd88bdd5752b4aa3128fc576332b96"
+    },
+    {
+      "sample_id": "mmlb-0643-6c21746311",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "80fe554ec26e336f7548ffbba88a45f1a98282b86dfeef49b40ae16fb684062b"
+    },
+    {
+      "sample_id": "mmlb-0889-269658d320",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0798ea8cd3605c360ecbbe47fd8bc393e634c3c2f3ddb1b1b35f03d2b9ea63a5"
+    },
+    {
+      "sample_id": "mmlb-0199-0d04b9f4c0",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "bc5a4fe9278002b75822497388fa70833c409a38578ea9901ef3a677a283d3f8"
+    },
+    {
+      "sample_id": "mmlb-0556-043416f504",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "20e4dcce73f09f3c956ee068f394d6f50fe868845ac2cc9258a85b0592d96ed1"
+    },
+    {
+      "sample_id": "mmlb-0085-7a250d8096",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "be7a2416821acfce37dcda069687d318cd9ca0037e2b915d92b4cf77d6d0efff"
+    },
+    {
+      "sample_id": "mmlb-0340-85adde78e9",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3663a54b5493a8749877d01aa09cfa931ab18c2f8d33f30179f869a4e7815460"
+    },
+    {
+      "sample_id": "mmlb-0118-e1b8a58776",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2372dc8fc57549972702eaf36bf7e29ece6f6ef9be38ba81b11ea8ca44063623"
+    },
+    {
+      "sample_id": "mmlb-1068-fd7dd90eea",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f727e2099ced38352a2599a896f4622183bad6179e2cba2cdda4e0ba8fcd9bb4"
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "99abc52567c9f3c467edba92748ad46c3c33c2cd3f07998d9cd19eed267ba80c"
+    },
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c58caff2a1cdc6c5e6d94c7c248441d8e08fb4d3f612ce45f744dc9278ae10b1"
+    },
+    {
+      "sample_id": "mmlb-0962-8506d73d5b",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "caca2bb3b69f7d20efc46b39476c9e186f0930043e4d4d366692ad5f35556435"
+    },
+    {
+      "sample_id": "mmlb-0526-3ebea1b108",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2ad48ac777214533c2d4ebc42bc58c2f4c81ed95aa0d2809a01b81d26cd6c440"
+    },
+    {
+      "sample_id": "mmlb-1035-1a4dd8875b",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8efff7e4eee49036ef9eb7675e1ad20a1ca1184439f9d032b617c73ddf5983e4"
+    },
+    {
+      "sample_id": "mmlb-0103-d14209fde7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "5c053321327b30b24a4361f7dc09e71f816385c00f03a5c4ce18b9c8e8f83e4b"
+    },
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c04f66bbe2bedaf4693e904cb0d391a0145e0a38c4e0a94845c5729cf8733fb3"
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e410e2e061632e57d4d6d10c563c8b86ebc23b4a63795c43d5823aa56fc7bc55"
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "40199bec7bdda6ee9b779a91e155ab021904807206c9e01624419cf6b5f1e5a7"
+    },
+    {
+      "sample_id": "mmlb-0286-2bb64efd36",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "03c4adcc1faa07b565c137fada17edd9592411dd1706020639695d1d335af5f0"
+    },
+    {
+      "sample_id": "mmlb-0006-9dac9dbae9",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "967b4a8fe827ed85c161fefcc2b343605277d6b467788ef8e37b31d32a281402"
+    },
+    {
+      "sample_id": "mmlb-0948-ba026462d3",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8d497a08fff4c18dc18df29350e09f7fb98aab8e468b732babb230546ea5f538"
+    },
+    {
+      "sample_id": "mmlb-0498-a2ea17c5e4",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8717bdb3a525b590d24913448b77326f1232332c5e64241c40aab910b387ed27"
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e96263dc82ae5f4fcdab309643a893e98e51b9ceb7006549c01e28c29e48aa6f"
+    },
+    {
+      "sample_id": "mmlb-0802-179c102f26",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "024cda39a2964d72207df61b39fca11e105cd312958f35ed0ea00fb02bcb0237"
+    },
+    {
+      "sample_id": "mmlb-0910-a606f0d842",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b844864a37a9c0e83392632e1daa8c5cad736acf068b25f8655282eb397bf55c"
+    },
+    {
+      "sample_id": "mmlb-0977-998c333914",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "4fe324fabc4a35c65f4ebedab85af5156566e003f29bdea06fd91e1ed57931a3"
+    },
+    {
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "d71fd7615bd001341591fb6061297ed4d36a21022e1d60102eb5662bb8f62c55"
+    },
+    {
+      "sample_id": "mmlb-0351-3af9f6dc14",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "d72318ae12885d088481c897e31093237adc06919858faff1ab8113847f44ed4"
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "6e4dd4fe32b35c41c35371197c63c16fc1e5a7e6bc470997fe3e82ce5f43b9ef"
+    },
+    {
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8343662b43abd31fd16df4c1ac2919322a92b010086b11ed2932feea92e4fee7"
+    },
+    {
+      "sample_id": "mmlb-0650-ff581409f0",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c7912a13021bad8410159dbaf92be347c702ec1139a8ae6db60517abf60a1157"
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e37420874e1c91e7d47fce9e1b4a0743109ea0828127f8dcc253d28512e86043"
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "97df64a43d60a26b245c8de1cb4aa541346e3cb1c25913727e1ae84a61ddd2b5"
+    },
+    {
+      "sample_id": "mmlb-0555-4eb7e7d723",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "a11a1bdedb336e7096207f07db788e0657a3f7de292d0686803e10654cde3ed1"
+    },
+    {
+      "sample_id": "mmlb-0084-af11087e51",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b920948595e67fbe37be8d5761fb5621689e3a642aa8572efb99b8cbb141a03a"
+    },
+    {
+      "sample_id": "mmlb-0342-7736e222d4",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "aa62e920a994323d32e0438529cf6445f9776f5815ff72bf8442e6c2a8742cac"
+    },
+    {
+      "sample_id": "mmlb-0123-dde7ce7a98",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f29ca1beeb1d30b4776997c0abbc1314a524a5e94b34debc4775d6e55af4d28b"
+    },
+    {
+      "sample_id": "mmlb-1069-c6ed3485a9",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8dfc3cae71cdabc75eb7710293e002851ab9d7cd06c6802f065da4b3bf2fbbe9"
+    },
+    {
+      "sample_id": "mmlb-0772-a076aa03fd",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c27b66208764534ee83c5dee25edda20f152f34bfb4212ffb84d30e55eba6cb4"
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0650f8a912effc7223e384bdc4f56bdaf9fc24905105bfec37a8450e34a43488"
+    },
+    {
+      "sample_id": "mmlb-0964-19ce752a64",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f0c8095d942516e53af97608c6b7951e3dcd62e097eb242dbe856e159b0b2ae0"
+    },
+    {
+      "sample_id": "mmlb-0522-d865bc0997",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "eb46cdb6a4bfb52f61f1f2c2d245693348560b23d36ce72b997a4cce44001b28"
+    },
+    {
+      "sample_id": "mmlb-1034-e8579a9e5d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "7fe591830bc83b771119500082abe5331883b3743ffd38a821fe9d8871537e42"
+    },
+    {
+      "sample_id": "mmlb-0100-54190b859a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "496ba04cd87190be64e7d24e6a68b4f13662bf6c4a8e5f4d600e6349732b6be1"
+    },
+    {
+      "sample_id": "mmlb-0959-c17fd0ca50",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c57dc67bd1df6cfb35fed8c330867fa588672edbe0909e0d86cec0c1dea16b44"
+    },
+    {
+      "sample_id": "mmlb-0324-4d55c033c7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "43ddf24552d9c08238595da07e88101224f407d552d425b553a4068a24b7d790"
+    },
+    {
+      "sample_id": "mmlb-0311-06c1016260",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b04eb68e6a5fa6aefbe8a628a27bca9ef9ea91181d3eec10fe3f289fcb91116a"
+    },
+    {
+      "sample_id": "mmlb-0285-3ceaa7fe73",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2eca2c662d79f0dd8435c8fa91d26559467defe1b35644836083854455254655"
+    },
+    {
+      "sample_id": "mmlb-0244-9608a533e3",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "e7161e439ff2e7da6721ff3a4834b85ec73dc3d12a352a4aa22743356f593a38"
+    },
+    {
+      "sample_id": "mmlb-0499-3b9fd85c18",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "676f7be0737390d9b3a1d5c5296bbc59535df6999e5edafbec934080435ffc44"
+    },
+    {
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c1c80441c08bf9bcd4ce7a13694df6a5227270548618796383e71c8c5a11c0de"
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3f83f8744bcfadd7a2aab2765d1f8e79fc9a17d168126a0aef3c5e48386226bc"
+    },
+    {
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0d52b3c99cf086e51a5297599748cf836052b77a8031241883f086654e343d13"
+    },
+    {
+      "sample_id": "mmlb-0979-a30e045ea2",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "a69f0b07726802fd95c40d046a4870d32a522152d81903c542de86bdfa4f7059"
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "ef5610a1e70237f81d78d90169b13fe0434847c0fdf19534d503cc846ddf54b3"
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "27f7e77f62924bfa1d84b1d3bb873b70325794cb4e6f48bd67743884b66cfe20"
+    },
+    {
+      "sample_id": "mmlb-0648-658522e3d6",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "9fe5222e4fc09189afe56d8a3c0ab3b417d162faf81e9357c38581fafd0c7272"
+    },
+    {
+      "sample_id": "mmlb-0884-2cb7610240",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "044c7e40ded4a4e8ae85a478a5eb6f43fe387c53b5642aec973508604c5a3a6e"
+    },
+    {
+      "sample_id": "mmlb-0203-2390941585",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "0ad38b786dba2e3d847e9a568c3d5743bed7ccec1fc8bf07634e284f6042675c"
+    },
+    {
+      "sample_id": "mmlb-0554-7402658c7f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "5c669b3fa02749a38ac0d902ab2771f0c15ce9a660b623c30e5ad3a3827cfa6f"
+    },
+    {
+      "sample_id": "mmlb-0088-26320f1987",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2b0caf89b879b3bef8c2ae951cc31272e59bd04ef7fe6b417a309e7155975349"
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8a3c7d2fe6b48bed05b103aedacd7740dadb23cac992d4bfdc33075cf04fc70d"
+    },
+    {
+      "sample_id": "mmlb-0119-caee88e5b7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "6344321b1ebe3df33db6db4517d3141378d6b158e68a4667f66229de3c3faeee"
+    },
+    {
+      "sample_id": "mmlb-0771-c71db64c13",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "93b5c3307c05131c707fd3996f74ec736f8ee7fb4f6695e57a503a0c1d6948d2"
+    },
+    {
+      "sample_id": "mmlb-0965-1d9d866b5f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2a47b7d9f57b84dfb2472276304475aa7f4c3b7f4bc266ea75abf07cfca97561"
+    },
+    {
+      "sample_id": "mmlb-0519-3a7f27e391",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "31c16edf8ba62bd67389b28f87806eafe8d7af1895dde456423f0d85028b43b1"
+    },
+    {
+      "sample_id": "mmlb-1033-460a2da851",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "760ce3b28a9e219db6a80281551de74196476fc4dd22da850891ef2f7e41c179"
+    },
+    {
+      "sample_id": "mmlb-0099-c6fcf5fa4a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "b21e3054ae880475d54f2c763a69ded2f08164e03c3d3266132e70c9c8870938"
+    },
+    {
+      "sample_id": "mmlb-0320-6bbd6e022d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c160f6e5fbaf93804162345aabef2323a500039cf96f55a0ae965d4917c3e895"
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "c3332c82509c53acb5ddb21bb151207a1c6870f94c51896201142931cd8819ad"
+    },
+    {
+      "sample_id": "mmlb-0283-72f7d02bbe",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "3309ee02f45291c719e650393e0922f860a280520674610839eb170d38075896"
+    },
+    {
+      "sample_id": "mmlb-0243-50e0895eaf",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "1f4f1ff7209d5353efd0605085df0e14d78cbe5b716d9364177372fea01c31f6"
+    },
+    {
+      "sample_id": "mmlb-0500-81601fc54c",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "7762d045c06120f9987b99a9341b5970e1cbd719cc9ca9c7bb8da2a33f87e366"
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f568c3dee1bfd47d53cbc29aebb56692ffc713b3dbd2a905d536897e89d4784a"
+    },
+    {
+      "sample_id": "mmlb-0806-400615fd84",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "7be8345f6801af504302fabe08a3d50f2c44c2924145071795f5744be9d9b222"
+    },
+    {
+      "sample_id": "mmlb-0913-4cf42b8822",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "6080a57ef515ae37726b66ce2f8027c1625f44db06d741a93adb7e447441010b"
+    },
+    {
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "dbd0292232c5956fe5e10a760176d859801c06ed32f06a757e9fdaae97eb656f"
+    },
+    {
+      "sample_id": "mmlb-0347-6d4fcfa5b6",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "5993eb1960c2b3d1011843e81ffe5c40d655ae6995d442d4666e8241b4b825be"
+    },
+    {
+      "sample_id": "mmlb-0003-0b5599d36a",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "19d3cc423bd6dfd0bfd21605e88ac450648312999f325d9119c7cafd464ef369"
+    },
+    {
+      "sample_id": "mmlb-0645-9edc6e4e8f",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "d81f2f650012c0c87f85356060bbc22add0e1c22a17a5538528a145dba775960"
+    },
+    {
+      "sample_id": "mmlb-0888-9a14f62bb7",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "96210718b6620798b9773894d359e312240617e150a6dd09d37e16d905b2db92"
+    },
+    {
+      "sample_id": "mmlb-0204-3825891cf1",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "2f02b5f0a60808fa659f3cc8fb7684408ce7306c116d8fc4d3c8a3044ca6b6d7"
+    },
+    {
+      "sample_id": "mmlb-0120-1f9575b15d",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "5409eab2f9b6c0558463c3f36cab48cc76e8d105db1dca391439b52f28f0f5a6"
+    },
+    {
+      "sample_id": "mmlb-0774-3589ed0605",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "aa51df17f36879c4814e368bf62e4d692f28e46c85dd4c1e8e159ff0f95eb3c1"
+    },
+    {
+      "sample_id": "mmlb-0524-b27d0d6703",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "340a5e94675eeb27cdbd5be2c4004894ad2302113c81def474a231994845acdc"
+    },
+    {
+      "sample_id": "mmlb-1030-171972a7ca",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "4abfe931d1a7baa5a9ae48b2aa14fbab64a507d240640480a1ca6756ccc59d73"
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "8e43cf704175caa2008bc85a064b24cf79a8646cedf2417a4a2651288c0f4706"
+    },
+    {
+      "sample_id": "mmlb-0250-016ef56118",
+      "reuse_source": null,
+      "matching_f12_systems": [],
+      "order_sensitive_identity": "f3a9e4765bf7960761c1c318e8c62a79bbbd3342deb42f92de9be7c714716db5"
+    }
+  ]
+}

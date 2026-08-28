@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.3 Oracle64 + Retrieval/Reader Error Decomposition",
+  "diagnostic_only": true,
+  "frozen_inputs": {
+    "f12_tag": "f12-final-reader64-v1",
+    "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
+    "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+    "f12_canonical_lock_sha256": "913f8afebf3485e893cc22b37ed78d7674e00e1fa3cd4dd396f967df65e104f4",
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "f11_c3_pages_sha256": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "f11_s3_pages_sha256": "de9a4bab5387f0d1d9a7149580d4edbacf509789c84f8c442228c9daa19303df",
+    "frozen_answer_eval_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "oracle_page_rule": {
+    "source": "final frozen population audited_evidence_pages, cross-checked against correction registry",
+    "order": "exact audited stored order",
+    "page_index": "zero-based PDF page_idx",
+    "variable_page_count": true,
+    "padding": false,
+    "truncation": false,
+    "retrieval_pages_added": false
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16"},
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "reuse": {
+    "sources": ["C3", "C5", "S3"],
+    "requires_full_order_sensitive_reader_input_identity": true,
+    "source_priority": ["C3", "C5", "S3"]
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "scoring": {"implementation": "MMLongBench answer_eval.score_answer", "manual_score_replacement": false, "correctness_rule": "official_score > 0"},
+  "retrieval_conditions": {
+    "NONE": "intersection(retrieved,gold) is empty",
+    "PARTIAL": "intersection nonempty and gold is not subset of retrieved",
+    "COMPLETE": "gold is subset of retrieved"
+  },
+  "error_taxonomy": ["RETRIEVAL_MISS", "PARTIAL_EVIDENCE_FAILURE", "COMPLETE_EVIDENCE_READER_FAILURE_CANDIDATE", "ORACLE_READER_FAILURE", "INCOMPLETE_RETRIEVAL_BUT_QA_CORRECT", "EVALUATOR_EXTRACTION_ANOMALY_FLAG", "RUNTIME_FAILURE"],
+  "statistics": {"draws": 10000, "paired_seed": 20260825, "cluster_seed": 20260826},
+  "failure_policy": {"oracle_runtime_failure": "persist and continue without truncating/padding/changing reader", "api_attempts": 5, "fail_closed": true},
+  "prohibited": ["retrieval rerun", "retrieval tuning", "reader tuning", "C4", "full benchmark", "OCR", "agent", "BEAI integration", "deployment winner selection"]
+}
+
