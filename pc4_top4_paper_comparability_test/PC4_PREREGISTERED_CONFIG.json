@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "milestone": "PC4 post-hoc paper-comparability top-4 baseline",
+  "scientific_status": ["POST-HOC", "EXPLORATORY", "PAPER-COMPARABILITY", "DEPLOYMENT-BUDGET ANALYSIS"],
+  "confirmatory": false,
+  "population": {"qa": 150, "pdfs": 30, "order": "exact frozen final150"},
+  "frozen_inputs": {
+    "f13_tag": "f13-oracle-decomposition-v1",
+    "f13_tag_commit": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+    "f13_main_lock_sha256": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+    "f12_tag": "f12-final-reader64-v1",
+    "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
+    "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+    "f11_tag": "f11-final-retrieval-v1",
+    "f11_tag_commit": "0200b3ea847a4130a5255a9980bfd1a09df8a6d5",
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "f11_full_ranking_sha256": "c2f057eb5968ef9ff627f356975c88152387b69742fbf6fd026e529c0ad00a10",
+    "f11_c3_pages_sha256": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "frozen_answer_eval_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "c4_construction": {"source": "frozen F1.1 full ColPali ranking", "budget": 4, "order": "ranks 1..4", "retrieval_rerun": false, "gold_blind_until_page_artifact_frozen": true},
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct", "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16"},
+    "torch_dtype": "bfloat16", "device_map": "auto", "attn_implementation": "sdpa", "cpu_parameter_offload_allowed": false,
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512, "max_new_tokens": 64, "do_sample": false, "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {"requested_model": "gpt-4o-2024-08-06", "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3", "temperature": 0.0, "max_tokens": 256, "top_p": 1, "frequency_penalty": 0, "presence_penalty": 0, "maximum_attempts": 5},
+  "metrics": ["Hit@1", "Hit@3", "Hit@4", "Recall@1", "Recall@3", "Recall@4", "AllEvidenceRecall@3", "AllEvidenceRecall@4", "MRR@4", "ACC", "F1"],
+  "categories": ["single_page", "cross_page", "text_layout", "table", "chart_figure"],
+  "statistics": {"label": "EXPLORATORY / POST-HOC", "draws": 10000, "paired_seed": 20260825, "document_cluster_seed": 20260826, "mcnemar": "exact two-sided"},
+  "deployment_interpretation": {
+    "CASE_A": "C4 improves ACC and F1 over C3: strong balanced candidate conditional on latency.",
+    "CASE_B": "C4 retrieval improves but QA does not exceed C3: C3 remains stronger default candidate.",
+    "CASE_C": "C4 QA is descriptively similar to C3 while retrieval improves: consider C3 fast and C4 evidence-expanded; no numeric near threshold is defined.",
+    "CASE_D": "C4 behaves descriptively closer to C5 in QA/latency: C3 remains preferred candidate.",
+    "winner_rule": null,
+    "selection_deferred": true
+  },
+  "required_outputs": ["pc4_c4_pages.jsonl", "pc4_c4_retrieval_metrics.json", "pc4_c4_raw_predictions.jsonl", "PC4_RAW_PREDICTIONS_LOCK.json", "pc4_c4_openai_extracted.jsonl", "pc4_c4_metrics.json", "PC4_MAIN_RESULTS_LOCK.json"],
+  "prohibited": ["additional top-k", "ColPali rerun", "retriever tuning", "reader tuning", "prompt tuning", "OCR", "agent", "routing rule", "BEAI", "BFULL", "deployment selection", "change F1.0-F1.3 conclusions"]
+}
