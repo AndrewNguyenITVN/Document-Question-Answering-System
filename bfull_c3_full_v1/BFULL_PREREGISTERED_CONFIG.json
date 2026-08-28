@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "milestone": "BFULL secondary full-dataset C3 benchmark",
+  "scientific_status": ["SECONDARY", "POST-CONFIRMATORY", "FULL-BENCHMARK", "ROBUSTNESS", "EXTERNAL-VALIDITY"],
+  "confirmatory": false,
+  "held_out": false,
+  "system": "C3_ONLY",
+  "deployment_freeze": {
+    "tag": "deployment-c3-freeze-v1",
+    "tag_commit": "8487be71d28ce69f43f5a3ce3541aa5dc67e9ade",
+    "protocol_sha256": "aecc70793c8149d300825956da9fffddf5494b1472a4f69839eb9b766e9a3b86",
+    "predates_bfull": true,
+    "policy_mutation_allowed": false
+  },
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "qa_count": 1091,
+    "pdf_count": 135,
+    "exact_order": true
+  },
+  "retriever": {
+    "name": "ColPali",
+    "backbone": "vidore/colpaligemma-3b-pt-448-base",
+    "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "adapter": "vidore/colpali-v1.2",
+    "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "dpi": 144,
+    "batch_size": 1,
+    "scoring": "score_multi_vector_late_interaction_maxsim",
+    "tie_break": "score_desc_then_page_idx_asc",
+    "scope": "closed-document",
+    "selected_budget": 3,
+    "selected_order": "C1_C2_C3_exact_rank_order",
+    "persist_full_rankings": true,
+    "no_gold_during_retrieval": true
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {"load_in_4bit": true, "bnb_4bit_quant_type": "nf4", "bnb_4bit_use_double_quant": true, "bnb_4bit_compute_dtype": "bfloat16"},
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "processor": {"min_pixels": 200704, "max_pixels": 401408, "use_fast": false},
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "primary_metrics": ["overall_ACC", "overall_F1", "answerable_ACC", "answerable_F1", "unanswerable_ACC", "unanswerable_F1"],
+  "full_dataset_retrieval_gold_metrics": "NOT_REPORTED_BY_DESIGN",
+  "statistics": {"qa_bootstrap_draws": 10000, "qa_seed": 20260825, "document_cluster_seed": 20260826},
+  "prohibited": ["C4", "C5", "S3", "BGE", "RRF", "P1", "P2", "Oracle", "agent", "OCR", "retriever tuning", "reader tuning", "prompt tuning", "BEAI", "DocumentChatCore", "global page offset", "deployment mutation"]
+}
