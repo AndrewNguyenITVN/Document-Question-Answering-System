@@ -4,8 +4,8 @@
   "branch": "f12-final-reader64",
   "preregistration_commit": "5d4a8b1068695b8483db6843595e8813229f2083",
   "raw_lock_commit": "c66c0f838b9c58cafdcc0e2a9cedf6c909f1e433",
-  "results_commit": null,
-  "result_lock_commit": null,
+  "results_commit": "717234de96c58c4a86ff9e85d889876507c8fc42",
+  "result_lock_commit": "717234de96c58c4a86ff9e85d889876507c8fc42",
   "frozen_inputs": {
     "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
     "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
@@ -61,7 +61,15 @@
   "statistics": {
     "draws": 10000,
     "paired_seed": 20260825,
-    "cluster_seed": 20260826
+    "cluster_seed": 20260826,
+    "test_suite": {
+      "command": ".\\b1_m3docrag_test\\.venv\\Scripts\\python.exe -m unittest discover -s f12_final_reader64_test\\tests -v",
+      "tests_run": 64,
+      "failures": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    "pip_check": "PASS: No broken requirements found."
   },
   "resources": {
     "C3": {
@@ -170,7 +178,7 @@
     }
   ],
   "artifact_sha256": {
-    "outputs/f12_acceptance_verification.json": "7f3008660a17a505be59cf21f1eab5b179dca14b749877ff9604bc320e5e0e3f",
+    "outputs/f12_acceptance_verification.json": "95af5f25870da64d52148594122d6d58c5e0983e3a2059d9a26f0fdb8b945282",
     "outputs/f12_answer_schema_example.json": "2fbaad68a2701d2391dd535d5de5088f0e726a671d083ac84b30225433908ca5",
     "outputs/f12_c3_context_transitions.json": "13e1aeac4a1f54580bb41f0b39b0c486b51e30d470cc31371e4d4dcd31c28f31",
     "outputs/f12_c3_metrics.json": "a5966cb6d175c63b2339366fede5c596e7a0efc992e822555fcbfb6626c11001",
@@ -201,7 +209,7 @@
     "outputs/f12_s3_vs_c5_qa_transitions.json": "85d7f76336c2ef6054bdc319fb04c4856440250cf0328cc6df0623ca950b73e3",
     "outputs/f12_significance.json": "ff198dd293de6f8e9b3f1e1f534e6cc8b6830ca7b95ee6d9d2ff1606cbb94694",
     "F12_PREREGISTERED_CONFIG.json": "19b85db664f26c2e91485a8adfb2c548590a85b32cee103024b2b77910e71a60",
-    "F12_FINAL_READER64_REPORT.md": "5771ee38ebff4d933605bccc4d64e2d5d654c15d5c45fe0ce87b870fd6244879"
+    "F12_FINAL_READER64_REPORT.md": "5fb8873a3b3a9c0f97a8d2606343894b57242d2caa48777286e512f480fad6e8"
   },
-  "manifest_canonical_sha256": "7d58c9bf665e9342e2c1fc3ff112377fddc22e7c9005aa5937ac5220b9d5a866"
+  "manifest_canonical_sha256": "6ab4077f2305f211e795c56045478bdfab42a01b67c4479f294478a9a8645aac"
 }

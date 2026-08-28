@@ -176,7 +176,7 @@ Use the preregistered config, frozen page inputs, raw locks, pinned environment,
 - The first C3 GPT extraction attempt had no sandbox network access and persisted one failed checkpoint row: the genuine checkpoint-recovery bug was fixed in commit 5554414; only that failed sample was retried, the other 149 successful API responses were preserved, and evaluator/model/prompt/scoring remained frozen
 - Windows WDDM CUDA allocator telemetry exceeded the nominal 12 GB dedicated VRAM value for five-page runs: reported allocated/reserved values are allocator telemetry, not physical dedicated-VRAM measurements; all runs completed with zero OOM
 
-Runtime warnings/errors are recorded in the manifest. No scientific configuration changed after preregistration.
+Final verification: 64/64 tests PASS and pip check PASS. Runtime warnings/errors are recorded in the manifest. No scientific configuration changed after preregistration.
 
 ## 34. Limitations
 

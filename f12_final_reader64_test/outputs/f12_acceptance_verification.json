@@ -26,11 +26,21 @@
     "statistics_complete": true,
     "resource_and_deployment_cost": true,
     "main_final_result_lock": true,
-    "no_oracle_retrieval_tuning_reader_tuning_beai_or_winner_selection": true
+    "no_oracle_retrieval_tuning_reader_tuning_beai_or_winner_selection": true,
+    "tests_pass_64_of_64": true,
+    "pip_check_pass": true
   },
   "all_pass": true,
-  "tests_pending_final_commit": true,
-  "pip_check_pending": true,
+  "tests_pending_final_commit": false,
+  "pip_check_pending": false,
   "interpretation": "The frozen S3 policy improved final end-to-end QA relative to C5.",
-  "next_step": "F1.3 after review; not started"
+  "next_step": "F1.3 after review; not started",
+  "test_verification": {
+    "command": ".\\b1_m3docrag_test\\.venv\\Scripts\\python.exe -m unittest discover -s f12_final_reader64_test\\tests -v",
+    "tests_run": 64,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "pip_check": "PASS: No broken requirements found."
 }
