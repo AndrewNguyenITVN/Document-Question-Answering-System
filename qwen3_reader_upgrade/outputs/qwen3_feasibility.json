@@ -1,0 +1,198 @@
+{
+  "created_utc": "2026-08-28T12:14:22.880816+00:00",
+  "status": "PASS_C3_C4",
+  "input_scope": "synthetic non-evaluation input; no final150 question or score inspected",
+  "input_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\qwen3_reader_upgrade\\outputs\\qwen3_feasibility_synthetic_page.png",
+  "input_sha256": "c5d772df14d12641ae20781c111a7622e2049c29c6b22470d6b949cd5f305cc6",
+  "config": {
+    "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "reader": {
+      "dtype": "bfloat16",
+      "device_map": "auto",
+      "attn_implementation": "sdpa",
+      "batch_size": 1,
+      "processor": {
+        "min_pixels": 200704,
+        "max_pixels": 401408
+      },
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "temperature": null
+    }
+  },
+  "load": {
+    "status": "PASS",
+    "model_load_ms": 11006.36,
+    "peak_cpu_rss_mb": 5550.01,
+    "peak_cuda_allocated_mb": 6151.36,
+    "peak_cuda_reserved_mb": 6328.0,
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "processor_merge_size": 2,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "cases": {
+    "one_page": {
+      "status": "PASS",
+      "page_count": 1,
+      "prediction": "104",
+      "generation_tokens": 4,
+      "latency_ms": 1275.21,
+      "cpu_peak_rss_mb": 1515.36,
+      "cuda_telemetry": {
+        "max_allocated_mb": 6303.79,
+        "max_reserved_mb": 6404.0
+      },
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "vision_merge_size": 2,
+      "estimated_visual_tokens_per_page": [
+        368
+      ],
+      "estimated_visual_tokens_total": 368
+    },
+    "C3": {
+      "status": "PASS",
+      "page_count": 3,
+      "prediction": "104",
+      "generation_tokens": 4,
+      "latency_ms": 1855.48,
+      "cpu_peak_rss_mb": 1578.53,
+      "cuda_telemetry": {
+        "max_allocated_mb": 6827.05,
+        "max_reserved_mb": 6896.0
+      },
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "vision_merge_size": 2,
+      "estimated_visual_tokens_per_page": [
+        368,
+        368,
+        368
+      ],
+      "estimated_visual_tokens_total": 1104
+    },
+    "C4": {
+      "status": "PASS",
+      "page_count": 4,
+      "prediction": "104",
+      "generation_tokens": 4,
+      "latency_ms": 2564.63,
+      "cpu_peak_rss_mb": 1635.73,
+      "cuda_telemetry": {
+        "max_allocated_mb": 7219.9,
+        "max_reserved_mb": 7324.0
+      },
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "vision_merge_size": 2,
+      "estimated_visual_tokens_per_page": [
+        368,
+        368,
+        368,
+        368
+      ],
+      "estimated_visual_tokens_total": 1472
+    }
+  }
+}

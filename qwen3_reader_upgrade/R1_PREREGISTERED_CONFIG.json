@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-28T12:14:58.608615+00:00",
+  "milestone": "R1 supplementary post-confirmatory reader-upgrade study",
+  "scientific_status": [
+    "SUPPLEMENTARY",
+    "POST-CONFIRMATORY",
+    "READER-UPGRADE"
+  ],
+  "confirmatory": false,
+  "population": {
+    "qa": 150,
+    "pdfs": 30,
+    "exact_order": true,
+    "order_sha256": "99ae2465343d67ec3a5914d7aa4863999165c9e338f7ef104a4e524d8c3e90dd"
+  },
+  "frozen_inputs": {
+    "technical_config_sha256": "0bc52d2a19337095ddbc918a15412e84ef23b62c9cee8566a88ac948c0339269",
+    "page_verification_sha256": "57cf594699ca646d4ef849aa5e6193215d042afd1a925884528d4848be25d6ba",
+    "c3_pages_sha256": "874b27979c5a24af2f703f8fa9cb693bd0ecb41f41d227721892968d007e9d54",
+    "c4_pages_sha256": "1351c29d922a6f2dfd88de897147e6b5c14a4349f547361330a6d7a0bb3c1528",
+    "no_colpali_rerun": true,
+    "no_gold_used_for_inputs": true
+  },
+  "model": {
+    "status": "PASS",
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "official_weights": true,
+    "architecture": [
+      "Qwen3VLForConditionalGeneration"
+    ],
+    "model_type": "qwen3_vl",
+    "config_sha256": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "processor_config_sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer_config_sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4",
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {%- if messages[0].content is string %}\n            {{- messages[0].content }}\n        {%- else %}\n            {%- for content in messages[0].content %}\n                {%- if 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' }}\n        {%- if messages[0].content is string %}\n            {{- messages[0].content }}\n        {%- else %}\n            {%- for content in messages[0].content %}\n                {%- if 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set image_count = namespace(value=0) %}\n{%- set video_count = namespace(value=0) %}\n{%- for message in messages %}\n    {%- if message.role == \"user\" %}\n        {{- '<|im_start|>' + message.role + '\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content in message.content %}\n                {%- if content.type == 'image' or 'image' in content or 'image_url' in content %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                    {%- if add_vision_id %}Picture {{ image_count.value }}: {% endif -%}\n                    <|vision_start|><|image_pad|><|vision_end|>\n                {%- elif content.type == 'video' or 'video' in content %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                    {%- if add_vision_id %}Video {{ video_count.value }}: {% endif -%}\n                    <|vision_start|><|video_pad|><|vision_end|>\n                {%- elif 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role + '\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content_item in message.content %}\n                {%- if 'text' in content_item %}\n                    {{- content_item.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and message.content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {%- if message.content is string %}\n            {{- message.content }}\n        {%- else %}\n            {%- for content in message.content %}\n                {%- if content.type == 'image' or 'image' in content or 'image_url' in content %}\n                    {%- set image_count.value = image_count.value + 1 %}\n                    {%- if add_vision_id %}Picture {{ image_count.value }}: {% endif -%}\n                    <|vision_start|><|image_pad|><|vision_end|>\n                {%- elif content.type == 'video' or 'video' in content %}\n                    {%- set video_count.value = video_count.value + 1 %}\n                    {%- if add_vision_id %}Video {{ video_count.value }}: {% endif -%}\n                    <|vision_start|><|video_pad|><|vision_end|>\n                {%- elif 'text' in content %}\n                    {{- content.text }}\n                {%- endif %}\n            {%- endfor %}\n        {%- endif %}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+    "weight_index_sha256": "520b2e05079402e9468a8701d03d1154d14b2599593afb6effa7fb60c1bff070",
+    "weight_shards": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "size_bytes": 4902275944,
+        "sha256": "d5d0aef0eb170fc7453a296c43c0849a56f510555d3588e4fd662bb35490aefa"
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "size_bytes": 4915962496,
+        "sha256": "8be88fb5501e4d5719a6d4cc212e6a13480330e74f3e8c77daa1a68f199106b5"
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "size_bytes": 4999831048,
+        "sha256": "83de00eafe6e0d57ccd009dbcf71c9974d74df2f016c27afb7e95aafd16b2192"
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "size_bytes": 2716270024,
+        "sha256": "0a88b98e9f96270973f567e6a2c103ede6ccdf915ca3075e21c755604d0377a5"
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.10.8",
+    "executable": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\qwen3_reader_upgrade\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch_cuda_runtime": "12.6",
+    "torch_cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "packages": {
+      "torch": "2.6.0+cu126",
+      "transformers": "4.57.6",
+      "accelerate": "1.4.0",
+      "bitsandbytes": "0.45.3",
+      "Pillow": "10.4.0",
+      "psutil": "7.2.2",
+      "huggingface-hub": "0.36.0",
+      "openai": "3.3.1",
+      "python-dotenv": "1.2.3"
+    },
+    "pip_check": {
+      "returncode": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": "",
+      "pass": true
+    }
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "reader": {
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null
+  },
+  "prompt": {
+    "semantic_protocol": {
+      "role": "user",
+      "content_pattern": [
+        {
+          "repeat_for_each_page": [
+            {
+              "type": "text",
+              "text": "Retrieved page rank {rank_1_based}:"
+            },
+            {
+              "type": "image"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}"
+        }
+      ]
+    },
+    "semantic_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "model_specific_change": "Qwen3 processor chat-template plumbing only"
+  },
+  "feasibility": {
+    "status": "PASS_C3_C4",
+    "artifact_sha256": "1ed71015a9fe5688889bab5fad926d64d06d2f4b98b9a2cfd790d5712294e2be",
+    "c4_scientific_run_enabled": true
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "metrics": [
+    "ACC",
+    "F1",
+    "single_page",
+    "cross_page",
+    "text_layout",
+    "table",
+    "chart_figure"
+  ],
+  "comparisons": [
+    "Qwen3_C3_vs_frozen_Qwen2.5_C3",
+    "Qwen3_C4_vs_Qwen3_C3"
+  ],
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826,
+    "mcnemar": "exact two-sided"
+  },
+  "interpretation_rules": {
+    "supported": "Qwen3 C3 improves ACC and F1 over old C3 and both paired-bootstrap 95% confidence intervals exclude zero",
+    "partially_supported": "Qwen3 C3 improves at least one of ACC or F1, but the two-metric supported rule is not met",
+    "unsupported": "Qwen3 C3 improves neither ACC nor F1",
+    "c4_benefit": "Qwen3 C4 improves both ACC and F1 over Qwen3 C3",
+    "no_c4_benefit": "Qwen3 C4 does not improve both ACC and F1 over Qwen3 C3",
+    "c4_infeasible": "Qwen3 C4 exceeds the frozen hardware budget at the feasibility gate"
+  },
+  "oom_policy": {
+    "c3_oom": "STOP_R1_AS_HARDWARE_INFEASIBLE",
+    "c4_only_oom": "COMPLETE_C3_AND_REPORT_C4_HARDWARE_INFEASIBLE",
+    "scientific_rescue_changes_allowed": false
+  },
+  "prohibited": [
+    "retrieval rerun",
+    "ColPali tuning",
+    "top-k tuning",
+    "C5",
+    "S3",
+    "BGE",
+    "RRF",
+    "P1",
+    "P2",
+    "region crop",
+    "OCR",
+    "agent",
+    "BEAI",
+    "deployment mutation",
+    "historical mutation"
+  ],
+  "scientific_config_sha256": "a5a9b8d34b0f1618e804f5d07902a8834df5b79d8618f4d9b115390b9709acfa"
+}

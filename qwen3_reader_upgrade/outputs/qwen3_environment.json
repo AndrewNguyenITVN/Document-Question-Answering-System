@@ -1,0 +1,25 @@
+{
+  "python": "3.10.8",
+  "executable": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\qwen3_reader_upgrade\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch_cuda_runtime": "12.6",
+  "torch_cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "packages": {
+    "torch": "2.6.0+cu126",
+    "transformers": "4.57.6",
+    "accelerate": "1.4.0",
+    "bitsandbytes": "0.45.3",
+    "Pillow": "10.4.0",
+    "psutil": "7.2.2",
+    "huggingface-hub": "0.36.0",
+    "openai": "3.3.1",
+    "python-dotenv": "1.2.3"
+  },
+  "pip_check": {
+    "returncode": 0,
+    "stdout": "No broken requirements found.",
+    "stderr": "",
+    "pass": true
+  }
+}
