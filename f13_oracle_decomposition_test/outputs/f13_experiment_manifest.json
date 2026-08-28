@@ -4,8 +4,8 @@
   "branch": "f13-oracle-decomposition",
   "preregistration_commit": "fa32a09d3569d1459315b4fc374afc416f94abbc",
   "raw_lock_commit": "d4849b90e6030434536a56147f2b7b48131e0c3b",
-  "results_commit": null,
-  "result_lock_commit": null,
+  "results_commit": "ca5a116e39f25a44f30f792c631c05c0e66b4de9",
+  "result_lock_commit": "ca5a116e39f25a44f30f792c631c05c0e66b4de9",
   "frozen_inputs": {
     "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
     "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
@@ -75,7 +75,15 @@
   "statistics": {
     "draws": 10000,
     "paired_seed": 20260825,
-    "cluster_seed": 20260826
+    "cluster_seed": 20260826,
+    "test_suite": {
+      "command": ".\\b1_m3docrag_test\\.venv\\Scripts\\python.exe -m unittest discover -s f13_oracle_decomposition_test\\tests -v",
+      "tests_run": 62,
+      "failures": 0,
+      "errors": 0,
+      "status": "PASS"
+    },
+    "pip_check": "PASS: No broken requirements found."
   },
   "resource": {
     "logical_predictions": 150,
@@ -141,7 +149,7 @@
   "problems_deviations": [],
   "scientific_configuration_changed": false,
   "artifact_sha256": {
-    "outputs/f13_acceptance_verification.json": "9dd515edd8617f20687d5595019bfcb7a4d886eaf50b8e19a9c4b242338dd65a",
+    "outputs/f13_acceptance_verification.json": "3931ce4b00868cb2bb3e01da4bf505d19523500642667a9f78c77c44d185e413",
     "outputs/f13_bottleneck_summary.json": "eb9401d0e5b1ec2270a3dcaf67701e87197c9d0935e2cb2a21d6254271577abf",
     "outputs/f13_c3_c5_context_burden.json": "63c9e2b8dfe7f23fb90ac51e9a66319af3f89d0bda04f5d4ee5c0f2b6427c51f",
     "outputs/f13_c3_s3_context_analysis.json": "cfc37834ce2f6571fc4fc5d838368d7538d30a8048c3f8d4e24c5190e7528e32",
@@ -164,7 +172,7 @@
     "outputs/f13_retrieval_conditions.jsonl": "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
     "outputs/f13_s3_c5_transition_analysis.json": "a7a021fc6dd72202ed2e16b52048f7f9f2b8b2f14d15ac11129a68aa4cc5d49a",
     "F13_PREREGISTERED_CONFIG.json": "af8bf58acbde7e89deaef364d7b59f6ea9885fc2c19866cf8963253febd00b2d",
-    "F13_ORACLE_DECOMPOSITION_REPORT.md": "5862b47b5ef4b730331b6ba6db940bfd7644ed7478381aea57d2d2ee969ace9e"
+    "F13_ORACLE_DECOMPOSITION_REPORT.md": "edfca6e450d99c0fe79fe38ff195b824ed84f947c2c638afa03bffae6e034c01"
   },
-  "manifest_canonical_sha256": "62890cc87348920aeb916ef7004889566b3f8f2ddfc3195f8eca11c4132758db"
+  "manifest_canonical_sha256": "fffa05171100bedce0ec692ae9758108e36920ac2f6dfe0c48e4963c6c680942"
 }

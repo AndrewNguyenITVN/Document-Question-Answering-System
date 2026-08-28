@@ -147,7 +147,7 @@ Use the preregistered config, committed raw lock, pinned F1.2 tag, exact command
 
 ## 31. Problems/deviations
 
-Runtime/checkpoint events are recorded in the manifest. No scientific rule or frozen official result was changed.
+Final verification: 62/62 tests PASS and pip check PASS. Runtime/checkpoint events are recorded in the manifest. No scientific rule or frozen official result was changed.
 
 ## 32. Recommendation for next milestone
 

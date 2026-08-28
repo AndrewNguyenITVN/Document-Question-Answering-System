@@ -23,11 +23,21 @@
     "telemetry": true,
     "no_manual_score_change": true,
     "no_c4_full_benchmark_deployment_selection_or_beai": true,
-    "main_analysis_lock": true
+    "main_analysis_lock": true,
+    "tests_pass_62_of_62": true,
+    "pip_check_pass": true
   },
   "all_pass": true,
-  "tests_pending_final_commit": true,
-  "pip_check_pending": true,
+  "tests_pending_final_commit": false,
+  "pip_check_pending": false,
   "interpretation": "Oracle64 continuous ACC/F1 gaps versus C3, C5, S3 were 9.66%/9.92%, 12.01%/13.08%, and 10.82%/12.19%. Across frozen systems, wrong answers occurred under NONE/PARTIAL as well as COMPLETE evidence (C3 COMPLETE-wrong 57; C5 74; S3 73). Thus retrieval incompleteness/context composition and reader-side evidence utilization both remained observable contributors; no post-hoc bottleneck threshold or causal claim was used.",
-  "next_step": "Review before optional PC4; not started"
+  "next_step": "Review before optional PC4; not started",
+  "test_verification": {
+    "command": ".\\b1_m3docrag_test\\.venv\\Scripts\\python.exe -m unittest discover -s f13_oracle_decomposition_test\\tests -v",
+    "tests_run": 62,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "pip_check": "PASS: No broken requirements found."
 }
