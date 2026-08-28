@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 from .config import ENV_PATH, EXTRACTION_PROMPT, OUTPUTS, config, extracted_predictions, raw_predictions
 from .frozen import git, verify_frozen
-from .io_utils import append_jsonl, canonical_sha, read_json, read_jsonl, sha256_file
+from .io_utils import append_jsonl, canonical_sha, read_json, read_jsonl, sha256_file, write_jsonl
 
 
 def parse_extraction(text: str) -> tuple[str, str]:
@@ -77,13 +77,21 @@ def extract(system: str) -> dict:
     existing = read_jsonl(output)
     if len(existing) > len(raw_rows):
         raise RuntimeError("Extraction checkpoint has too many rows")
-    for old, source in zip(existing, raw_rows):
-        if old["sample_id"] != source["sample_id"] or old["evaluation_input_identity"] != evaluation_identity(source, cfg):
+    raw_by_id = {row["sample_id"]: row for row in raw_rows}
+    existing_by_id = {}
+    for old in existing:
+        sample_id = old["sample_id"]
+        source = raw_by_id.get(sample_id)
+        if source is None or sample_id in existing_by_id or old["evaluation_input_identity"] != evaluation_identity(source, cfg):
             raise RuntimeError("Extraction checkpoint mismatch")
+        existing_by_id[sample_id] = old
     c5_extracted = {row["sample_id"]: row for row in read_jsonl(extracted_predictions("C5"))} if system == "S3" else {}
     client = None
-    completed = list(existing)
-    for source in raw_rows[len(existing) :]:
+    completed = [row for row in existing if row.get("status") == "completed"]
+    for source_index, source in enumerate(raw_rows):
+        checkpoint = existing_by_id.get(source["sample_id"])
+        if checkpoint is not None and checkpoint.get("status") == "completed":
+            continue
         identity = evaluation_identity(source, cfg)
         prior = c5_extracted.get(source["sample_id"])
         if source.get("prediction_reuse_source") == "C5" and prior and prior["evaluation_input_identity"] == identity:
@@ -144,17 +152,23 @@ def extract(system: str) -> dict:
                     "status": "failed",
                     "completed_utc": datetime.now(timezone.utc).isoformat(),
                 }
-                append_jsonl(output, row)
+                existing_by_id[source["sample_id"]] = row
+                write_jsonl(output, [existing_by_id[item["sample_id"]] for item in raw_rows if item["sample_id"] in existing_by_id])
                 raise RuntimeError(f"GPT extraction failed closed at {source['sample_id']}: {last_error}")
             row = {**source, **fields, "evaluation_input_identity": identity, "evaluation_reused": False, "evaluation_reuse_source": None, "status": "completed"}
         row["completed_utc"] = datetime.now(timezone.utc).isoformat()
-        append_jsonl(output, row)
+        append_is_safe = source["sample_id"] not in existing_by_id and len(existing_by_id) == source_index
+        existing_by_id[source["sample_id"]] = row
+        if append_is_safe:
+            append_jsonl(output, row)
+        else:
+            write_jsonl(output, [existing_by_id[item["sample_id"]] for item in raw_rows if item["sample_id"] in existing_by_id])
         completed.append(row)
         if len(completed) % 20 == 0 or len(completed) == 150:
             print(json.dumps({"system": system, "completed": len(completed), "api_calls": sum(not x["evaluation_reused"] for x in completed), "reused": sum(x["evaluation_reused"] for x in completed)}), flush=True)
     if sha256_file(raw_path) != before or before != lock["systems"][system]["raw_sha256"]:
         raise RuntimeError("Raw predictions mutated during evaluation")
-    if len(completed) != 150 or any(row["status"] != "completed" for row in completed):
+    completed = [existing_by_id[row["sample_id"]] for row in raw_rows if existing_by_id.get(row["sample_id"], {}).get("status") == "completed"]
+    if len(completed) != 150:
         raise RuntimeError(f"{system} extraction incomplete")
     return {"system": system, "rows": 150, "api_calls": sum(not row["evaluation_reused"] for row in completed), "reused": sum(row["evaluation_reused"] for row in completed), "output_sha256": sha256_file(output)}
-
