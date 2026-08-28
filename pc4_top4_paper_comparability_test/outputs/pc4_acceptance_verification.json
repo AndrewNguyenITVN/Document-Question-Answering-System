@@ -1,0 +1,335 @@
+{
+  "milestone": "PC4",
+  "status": "PASS",
+  "passed": 65,
+  "failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "name": "F1.3 tag exact",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "name": "F1.3 lock exact",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "name": "F1.2 tag exact",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "name": "F1.1 tag exact",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "name": "protocol hash exact",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "name": "population hash exact",
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "name": "correction hash exact",
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "name": "exactly 150 QA",
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "name": "exact 30-document population/order",
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "name": "no ColPali rerun",
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "name": "C4 from frozen ranking",
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "name": "C3 equals C4 prefix3",
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "name": "C4 equals C5 prefix4",
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "name": "exactly top4",
+      "status": "PASS"
+    },
+    {
+      "id": 15,
+      "name": "correct order",
+      "status": "PASS"
+    },
+    {
+      "id": 16,
+      "name": "no duplicates",
+      "status": "PASS"
+    },
+    {
+      "id": 17,
+      "name": "valid page_idx",
+      "status": "PASS"
+    },
+    {
+      "id": 18,
+      "name": "PNG identity",
+      "status": "PASS"
+    },
+    {
+      "id": 19,
+      "name": "model revision",
+      "status": "PASS"
+    },
+    {
+      "id": 20,
+      "name": "NF4 config",
+      "status": "PASS"
+    },
+    {
+      "id": 21,
+      "name": "processor config",
+      "status": "PASS"
+    },
+    {
+      "id": 22,
+      "name": "visual tokens/page",
+      "status": "PASS"
+    },
+    {
+      "id": 23,
+      "name": "max tokens 64",
+      "status": "PASS"
+    },
+    {
+      "id": 24,
+      "name": "deterministic decoding",
+      "status": "PASS"
+    },
+    {
+      "id": 25,
+      "name": "reader prompt SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 26,
+      "name": "reader config SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 27,
+      "name": "raw C4 complete",
+      "status": "PASS"
+    },
+    {
+      "id": 28,
+      "name": "raw locked before GPT",
+      "status": "PASS"
+    },
+    {
+      "id": 29,
+      "name": "no raw overwrite",
+      "status": "PASS"
+    },
+    {
+      "id": 30,
+      "name": "GPT snapshot",
+      "status": "PASS"
+    },
+    {
+      "id": 31,
+      "name": "evaluator prompt",
+      "status": "PASS"
+    },
+    {
+      "id": 32,
+      "name": "evaluator config",
+      "status": "PASS"
+    },
+    {
+      "id": 33,
+      "name": "retry <=5",
+      "status": "PASS"
+    },
+    {
+      "id": 34,
+      "name": "frozen score_answer",
+      "status": "PASS"
+    },
+    {
+      "id": 35,
+      "name": "no manual score",
+      "status": "PASS"
+    },
+    {
+      "id": 36,
+      "name": "Hit@4",
+      "status": "PASS"
+    },
+    {
+      "id": 37,
+      "name": "Recall@4",
+      "status": "PASS"
+    },
+    {
+      "id": 38,
+      "name": "AllEvidence@4",
+      "status": "PASS"
+    },
+    {
+      "id": 39,
+      "name": "MRR@4",
+      "status": "PASS"
+    },
+    {
+      "id": 40,
+      "name": "ACC/F1",
+      "status": "PASS"
+    },
+    {
+      "id": 41,
+      "name": "categories",
+      "status": "PASS"
+    },
+    {
+      "id": 42,
+      "name": "retrieval condition",
+      "status": "PASS"
+    },
+    {
+      "id": 43,
+      "name": "transition counts",
+      "status": "PASS"
+    },
+    {
+      "id": 44,
+      "name": "post-hoc label",
+      "status": "PASS"
+    },
+    {
+      "id": 45,
+      "name": "paired bootstrap deterministic",
+      "status": "PASS"
+    },
+    {
+      "id": 46,
+      "name": "cluster bootstrap deterministic",
+      "status": "PASS"
+    },
+    {
+      "id": 47,
+      "name": "McNemar exact",
+      "status": "PASS"
+    },
+    {
+      "id": 48,
+      "name": "C4 latency",
+      "status": "PASS"
+    },
+    {
+      "id": 49,
+      "name": "same-population latency table",
+      "status": "PASS"
+    },
+    {
+      "id": 50,
+      "name": "CUDA telemetry",
+      "status": "PASS"
+    },
+    {
+      "id": 51,
+      "name": "OOM/failure/restart recorded",
+      "status": "PASS"
+    },
+    {
+      "id": 52,
+      "name": "no new top-k",
+      "status": "PASS"
+    },
+    {
+      "id": 53,
+      "name": "no S3 tuning",
+      "status": "PASS"
+    },
+    {
+      "id": 54,
+      "name": "no reader tuning",
+      "status": "PASS"
+    },
+    {
+      "id": 55,
+      "name": "no prompt tuning",
+      "status": "PASS"
+    },
+    {
+      "id": 56,
+      "name": "no OCR",
+      "status": "PASS"
+    },
+    {
+      "id": 57,
+      "name": "no agent",
+      "status": "PASS"
+    },
+    {
+      "id": 58,
+      "name": "no BEAI",
+      "status": "PASS"
+    },
+    {
+      "id": 59,
+      "name": "no BFULL",
+      "status": "PASS"
+    },
+    {
+      "id": 60,
+      "name": "no deployment selection",
+      "status": "PASS"
+    },
+    {
+      "id": 61,
+      "name": "prior milestones immutable",
+      "status": "PASS"
+    },
+    {
+      "id": 62,
+      "name": "required artifacts",
+      "status": "PASS"
+    },
+    {
+      "id": 63,
+      "name": "JSON/JSONL valid",
+      "status": "PASS"
+    },
+    {
+      "id": 64,
+      "name": "tests PASS",
+      "status": "PASS"
+    },
+    {
+      "id": 65,
+      "name": "pip check PASS",
+      "status": "PASS"
+    }
+  ],
+  "pip_check": "PASS",
+  "main_results_locked": true
+}

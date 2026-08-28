@@ -1,0 +1,45 @@
+{
+  "same_population": true,
+  "hardware_scope": "tested RTX 3060 / Windows WDDM only",
+  "C3": {
+    "pages": 3,
+    "average_reader_ms": 5100.970533333333,
+    "median_reader_ms": 4928.595,
+    "p95_reader_ms": 6339.15,
+    "max_reader_ms": 7292.56,
+    "peak_cuda_allocated_mb": 7639.58,
+    "peak_cuda_reserved_mb": 7926.0,
+    "oom_count": 0,
+    "failure_count": 0,
+    "restart_count": 0
+  },
+  "C4": {
+    "pages": 4,
+    "logical_predictions": 150,
+    "unique_reader_calls": 150,
+    "reused_calls": 0,
+    "average_ms": 8672.383533333334,
+    "median_ms": 8220.445,
+    "p95_ms": 10588.59,
+    "max_ms": 11829.07,
+    "peak_cuda_allocated_mb": 11655.1,
+    "peak_cuda_reserved_mb": 11902.0,
+    "oom_count": 0,
+    "failure_count": 0,
+    "process_starts": 1,
+    "restart_count": 0
+  },
+  "C5": {
+    "pages": 5,
+    "average_reader_ms": 37517.793,
+    "median_reader_ms": 36178.130000000005,
+    "p95_reader_ms": 43537.5,
+    "max_reader_ms": 47475.61,
+    "peak_cuda_allocated_mb": 16789.23,
+    "peak_cuda_reserved_mb": 17054.0,
+    "oom_count": 0,
+    "failure_count": 0,
+    "restart_count": 1
+  },
+  "wddm_note": "CUDA allocator allocated/reserved values are not physical dedicated VRAM usage under Windows WDDM."
+}

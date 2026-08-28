@@ -1,0 +1,35 @@
+{
+  "milestone": "PC4",
+  "scientific_status": "POST-HOC / EXPLORATORY",
+  "created_utc": "2026-08-28T06:19:11.993381+00:00",
+  "branch": "pc4-top4-paper-comparability",
+  "preregistration_commit": "fa03ebcba6922e9836b1c895b444ffb2c4acd778",
+  "raw_lock_commit": "a37a7a4e7f7c99660853e23c849319c7fbd4b69e",
+  "frozen": {
+    "f13_tag_commit": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+    "f13_main_lock_sha256": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+    "f12_tag_commit": "9d88953c4ff1809803a86fe1182c43e2085780fe",
+    "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+    "f11_tag_commit": "0200b3ea847a4130a5255a9980bfd1a09df8a6d5",
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "f11_full_ranking_sha256": "c2f057eb5968ef9ff627f356975c88152387b69742fbf6fd026e529c0ad00a10",
+    "f11_c3_pages_sha256": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "frozen_answer_eval_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "population_count": 150,
+    "document_count": 30,
+    "sample_order_sha256": "99ae2465343d67ec3a5914d7aa4863999165c9e338f7ef104a4e524d8c3e90dd",
+    "all_checks_passed": true
+  },
+  "reader_calls": {
+    "logical": 150,
+    "unique": 150,
+    "reuse": 0
+  },
+  "evaluator_calls": 150,
+  "pip_check": "No broken requirements found.",
+  "prohibitions_respected": true,
+  "stop_after_pc4": true
+}

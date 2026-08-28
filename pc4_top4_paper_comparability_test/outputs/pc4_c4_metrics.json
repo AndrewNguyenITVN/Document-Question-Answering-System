@@ -1,0 +1,1250 @@
+{
+  "system": "C4",
+  "pages": 4,
+  "overall": {
+    "samples": 150,
+    "acc": 0.22794547513878663,
+    "f1": 0.2660842122242646,
+    "precision": 0.31954973150297195,
+    "recall": 0.22794547513878663
+  },
+  "categories": {
+    "single_page": {
+      "samples": 87,
+      "acc": 0.28305040251606745,
+      "f1": 0.3261640399854022,
+      "precision": 0.3847716409202792,
+      "recall": 0.28305040251606745
+    },
+    "cross_page": {
+      "samples": 63,
+      "acc": 0.1518481944749226,
+      "f1": 0.18049879720604006,
+      "precision": 0.22247526167256101,
+      "recall": 0.1518481944749226
+    },
+    "text_layout": {
+      "samples": 71,
+      "acc": 0.2513403554743393,
+      "f1": 0.2901652884337901,
+      "precision": 0.3431762545899633,
+      "recall": 0.2513403554743393
+    },
+    "table": {
+      "samples": 37,
+      "acc": 0.1891891891891892,
+      "f1": 0.22580645161290325,
+      "precision": 0.28,
+      "recall": 0.1891891891891892
+    },
+    "chart_figure": {
+      "samples": 78,
+      "acc": 0.19864750633981404,
+      "f1": 0.2330000826241428,
+      "precision": 0.2817182817182817,
+      "recall": 0.19864750633981404
+    }
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0924-656d8781b0",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "api_extracted_answer": "38",
+      "gold_answer": "14%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1090-9f01448fd7",
+      "doc_id": "3M_2018_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "-3.65%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0002-2e0634f583",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "Some college or more",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0649-09a7be7785",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "Fail to answer",
+      "gold_answer": "1",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0887-3dcb35feb2",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "['A.1', 'A.2', 'A.3']",
+      "gold_answer": "['Section 4.1', 'Section 4.2', 'Section 4.3', 'Appendix A']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0202-9fc3dad6e5",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "['European Union', 'Korea', 'Taiwan', 'Singapore']",
+      "gold_answer": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0553-65e7af5e2e",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "api_extracted_answer": "179",
+      "gold_answer": "179",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "api_extracted_answer": "10:08",
+      "gold_answer": "10:08AM",
+      "answer_format": "Str",
+      "official_score": 0.7142857142857143
+    },
+    {
+      "sample_id": "mmlb-0341-fa191b19d3",
+      "doc_id": "welcome-to-nus.pdf",
+      "api_extracted_answer": "[\"5\", \"6\", \"7\"]",
+      "gold_answer": "['2', '5', '7']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0121-9fd9661520",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "['Americans and Germans Differ in Their Views of NATO']",
+      "gold_answer": "['Sharp divides in German and American views of security issues, from use of force to defense budgeting', 'Americans and Germans differ in their views of international organizations and leaders']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "0.66",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0776-0bcfcbd9c5",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "yes",
+      "gold_answer": "no",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0146-be00009431",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "2014-10-06",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0967-98b640f826",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0525-5720c0d1e4",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "32",
+      "gold_answer": "32",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-1038-0263f361ad",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "34.7",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0101-9a98999d6f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "api_extracted_answer": "Balaji Srinivasan",
+      "gold_answer": "Medicine",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0960-d6c6c8a968",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "api_extracted_answer": "Yes",
+      "gold_answer": "Yes",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "api_extracted_answer": "10",
+      "gold_answer": "42",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0305-f1576c2ab5",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "2.92",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0281-da46d5a916",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "2",
+      "gold_answer": "2",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0248-a4551fa648",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "api_extracted_answer": "50",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "api_extracted_answer": "2022-01-05",
+      "gold_answer": "2022-01-05",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0496-3b92805b4c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "api_extracted_answer": "3",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0827-f998c6a769",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "Electronic Medical Records",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0803-7ab3ef0ae2",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "api_extracted_answer": "ValueEdge insights",
+      "gold_answer": "ValueEdge insights",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0912-23818b3e83",
+      "doc_id": "NYU_graduate.pdf",
+      "api_extracted_answer": "['Residence Hall Director (RHD)', 'Residence Hall Assistant Director (RHAD)', 'Residence Hall Resource Manager (RHRM)', 'Resident Assistant (RA)']",
+      "gold_answer": "['Residence Hall Director', 'Residence Hall Assistant Director', 'Residence Hall Resource Manager', 'Resident Assistant']",
+      "answer_format": "List",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "doc_id": "2312.04350v3.pdf",
+      "api_extracted_answer": "CAUSALCOT",
+      "gold_answer": "GPT-4",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "api_extracted_answer": "['MAVEN-ERE', 'ProofWriter']",
+      "gold_answer": "['event relation extraction', 'deductive reasoning']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "api_extracted_answer": "57",
+      "gold_answer": "16%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0925-d734c0993c",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "api_extracted_answer": "65+",
+      "gold_answer": "18-34",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1089-a907a2b286",
+      "doc_id": "3M_2018_10K.pdf",
+      "api_extracted_answer": "6,439",
+      "gold_answer": "93",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0001-ff747b3f2e",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "Foreign born",
+      "gold_answer": "Latinos interviewed by cellphone",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0647-8370047b19",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0882-cbb1fb7658",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "\"humans supervise models are weaker than humans\"",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0200-4cae2fe03f",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "1",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "api_extracted_answer": "+65 6778-0808",
+      "gold_answer": "+65 6778-0808",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0087-95f032b355",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0338-fe02374923",
+      "doc_id": "welcome-to-nus.pdf",
+      "api_extracted_answer": "[15, 9]",
+      "gold_answer": "['15', '9']",
+      "answer_format": "List",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans Differ in Foreign Policy Partners and Cooperation']",
+      "gold_answer": "['Republican support for increased defense spending from Europe has waned since 2017', 'Supporters of CDU/CSU more likely to favor increased defense spending', 'Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel', 'Supporters of different parties take alternate stances on U.S.-German cooperation', 'Ideological differences in views of the UN, EU and Russia']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1067-32584a3b1f",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "0.053",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0775-2eadfd6058",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "1",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0147-4bb0ec5e83",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "8",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0968-29b00416ae",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['concept', 'production']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0529-e94ea9b06e",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['Post Reach', 'Video Views']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1036-c27a26ee50",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "3.049",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0104-fafe766c2f",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "api_extracted_answer": "6",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0958-fe9a215e0e",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "api_extracted_answer": "['shiny objects', 'mirrors']",
+      "gold_answer": "['shiny object', 'mirror']",
+      "answer_format": "List",
+      "official_score": 0.8571428571428572
+    },
+    {
+      "sample_id": "mmlb-0322-86b02cd01a",
+      "doc_id": "obs-productdesc-en.pdf",
+      "api_extracted_answer": "['Application scenarios', 'Feature']",
+      "gold_answer": "['Data restore', 'Designed durability', 'Designed durability (multi-AZ)']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0309-74145208dc",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "api_extracted_answer": "3.6.3 About the screen protect panel",
+      "gold_answer": "3.6.8  Flat surface for better maintenance ",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0288-5943c00392",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "0.45",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "api_extracted_answer": "18.4",
+      "gold_answer": "18.40%",
+      "answer_format": "Float",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0949-bb6d995500",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "api_extracted_answer": "21-13199",
+      "gold_answer": "21-13199",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0497-bc859cca89",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "21",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0938-80dfe4328a",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0801-2b4505c143",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "api_extracted_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+      "gold_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0907-af206e0f0e",
+      "doc_id": "NYU_graduate.pdf",
+      "api_extracted_answer": "3",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0974-c7ae94911b",
+      "doc_id": "2312.04350v3.pdf",
+      "api_extracted_answer": "3",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0973-98791094ed",
+      "doc_id": "2310.09158v1.pdf",
+      "api_extracted_answer": "Vicuna-13B",
+      "gold_answer": "CoT w. logical constraints ",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0350-2b6dff002b",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "45%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "api_extracted_answer": "0.07",
+      "gold_answer": "4%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1087-caad1eea44",
+      "doc_id": "3M_2018_10K.pdf",
+      "api_extracted_answer": "6,439",
+      "gold_answer": "$1577.00",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0005-35c023a2c5",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "Poor Financial Condition",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0643-6c21746311",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "Training-time correction",
+      "gold_answer": "post-hoc correction",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0889-269658d320",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "g.1. supervision",
+      "gold_answer": "finetune g.t.",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0199-0d04b9f4c0",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "['Page 45', 'Page 49', 'Page 58', 'Page 60', 'Page 62', 'Page 64', 'Page 65', 'Page 70']",
+      "gold_answer": "['Page 45', 'Page 49', 'Page 50']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0556-043416f504",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "api_extracted_answer": "['Development Bank of Singapore (DBS)', 'Overseas-Chinese Banking Corporation (OCBC)', 'POSBank', 'United Overseas Bank Ltd (UOB)']",
+      "gold_answer": "['OCBC', 'citibank', 'DBS']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0085-7a250d8096",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "api_extracted_answer": "['white circle with a black dot', 'white circle with a red dot']",
+      "gold_answer": "['gray', 'red']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0340-85adde78e9",
+      "doc_id": "welcome-to-nus.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "8",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0118-e1b8a58776",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "36",
+      "gold_answer": "29%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1068-fd7dd90eea",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "0.77",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "50000",
+      "gold_answer": "150k",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "api_extracted_answer": "Las Vegas, Nevada",
+      "gold_answer": "Las Vegas, Nevada",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0962-8506d73d5b",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "2",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0526-3ebea1b108",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "Target",
+      "gold_answer": "Target",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-1035-1a4dd8875b",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "658,788",
+      "gold_answer": "650788.00",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0103-d14209fde7",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['College of Engineering', 'Nanyang Business School', 'National Institute of Education']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0961-5ec335c56a",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "api_extracted_answer": "CFCs",
+      "gold_answer": "the chemical reaction involving CFCs.",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0326-6fd4656cb8",
+      "doc_id": "obs-productdesc-en.pdf",
+      "api_extracted_answer": "4",
+      "gold_answer": "4",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0286-2bb64efd36",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "red",
+      "gold_answer": "Yellow",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0006-9dac9dbae9",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "Hispanic, 16",
+      "gold_answer": "['White', '10%']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0948-ba026462d3",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "api_extracted_answer": "The Libertarian Party of Georgia, Inc.",
+      "gold_answer": "LIBERTARIAN PARTY OF GEORGIA, INC",
+      "answer_format": "Str",
+      "official_score": 0.868421052631579
+    },
+    {
+      "sample_id": "mmlb-0498-a2ea17c5e4",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "api_extracted_answer": "Total Latinos",
+      "gold_answer": "Foreign born (excl. PR)",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0935-a1da8ab5af",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "api_extracted_answer": "['2005', '2006']",
+      "gold_answer": "[2005, 2006]",
+      "answer_format": "List",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0802-179c102f26",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "api_extracted_answer": "4",
+      "gold_answer": "10",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0910-a606f0d842",
+      "doc_id": "NYU_graduate.pdf",
+      "api_extracted_answer": "6",
+      "gold_answer": "13",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0977-998c333914",
+      "doc_id": "2312.04350v3.pdf",
+      "api_extracted_answer": "Rung 2",
+      "gold_answer": "intervention",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0970-02af75ff3c",
+      "doc_id": "2310.09158v1.pdf",
+      "api_extracted_answer": "39",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0351-3af9f6dc14",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "10%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "doc_id": "3M_2018_10K.pdf",
+      "api_extracted_answer": "['Industrial', 'Safety', 'Graphics', 'Health Care', 'Electronics and Energy', 'Consumer']",
+      "gold_answer": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0004-b7ef2aa43d",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0650-ff581409f0",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "Yes",
+      "gold_answer": "Yes",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "['Micro-DVI port']",
+      "gold_answer": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0555-4eb7e7d723",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "api_extracted_answer": "Starbucks",
+      "gold_answer": "STARBUCKS",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0084-af11087e51",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "api_extracted_answer": "red",
+      "gold_answer": "yellow",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0342-7736e222d4",
+      "doc_id": "welcome-to-nus.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['Computing Commons', 'Central Library', 'Medical Library', 'Chinese Library', 'Science Library', 'Hon Sui Sen Memorial Library']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0123-dde7ce7a98",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "53",
+      "gold_answer": "59%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1069-c6ed3485a9",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "a software subscription model",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0772-a076aa03fd",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "Mixed-Modal Auto-Regressive LM",
+      "gold_answer": "text tokens",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "api_extracted_answer": "89101",
+      "gold_answer": "89706",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0964-19ce752a64",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "api_extracted_answer": "2",
+      "gold_answer": "2",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0522-d865bc0997",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "4257",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1034-e8579a9e5d",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "0.105",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0100-54190b859a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "api_extracted_answer": "Global Exposure",
+      "gold_answer": "Most Beautiful Campus",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0959-c17fd0ca50",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['radiowaves', 'microwaves']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0324-4d55c033c7",
+      "doc_id": "obs-productdesc-en.pdf",
+      "api_extracted_answer": "Multi-level protection and authorization management",
+      "gold_answer": "Multi-AZ storage",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0311-06c1016260",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "api_extracted_answer": "60",
+      "gold_answer": "\"3840 x 2160\" at 30 Hz",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0285-3ceaa7fe73",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "Finish",
+      "gold_answer": "4. The final prediction result with rationale.",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0244-9608a533e3",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "api_extracted_answer": "The impact of rezonings",
+      "gold_answer": "The impact of rezonings",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0499-3b9fd85c18",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "api_extracted_answer": "69",
+      "gold_answer": "65%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0936-7c09686aa3",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "api_extracted_answer": "['Microsoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+      "gold_answer": "['Mircosoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+      "answer_format": "List",
+      "official_score": 0.9166666666666666
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "default_workspace",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0908-333b8a1aa2",
+      "doc_id": "NYU_graduate.pdf",
+      "api_extracted_answer": "726 Broadway, 7th Floor, New York, NY 10003",
+      "gold_answer": "726 Broadway, 7th Floor New York, NY 10003",
+      "answer_format": "Str",
+      "official_score": 0.9767441860465116
+    },
+    {
+      "sample_id": "mmlb-0979-a30e045ea2",
+      "doc_id": "2312.04350v3.pdf",
+      "api_extracted_answer": "2",
+      "gold_answer": "2",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0348-b229a35472",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "api_extracted_answer": "29",
+      "gold_answer": "49%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "Less well off",
+      "gold_answer": "Less well-off",
+      "answer_format": "Str",
+      "official_score": 0.9230769230769231
+    },
+    {
+      "sample_id": "mmlb-0648-658522e3d6",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "2",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0884-2cb7610240",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "7",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0203-2390941585",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "1-800-275-2273",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0554-7402658c7f",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "api_extracted_answer": "8",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0088-26320f1987",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "api_extracted_answer": "quiet and relaxed environment",
+      "gold_answer": "a quiet and relaxed environment ",
+      "answer_format": "Str",
+      "official_score": 0.935483870967742
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "doc_id": "welcome-to-nus.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "1",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0119-caee88e5b7",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "['France', 'Japan', 'Russia', 'China', 'UK', 'Canada', 'Israel', 'Mexico']",
+      "gold_answer": "['UK', 'Israel', 'China', 'Canada', 'Mexico', 'Japan', 'France', 'Austria', 'Russia']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0771-c71db64c13",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "['Figure 5', 'Figure 6']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0965-1d9d866b5f",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "api_extracted_answer": "3",
+      "gold_answer": "3",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0519-3a7f27e391",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "eMarketer",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-1033-460a2da851",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "714.3",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0099-c6fcf5fa4a",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "[\"Singapore-Cambridge GCE 'A' Level\", 'International Baccalaureate (IB) Diploma']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0320-6bbd6e022d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "api_extracted_answer": "Fail to answer",
+      "gold_answer": "7",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0307-c6007d9e43",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "api_extracted_answer": "This unit is heavy. Make sure to unpack and move the unit with two or more people.",
+      "gold_answer": "Operate the unit on 100-240V AC only. ",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0283-72f7d02bbe",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "4",
+      "gold_answer": "5",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0243-50e0895eaf",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "435000000",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0500-81601fc54c",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "api_extracted_answer": "#66B2FF",
+      "gold_answer": "Gray",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0828-bd7b803237",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "1",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0806-400615fd84",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "api_extracted_answer": "['Discover, visualize, and manage flow—from strategy to delivery.', 'Accelerate business decision-making with AI and analytics.', 'Integrate your commercial and open source development tools.', 'Align your business objectives with your development resources.', 'Improve customer experience with']",
+      "gold_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0913-4cf42b8822",
+      "doc_id": "NYU_graduate.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "9",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0976-52019dbcd7",
+      "doc_id": "2312.04350v3.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "semantic parsing",
+      "answer_format": "Str",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0347-6d4fcfa5b6",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "api_extracted_answer": "10",
+      "gold_answer": "10%",
+      "answer_format": "Float",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0003-0b5599d36a",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "api_extracted_answer": "6",
+      "gold_answer": "8",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0645-9edc6e4e8f",
+      "doc_id": "tacl_a_00660.pdf",
+      "api_extracted_answer": "['3', '5', '5']",
+      "gold_answer": "['3', '2', '3']",
+      "answer_format": "List",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0888-9a14f62bb7",
+      "doc_id": "2312.09390v1.pdf",
+      "api_extracted_answer": "27",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0204-3825891cf1",
+      "doc_id": "Macbook_air.pdf",
+      "api_extracted_answer": "Ambient light sensor",
+      "gold_answer": "Ambient light sensor",
+      "answer_format": "Str",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-0120-1f9575b15d",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "api_extracted_answer": "Not answerable",
+      "gold_answer": "37%",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0774-3589ed0605",
+      "doc_id": "2405.09818v1.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "18",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0524-b27d0d6703",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "api_extracted_answer": "2013",
+      "gold_answer": "2013",
+      "answer_format": "Int",
+      "official_score": 1.0
+    },
+    {
+      "sample_id": "mmlb-1030-171972a7ca",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "api_extracted_answer": "10,902,231",
+      "gold_answer": "1902216.00",
+      "answer_format": "Float",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0287-cdb34901a2",
+      "doc_id": "2310.07609v1.pdf",
+      "api_extracted_answer": "5.0",
+      "gold_answer": "4",
+      "answer_format": "Int",
+      "official_score": 0.0
+    },
+    {
+      "sample_id": "mmlb-0250-016ef56118",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "api_extracted_answer": "5",
+      "gold_answer": "6",
+      "answer_format": "Int",
+      "official_score": 0.0
+    }
+  ]
+}

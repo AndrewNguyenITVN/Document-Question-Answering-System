@@ -1,0 +1,4948 @@
+{
+  "comparison": "C4_vs_C3",
+  "positive_zero_counts": {
+    "a_positive_b_zero": 6,
+    "b_positive_a_zero": 4,
+    "both_positive": 31,
+    "both_zero": 109
+  },
+  "classes": {
+    "RESCUE": {
+      "count": 4,
+      "records": [
+        {
+          "sample_id": "mmlb-0525-5720c0d1e4",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            14,
+            17
+          ],
+          "C3_pages": [
+            17,
+            14,
+            22
+          ],
+          "C4_pages": [
+            17,
+            14,
+            22,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories in 2013 was 32%.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "32",
+          "C3_score": 0.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4955.91,
+          "C4_latency_ms": 10588.59
+        },
+        {
+          "sample_id": "mmlb-0281-da46d5a916",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            0,
+            1,
+            5
+          ],
+          "C4_pages": [
+            0,
+            1,
+            5,
+            4
+          ],
+          "added_pages": [
+            4
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "There are two numbers with blue color mentioned in the example figure of question-guided reasoning.",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "2",
+          "C3_score": 0.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4826.38,
+          "C4_latency_ms": 10161.97
+        },
+        {
+          "sample_id": "mmlb-0647-8370047b19",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            5,
+            8
+          ],
+          "C3_pages": [
+            8,
+            4,
+            5
+          ],
+          "C4_pages": [
+            8,
+            4,
+            5,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4816.31,
+          "C4_latency_ms": 9423.68
+        },
+        {
+          "sample_id": "mmlb-0326-6fd4656cb8",
+          "doc_id": "obs-productdesc-en.pdf",
+          "gold_pages": [
+            21
+          ],
+          "C3_pages": [
+            20,
+            21,
+            14
+          ],
+          "C4_pages": [
+            20,
+            21,
+            14,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The flow chart shows that there are four types of mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+          "C4_raw_prediction": "The flow chart shows that there are four types of end-use mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "4",
+          "C3_score": 0.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5816.61,
+          "C4_latency_ms": 10173.66
+        }
+      ]
+    },
+    "REGRESSION": {
+      "count": 6,
+      "records": [
+        {
+          "sample_id": "mmlb-0801-2b4505c143",
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "gold_pages": [
+            16
+          ],
+          "C3_pages": [
+            16,
+            9,
+            18
+          ],
+          "C4_pages": [
+            16,
+            9,
+            18,
+            5
+          ],
+          "added_pages": [
+            5
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+          "C4_raw_prediction": "The services of ValueEdge ops include Plan, Build, Test, Deliver, and Run.",
+          "C3_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+          "C4_extracted_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+          "C3_score": 1.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5769.12,
+          "C4_latency_ms": 9860.12
+        },
+        {
+          "sample_id": "mmlb-0778-7595d5f4cb",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            5
+          ],
+          "C3_pages": [
+            6,
+            5,
+            21
+          ],
+          "C4_pages": [
+            6,
+            5,
+            21,
+            7
+          ],
+          "added_pages": [
+            7
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The loss spikes at approximately 50k steps when training Chameleon-7B with QK-Norm and dropout.",
+          "C4_raw_prediction": "The loss spikes at approximately 50k steps when training Chameleon-7B with QK-Norm and dropout disabled.",
+          "C3_extracted_answer": "50k",
+          "C4_extracted_answer": "50000",
+          "C3_score": 0.75,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5432.59,
+          "C4_latency_ms": 8315.01
+        },
+        {
+          "sample_id": "mmlb-0100-54190b859a",
+          "doc_id": "2024.ug.eprospectus.pdf",
+          "gold_pages": [
+            2
+          ],
+          "C3_pages": [
+            2,
+            4,
+            20
+          ],
+          "C4_pages": [
+            2,
+            4,
+            20,
+            22
+          ],
+          "added_pages": [
+            22
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The reason that does not include any person in the corresponding figure is \"Most Beautiful Campus\".",
+          "C4_raw_prediction": "The reason that does not include any person in the corresponding figure is \"Global Exposure.\"",
+          "C3_extracted_answer": "Most Beautiful Campus",
+          "C4_extracted_answer": "Global Exposure",
+          "C3_score": 1.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5490.83,
+          "C4_latency_ms": 9805.21
+        },
+        {
+          "sample_id": "mmlb-0348-b229a35472",
+          "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+          "gold_pages": [
+            12,
+            13
+          ],
+          "C3_pages": [
+            3,
+            12,
+            4
+          ],
+          "C4_pages": [
+            3,
+            12,
+            4,
+            6
+          ],
+          "added_pages": [
+            6
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "49",
+          "C4_raw_prediction": "29",
+          "C3_extracted_answer": "49",
+          "C4_extracted_answer": "29",
+          "C3_score": 1.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4598.49,
+          "C4_latency_ms": 7492.1
+        },
+        {
+          "sample_id": "mmlb-0307-c6007d9e43",
+          "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+          "gold_pages": [
+            24
+          ],
+          "C3_pages": [
+            24,
+            37,
+            0
+          ],
+          "C4_pages": [
+            24,
+            37,
+            0,
+            18
+          ],
+          "added_pages": [
+            18
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+          "C4_raw_prediction": "The second bullet point for safety is \"This unit is heavy. Make sure to unpack and move the unit with two or more people.\"",
+          "C3_extracted_answer": "Operate the unit on 100-240V AC only.",
+          "C4_extracted_answer": "This unit is heavy. Make sure to unpack and move the unit with two or more people.",
+          "C3_score": 1.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5431.57,
+          "C4_latency_ms": 8508.03
+        },
+        {
+          "sample_id": "mmlb-0287-cdb34901a2",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            2,
+            3
+          ],
+          "C3_pages": [
+            3,
+            2,
+            4
+          ],
+          "C4_pages": [
+            3,
+            2,
+            4,
+            5
+          ],
+          "added_pages": [
+            5
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4.0",
+          "C4_extracted_answer": "5.0",
+          "C3_score": 1.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4847.26,
+          "C4_latency_ms": 9240.09
+        }
+      ]
+    },
+    "PARTIAL_IMPROVEMENT": {
+      "count": 1,
+      "records": [
+        {
+          "sample_id": "mmlb-0144-e50d5ca8ea",
+          "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            10,
+            8,
+            12
+          ],
+          "C4_pages": [
+            10,
+            8,
+            12,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Las Vegas, NV",
+          "C4_raw_prediction": "Las Vegas, Nevada",
+          "C3_extracted_answer": "Las Vegas, NV",
+          "C4_extracted_answer": "Las Vegas, Nevada",
+          "C3_score": 0.7647058823529411,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4931.58,
+          "C4_latency_ms": 9483.49
+        }
+      ]
+    },
+    "PARTIAL_REGRESSION": {
+      "count": 0,
+      "records": []
+    },
+    "UNCHANGED": {
+      "count": 139,
+      "records": [
+        {
+          "sample_id": "mmlb-0924-656d8781b0",
+          "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+          "gold_pages": [
+            8
+          ],
+          "C3_pages": [
+            3,
+            9,
+            5
+          ],
+          "C4_pages": [
+            3,
+            9,
+            5,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "38",
+          "C4_raw_prediction": "38",
+          "C3_extracted_answer": "38",
+          "C4_extracted_answer": "38",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4865.83,
+          "C4_latency_ms": 7639.93
+        },
+        {
+          "sample_id": "mmlb-1090-9f01448fd7",
+          "doc_id": "3M_2018_10K.pdf",
+          "gold_pages": [
+            63
+          ],
+          "C3_pages": [
+            27,
+            29,
+            63
+          ],
+          "C4_pages": [
+            27,
+            29,
+            63,
+            36
+          ],
+          "added_pages": [
+            36
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4643.87,
+          "C4_latency_ms": 7472.42
+        },
+        {
+          "sample_id": "mmlb-0002-2e0634f583",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            13
+          ],
+          "C3_pages": [
+            3,
+            8,
+            5
+          ],
+          "C4_pages": [
+            3,
+            8,
+            5,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Hispanic",
+          "C4_raw_prediction": "Among Hispanics",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4562.1,
+          "C4_latency_ms": 7416.44
+        },
+        {
+          "sample_id": "mmlb-0649-09a7be7785",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            4,
+            5
+          ],
+          "C3_pages": [
+            5,
+            14,
+            4
+          ],
+          "C4_pages": [
+            5,
+            14,
+            4,
+            17
+          ],
+          "added_pages": [
+            17
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "To determine how many papers from Tables 1 and 2 were proposed in 2021, I'll go through each paper's publication year:\n\n1. **Table 1 (Training-time Correction):**\n   - Self-Verification (Weng et al., 2023) - 20",
+          "C4_raw_prediction": "To determine how many papers from Tables 1 and 2 were proposed in 2021, I'll count the number of entries that have \"2021\" in their publication year:\n\n- Table 1 has 5 entries with \"2021\" in their publication year.\n- Table",
+          "C3_extracted_answer": "Fail to answer",
+          "C4_extracted_answer": "Fail to answer",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 7173.13,
+          "C4_latency_ms": 11712.95
+        },
+        {
+          "sample_id": "mmlb-0887-3dcb35feb2",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            6,
+            7,
+            8,
+            9,
+            27
+          ],
+          "C3_pages": [
+            41,
+            16,
+            5
+          ],
+          "C4_pages": [
+            41,
+            16,
+            5,
+            27
+          ],
+          "added_pages": [
+            27
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "The sections that discuss about the experiment setup are Section 6.1 and Section 6.2.",
+          "C4_raw_prediction": "Sections A.1, A.2, and A.3 discuss about the experiment setup.",
+          "C3_extracted_answer": "['Section 6.1', 'Section 6.2']",
+          "C4_extracted_answer": "['A.1', 'A.2', 'A.3']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5260.77,
+          "C4_latency_ms": 8022.04
+        },
+        {
+          "sample_id": "mmlb-0202-9fc3dad6e5",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            65,
+            66,
+            67
+          ],
+          "C3_pages": [
+            5,
+            64,
+            67
+          ],
+          "C4_pages": [
+            5,
+            64,
+            67,
+            65
+          ],
+          "added_pages": [
+            65
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "The countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.) are:\n\n- European Union\n- Germany\n- Taiwan",
+          "C4_raw_prediction": "The countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.) are:\n\n- European Union\n- Korea\n- Taiwan\n- Singapore",
+          "C3_extracted_answer": "['European Union', 'Germany', 'Taiwan']",
+          "C4_extracted_answer": "['European Union', 'Korea', 'Taiwan', 'Singapore']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5951.01,
+          "C4_latency_ms": 9474.03
+        },
+        {
+          "sample_id": "mmlb-0553-65e7af5e2e",
+          "doc_id": "StudentSupport_Guidebook.pdf",
+          "gold_pages": [
+            11
+          ],
+          "C3_pages": [
+            9,
+            36,
+            11
+          ],
+          "C4_pages": [
+            9,
+            36,
+            11,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The bus route number that appears in the figure of this document is 179.",
+          "C4_raw_prediction": "The bus route number that appears in the figure is 179.",
+          "C3_extracted_answer": "179",
+          "C4_extracted_answer": "179",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5508.21,
+          "C4_latency_ms": 10376.52
+        },
+        {
+          "sample_id": "mmlb-0083-e73f9774a4",
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "gold_pages": [
+            38,
+            39,
+            40
+          ],
+          "C3_pages": [
+            40,
+            38,
+            37
+          ],
+          "C4_pages": [
+            40,
+            38,
+            37,
+            39
+          ],
+          "added_pages": [
+            39
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The time on the gallery screenshot is 10:08.",
+          "C4_raw_prediction": "The time on the gallery screenshot is 10:08.",
+          "C3_extracted_answer": "10:08",
+          "C4_extracted_answer": "10:08",
+          "C3_score": 0.7142857142857143,
+          "C4_score": 0.7142857142857143,
+          "C3_latency_ms": 5294.47,
+          "C4_latency_ms": 9828.9
+        },
+        {
+          "sample_id": "mmlb-0341-fa191b19d3",
+          "doc_id": "welcome-to-nus.pdf",
+          "gold_pages": [
+            16,
+            17
+          ],
+          "C3_pages": [
+            11,
+            16,
+            3
+          ],
+          "C4_pages": [
+            11,
+            16,
+            3,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "[\"5\",\"6\",\"7\"]",
+          "C4_raw_prediction": "[\"6\",\"5\",\"7\"]",
+          "C3_extracted_answer": "[\"5\", \"6\", \"7\"]",
+          "C4_extracted_answer": "[\"5\", \"6\", \"7\"]",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5115.96,
+          "C4_latency_ms": 10159.06
+        },
+        {
+          "sample_id": "mmlb-0121-9fd9661520",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            5,
+            16
+          ],
+          "C3_pages": [
+            3,
+            5,
+            7
+          ],
+          "C4_pages": [
+            3,
+            5,
+            7,
+            16
+          ],
+          "added_pages": [
+            16
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans take opposing views on whether their country should defend NATO allies against Russia']",
+          "C4_raw_prediction": "['Americans and Germans Differ in Their Views of NATO']",
+          "C3_extracted_answer": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans take opposing views on whether their country should defend NATO allies against Russia']",
+          "C4_extracted_answer": "['Americans and Germans Differ in Their Views of NATO']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5800.57,
+          "C4_latency_ms": 7852.82
+        },
+        {
+          "sample_id": "mmlb-1066-796a863da4",
+          "doc_id": "ADOBE_2015_10K.pdf",
+          "gold_pages": [
+            58,
+            62
+          ],
+          "C3_pages": [
+            28,
+            38,
+            85
+          ],
+          "C4_pages": [
+            28,
+            38,
+            85,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4653.32,
+          "C4_latency_ms": 7564.26
+        },
+        {
+          "sample_id": "mmlb-0776-0bcfcbd9c5",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            6,
+            5,
+            7
+          ],
+          "C4_pages": [
+            6,
+            5,
+            7,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "yes",
+          "C4_raw_prediction": "yes",
+          "C3_extracted_answer": "yes",
+          "C4_extracted_answer": "yes",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4540.03,
+          "C4_latency_ms": 7477.34
+        },
+        {
+          "sample_id": "mmlb-0146-be00009431",
+          "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+          "gold_pages": [
+            14
+          ],
+          "C3_pages": [
+            14,
+            13,
+            6
+          ],
+          "C4_pages": [
+            14,
+            13,
+            6,
+            5
+          ],
+          "added_pages": [
+            5
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4926.59,
+          "C4_latency_ms": 9522.48
+        },
+        {
+          "sample_id": "mmlb-0967-98b640f826",
+          "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+          "gold_pages": [
+            3
+          ],
+          "C3_pages": [
+            3,
+            0,
+            2
+          ],
+          "C4_pages": [
+            3,
+            0,
+            2,
+            38
+          ],
+          "added_pages": [
+            38
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4641.39,
+          "C4_latency_ms": 7545.27
+        },
+        {
+          "sample_id": "mmlb-1038-0263f361ad",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            53
+          ],
+          "C3_pages": [
+            39,
+            44,
+            71
+          ],
+          "C4_pages": [
+            39,
+            44,
+            71,
+            66
+          ],
+          "added_pages": [
+            66
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4679.2,
+          "C4_latency_ms": 7539.9
+        },
+        {
+          "sample_id": "mmlb-0101-9a98999d6f",
+          "doc_id": "2024.ug.eprospectus.pdf",
+          "gold_pages": [
+            21
+          ],
+          "C3_pages": [
+            21,
+            11,
+            20
+          ],
+          "C4_pages": [
+            21,
+            11,
+            20,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The student from the Communication Studies major has a picture of playing badminton in this brochure.",
+          "C4_raw_prediction": "The student from the Biological Sciences and Psychology major who has a picture of playing badminton in this brochure is Balaji Srinivasan.",
+          "C3_extracted_answer": "Communication Studies",
+          "C4_extracted_answer": "Balaji Srinivasan",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5529.52,
+          "C4_latency_ms": 10422.59
+        },
+        {
+          "sample_id": "mmlb-0960-d6c6c8a968",
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "gold_pages": [
+            19,
+            20
+          ],
+          "C3_pages": [
+            20,
+            19,
+            3
+          ],
+          "C4_pages": [
+            20,
+            19,
+            3,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Yes.",
+          "C4_raw_prediction": "Yes.",
+          "C3_extracted_answer": "Yes",
+          "C4_extracted_answer": "Yes",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4602.13,
+          "C4_latency_ms": 7931.34
+        },
+        {
+          "sample_id": "mmlb-0327-4201c6d38d",
+          "doc_id": "obs-productdesc-en.pdf",
+          "gold_pages": [
+            40,
+            41,
+            42,
+            43
+          ],
+          "C3_pages": [
+            40,
+            39,
+            38
+          ],
+          "C4_pages": [
+            40,
+            39,
+            38,
+            45
+          ],
+          "added_pages": [
+            45
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "10",
+          "C4_raw_prediction": "10",
+          "C3_extracted_answer": "10",
+          "C4_extracted_answer": "10",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4884.79,
+          "C4_latency_ms": 9591.81
+        },
+        {
+          "sample_id": "mmlb-0305-f1576c2ab5",
+          "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+          "gold_pages": [
+            22
+          ],
+          "C3_pages": [
+            22,
+            21,
+            19
+          ],
+          "C4_pages": [
+            22,
+            21,
+            19,
+            24
+          ],
+          "added_pages": [
+            24
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4693.36,
+          "C4_latency_ms": 7576.3
+        },
+        {
+          "sample_id": "mmlb-0248-a4551fa648",
+          "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+          "gold_pages": [
+            1,
+            3
+          ],
+          "C3_pages": [
+            8,
+            2,
+            6
+          ],
+          "C4_pages": [
+            8,
+            2,
+            6,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "50",
+          "C4_raw_prediction": "50",
+          "C3_extracted_answer": "50",
+          "C4_extracted_answer": "50",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4575.88,
+          "C4_latency_ms": 7464.05
+        },
+        {
+          "sample_id": "mmlb-0950-e84a06b38c",
+          "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            0,
+            1,
+            3
+          ],
+          "C4_pages": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "2022-01-05",
+          "C4_raw_prediction": "2022-01-05",
+          "C3_extracted_answer": "2022-01-05",
+          "C4_extracted_answer": "2022-01-05",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4883.09,
+          "C4_latency_ms": 7795.46
+        },
+        {
+          "sample_id": "mmlb-0496-3b92805b4c",
+          "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            20,
+            15,
+            4
+          ],
+          "C4_pages": [
+            20,
+            15,
+            4,
+            18
+          ],
+          "added_pages": [
+            18
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- For Hispanics, the smallest bar shows that 3% identify as Non-Hispanic.\n- For non-Hispanics, the smallest",
+          "C4_raw_prediction": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- For Hispanics, the smallest bar shows that 3% identify as Hispanic.\n- For non-Hispanics, the smallest bar shows that",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "3",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 6952.49,
+          "C4_latency_ms": 9738.06
+        },
+        {
+          "sample_id": "mmlb-0827-f998c6a769",
+          "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+          "gold_pages": [
+            6,
+            10
+          ],
+          "C3_pages": [
+            10,
+            3,
+            5
+          ],
+          "C4_pages": [
+            10,
+            3,
+            5,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4933.23,
+          "C4_latency_ms": 9672.8
+        },
+        {
+          "sample_id": "mmlb-0803-7ab3ef0ae2",
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "gold_pages": [
+            9
+          ],
+          "C3_pages": [
+            9,
+            5,
+            10
+          ],
+          "C4_pages": [
+            9,
+            5,
+            10,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The title of the page that contains a screenshot is \"ValueEdge insights\".",
+          "C4_raw_prediction": "The title of the page that contains a screenshot is \"ValueEdge insights\".",
+          "C3_extracted_answer": "ValueEdge insights",
+          "C4_extracted_answer": "ValueEdge insights",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5358.12,
+          "C4_latency_ms": 10046.38
+        },
+        {
+          "sample_id": "mmlb-0912-23818b3e83",
+          "doc_id": "NYU_graduate.pdf",
+          "gold_pages": [
+            22
+          ],
+          "C3_pages": [
+            22,
+            25,
+            21
+          ],
+          "C4_pages": [
+            22,
+            25,
+            21,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The staff members in the residence hall include:\n\n1. Residence Hall Director (RHD)\n2. Residence Hall Assistant Director (RHAD)\n3. Residence Hall Resource Manager (RHRM)\n4. Resident Assistant (RA)",
+          "C4_raw_prediction": "The staff members in the residence hall include:\n\n1. Residence Hall Director (RHD)\n2. Residence Hall Assistant Director (RHAD)\n3. Residence Hall Resource Manager (RHRM)\n4. Resident Assistant (RA)",
+          "C3_extracted_answer": "['Residence Hall Director (RHD)', 'Residence Hall Assistant Director (RHAD)', 'Residence Hall Resource Manager (RHRM)', 'Resident Assistant (RA)']",
+          "C4_extracted_answer": "['Residence Hall Director (RHD)', 'Residence Hall Assistant Director (RHAD)', 'Residence Hall Resource Manager (RHRM)', 'Resident Assistant (RA)']",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 6421.88,
+          "C4_latency_ms": 10187.14
+        },
+        {
+          "sample_id": "mmlb-0980-1262322878",
+          "doc_id": "2312.04350v3.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            1,
+            7,
+            23
+          ],
+          "C4_pages": [
+            1,
+            7,
+            23,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "CAUSALCOT",
+          "C4_raw_prediction": "CAUSALCOT",
+          "C3_extracted_answer": "CAUSALCOT",
+          "C4_extracted_answer": "CAUSALCOT",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4695.36,
+          "C4_latency_ms": 7583.05
+        },
+        {
+          "sample_id": "mmlb-0969-99693cba28",
+          "doc_id": "2310.09158v1.pdf",
+          "gold_pages": [
+            0,
+            1,
+            2
+          ],
+          "C3_pages": [
+            1,
+            2,
+            10
+          ],
+          "C4_pages": [
+            1,
+            2,
+            10,
+            5
+          ],
+          "added_pages": [
+            5
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "The author mainly conducted experiments on the tasks of \"MAVEN-ERE\" and \"ProofWriter.\"",
+          "C4_raw_prediction": "The author mainly conducted experiments on the tasks of \"MAVEN-ERE\" and \"ProofWriter.\"",
+          "C3_extracted_answer": "['MAVEN-ERE', 'ProofWriter']",
+          "C4_extracted_answer": "['MAVEN-ERE', 'ProofWriter']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5291.06,
+          "C4_latency_ms": 8076.07
+        },
+        {
+          "sample_id": "mmlb-0345-f2db741463",
+          "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+          "gold_pages": [
+            6
+          ],
+          "C3_pages": [
+            6,
+            3,
+            7
+          ],
+          "C4_pages": [
+            6,
+            3,
+            7,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "45",
+          "C4_raw_prediction": "57",
+          "C3_extracted_answer": "45",
+          "C4_extracted_answer": "57",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4589.49,
+          "C4_latency_ms": 7456.89
+        },
+        {
+          "sample_id": "mmlb-0925-d734c0993c",
+          "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+          "gold_pages": [
+            10
+          ],
+          "C3_pages": [
+            10,
+            3,
+            8
+          ],
+          "C4_pages": [
+            10,
+            3,
+            8,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "65+",
+          "C4_raw_prediction": "65+",
+          "C3_extracted_answer": "65+",
+          "C4_extracted_answer": "65+",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4622.7,
+          "C4_latency_ms": 7508.59
+        },
+        {
+          "sample_id": "mmlb-1089-a907a2b286",
+          "doc_id": "3M_2018_10K.pdf",
+          "gold_pages": [
+            103
+          ],
+          "C3_pages": [
+            105,
+            102,
+            48
+          ],
+          "C4_pages": [
+            105,
+            102,
+            48,
+            40
+          ],
+          "added_pages": [
+            40
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "6,439",
+          "C4_raw_prediction": "6,439",
+          "C3_extracted_answer": "6,439",
+          "C4_extracted_answer": "6,439",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4674.34,
+          "C4_latency_ms": 7593.91
+        },
+        {
+          "sample_id": "mmlb-0001-ff747b3f2e",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            18,
+            19
+          ],
+          "C3_pages": [
+            4,
+            9,
+            18
+          ],
+          "C4_pages": [
+            4,
+            9,
+            18,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Foreign born",
+          "C4_raw_prediction": "Foreign born",
+          "C3_extracted_answer": "Foreign born",
+          "C4_extracted_answer": "Foreign born",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4578.42,
+          "C4_latency_ms": 7455.5
+        },
+        {
+          "sample_id": "mmlb-0882-cbb1fb7658",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            1
+          ],
+          "C3_pages": [
+            31,
+            44,
+            11
+          ],
+          "C4_pages": [
+            31,
+            44,
+            11,
+            30
+          ],
+          "added_pages": [
+            30
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4678.96,
+          "C4_latency_ms": 7522.64
+        },
+        {
+          "sample_id": "mmlb-0200-4cae2fe03f",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            32
+          ],
+          "C3_pages": [
+            32,
+            33,
+            31
+          ],
+          "C4_pages": [
+            32,
+            33,
+            31,
+            61
+          ],
+          "added_pages": [
+            61
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4810.76,
+          "C4_latency_ms": 8458.6
+        },
+        {
+          "sample_id": "mmlb-0551-2927e5a969",
+          "doc_id": "StudentSupport_Guidebook.pdf",
+          "gold_pages": [
+            42
+          ],
+          "C3_pages": [
+            42,
+            11,
+            20
+          ],
+          "C4_pages": [
+            42,
+            11,
+            20,
+            34
+          ],
+          "added_pages": [
+            34
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The telephone number of Prime Taxi is +65 6778-0808.",
+          "C4_raw_prediction": "The telephone number of Prime Taxi is +65 6778-0808.",
+          "C3_extracted_answer": "+65 6778-0808",
+          "C4_extracted_answer": "+65 6778-0808",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5682.21,
+          "C4_latency_ms": 10750.26
+        },
+        {
+          "sample_id": "mmlb-0087-95f032b355",
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "gold_pages": [
+            11,
+            12
+          ],
+          "C3_pages": [
+            11,
+            2,
+            10
+          ],
+          "C4_pages": [
+            11,
+            2,
+            10,
+            29
+          ],
+          "added_pages": [
+            29
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "There are five distinct button functions during a workout.",
+          "C4_raw_prediction": "There are five distinct button functions during a workout.",
+          "C3_extracted_answer": "5",
+          "C4_extracted_answer": "5",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5215.87,
+          "C4_latency_ms": 9724.76
+        },
+        {
+          "sample_id": "mmlb-0338-fe02374923",
+          "doc_id": "welcome-to-nus.pdf",
+          "gold_pages": [
+            9
+          ],
+          "C3_pages": [
+            9,
+            11,
+            5
+          ],
+          "C4_pages": [
+            9,
+            11,
+            5,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "There are 15 constituent clubs and nine committees.",
+          "C4_raw_prediction": "There are 15 constituent clubs and nine committees.",
+          "C3_extracted_answer": "[15, 9]",
+          "C4_extracted_answer": "[15, 9]",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5276.84,
+          "C4_latency_ms": 10390.32
+        },
+        {
+          "sample_id": "mmlb-0122-a5bcae8f9f",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            7,
+            11,
+            13,
+            17
+          ],
+          "C3_pages": [
+            11,
+            10,
+            3
+          ],
+          "C4_pages": [
+            11,
+            10,
+            3,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel;Americans and Germans differ on foreign policy partners and cooperation;Americans and Germans Differ in Their Views of Each Other and the World;Americans and Germans Differ in Their Views of Each Other and the",
+          "C4_raw_prediction": "Americans and Germans Differ in Their Views of Each Other and the World;Americans and Germans Differ in Foreign Policy Partners and Cooperation",
+          "C3_extracted_answer": "['Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel', 'Americans and Germans differ on foreign policy partners and cooperation', 'Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans Differ in Their Views of Each Other and the']",
+          "C4_extracted_answer": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans Differ in Foreign Policy Partners and Cooperation']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 7051.24,
+          "C4_latency_ms": 8257.94
+        },
+        {
+          "sample_id": "mmlb-1067-32584a3b1f",
+          "doc_id": "ADOBE_2015_10K.pdf",
+          "gold_pages": [
+            58,
+            59
+          ],
+          "C3_pages": [
+            32,
+            38,
+            85
+          ],
+          "C4_pages": [
+            32,
+            38,
+            85,
+            29
+          ],
+          "added_pages": [
+            29
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4686.67,
+          "C4_latency_ms": 7522.18
+        },
+        {
+          "sample_id": "mmlb-0775-2eadfd6058",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            5,
+            6
+          ],
+          "C3_pages": [
+            10,
+            26,
+            22
+          ],
+          "C4_pages": [
+            10,
+            26,
+            22,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4643.54,
+          "C4_latency_ms": 7527.61
+        },
+        {
+          "sample_id": "mmlb-0147-4bb0ec5e83",
+          "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+          "gold_pages": [
+            15
+          ],
+          "C3_pages": [
+            9,
+            13,
+            10
+          ],
+          "C4_pages": [
+            9,
+            13,
+            10,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4858.09,
+          "C4_latency_ms": 9397.66
+        },
+        {
+          "sample_id": "mmlb-0968-29b00416ae",
+          "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+          "gold_pages": [
+            9,
+            10
+          ],
+          "C3_pages": [
+            9,
+            10,
+            17
+          ],
+          "C4_pages": [
+            9,
+            10,
+            17,
+            18
+          ],
+          "added_pages": [
+            18
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "High Level Lifecycle has more stages than Basic Agile Lifecycle.",
+          "C4_raw_prediction": "High Level Lifecycle has more stages than Basic Agile Lifecycle.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4951.15,
+          "C4_latency_ms": 7781.28
+        },
+        {
+          "sample_id": "mmlb-0529-e94ea9b06e",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            12,
+            17,
+            22
+          ],
+          "C3_pages": [
+            22,
+            12,
+            17
+          ],
+          "C4_pages": [
+            22,
+            12,
+            17,
+            20
+          ],
+          "added_pages": [
+            20
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Post Reach, Post Types, Video Views",
+          "C4_raw_prediction": "Post Reach, Post Types, Video Views",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5106.66,
+          "C4_latency_ms": 9614.06
+        },
+        {
+          "sample_id": "mmlb-1036-c27a26ee50",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            39,
+            42
+          ],
+          "C3_pages": [
+            66,
+            33,
+            15
+          ],
+          "C4_pages": [
+            66,
+            33,
+            15,
+            37
+          ],
+          "added_pages": [
+            37
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4651.19,
+          "C4_latency_ms": 7534.25
+        },
+        {
+          "sample_id": "mmlb-0104-fafe766c2f",
+          "doc_id": "2024.ug.eprospectus.pdf",
+          "gold_pages": [
+            11,
+            12
+          ],
+          "C3_pages": [
+            11,
+            1,
+            12
+          ],
+          "C4_pages": [
+            11,
+            1,
+            12,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "There are 4 schools from College of Humanities, Arts, and Social Sciences that are not individually introduced in detail.",
+          "C4_raw_prediction": "6",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "6",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5838.73,
+          "C4_latency_ms": 9372.22
+        },
+        {
+          "sample_id": "mmlb-0958-fe9a215e0e",
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "gold_pages": [
+            8
+          ],
+          "C3_pages": [
+            8,
+            12,
+            7
+          ],
+          "C4_pages": [
+            8,
+            12,
+            7,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Two examples of reflecting surfaces are shiny objects and mirrors.",
+          "C4_raw_prediction": "Two examples of reflecting surfaces are shiny objects and mirrors.",
+          "C3_extracted_answer": "['shiny objects', 'mirrors']",
+          "C4_extracted_answer": "['shiny objects', 'mirrors']",
+          "C3_score": 0.8571428571428572,
+          "C4_score": 0.8571428571428572,
+          "C3_latency_ms": 5016.41,
+          "C4_latency_ms": 8106.78
+        },
+        {
+          "sample_id": "mmlb-0322-86b02cd01a",
+          "doc_id": "obs-productdesc-en.pdf",
+          "gold_pages": [
+            6,
+            7
+          ],
+          "C3_pages": [
+            7,
+            6,
+            9
+          ],
+          "C4_pages": [
+            7,
+            6,
+            9,
+            22
+          ],
+          "added_pages": [
+            22
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "['Feature', 'Application scenarios']",
+          "C4_raw_prediction": "[Feature, Application scenarios]",
+          "C3_extracted_answer": "['Application scenarios', 'Feature']",
+          "C4_extracted_answer": "['Application scenarios', 'Feature']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5090.45,
+          "C4_latency_ms": 9437.84
+        },
+        {
+          "sample_id": "mmlb-0309-74145208dc",
+          "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+          "gold_pages": [
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "C3_pages": [
+            1,
+            23,
+            2
+          ],
+          "C4_pages": [
+            1,
+            23,
+            2,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "The subsection name that contains a figure of screen in the guidebook is \"3.6.3 About the screen protect panel\".",
+          "C4_raw_prediction": "The subsection name that contains a figure of screen in the guidebook is \"3.6.3 About the screen protect panel\".",
+          "C3_extracted_answer": "3.6.3 About the screen protect panel",
+          "C4_extracted_answer": "3.6.3 About the screen protect panel",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5602.87,
+          "C4_latency_ms": 8386.18
+        },
+        {
+          "sample_id": "mmlb-0288-5943c00392",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            5
+          ],
+          "C3_pages": [
+            5,
+            4,
+            1
+          ],
+          "C4_pages": [
+            5,
+            4,
+            1,
+            7
+          ],
+          "added_pages": [
+            7
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4987.29,
+          "C4_latency_ms": 9394.65
+        },
+        {
+          "sample_id": "mmlb-0242-99685eafdd",
+          "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            7,
+            2,
+            3
+          ],
+          "C4_pages": [
+            7,
+            2,
+            3,
+            16
+          ],
+          "added_pages": [
+            16
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "18.4%",
+          "C4_raw_prediction": "18.4%",
+          "C3_extracted_answer": "18.4",
+          "C4_extracted_answer": "18.4",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4734.54,
+          "C4_latency_ms": 7597.66
+        },
+        {
+          "sample_id": "mmlb-0949-bb6d995500",
+          "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            0,
+            1,
+            5
+          ],
+          "C4_pages": [
+            0,
+            1,
+            5,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "21-13199",
+          "C4_raw_prediction": "21-13199",
+          "C3_extracted_answer": "21-13199",
+          "C4_extracted_answer": "21-13199",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4871.27,
+          "C4_latency_ms": 7705.97
+        },
+        {
+          "sample_id": "mmlb-0497-bc859cca89",
+          "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            11,
+            20,
+            4
+          ],
+          "C4_pages": [
+            11,
+            20,
+            4,
+            18
+          ],
+          "added_pages": [
+            18
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4701.72,
+          "C4_latency_ms": 7584.01
+        },
+        {
+          "sample_id": "mmlb-0938-80dfe4328a",
+          "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+          "gold_pages": [
+            0,
+            2,
+            3
+          ],
+          "C3_pages": [
+            3,
+            2,
+            0
+          ],
+          "C4_pages": [
+            3,
+            2,
+            0,
+            18
+          ],
+          "added_pages": [
+            18
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4859.9,
+          "C4_latency_ms": 9258.08
+        },
+        {
+          "sample_id": "mmlb-0907-af206e0f0e",
+          "doc_id": "NYU_graduate.pdf",
+          "gold_pages": [
+            26
+          ],
+          "C3_pages": [
+            26,
+            4,
+            3
+          ],
+          "C4_pages": [
+            26,
+            4,
+            3,
+            23
+          ],
+          "added_pages": [
+            23
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "There are three steps needed to apply for housing and themed engagement communities.",
+          "C4_raw_prediction": "There are three steps needed to apply for housing and themed engagement communities.",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "3",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5224.7,
+          "C4_latency_ms": 8749.0
+        },
+        {
+          "sample_id": "mmlb-0974-c7ae94911b",
+          "doc_id": "2312.04350v3.pdf",
+          "gold_pages": [
+            1
+          ],
+          "C3_pages": [
+            5,
+            2,
+            12
+          ],
+          "C4_pages": [
+            5,
+            2,
+            12,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "The author divided causal inference into three key steps: \"seeing\", \"doing\", and \"imagining\".",
+          "C4_raw_prediction": "The author divided causal inference into three key steps: \"seeing\", \"doing\", and \"imagining\".",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "3",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5357.42,
+          "C4_latency_ms": 8132.92
+        },
+        {
+          "sample_id": "mmlb-0973-98791094ed",
+          "doc_id": "2310.09158v1.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            7,
+            5,
+            6
+          ],
+          "C4_pages": [
+            7,
+            5,
+            6,
+            4
+          ],
+          "added_pages": [
+            4
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The pre-trained Vicuna-13B performed best on MAVEN-ERE with a Micro-F1 score of 20.8 and an LI score of -3.9.",
+          "C4_raw_prediction": "The pre-trained Vicuna-13B performed best on MAVEN-ERE with a Micro-F1 score of 20.8 and an LI score of -3.9.",
+          "C3_extracted_answer": "Vicuna-13B",
+          "C4_extracted_answer": "Vicuna-13B",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 6059.47,
+          "C4_latency_ms": 8769.48
+        },
+        {
+          "sample_id": "mmlb-0350-2b6dff002b",
+          "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+          "gold_pages": [
+            14
+          ],
+          "C3_pages": [
+            4,
+            14,
+            13
+          ],
+          "C4_pages": [
+            4,
+            14,
+            13,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4670.63,
+          "C4_latency_ms": 7535.22
+        },
+        {
+          "sample_id": "mmlb-0922-c537307aed",
+          "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+          "gold_pages": [
+            5
+          ],
+          "C3_pages": [
+            9,
+            5,
+            4
+          ],
+          "C4_pages": [
+            9,
+            5,
+            4,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "0.07",
+          "C4_raw_prediction": "0.07",
+          "C3_extracted_answer": "0.07",
+          "C4_extracted_answer": "0.07",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4654.47,
+          "C4_latency_ms": 7540.41
+        },
+        {
+          "sample_id": "mmlb-1087-caad1eea44",
+          "doc_id": "3M_2018_10K.pdf",
+          "gold_pages": [
+            59
+          ],
+          "C3_pages": [
+            46,
+            48,
+            38
+          ],
+          "C4_pages": [
+            46,
+            48,
+            38,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "6,439",
+          "C4_raw_prediction": "6,439",
+          "C3_extracted_answer": "6,439",
+          "C4_extracted_answer": "6,439",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4689.32,
+          "C4_latency_ms": 7579.79
+        },
+        {
+          "sample_id": "mmlb-0005-35c023a2c5",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            15
+          ],
+          "C3_pages": [
+            15,
+            3,
+            7
+          ],
+          "C4_pages": [
+            15,
+            3,
+            7,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Among the report's other findings:\n- In 2015, Latinos with some college experience or more (56%) and U.S.-born Latinos (50%) were most likely to say their personal financial situation is either excellent or good.\n- The lowest personal financial ratings in 2015 were",
+          "C4_raw_prediction": "Among the report's other findings:",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 6937.95,
+          "C4_latency_ms": 7664.26
+        },
+        {
+          "sample_id": "mmlb-0643-6c21746311",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            4,
+            5
+          ],
+          "C3_pages": [
+            1,
+            9,
+            3
+          ],
+          "C4_pages": [
+            1,
+            9,
+            3,
+            4
+          ],
+          "added_pages": [
+            4
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Training-time correction has the most representative papers in the survey.",
+          "C4_raw_prediction": "Training-time correction",
+          "C3_extracted_answer": "Training-time correction",
+          "C4_extracted_answer": "Training-time correction",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5240.81,
+          "C4_latency_ms": 9379.99
+        },
+        {
+          "sample_id": "mmlb-0889-269658d320",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            13
+          ],
+          "C3_pages": [
+            12,
+            13,
+            33
+          ],
+          "C4_pages": [
+            12,
+            13,
+            33,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "The best method in Figure 9 is the one that shows the highest performance gap between weak and strong models, as indicated by the highest performance gap (in terms of percentage) for each method. This can be seen in the figure where the \"strong ceiling performance\" (g.1. supervision) method has the largest",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "g.1. supervision",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4645.93,
+          "C4_latency_ms": 9696.57
+        },
+        {
+          "sample_id": "mmlb-0199-0d04b9f4c0",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            44,
+            48,
+            49
+          ],
+          "C3_pages": [
+            46,
+            5,
+            48
+          ],
+          "C4_pages": [
+            46,
+            5,
+            48,
+            44
+          ],
+          "added_pages": [
+            44
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "[\"Page 45\", \"Page 49\", \"Page 47\"]",
+          "C4_raw_prediction": "[\"Page 45\", \"Page 49\", \"Page 58\", \"Page 60\", \"Page 62\", \"Page 64\", \"Page 65\", \"Page 70\"]",
+          "C3_extracted_answer": "['Page 45', 'Page 49', 'Page 47']",
+          "C4_extracted_answer": "['Page 45', 'Page 49', 'Page 58', 'Page 60', 'Page 62', 'Page 64', 'Page 65', 'Page 70']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5367.82,
+          "C4_latency_ms": 9802.36
+        },
+        {
+          "sample_id": "mmlb-0556-043416f504",
+          "doc_id": "StudentSupport_Guidebook.pdf",
+          "gold_pages": [
+            33
+          ],
+          "C3_pages": [
+            12,
+            2,
+            31
+          ],
+          "C4_pages": [
+            12,
+            2,
+            31,
+            33
+          ],
+          "added_pages": [
+            33
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Development Bank of Singapore (DBS), Overseas-Chinese Banking Corporation (OCBC), POSBank, United Overseas Bank (UOB).",
+          "C4_raw_prediction": "The bank names shown in the figure of this document are Development Bank of Singapore (DBS), Overseas-Chinese Banking Corporation (OCBC), POSBank, and United Overseas Bank Ltd (UOB).",
+          "C3_extracted_answer": "['Development Bank of Singapore (DBS)', 'Overseas-Chinese Banking Corporation (OCBC)', 'POSBank', 'United Overseas Bank (UOB)']",
+          "C4_extracted_answer": "['Development Bank of Singapore (DBS)', 'Overseas-Chinese Banking Corporation (OCBC)', 'POSBank', 'United Overseas Bank Ltd (UOB)']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 6000.93,
+          "C4_latency_ms": 11406.07
+        },
+        {
+          "sample_id": "mmlb-0085-7a250d8096",
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "gold_pages": [
+            15
+          ],
+          "C3_pages": [
+            15,
+            33,
+            14
+          ],
+          "C4_pages": [
+            15,
+            33,
+            14,
+            20
+          ],
+          "added_pages": [
+            20
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The icon for moving the app up is white with a black circle in the middle, and the icon for removing the app is white with a red circle in the middle.",
+          "C4_raw_prediction": "The icon for moving the app up is a white circle with a black dot in the center, and the icon for removing the app is a white circle with a red dot in the center.",
+          "C3_extracted_answer": "['white with a black circle', 'white with a red circle']",
+          "C4_extracted_answer": "['white circle with a black dot', 'white circle with a red dot']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 6129.24,
+          "C4_latency_ms": 10683.05
+        },
+        {
+          "sample_id": "mmlb-0340-85adde78e9",
+          "doc_id": "welcome-to-nus.pdf",
+          "gold_pages": [
+            10,
+            11
+          ],
+          "C3_pages": [
+            11,
+            14,
+            6
+          ],
+          "C4_pages": [
+            11,
+            14,
+            6,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5017.69,
+          "C4_latency_ms": 10052.52
+        },
+        {
+          "sample_id": "mmlb-0118-e1b8a58776",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            14
+          ],
+          "C3_pages": [
+            14,
+            13,
+            4
+          ],
+          "C4_pages": [
+            14,
+            13,
+            4,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "0.36",
+          "C4_raw_prediction": "36",
+          "C3_extracted_answer": "0.36",
+          "C4_extracted_answer": "36",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4658.6,
+          "C4_latency_ms": 7466.86
+        },
+        {
+          "sample_id": "mmlb-1068-fd7dd90eea",
+          "doc_id": "ADOBE_2015_10K.pdf",
+          "gold_pages": [
+            62,
+            98
+          ],
+          "C3_pages": [
+            32,
+            85,
+            38
+          ],
+          "C4_pages": [
+            32,
+            85,
+            38,
+            28
+          ],
+          "added_pages": [
+            28
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4644.03,
+          "C4_latency_ms": 7529.54
+        },
+        {
+          "sample_id": "mmlb-0962-8506d73d5b",
+          "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            0,
+            8,
+            15
+          ],
+          "C4_pages": [
+            0,
+            8,
+            15,
+            38
+          ],
+          "added_pages": [
+            38
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4658.04,
+          "C4_latency_ms": 7508.21
+        },
+        {
+          "sample_id": "mmlb-0526-3ebea1b108",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            15
+          ],
+          "C3_pages": [
+            15,
+            10,
+            0
+          ],
+          "C4_pages": [
+            15,
+            10,
+            0,
+            20
+          ],
+          "added_pages": [
+            20
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Target",
+          "C4_raw_prediction": "Target",
+          "C3_extracted_answer": "Target",
+          "C4_extracted_answer": "Target",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4820.6,
+          "C4_latency_ms": 9392.11
+        },
+        {
+          "sample_id": "mmlb-1035-1a4dd8875b",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            23
+          ],
+          "C3_pages": [
+            39,
+            41,
+            40
+          ],
+          "C4_pages": [
+            39,
+            41,
+            40,
+            43
+          ],
+          "added_pages": [
+            43
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "650,819",
+          "C4_raw_prediction": "658,788",
+          "C3_extracted_answer": "650,819",
+          "C4_extracted_answer": "658,788",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4770.57,
+          "C4_latency_ms": 7606.87
+        },
+        {
+          "sample_id": "mmlb-0103-d14209fde7",
+          "doc_id": "2024.ug.eprospectus.pdf",
+          "gold_pages": [
+            9,
+            16,
+            17
+          ],
+          "C3_pages": [
+            5,
+            7,
+            0
+          ],
+          "C4_pages": [
+            5,
+            7,
+            0,
+            6
+          ],
+          "added_pages": [
+            6
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4969.4,
+          "C4_latency_ms": 9393.18
+        },
+        {
+          "sample_id": "mmlb-0961-5ec335c56a",
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "gold_pages": [
+            20
+          ],
+          "C3_pages": [
+            20,
+            5,
+            2
+          ],
+          "C4_pages": [
+            20,
+            5,
+            2,
+            4
+          ],
+          "added_pages": [
+            4
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Cold is the catalyst for the chemical reaction involving CFCs that causes the ozone layer to thin.",
+          "C4_raw_prediction": "The cold is a catalyst for the chemical reaction involving CFCs.",
+          "C3_extracted_answer": "The chemical reaction involving CFCs that causes the ozone layer to thin",
+          "C4_extracted_answer": "CFCs",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5292.04,
+          "C4_latency_ms": 8104.81
+        },
+        {
+          "sample_id": "mmlb-0312-cc2fd0a2d3",
+          "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+          "gold_pages": [
+            30,
+            31
+          ],
+          "C3_pages": [
+            34,
+            36,
+            2
+          ],
+          "C4_pages": [
+            34,
+            36,
+            2,
+            37
+          ],
+          "added_pages": [
+            37
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4537.4,
+          "C4_latency_ms": 7409.8
+        },
+        {
+          "sample_id": "mmlb-0286-2bb64efd36",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            1,
+            3,
+            4
+          ],
+          "C3_pages": [
+            1,
+            4,
+            2
+          ],
+          "C4_pages": [
+            1,
+            4,
+            2,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "The color of the model rectangle in the figure of page 4 that appears both in the QA model and the Reasone module in the paper is red.",
+          "C4_raw_prediction": "The color of the model rectangle in the figure of page 4 that appears both in QA model and Reasone moduler in the paper is red.",
+          "C3_extracted_answer": "red",
+          "C4_extracted_answer": "red",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 6005.85,
+          "C4_latency_ms": 10285.43
+        },
+        {
+          "sample_id": "mmlb-0006-9dac9dbae9",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            10
+          ],
+          "C3_pages": [
+            10,
+            11,
+            5
+          ],
+          "C4_pages": [
+            10,
+            11,
+            5,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The group is Latino, and the percentage dropped by 16%.",
+          "C4_raw_prediction": "The group is Hispanic, and the percentage dropped by 16 points.",
+          "C3_extracted_answer": "16",
+          "C4_extracted_answer": "Hispanic, 16",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5062.86,
+          "C4_latency_ms": 7955.27
+        },
+        {
+          "sample_id": "mmlb-0948-ba026462d3",
+          "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+          "gold_pages": [
+            0
+          ],
+          "C3_pages": [
+            0,
+            14,
+            6
+          ],
+          "C4_pages": [
+            0,
+            14,
+            6,
+            1
+          ],
+          "added_pages": [
+            1
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The Libertarian Party of Georgia, Inc. is a plaintiff.",
+          "C4_raw_prediction": "The Libertarian Party of Georgia, Inc. is a plaintiff.",
+          "C3_extracted_answer": "The Libertarian Party of Georgia, Inc.",
+          "C4_extracted_answer": "The Libertarian Party of Georgia, Inc.",
+          "C3_score": 0.868421052631579,
+          "C4_score": 0.868421052631579,
+          "C3_latency_ms": 4964.71,
+          "C4_latency_ms": 7832.49
+        },
+        {
+          "sample_id": "mmlb-0498-a2ea17c5e4",
+          "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+          "gold_pages": [
+            25
+          ],
+          "C3_pages": [
+            25,
+            24,
+            21
+          ],
+          "C4_pages": [
+            25,
+            24,
+            21,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The group with the largest sample size among the 1500 samples in total is the \"Third or higher generation\" group, with a sample size of 247.",
+          "C4_raw_prediction": "The group with the largest sample size among the 1500 samples in total is Total Latinos.",
+          "C3_extracted_answer": "Third or higher generation",
+          "C4_extracted_answer": "Total Latinos",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5971.52,
+          "C4_latency_ms": 8176.59
+        },
+        {
+          "sample_id": "mmlb-0935-a1da8ab5af",
+          "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+          "gold_pages": [
+            11
+          ],
+          "C3_pages": [
+            11,
+            8,
+            12
+          ],
+          "C4_pages": [
+            11,
+            8,
+            12,
+            9
+          ],
+          "added_pages": [
+            9
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "['2005', '2006']",
+          "C4_raw_prediction": "['2005', '2006']",
+          "C3_extracted_answer": "['2005', '2006']",
+          "C4_extracted_answer": "['2005', '2006']",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5268.85,
+          "C4_latency_ms": 9658.55
+        },
+        {
+          "sample_id": "mmlb-0802-179c102f26",
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "gold_pages": [
+            0,
+            5,
+            8,
+            10,
+            11,
+            17
+          ],
+          "C3_pages": [
+            8,
+            5,
+            10
+          ],
+          "C4_pages": [
+            8,
+            5,
+            10,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Three",
+          "C4_raw_prediction": "4",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "4",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4825.79,
+          "C4_latency_ms": 9245.07
+        },
+        {
+          "sample_id": "mmlb-0910-a606f0d842",
+          "doc_id": "NYU_graduate.pdf",
+          "gold_pages": [
+            26,
+            27,
+            28,
+            29
+          ],
+          "C3_pages": [
+            0,
+            28,
+            13
+          ],
+          "C4_pages": [
+            0,
+            28,
+            13,
+            27
+          ],
+          "added_pages": [
+            27
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "6",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "6",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4717.43,
+          "C4_latency_ms": 8233.71
+        },
+        {
+          "sample_id": "mmlb-0977-998c333914",
+          "doc_id": "2312.04350v3.pdf",
+          "gold_pages": [
+            2
+          ],
+          "C3_pages": [
+            2,
+            22,
+            13
+          ],
+          "C4_pages": [
+            2,
+            22,
+            13,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Rung 2",
+          "C4_raw_prediction": "Rung 2",
+          "C3_extracted_answer": "Rung 2",
+          "C4_extracted_answer": "Rung 2",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4674.73,
+          "C4_latency_ms": 7546.39
+        },
+        {
+          "sample_id": "mmlb-0970-02af75ff3c",
+          "doc_id": "2310.09158v1.pdf",
+          "gold_pages": [
+            0,
+            1,
+            2
+          ],
+          "C3_pages": [
+            13,
+            4,
+            11
+          ],
+          "C4_pages": [
+            13,
+            4,
+            11,
+            17
+          ],
+          "added_pages": [
+            17
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "There are 39 possible combinations of relationships between two events.",
+          "C4_raw_prediction": "There are 39 possible combinations of relationships between two events.",
+          "C3_extracted_answer": "39",
+          "C4_extracted_answer": "39",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4981.6,
+          "C4_latency_ms": 7851.62
+        },
+        {
+          "sample_id": "mmlb-0351-3af9f6dc14",
+          "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+          "gold_pages": [
+            15,
+            16
+          ],
+          "C3_pages": [
+            16,
+            5,
+            15
+          ],
+          "C4_pages": [
+            16,
+            5,
+            15,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4682.64,
+          "C4_latency_ms": 7589.86
+        },
+        {
+          "sample_id": "mmlb-1088-252d5fb69c",
+          "doc_id": "3M_2018_10K.pdf",
+          "gold_pages": [
+            3,
+            4
+          ],
+          "C3_pages": [
+            4,
+            14,
+            3
+          ],
+          "C4_pages": [
+            4,
+            14,
+            3,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The company has five segments: Industrial, Safety, Graphics, Health Care, Electronics and Energy, and Consumer.",
+          "C4_raw_prediction": "The company's business segments include Industrial, Safety, Graphics, Health Care, Electronics and Energy, and Consumer.",
+          "C3_extracted_answer": "['Industrial', 'Safety', 'Graphics', 'Health Care', 'Electronics and Energy', 'Consumer']",
+          "C4_extracted_answer": "['Industrial', 'Safety', 'Graphics', 'Health Care', 'Electronics and Energy', 'Consumer']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5361.43,
+          "C4_latency_ms": 8230.93
+        },
+        {
+          "sample_id": "mmlb-0004-b7ef2aa43d",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            3,
+            6,
+            8,
+            9,
+            12,
+            13
+          ],
+          "C3_pages": [
+            3,
+            13,
+            12
+          ],
+          "C4_pages": [
+            3,
+            13,
+            12,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4535.22,
+          "C4_latency_ms": 7469.8
+        },
+        {
+          "sample_id": "mmlb-0650-ff581409f0",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "C3_pages": [
+            3,
+            4,
+            17
+          ],
+          "C4_pages": [
+            3,
+            4,
+            17,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Yes",
+          "C4_raw_prediction": "Yes",
+          "C3_extracted_answer": "Yes",
+          "C4_extracted_answer": "Yes",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4836.31,
+          "C4_latency_ms": 9340.74
+        },
+        {
+          "sample_id": "mmlb-0886-eb09317d60",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            42,
+            44,
+            30
+          ],
+          "C4_pages": [
+            42,
+            44,
+            30,
+            36
+          ],
+          "added_pages": [
+            36
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4545.73,
+          "C4_latency_ms": 7566.22
+        },
+        {
+          "sample_id": "mmlb-0201-e79dc2c386",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            29
+          ],
+          "C3_pages": [
+            29,
+            30,
+            4
+          ],
+          "C4_pages": [
+            29,
+            30,
+            4,
+            9
+          ],
+          "added_pages": [
+            9
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Micro-DVI port",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "['Micro-DVI port']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4804.66,
+          "C4_latency_ms": 8183.5
+        },
+        {
+          "sample_id": "mmlb-0555-4eb7e7d723",
+          "doc_id": "StudentSupport_Guidebook.pdf",
+          "gold_pages": [
+            33
+          ],
+          "C3_pages": [
+            33,
+            31,
+            23
+          ],
+          "C4_pages": [
+            33,
+            31,
+            23,
+            14
+          ],
+          "added_pages": [
+            14
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The coffee brand name shown in the figure is Starbucks.",
+          "C4_raw_prediction": "The coffee brand name shown in the figure is Starbucks.",
+          "C3_extracted_answer": "Starbucks",
+          "C4_extracted_answer": "Starbucks",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5280.48,
+          "C4_latency_ms": 10291.27
+        },
+        {
+          "sample_id": "mmlb-0084-af11087e51",
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "gold_pages": [
+            22
+          ],
+          "C3_pages": [
+            22,
+            17,
+            20
+          ],
+          "C4_pages": [
+            22,
+            17,
+            20,
+            2
+          ],
+          "added_pages": [
+            2
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The color on the watch that shows the aerobic zone is red.",
+          "C4_raw_prediction": "The color on the watch that shows the aerobic zone is red.",
+          "C3_extracted_answer": "Red",
+          "C4_extracted_answer": "red",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5287.17,
+          "C4_latency_ms": 9661.0
+        },
+        {
+          "sample_id": "mmlb-0342-7736e222d4",
+          "doc_id": "welcome-to-nus.pdf",
+          "gold_pages": [
+            18,
+            19
+          ],
+          "C3_pages": [
+            3,
+            11,
+            9
+          ],
+          "C4_pages": [
+            3,
+            11,
+            9,
+            19
+          ],
+          "added_pages": [
+            19
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5012.73,
+          "C4_latency_ms": 10035.78
+        },
+        {
+          "sample_id": "mmlb-0123-dde7ce7a98",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            15
+          ],
+          "C3_pages": [
+            15,
+            11,
+            14
+          ],
+          "C4_pages": [
+            15,
+            11,
+            14,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "53",
+          "C4_raw_prediction": "53",
+          "C3_extracted_answer": "53",
+          "C4_extracted_answer": "53",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4597.19,
+          "C4_latency_ms": 7460.95
+        },
+        {
+          "sample_id": "mmlb-1069-c6ed3485a9",
+          "doc_id": "ADOBE_2015_10K.pdf",
+          "gold_pages": [
+            12
+          ],
+          "C3_pages": [
+            32,
+            38,
+            3
+          ],
+          "C4_pages": [
+            32,
+            38,
+            3,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Digital Media",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Digital Media",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4596.37,
+          "C4_latency_ms": 7551.66
+        },
+        {
+          "sample_id": "mmlb-0772-a076aa03fd",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            1
+          ],
+          "C3_pages": [
+            1,
+            3,
+            6
+          ],
+          "C4_pages": [
+            1,
+            3,
+            6,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "In Fig 1, the green squares represent mixed-modal auto-regressive LM.",
+          "C4_raw_prediction": "The green squares denote Mixed-Modal Auto-Regressive LM.",
+          "C3_extracted_answer": "\"mixed-modal auto-regressive LM\"",
+          "C4_extracted_answer": "Mixed-Modal Auto-Regressive LM",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5121.4,
+          "C4_latency_ms": 7871.47
+        },
+        {
+          "sample_id": "mmlb-0148-70e3ba6d3e",
+          "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            10,
+            12,
+            4
+          ],
+          "C4_pages": [
+            10,
+            12,
+            4,
+            1
+          ],
+          "added_pages": [
+            1
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "480",
+          "C4_raw_prediction": "89101",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "89101",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4902.18,
+          "C4_latency_ms": 9367.2
+        },
+        {
+          "sample_id": "mmlb-0964-19ce752a64",
+          "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+          "gold_pages": [
+            1,
+            2,
+            37
+          ],
+          "C3_pages": [
+            37,
+            1,
+            2
+          ],
+          "C4_pages": [
+            37,
+            1,
+            2,
+            16
+          ],
+          "added_pages": [
+            16
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "2",
+          "C4_raw_prediction": "2",
+          "C3_extracted_answer": "2",
+          "C4_extracted_answer": "2",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4541.21,
+          "C4_latency_ms": 7446.75
+        },
+        {
+          "sample_id": "mmlb-0522-d865bc0997",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            9,
+            10
+          ],
+          "C3_pages": [
+            9,
+            10,
+            19
+          ],
+          "C4_pages": [
+            9,
+            10,
+            19,
+            14
+          ],
+          "added_pages": [
+            14
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4937.15,
+          "C4_latency_ms": 9387.46
+        },
+        {
+          "sample_id": "mmlb-1034-e8579a9e5d",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            39,
+            46
+          ],
+          "C3_pages": [
+            39,
+            14,
+            42
+          ],
+          "C4_pages": [
+            39,
+            14,
+            42,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4688.17,
+          "C4_latency_ms": 7560.93
+        },
+        {
+          "sample_id": "mmlb-0959-c17fd0ca50",
+          "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+          "gold_pages": [
+            16,
+            17
+          ],
+          "C3_pages": [
+            17,
+            16,
+            11
+          ],
+          "C4_pages": [
+            17,
+            16,
+            11,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Bluetooth or Wi-Fi",
+          "C4_raw_prediction": "Bluetooth or Wi-Fi",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4674.6,
+          "C4_latency_ms": 7882.39
+        },
+        {
+          "sample_id": "mmlb-0324-4d55c033c7",
+          "doc_id": "obs-productdesc-en.pdf",
+          "gold_pages": [
+            11
+          ],
+          "C3_pages": [
+            11,
+            36,
+            12
+          ],
+          "C4_pages": [
+            11,
+            36,
+            12,
+            35
+          ],
+          "added_pages": [
+            35
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The benefit of level-2 in the system having passed TRUCS is that it provides multi-level protection and authorization management.",
+          "C4_raw_prediction": "The benefit of level-2 in the system having passed TRUCS is that it provides multi-level protection and authorization management.",
+          "C3_extracted_answer": "Multi-level protection and authorization management",
+          "C4_extracted_answer": "Multi-level protection and authorization management",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5779.19,
+          "C4_latency_ms": 10089.9
+        },
+        {
+          "sample_id": "mmlb-0311-06c1016260",
+          "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+          "gold_pages": [
+            28
+          ],
+          "C3_pages": [
+            28,
+            35,
+            2
+          ],
+          "C4_pages": [
+            28,
+            35,
+            2,
+            22
+          ],
+          "added_pages": [
+            22
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The signal with the least frequency in the guidebook is 60 Hz.",
+          "C4_raw_prediction": "The signal with the least frequency in the guidebook is 60 Hz.",
+          "C3_extracted_answer": "60 Hz",
+          "C4_extracted_answer": "60",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5120.18,
+          "C4_latency_ms": 7980.46
+        },
+        {
+          "sample_id": "mmlb-0285-3ceaa7fe73",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            5,
+            4,
+            3
+          ],
+          "C4_pages": [
+            5,
+            4,
+            3,
+            1
+          ],
+          "added_pages": [
+            1
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Finish",
+          "C4_raw_prediction": "Finish",
+          "C3_extracted_answer": "Finish",
+          "C4_extracted_answer": "Finish",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4836.51,
+          "C4_latency_ms": 9230.08
+        },
+        {
+          "sample_id": "mmlb-0244-9608a533e3",
+          "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+          "gold_pages": [
+            14
+          ],
+          "C3_pages": [
+            14,
+            10,
+            15
+          ],
+          "C4_pages": [
+            14,
+            10,
+            15,
+            13
+          ],
+          "added_pages": [
+            13
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The first subdivision topic in the title of the Areas for future research is \"The impact of rezonings.\"",
+          "C4_raw_prediction": "The first subdivision topic in the title of the Areas for future research is \"The impact of rezonings.\"",
+          "C3_extracted_answer": "The impact of rezonings",
+          "C4_extracted_answer": "The impact of rezonings",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 5362.3,
+          "C4_latency_ms": 8160.67
+        },
+        {
+          "sample_id": "mmlb-0499-3b9fd85c18",
+          "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+          "gold_pages": [
+            8,
+            9
+          ],
+          "C3_pages": [
+            9,
+            8,
+            12
+          ],
+          "C4_pages": [
+            9,
+            8,
+            12,
+            14
+          ],
+          "added_pages": [
+            14
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "69",
+          "C4_raw_prediction": "69",
+          "C3_extracted_answer": "69",
+          "C4_extracted_answer": "69",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4595.83,
+          "C4_latency_ms": 7469.6
+        },
+        {
+          "sample_id": "mmlb-0936-7c09686aa3",
+          "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+          "gold_pages": [
+            5
+          ],
+          "C3_pages": [
+            5,
+            19,
+            6
+          ],
+          "C4_pages": [
+            5,
+            19,
+            6,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Some hospitals are using Tablet Capture Devices such as Microsoft Office OneNote, Windows Journal, Microsoft Educational Pack for Tablet PC, Microsoft Experience Pack for Tablet PC, Sticky Notes, and Snipping Tool.",
+          "C4_raw_prediction": "Microsoft Office OneNote, Windows Journal, Microsoft Educational Pack for Tablet PC, Microsoft Experience Pack for Tablet PC, Sticky Notes, Snipping Tool",
+          "C3_extracted_answer": "['Microsoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+          "C4_extracted_answer": "['Microsoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+          "C3_score": 0.9166666666666666,
+          "C4_score": 0.9166666666666666,
+          "C3_latency_ms": 6339.15,
+          "C4_latency_ms": 10220.02
+        },
+        {
+          "sample_id": "mmlb-0805-5790c05f1d",
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "gold_pages": [
+            9
+          ],
+          "C3_pages": [
+            11,
+            5,
+            10
+          ],
+          "C4_pages": [
+            11,
+            5,
+            10,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4961.77,
+          "C4_latency_ms": 9391.13
+        },
+        {
+          "sample_id": "mmlb-0908-333b8a1aa2",
+          "doc_id": "NYU_graduate.pdf",
+          "gold_pages": [
+            29
+          ],
+          "C3_pages": [
+            29,
+            0,
+            22
+          ],
+          "C4_pages": [
+            29,
+            0,
+            22,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "726 Broadway, 7th Floor, New York, NY 10003",
+          "C4_raw_prediction": "726 Broadway, 7th Floor, New York, NY 10003",
+          "C3_extracted_answer": "726 Broadway, 7th Floor, New York, NY 10003",
+          "C4_extracted_answer": "726 Broadway, 7th Floor, New York, NY 10003",
+          "C3_score": 0.9767441860465116,
+          "C4_score": 0.9767441860465116,
+          "C3_latency_ms": 5524.52,
+          "C4_latency_ms": 8959.67
+        },
+        {
+          "sample_id": "mmlb-0979-a30e045ea2",
+          "doc_id": "2312.04350v3.pdf",
+          "gold_pages": [
+            3
+          ],
+          "C3_pages": [
+            18,
+            19,
+            22
+          ],
+          "C4_pages": [
+            18,
+            19,
+            22,
+            6
+          ],
+          "added_pages": [
+            6
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "There are two directed edges in a chain-type causal graph.",
+          "C4_raw_prediction": "There are two directed edges in a chain-type causal graph.",
+          "C3_extracted_answer": "2",
+          "C4_extracted_answer": "2",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4987.59,
+          "C4_latency_ms": 7807.36
+        },
+        {
+          "sample_id": "mmlb-0000-6aeab63d84",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            2,
+            4,
+            16
+          ],
+          "C4_pages": [
+            2,
+            4,
+            16,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Less well off",
+          "C4_raw_prediction": "Less well off",
+          "C3_extracted_answer": "Less well off",
+          "C4_extracted_answer": "Less well off",
+          "C3_score": 0.9230769230769231,
+          "C4_score": 0.9230769230769231,
+          "C3_latency_ms": 4641.01,
+          "C4_latency_ms": 7491.54
+        },
+        {
+          "sample_id": "mmlb-0648-658522e3d6",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            5,
+            9
+          ],
+          "C3_pages": [
+            9,
+            4,
+            5
+          ],
+          "C4_pages": [
+            9,
+            4,
+            5,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable",
+          "C4_raw_prediction": "Not answerable",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4943.01,
+          "C4_latency_ms": 9294.19
+        },
+        {
+          "sample_id": "mmlb-0884-2cb7610240",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            2,
+            5,
+            7,
+            8,
+            9
+          ],
+          "C3_pages": [
+            31,
+            33,
+            12
+          ],
+          "C4_pages": [
+            31,
+            33,
+            12,
+            29
+          ],
+          "added_pages": [
+            29
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "There are 7 figures in this paper from Page 3 to Page 10.",
+          "C4_raw_prediction": "There are 7 figures in this paper from Page 3 to Page 10.",
+          "C3_extracted_answer": "7",
+          "C4_extracted_answer": "7",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5278.85,
+          "C4_latency_ms": 8017.56
+        },
+        {
+          "sample_id": "mmlb-0203-2390941585",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            53,
+            54
+          ],
+          "C3_pages": [
+            53,
+            42,
+            40
+          ],
+          "C4_pages": [
+            53,
+            42,
+            40,
+            52
+          ],
+          "added_pages": [
+            52
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4839.02,
+          "C4_latency_ms": 8172.01
+        },
+        {
+          "sample_id": "mmlb-0554-7402658c7f",
+          "doc_id": "StudentSupport_Guidebook.pdf",
+          "gold_pages": [
+            27
+          ],
+          "C3_pages": [
+            26,
+            27,
+            2
+          ],
+          "C4_pages": [
+            26,
+            27,
+            2,
+            25
+          ],
+          "added_pages": [
+            25
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "14",
+          "C4_raw_prediction": "8",
+          "C3_extracted_answer": "14",
+          "C4_extracted_answer": "8",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4930.6,
+          "C4_latency_ms": 9826.34
+        },
+        {
+          "sample_id": "mmlb-0088-26320f1987",
+          "doc_id": "honor_watch_gs_pro.pdf",
+          "gold_pages": [
+            19,
+            20
+          ],
+          "C3_pages": [
+            23,
+            24,
+            22
+          ],
+          "C4_pages": [
+            23,
+            24,
+            22,
+            21
+          ],
+          "added_pages": [
+            21
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "To measure your resting heart rate in a quiet and relaxed environment when you are awake.",
+          "C4_raw_prediction": "To measure your resting heart rate in a quiet and relaxed environment when you are awake.",
+          "C3_extracted_answer": "quiet and relaxed environment",
+          "C4_extracted_answer": "quiet and relaxed environment",
+          "C3_score": 0.935483870967742,
+          "C4_score": 0.935483870967742,
+          "C3_latency_ms": 5462.78,
+          "C4_latency_ms": 9980.32
+        },
+        {
+          "sample_id": "mmlb-0336-896138e1af",
+          "doc_id": "welcome-to-nus.pdf",
+          "gold_pages": [
+            8
+          ],
+          "C3_pages": [
+            15,
+            9,
+            2
+          ],
+          "C4_pages": [
+            15,
+            9,
+            2,
+            14
+          ],
+          "added_pages": [
+            14
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5023.7,
+          "C4_latency_ms": 10031.54
+        },
+        {
+          "sample_id": "mmlb-0119-caee88e5b7",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            10,
+            12
+          ],
+          "C3_pages": [
+            10,
+            7,
+            2
+          ],
+          "C4_pages": [
+            10,
+            7,
+            2,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The countries mentioned in the reports are: United Kingdom, China, Canada, Israel, Germany, Mexico, France, Russia, UK, Austria.",
+          "C4_raw_prediction": "The countries mentioned in the reports are: France, Japan, Russia, China, UK, Germany, Canada, Israel, and Mexico.",
+          "C3_extracted_answer": "['United Kingdom', 'China', 'Canada', 'Israel', 'Mexico', 'France', 'Russia', 'UK', 'Austria']",
+          "C4_extracted_answer": "['France', 'Japan', 'Russia', 'China', 'UK', 'Canada', 'Israel', 'Mexico']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5670.38,
+          "C4_latency_ms": 8368.48
+        },
+        {
+          "sample_id": "mmlb-0771-c71db64c13",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            5,
+            6
+          ],
+          "C3_pages": [
+            6,
+            5,
+            0
+          ],
+          "C4_pages": [
+            6,
+            5,
+            0,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4667.43,
+          "C4_latency_ms": 7554.13
+        },
+        {
+          "sample_id": "mmlb-0965-1d9d866b5f",
+          "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+          "gold_pages": [
+            38
+          ],
+          "C3_pages": [
+            38,
+            21,
+            32
+          ],
+          "C4_pages": [
+            38,
+            21,
+            32,
+            35
+          ],
+          "added_pages": [
+            35
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Three",
+          "C4_raw_prediction": "Three",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "3",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4581.99,
+          "C4_latency_ms": 7428.67
+        },
+        {
+          "sample_id": "mmlb-0519-3a7f27e391",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            9,
+            12
+          ],
+          "C3_pages": [
+            12,
+            22,
+            17
+          ],
+          "C4_pages": [
+            12,
+            22,
+            17,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4971.93,
+          "C4_latency_ms": 9479.13
+        },
+        {
+          "sample_id": "mmlb-1033-460a2da851",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            46
+          ],
+          "C3_pages": [
+            39,
+            42,
+            44
+          ],
+          "C4_pages": [
+            39,
+            42,
+            44,
+            40
+          ],
+          "added_pages": [
+            40
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4645.55,
+          "C4_latency_ms": 7521.48
+        },
+        {
+          "sample_id": "mmlb-0099-c6fcf5fa4a",
+          "doc_id": "2024.ug.eprospectus.pdf",
+          "gold_pages": [
+            24
+          ],
+          "C3_pages": [
+            24,
+            25,
+            23
+          ],
+          "C4_pages": [
+            24,
+            25,
+            23,
+            7
+          ],
+          "added_pages": [
+            7
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "International Baccalaureate Diploma, Nanyang Business School Diploma, Nanyang Engineering Undergraduate Scholarship, Nanyang Medical Undergraduate Scholarship, LKCMedicine Undergraduate Scholarships, Nanyang Science Scholarship, NTU Science Undergraduate Scholarship, NTU Engineering Undergraduate Scholarship, NTU Medical Under",
+          "C4_raw_prediction": "International Baccalaureate (IB) Diploma, Singapore High School Diploma, Nanyang Business School Diploma, Nanyang Science School Diploma, Nanyang Engineering Undergraduate Scholarship, Nanyang Medical Scholarship, Nanyang International Scholarships, Nanyang International Scholarships, Nanyang International Scholarships",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 7241.46,
+          "C4_latency_ms": 11829.07
+        },
+        {
+          "sample_id": "mmlb-0320-6bbd6e022d",
+          "doc_id": "obs-productdesc-en.pdf",
+          "gold_pages": [
+            5
+          ],
+          "C3_pages": [
+            12,
+            55,
+            3
+          ],
+          "C4_pages": [
+            12,
+            55,
+            3,
+            11
+          ],
+          "added_pages": [
+            11
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Fail to answer",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4920.34,
+          "C4_latency_ms": 9586.24
+        },
+        {
+          "sample_id": "mmlb-0283-72f7d02bbe",
+          "doc_id": "2310.07609v1.pdf",
+          "gold_pages": [
+            1
+          ],
+          "C3_pages": [
+            6,
+            8,
+            1
+          ],
+          "C4_pages": [
+            6,
+            8,
+            1,
+            0
+          ],
+          "added_pages": [
+            0
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Three",
+          "C4_raw_prediction": "In the proposed system, there are four modules implemented with Large Language Models backbone: a) a claim verifier that assesses whether sufficient information has been gathered to verify the claim, b) a question generator to generate the next relevant question, c) a QA model to answer the generated question, and d) a validator to",
+          "C3_extracted_answer": "3",
+          "C4_extracted_answer": "4",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4812.11,
+          "C4_latency_ms": 11770.9
+        },
+        {
+          "sample_id": "mmlb-0243-50e0895eaf",
+          "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+          "gold_pages": [
+            7
+          ],
+          "C3_pages": [
+            2,
+            7,
+            8
+          ],
+          "C4_pages": [
+            2,
+            7,
+            8,
+            4
+          ],
+          "added_pages": [
+            4
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "415,000,000",
+          "C4_raw_prediction": "22.9%",
+          "C3_extracted_answer": "415000000",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4938.56,
+          "C4_latency_ms": 7666.27
+        },
+        {
+          "sample_id": "mmlb-0500-81601fc54c",
+          "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+          "gold_pages": [
+            8
+          ],
+          "C3_pages": [
+            8,
+            15,
+            14
+          ],
+          "C4_pages": [
+            8,
+            15,
+            14,
+            9
+          ],
+          "added_pages": [
+            9
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The color of the Third or higher generation bar in the chart about Immigrant generations and U.S. Latinos is #66B2FF (light blue).",
+          "C4_raw_prediction": "The color of the Third or higher generation bar in the chart about Immigrant generations and U.S. Latinos is #66B2FF (light blue).",
+          "C3_extracted_answer": "#66B2FF (light blue)",
+          "C4_extracted_answer": "#66B2FF",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5771.98,
+          "C4_latency_ms": 8655.67
+        },
+        {
+          "sample_id": "mmlb-0828-bd7b803237",
+          "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+          "gold_pages": [
+            19
+          ],
+          "C3_pages": [
+            16,
+            3,
+            19
+          ],
+          "C4_pages": [
+            16,
+            3,
+            19,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable",
+          "C4_raw_prediction": "Not answerable",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4922.59,
+          "C4_latency_ms": 9400.13
+        },
+        {
+          "sample_id": "mmlb-0806-400615fd84",
+          "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+          "gold_pages": [
+            16
+          ],
+          "C3_pages": [
+            16,
+            9,
+            7
+          ],
+          "C4_pages": [
+            16,
+            9,
+            7,
+            12
+          ],
+          "added_pages": [
+            12
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "The five steps of ValueEdge Insights are:\n\n1. Discover, visualize, and manage flow—from strategy to delivery.\n2. Accelerate business decision-making with AI and analytics.\n3. Integrate your commercial and open source development tools.\n4. Align your business objectives with your development resources.\n5. Improve customer experience with",
+          "C4_raw_prediction": "The five steps of ValueEdge Insights are:\n\n1. Discover, visualize, and manage flow—from strategy to delivery.\n2. Accelerate business decision-making with AI and analytics.\n3. Integrate your commercial and open source development tools.\n4. Align your business objectives with your development resources.\n5. Improve customer experience with",
+          "C3_extracted_answer": "['Discover, visualize, and manage flow—from strategy to delivery.', 'Accelerate business decision-making with AI and analytics.', 'Integrate your commercial and open source development tools.', 'Align your business objectives with your development resources.', 'Improve customer experience with']",
+          "C4_extracted_answer": "['Discover, visualize, and manage flow—from strategy to delivery.', 'Accelerate business decision-making with AI and analytics.', 'Integrate your commercial and open source development tools.', 'Align your business objectives with your development resources.', 'Improve customer experience with']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 7292.56,
+          "C4_latency_ms": 11517.8
+        },
+        {
+          "sample_id": "mmlb-0913-4cf42b8822",
+          "doc_id": "NYU_graduate.pdf",
+          "gold_pages": [
+            17,
+            18
+          ],
+          "C3_pages": [
+            20,
+            16,
+            19
+          ],
+          "C4_pages": [
+            20,
+            16,
+            19,
+            14
+          ],
+          "added_pages": [
+            14
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4859.63,
+          "C4_latency_ms": 8419.02
+        },
+        {
+          "sample_id": "mmlb-0976-52019dbcd7",
+          "doc_id": "2312.04350v3.pdf",
+          "gold_pages": [
+            1
+          ],
+          "C3_pages": [
+            21,
+            5,
+            26
+          ],
+          "C4_pages": [
+            21,
+            5,
+            26,
+            6
+          ],
+          "added_pages": [
+            6
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "Collect all the available data.",
+          "C4_raw_prediction": "Collect all the available data.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4733.29,
+          "C4_latency_ms": 7673.76
+        },
+        {
+          "sample_id": "mmlb-0347-6d4fcfa5b6",
+          "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+          "gold_pages": [
+            8
+          ],
+          "C3_pages": [
+            8,
+            7,
+            3
+          ],
+          "C4_pages": [
+            8,
+            7,
+            3,
+            21
+          ],
+          "added_pages": [
+            21
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "10",
+          "C4_raw_prediction": "10",
+          "C3_extracted_answer": "10",
+          "C4_extracted_answer": "10",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4574.0,
+          "C4_latency_ms": 7505.44
+        },
+        {
+          "sample_id": "mmlb-0003-0b5599d36a",
+          "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+          "gold_pages": [
+            1,
+            21,
+            22
+          ],
+          "C3_pages": [
+            21,
+            2,
+            17
+          ],
+          "C4_pages": [
+            21,
+            2,
+            17,
+            22
+          ],
+          "added_pages": [
+            22
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "6",
+          "C4_raw_prediction": "6",
+          "C3_extracted_answer": "6",
+          "C4_extracted_answer": "6",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4523.29,
+          "C4_latency_ms": 7457.96
+        },
+        {
+          "sample_id": "mmlb-0645-9edc6e4e8f",
+          "doc_id": "tacl_a_00660.pdf",
+          "gold_pages": [
+            5,
+            6,
+            8
+          ],
+          "C3_pages": [
+            3,
+            1,
+            5
+          ],
+          "C4_pages": [
+            3,
+            1,
+            5,
+            8
+          ],
+          "added_pages": [
+            8
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "[\"3\",\"5\",\"4\"]",
+          "C4_raw_prediction": "[\"3\",\"5\",\"5\"]",
+          "C3_extracted_answer": "['3', '5', '4']",
+          "C4_extracted_answer": "['3', '5', '5']",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5046.86,
+          "C4_latency_ms": 9507.11
+        },
+        {
+          "sample_id": "mmlb-0888-9a14f62bb7",
+          "doc_id": "2312.09390v1.pdf",
+          "gold_pages": [
+            0,
+            1,
+            4,
+            6,
+            31,
+            46
+          ],
+          "C3_pages": [
+            25,
+            23,
+            20
+          ],
+          "C4_pages": [
+            25,
+            23,
+            20,
+            26
+          ],
+          "added_pages": [
+            26
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "The paper by Long Ouyang published in 2022 has been cited 27 times.",
+          "C4_raw_prediction": "The paper by Long Ouyang published in 2022 has been cited 27 times.",
+          "C3_extracted_answer": "27",
+          "C4_extracted_answer": "27",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 5376.62,
+          "C4_latency_ms": 8209.96
+        },
+        {
+          "sample_id": "mmlb-0204-3825891cf1",
+          "doc_id": "Macbook_air.pdf",
+          "gold_pages": [
+            25
+          ],
+          "C3_pages": [
+            1,
+            25,
+            41
+          ],
+          "C4_pages": [
+            1,
+            25,
+            41,
+            44
+          ],
+          "added_pages": [
+            44
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Ambient light sensor",
+          "C4_raw_prediction": "Ambient light sensor",
+          "C3_extracted_answer": "Ambient light sensor",
+          "C4_extracted_answer": "Ambient light sensor",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4806.33,
+          "C4_latency_ms": 8169.16
+        },
+        {
+          "sample_id": "mmlb-0120-1f9575b15d",
+          "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+          "gold_pages": [
+            4
+          ],
+          "C3_pages": [
+            4,
+            9,
+            14
+          ],
+          "C4_pages": [
+            4,
+            9,
+            14,
+            3
+          ],
+          "added_pages": [
+            3
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "Not answerable.",
+          "C4_raw_prediction": "Not answerable.",
+          "C3_extracted_answer": "Not answerable",
+          "C4_extracted_answer": "Not answerable",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4645.93,
+          "C4_latency_ms": 7568.24
+        },
+        {
+          "sample_id": "mmlb-0774-3589ed0605",
+          "doc_id": "2405.09818v1.pdf",
+          "gold_pages": [
+            2,
+            3,
+            4,
+            9,
+            10
+          ],
+          "C3_pages": [
+            22,
+            11,
+            9
+          ],
+          "C4_pages": [
+            22,
+            11,
+            9,
+            10
+          ],
+          "added_pages": [
+            10
+          ],
+          "added_page_contains_gold": true,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "4",
+          "C4_raw_prediction": "5",
+          "C3_extracted_answer": "4",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4532.6,
+          "C4_latency_ms": 7480.81
+        },
+        {
+          "sample_id": "mmlb-0524-b27d0d6703",
+          "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+          "gold_pages": [
+            14,
+            18
+          ],
+          "C3_pages": [
+            14,
+            18,
+            19
+          ],
+          "C4_pages": [
+            14,
+            18,
+            19,
+            17
+          ],
+          "added_pages": [
+            17
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "COMPLETE",
+          "C4_retrieval_condition": "COMPLETE",
+          "C3_raw_prediction": "2013",
+          "C4_raw_prediction": "2013",
+          "C3_extracted_answer": "2013",
+          "C4_extracted_answer": "2013",
+          "C3_score": 1.0,
+          "C4_score": 1.0,
+          "C3_latency_ms": 4948.53,
+          "C4_latency_ms": 9362.44
+        },
+        {
+          "sample_id": "mmlb-1030-171972a7ca",
+          "doc_id": "NETFLIX_2015_10K.pdf",
+          "gold_pages": [
+            42
+          ],
+          "C3_pages": [
+            51,
+            43,
+            18
+          ],
+          "C4_pages": [
+            51,
+            43,
+            18,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "NONE",
+          "C4_retrieval_condition": "NONE",
+          "C3_raw_prediction": "427,940,440",
+          "C4_raw_prediction": "10,902,231",
+          "C3_extracted_answer": "427,940,440",
+          "C4_extracted_answer": "10,902,231",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4915.01,
+          "C4_latency_ms": 7769.59
+        },
+        {
+          "sample_id": "mmlb-0250-016ef56118",
+          "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+          "gold_pages": [
+            5,
+            7,
+            9,
+            10
+          ],
+          "C3_pages": [
+            0,
+            9,
+            14
+          ],
+          "C4_pages": [
+            0,
+            9,
+            14,
+            15
+          ],
+          "added_pages": [
+            15
+          ],
+          "added_page_contains_gold": false,
+          "C3_retrieval_condition": "PARTIAL",
+          "C4_retrieval_condition": "PARTIAL",
+          "C3_raw_prediction": "This paper answers five research questions.",
+          "C4_raw_prediction": "This paper answers five research questions.",
+          "C3_extracted_answer": "5",
+          "C4_extracted_answer": "5",
+          "C3_score": 0.0,
+          "C4_score": 0.0,
+          "C3_latency_ms": 4760.24,
+          "C4_latency_ms": 7666.43
+        }
+      ]
+    }
+  },
+  "association_only": true,
+  "context_burden_candidate_label": "C3_TO_C4_CONTEXT_BURDEN_CANDIDATES",
+  "expansion_benefit_candidate_label": "C3_TO_C4_EXPANSION_BENEFIT_CANDIDATES"
+}

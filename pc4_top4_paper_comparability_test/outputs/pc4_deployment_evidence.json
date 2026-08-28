@@ -1,0 +1,20 @@
+{
+  "observed_case": "CASE_B",
+  "raw_deltas": {
+    "C4_minus_C3_acc": -0.010098039215686305,
+    "C4_minus_C3_f1": -0.015069544887317599,
+    "C4_minus_C3_recall": 0.07766666666666666,
+    "C4_minus_C3_latency_ms": 3571.4130000000005
+  },
+  "selection": "DEFERRED",
+  "hard_winner_rule": false,
+  "factors_for_next_milestone": [
+    "ACC",
+    "F1",
+    "latency",
+    "CUDA allocator telemetry",
+    "OOM stability",
+    "implementation complexity",
+    "citation behavior"
+  ]
+}

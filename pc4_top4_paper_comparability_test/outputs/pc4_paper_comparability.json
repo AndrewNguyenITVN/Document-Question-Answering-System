@@ -1,0 +1,21 @@
+{
+  "original_m3docrag": {
+    "pages": 4,
+    "reader": "Qwen2-VL-7B"
+  },
+  "pc4": {
+    "pages": 4,
+    "reader": "Qwen2.5-VL-3B NF4 Reader64",
+    "hardware": "RTX 3060 12GB",
+    "population": "final held-out subset"
+  },
+  "improved_comparability": "page-budget structure only",
+  "not_apples_to_apples": [
+    "reader differs",
+    "model version differs",
+    "hardware differs",
+    "population differs",
+    "evaluation implementation/setup may differ"
+  ],
+  "absolute_score_reproduction_claim": false
+}
