@@ -1,0 +1,16 @@
+{
+  "status": "BFULL_RAW_PREDICTIONS_LOCKED_BEFORE_GOLD_EVALUATION",
+  "created_utc": "2026-08-28T10:22:56.736651+00:00",
+  "retrieval_lock_sha256": "fcd212f7d811940be4812bceec63fc4f0276d3438d3b387ea6abc979f69f7fd1",
+  "page_inputs_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "raw_predictions_sha256": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e",
+  "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2",
+  "rows": 1091,
+  "completed": 1091,
+  "failures": 0,
+  "oom": 0,
+  "gold_answers_loaded": false,
+  "evaluation_metadata_loaded": false,
+  "git_commit_before_lock": "1f0911d6767db386b23c4f73f6fef6c00ee9ecbf"
+}
