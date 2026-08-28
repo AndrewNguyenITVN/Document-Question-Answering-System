@@ -907,5 +907,7 @@
       "matching_f12_systems": [],
       "order_sensitive_identity": "f3a9e4765bf7960761c1c318e8c62a79bbbd3342deb42f92de9be7c714716db5"
     }
-  ]
+  ],
+  "status": "ORACLE_RAW_GENERATION_COMPLETE",
+  "all_reuse_identity_verified": true
 }

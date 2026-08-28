@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "F13_ORACLE_RAW_LOCKED_BEFORE_GPT",
+  "created_utc": "2026-08-28T04:57:40.495668+00:00",
+  "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+  "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "f12_main_lock_sha256": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+  "oracle_inputs_sha256": "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+  "oracle_raw_sha256": "4728799160689f1d3a4a7380068c8882bd93191ee66f892355b83fd5ca036762",
+  "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2",
+  "git_commit_before_raw_lock": "fa32a09d3569d1459315b4fc374afc416f94abbc",
+  "rows": 150,
+  "completed": 150,
+  "runtime_failures": 0,
+  "unique_reader_calls": 150,
+  "reused_calls": 0,
+  "evaluator_loaded_during_generation": false
+}
