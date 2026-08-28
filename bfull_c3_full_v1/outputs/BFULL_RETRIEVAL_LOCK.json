@@ -1,0 +1,18 @@
+{
+  "status": "BFULL_RETRIEVAL_LOCKED_BEFORE_READER",
+  "created_utc": "2026-08-28T08:44:35.369985+00:00",
+  "deployment_tag": "deployment-c3-freeze-v1",
+  "deployment_tag_commit": "8487be71d28ce69f43f5a3ce3541aa5dc67e9ade",
+  "dataset_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+  "dataset_verification_sha256": "5000188e4f337edfad231535c4746f679946f6fff54f13dc48b20250cbc5f984",
+  "full_rankings_sha256": "0889a4b156f5d7c9df4bf746a618220a3c4cb8371cad47d556bb56e9693eefd0",
+  "c3_page_inputs_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "cache_manifest_sha256": "5bac8096e9afc87570e6865821a98339a7917dde140cb0d43e4fe4a216c448ee",
+  "retriever_configuration_sha256": "cba4e4848379f0882eaf1264e9cba74cc0262baf8735d9b84d3832f5fc5c1ea0",
+  "rows": 1091,
+  "documents": 135,
+  "gold_answers_loaded": false,
+  "gold_evidence_loaded": false,
+  "full_retrieval_gold_metrics": "NOT_REPORTED_BY_DESIGN",
+  "git_commit_before_lock": "5e33bd9714e2265c31b9e245437b0cc778a44ae2"
+}

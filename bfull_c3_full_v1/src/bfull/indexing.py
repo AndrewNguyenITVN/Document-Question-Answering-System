@@ -33,7 +33,7 @@ def _valid_embed(root,doc,page_count,c):
     return m if exact else None
 def _patch_local_meta(doc,pdf_sha,page_count,c):
     p=LOCAL_EMBED/doc/"metadata.json"; m=read_json(p); r=c["retriever"]
-    m.update({"pdf_sha256":pdf_sha,"number_of_pages":page_count,"backbone_revision":r["backbone_revision"],"adapter_revision":r["adapter_revision"],"render_dpi":144,"processor_configuration_sha256":canonical_sha({"backbone":r["backbone"],"adapter":r["adapter"]}),"scoring_configuration_sha256":canonical_sha({"scoring":r["scoring"],"tie_break":r["tie_break"]}),"embedding_schema_version":1})
+    m.update({"model_name":r["backbone"],"adapter_name":r["adapter"],"pdf_sha256":pdf_sha,"number_of_pages":page_count,"backbone_revision":r["backbone_revision"],"adapter_revision":r["adapter_revision"],"render_dpi":144,"processor_configuration_sha256":canonical_sha({"backbone":r["backbone"],"adapter":r["adapter"]}),"scoring_configuration_sha256":canonical_sha({"scoring":r["scoring"],"tie_break":r["tie_break"]}),"embedding_schema_version":1})
     m["cache_identity_sha256"]=canonical_sha({k:m[k] for k in ("doc_id","pdf_sha256","number_of_pages","render_dpi","backbone_revision","adapter_revision","processor_configuration_sha256","scoring_configuration_sha256","embedding_schema_version")}); write_json(p,m); return m
 
 def ensure_doc(doc,runtime,manifest):
@@ -61,7 +61,11 @@ def run():
     for i,(r,p,s) in enumerate(zip(old_r,old_p,samples)):
         if r["sample_id"]!=s["sample_id"] or p["sample_id"]!=s["sample_id"]: raise RuntimeError(f"Checkpoint order mismatch {i}")
     existing_manifest=read_json(OUTPUTS/"bfull_colpali_cache_manifest.json") if (OUTPUTS/"bfull_colpali_cache_manifest.json").exists() else {"documents":[]}; manifest={x["document_id"]:x for x in existing_manifest.get("documents",[])}
-    runtime=ColPaliRuntime(c["retriever"]["backbone"],c["retriever"]["adapter"]); import torch
+    hf=Path.home()/".cache"/"huggingface"/"hub"
+    backbone=hf/"models--vidore--colpaligemma-3b-pt-448-base"/"snapshots"/c["retriever"]["backbone_revision"]
+    adapter=hf/"models--vidore--colpali-v1.2"/"snapshots"/c["retriever"]["adapter_revision"]
+    if not backbone.is_dir() or not adapter.is_dir(): raise RuntimeError("Pinned ColPali snapshots are not available locally")
+    runtime=ColPaliRuntime(str(backbone),str(adapter)); import torch
     image_hashes={}; docs={}
     for index,s in enumerate(samples[len(old_r):],start=len(old_r)):
         doc=s["doc_id"]
