@@ -1,0 +1,57 @@
+{
+  "answer": "61",
+  "retrieval_policy": "S3",
+  "sources": [
+    {
+      "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_idx": 3,
+      "page_number": 4,
+      "rank": 1,
+      "retriever": "s3",
+      "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0003.png",
+      "page_image_sha256": "21c8ba1a755e62ff84fd8deaac8a535207cc7d7fdaf55b26fad1f3de377883ad"
+    },
+    {
+      "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_idx": 9,
+      "page_number": 10,
+      "rank": 2,
+      "retriever": "s3",
+      "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0009.png",
+      "page_image_sha256": "345c7934a320ab397e18c3010a510f376152d51de0c7620f1810d7347492c8a7"
+    },
+    {
+      "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_idx": 5,
+      "page_number": 6,
+      "rank": 3,
+      "retriever": "s3",
+      "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0005.png",
+      "page_image_sha256": "f2658f4fffd180680cb6c0752337151976f633261215efb0c93430e06e170b4e"
+    },
+    {
+      "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_idx": 10,
+      "page_number": 11,
+      "rank": 4,
+      "retriever": "s3",
+      "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0010.png",
+      "page_image_sha256": "4eabc32ba21a5234da8cdbf461c725d90a7ceb3f52f58b8974b4eeef2ad6b13a"
+    },
+    {
+      "document_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "page_idx": 4,
+      "page_number": 5,
+      "rank": 5,
+      "retriever": "s3",
+      "page_image_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\f11_final_retrieval_test\\cache\\pages_144dpi\\PP_2021.04.22_voting-access_REPORT.pdf\\page_0004.png",
+      "page_image_sha256": "031498139d20105978a5d42c591b048e45e31749e65b576ccd55f926d716f839"
+    }
+  ],
+  "latency_ms": {
+    "retrieval": 84.81605260002394,
+    "reader": 33829.44,
+    "total": 33914.25605260002
+  },
+  "warnings": []
+}

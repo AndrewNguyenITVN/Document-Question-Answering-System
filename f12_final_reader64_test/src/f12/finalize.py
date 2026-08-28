@@ -32,7 +32,7 @@ def _pct(value: float) -> str:
     return f"{100 * value:.2f}%"
 
 
-def _report(metrics: dict, comparisons: dict, significance: dict, resources: dict, deployment: dict, reuse: dict, main_table: dict, interpretation: str) -> str:
+def _report(metrics: dict, comparisons: dict, significance: dict, resources: dict, deployment: dict, reuse: dict, main_table: dict, interpretation: str, problems: list[dict]) -> str:
     lines = [
         "# F1.2 Final Reader64 Report",
         "",
@@ -99,7 +99,12 @@ def _report(metrics: dict, comparisons: dict, significance: dict, resources: dic
         "", "S3 logical BGE invocation rate is 90%; index/build time is excluded.", "",
         "## 31. Future chatbot answer/source schema", "", "A zero-based internal page_idx and one-based UI page_number example is persisted; no BEAI code changed.", "",
         "## 32. Reproducibility", "", "Use the preregistered config, frozen page inputs, raw locks, pinned environment, and commands in README.", "",
-        "## 33. Problems/deviations", "", "Runtime warnings/errors are recorded in the manifest. No scientific configuration changed after preregistration.", "",
+        "## 33. Problems/deviations", "",
+    ]
+    for problem in problems:
+        lines.append(f"- {problem['event']}: {problem['resolution']}")
+    lines += [
+        "", "Runtime warnings/errors are recorded in the manifest. No scientific configuration changed after preregistration.", "",
         "## 34. Limitations", "", "Answerable-only closed-document benchmark; categories overlap; GPT extraction is an evaluator stage; F1.3 decomposition is intentionally absent.", "",
         "## 35. Final held-out QA interpretation", "", interpretation, "",
         "## 36. Recommendation for F1.3", "", "After review, run frozen Oracle64 and retrieval/reader/evaluator decomposition. Do not start automatically.", "",
@@ -184,8 +189,22 @@ def finalize() -> dict:
         interpretation = "S3 and C5 produced similar final QA under the frozen reader."
     else:
         interpretation = "The S3 retrieval policy did not improve final end-to-end QA relative to C5."
+    problems = [
+        {
+            "event": "The C5 generation process was interrupted after 36 rows by the execution environment",
+            "resolution": "the frozen run resumed from the validated per-QA checkpoint; 150/150 rows completed with one restart and no configuration change",
+        },
+        {
+            "event": "The first C3 GPT extraction attempt had no sandbox network access and persisted one failed checkpoint row",
+            "resolution": "the genuine checkpoint-recovery bug was fixed in commit 5554414; only that failed sample was retried, the other 149 successful API responses were preserved, and evaluator/model/prompt/scoring remained frozen",
+        },
+        {
+            "event": "Windows WDDM CUDA allocator telemetry exceeded the nominal 12 GB dedicated VRAM value for five-page runs",
+            "resolution": "reported allocated/reserved values are allocator telemetry, not physical dedicated-VRAM measurements; all runs completed with zero OOM",
+        },
+    ]
     report_path = ROOT / "F12_FINAL_READER64_REPORT.md"
-    report_path.write_text(_report(metrics, comparisons, significance, resources, deployment, reuse, main_table, interpretation), encoding="utf-8")
+    report_path.write_text(_report(metrics, comparisons, significance, resources, deployment, reuse, main_table, interpretation, problems), encoding="utf-8")
     lock_inputs = [
         *(raw_predictions(system) for system in SYSTEMS),
         *(extracted_predictions(system) for system in SYSTEMS),
@@ -259,7 +278,7 @@ def finalize() -> dict:
         "deployment_cost": deployment,
         "interpretation": interpretation,
         "scientific_configuration_changed": False,
-        "problems_deviations": [],
+        "problems_deviations": problems,
         "artifact_sha256": {},
         "manifest_canonical_sha256": None,
     }
@@ -268,4 +287,3 @@ def finalize() -> dict:
     manifest["manifest_canonical_sha256"] = canonical_sha({key: value for key, value in manifest.items() if key != "manifest_canonical_sha256"})
     write_json(OUTPUTS / "f12_experiment_manifest.json", manifest)
     return {"acceptance": acceptance["all_pass"], "interpretation": interpretation, "main_result_lock_sha256": sha256_file(OUTPUTS / "F12_MAIN_FINAL_RESULTS_LOCK.json"), "metrics": {system: metrics[system]["overall"] for system in SYSTEMS}}
-

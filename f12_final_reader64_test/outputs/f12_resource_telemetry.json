@@ -1,0 +1,66 @@
+{
+  "C3": {
+    "logical_predictions": 150,
+    "unique_reader_calls": 150,
+    "reused_calls": 0,
+    "logical_average_reader_ms": 5100.970533333333,
+    "logical_median_reader_ms": 4928.595,
+    "logical_p95_reader_ms": 6339.15,
+    "logical_max_reader_ms": 7292.56,
+    "average_output_tokens": 12.906666666666666,
+    "peak_cuda_allocated_mb": 7639.58,
+    "peak_cuda_reserved_mb": 7926.0,
+    "oom_count": 0,
+    "generation_failure_count": 0,
+    "generation_process_starts": 1,
+    "completed_generation_runs": 1,
+    "restart_count": 0
+  },
+  "C5": {
+    "logical_predictions": 150,
+    "unique_reader_calls": 150,
+    "reused_calls": 0,
+    "logical_average_reader_ms": 37517.793,
+    "logical_median_reader_ms": 36178.130000000005,
+    "logical_p95_reader_ms": 43537.5,
+    "logical_max_reader_ms": 47475.61,
+    "average_output_tokens": 13.446666666666667,
+    "peak_cuda_allocated_mb": 16789.23,
+    "peak_cuda_reserved_mb": 17054.0,
+    "oom_count": 0,
+    "generation_failure_count": 0,
+    "generation_process_starts": 2,
+    "completed_generation_runs": 1,
+    "restart_count": 1
+  },
+  "S3": {
+    "logical_predictions": 150,
+    "unique_reader_calls": 132,
+    "reused_calls": 18,
+    "logical_average_reader_ms": 37683.752400000005,
+    "logical_median_reader_ms": 36453.25,
+    "logical_p95_reader_ms": 43225.17,
+    "logical_max_reader_ms": 45726.84,
+    "average_output_tokens": 14.426666666666666,
+    "peak_cuda_allocated_mb": 16789.23,
+    "peak_cuda_reserved_mb": 17052.0,
+    "oom_count": 0,
+    "generation_failure_count": 0,
+    "generation_process_starts": 1,
+    "completed_generation_runs": 1,
+    "restart_count": 0
+  },
+  "environment": {
+    "torch": "2.6.0+cu126",
+    "cuda": "12.6",
+    "transformers": "4.49.0",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "model_parameter_devices": [
+      "cuda:0"
+    ],
+    "driver": "560.94",
+    "wddm_note": "CUDA allocator allocated/reserved values are not physical dedicated VRAM usage under Windows WDDM."
+  }
+}

@@ -1,0 +1,4206 @@
+{
+  "transitions": {
+    "comparison": "C3_vs_C5",
+    "classes": {
+      "RESCUE": {
+        "count": 9,
+        "records": [
+          {
+            "sample_id": "mmlb-0553-65e7af5e2e",
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "question": "What is the bus route number that appears in the figure of this document?",
+            "gold_answer": "179",
+            "audited_gold_pages": [
+              11
+            ],
+            "C5_pages": [
+              9,
+              36,
+              11,
+              8,
+              42
+            ],
+            "C3_pages": [
+              9,
+              36,
+              11
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "The bus route number that appears in the figure of this document is 179.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "179",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0496-3b92805b4c",
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "question": "What's the value of the smallest bar in the graph about the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic?",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              20,
+              15,
+              4,
+              18,
+              11
+            ],
+            "C3_pages": [
+              20,
+              15,
+              4
+            ],
+            "C5_raw_prediction": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- Among those who identify as Hispanic, 97% self-identify as Hispanic.\n- Among those who identify as non-Hispanic,",
+            "C3_raw_prediction": "The smallest bar in the graph represents the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic. According to the data provided:\n\n- For Hispanics, the smallest bar shows that 3% identify as Non-Hispanic.\n- For non-Hispanics, the smallest",
+            "C5_extracted_answer": "97",
+            "C3_extracted_answer": "3",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0801-2b4505c143",
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "question": "What are the services of ValueEdge ops?",
+            "gold_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+            "audited_gold_pages": [
+              16
+            ],
+            "C5_pages": [
+              16,
+              9,
+              18,
+              5,
+              7
+            ],
+            "C3_pages": [
+              16,
+              9,
+              18
+            ],
+            "C5_raw_prediction": "The services of ValueEdge ops include Plan, Build, Test, Deliver, and Run.",
+            "C3_raw_prediction": "The services of ValueEdge ops include Traceability, Data Lake, Integration, Security, and Orchestration.",
+            "C5_extracted_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+            "C3_extracted_answer": "['Traceability', 'Data Lake', 'Integration', 'Security', 'Orchestration']",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0778-7595d5f4cb",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "At which step, the loss spikes when without QK-norm?",
+            "gold_answer": "150k",
+            "audited_gold_pages": [
+              5
+            ],
+            "C5_pages": [
+              6,
+              5,
+              21,
+              7,
+              11
+            ],
+            "C3_pages": [
+              6,
+              5,
+              21
+            ],
+            "C5_raw_prediction": "The loss spikes at approximately 60k steps when training Chameleon-7B with QK-Norm and dropout.",
+            "C3_raw_prediction": "The loss spikes at approximately 50k steps when training Chameleon-7B with QK-Norm and dropout.",
+            "C5_extracted_answer": "60k",
+            "C3_extracted_answer": "50k",
+            "C5_score": 0.0,
+            "C3_score": 0.75
+          },
+          {
+            "sample_id": "mmlb-0935-a1da8ab5af",
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "question": "TOP security concerns of computerized medical information DIAGRAM DISCUSSED ABOUT WHICH YEAR? List all of them like ['2014', '2018', '2020'].",
+            "gold_answer": "[2005, 2006]",
+            "audited_gold_pages": [
+              11
+            ],
+            "C5_pages": [
+              11,
+              8,
+              12,
+              9,
+              4
+            ],
+            "C3_pages": [
+              11,
+              8,
+              12
+            ],
+            "C5_raw_prediction": "['2006']",
+            "C3_raw_prediction": "['2005', '2006']",
+            "C5_extracted_answer": "['2006']",
+            "C3_extracted_answer": "['2005', '2006']",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0348-b229a35472",
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "question": "In the year when 58% of people thought it was too early to tell if Trump was a successful president, how many people believed that his economic policies had not much effect on the economic situation?",
+            "gold_answer": "49%",
+            "audited_gold_pages": [
+              12,
+              13
+            ],
+            "C5_pages": [
+              3,
+              12,
+              4,
+              6,
+              2
+            ],
+            "C3_pages": [
+              3,
+              12,
+              4
+            ],
+            "C5_raw_prediction": "29",
+            "C3_raw_prediction": "49",
+            "C5_extracted_answer": "29",
+            "C3_extracted_answer": "49",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0307-c6007d9e43",
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "question": "For the users with the safety approval of UL Listed and CSA , what is the second bullet point for safety?",
+            "gold_answer": "Operate the unit on 100-240V AC only. ",
+            "audited_gold_pages": [
+              24
+            ],
+            "C5_pages": [
+              24,
+              37,
+              0,
+              18,
+              31
+            ],
+            "C3_pages": [
+              24,
+              37,
+              0
+            ],
+            "C5_raw_prediction": "The second bullet point for safety is \"This unit is heavy. Make sure to unpack and move the unit with two or more people.\"",
+            "C3_raw_prediction": "The second bullet point for safety is \"Operate the unit on 100-240V AC only.\"",
+            "C5_extracted_answer": "This unit is heavy. Make sure to unpack and move the unit with two or more people.",
+            "C3_extracted_answer": "Operate the unit on 100-240V AC only.",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0524-b27d0d6703",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "In the two years 2013-2014, in which year is there a lower percentage of users from rural locations on the platform whose measurement tools include Twitter Analytics, Followerwonk, Buffer, and TweetReach?",
+            "gold_answer": "2013",
+            "audited_gold_pages": [
+              14,
+              18
+            ],
+            "C5_pages": [
+              14,
+              18,
+              19,
+              17,
+              7
+            ],
+            "C3_pages": [
+              14,
+              18,
+              19
+            ],
+            "C5_raw_prediction": "2014",
+            "C3_raw_prediction": "2013",
+            "C5_extracted_answer": "2014",
+            "C3_extracted_answer": "2013",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0287-cdb34901a2",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "How many prompts instruction examples are listed in the main body of the paper? Please writhe down the answer in float format.",
+            "gold_answer": "4",
+            "audited_gold_pages": [
+              2,
+              3
+            ],
+            "C5_pages": [
+              3,
+              2,
+              4,
+              5,
+              9
+            ],
+            "C3_pages": [
+              3,
+              2,
+              4
+            ],
+            "C5_raw_prediction": "6",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "6.0",
+            "C3_extracted_answer": "4.0",
+            "C5_score": 0.0,
+            "C3_score": 1.0
+          }
+        ]
+      },
+      "REGRESSION": {
+        "count": 5,
+        "records": [
+          {
+            "sample_id": "mmlb-0525-5720c0d1e4",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "In 2013, what is the total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories on the platform whose metrics include Followers, Tweet Clicks, Video Views, Tweet Reach, Engagement Rate, Completion Rate, Engagement: Mentions, Retweets, Likes, Top Tweet, Top Mention, Top Follower, Top Media Tweet, and Twitter Referral Traffic?",
+            "gold_answer": "32",
+            "audited_gold_pages": [
+              14,
+              17
+            ],
+            "C5_pages": [
+              17,
+              14,
+              22,
+              12,
+              18
+            ],
+            "C3_pages": [
+              17,
+              14,
+              22
+            ],
+            "C5_raw_prediction": "The total percentage of online adult users in the \"White, Non-Hispanic\" and \"Hispanic\" categories on the platform whose metrics include the specified items is 32%.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "32",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 1.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0281-da46d5a916",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "How many numbers with blue color are mentioned in the example figure of question-guidue reasoning?",
+            "gold_answer": "2",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              0,
+              1,
+              5,
+              4,
+              9
+            ],
+            "C3_pages": [
+              0,
+              1,
+              5
+            ],
+            "C5_raw_prediction": "There are two numbers with blue color mentioned in the example figure of question-guided reasoning.",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "2",
+            "C3_extracted_answer": "4",
+            "C5_score": 1.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0974-c7ae94911b",
+            "doc_id": "2312.04350v3.pdf",
+            "question": "how many key steps did the author divide causal inference into?",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              1
+            ],
+            "C5_pages": [
+              5,
+              2,
+              12,
+              15,
+              21
+            ],
+            "C3_pages": [
+              5,
+              2,
+              12
+            ],
+            "C5_raw_prediction": "The author divided causal inference into six key steps:\n\n1. **Rung 1 (\"seeing\")**: This step involves identifying statistical associations and causal dependencies within the data.\n\n2. **Rung 2 (\"doing\")**: This step deals with counterfactual reasoning, considering what would happen if certain conditions were different.",
+            "C3_raw_prediction": "The author divided causal inference into three key steps: \"seeing\", \"doing\", and \"imagining\".",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "3",
+            "C5_score": 1.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0326-6fd4656cb8",
+            "doc_id": "obs-productdesc-en.pdf",
+            "question": "How many end-use mobile electronic devices are contained in the Enterprise cloud boxes (web disks) in the flow chart? ",
+            "gold_answer": "4",
+            "audited_gold_pages": [
+              21
+            ],
+            "C5_pages": [
+              20,
+              21,
+              14,
+              19,
+              3
+            ],
+            "C3_pages": [
+              20,
+              21,
+              14
+            ],
+            "C5_raw_prediction": "The flow chart shows that there are four types of end-use mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+            "C3_raw_prediction": "The flow chart shows that there are four types of mobile electronic devices: mobile phones, PCs, tablets, and cloud desktops.",
+            "C5_extracted_answer": "4",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 1.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0004-b7ef2aa43d",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "Among all charts in this report, how many compare between the general public with the Latinos/Hispanics? A few small charts sharing the same chart title is considered one chart. ",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              3,
+              6,
+              8,
+              9,
+              12,
+              13
+            ],
+            "C5_pages": [
+              3,
+              13,
+              12,
+              8,
+              9
+            ],
+            "C3_pages": [
+              3,
+              13,
+              12
+            ],
+            "C5_raw_prediction": "6",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "4",
+            "C5_score": 1.0,
+            "C3_score": 0.0
+          }
+        ]
+      },
+      "PARTIAL_IMPROVEMENT": {
+        "count": 0,
+        "records": []
+      },
+      "PARTIAL_REGRESSION": {
+        "count": 1,
+        "records": [
+          {
+            "sample_id": "mmlb-0144-e50d5ca8ea",
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "question": "Where is the complainant from? Your answer should be formatted as \"[City], [State]\"",
+            "gold_answer": "Las Vegas, Nevada",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              10,
+              8,
+              12,
+              0,
+              7
+            ],
+            "C3_pages": [
+              10,
+              8,
+              12
+            ],
+            "C5_raw_prediction": "Las Vegas, Nevada",
+            "C3_raw_prediction": "Las Vegas, NV",
+            "C5_extracted_answer": "Las Vegas, Nevada",
+            "C3_extracted_answer": "Las Vegas, NV",
+            "C5_score": 1.0,
+            "C3_score": 0.7647058823529411
+          }
+        ]
+      },
+      "UNCHANGED": {
+        "count": 135,
+        "records": [
+          {
+            "sample_id": "mmlb-0924-656d8781b0",
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "question": "What percentage of Republicans strongly favor automatically registering all eligible citizens to vote?",
+            "gold_answer": "14%",
+            "audited_gold_pages": [
+              8
+            ],
+            "C5_pages": [
+              3,
+              9,
+              5,
+              8,
+              0
+            ],
+            "C3_pages": [
+              3,
+              9,
+              5
+            ],
+            "C5_raw_prediction": "38",
+            "C3_raw_prediction": "38",
+            "C5_extracted_answer": "38",
+            "C3_extracted_answer": "38",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1090-9f01448fd7",
+            "doc_id": "3M_2018_10K.pdf",
+            "question": "What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",
+            "gold_answer": "-3.65%",
+            "audited_gold_pages": [
+              63
+            ],
+            "C5_pages": [
+              27,
+              29,
+              63,
+              36,
+              26
+            ],
+            "C3_pages": [
+              27,
+              29,
+              63
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0002-2e0634f583",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "From this report, which subgroup among Hispanics has gained most confidence from 2008 to 2015? ",
+            "gold_answer": "Some college or more",
+            "audited_gold_pages": [
+              13
+            ],
+            "C5_pages": [
+              3,
+              8,
+              5,
+              13,
+              12
+            ],
+            "C3_pages": [
+              3,
+              8,
+              5
+            ],
+            "C5_raw_prediction": "Among Hispanics",
+            "C3_raw_prediction": "Hispanic",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0649-09a7be7785",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "For all the papers that are listed in Table 1 and Table 2, how many of them are proposed in 2021?",
+            "gold_answer": "1",
+            "audited_gold_pages": [
+              4,
+              5
+            ],
+            "C5_pages": [
+              5,
+              14,
+              4,
+              17,
+              22
+            ],
+            "C3_pages": [
+              5,
+              14,
+              4
+            ],
+            "C5_raw_prediction": "To determine how many papers from Tables 1 and 2 were proposed in 2021, I'll go through each paper's publication year:\n\n1. **Table 1 (Training-time Correction):**\n   - \"Self-Verification\" by Wang et al., 2023\n   - \"",
+            "C3_raw_prediction": "To determine how many papers from Tables 1 and 2 were proposed in 2021, I'll go through each paper's publication year:\n\n1. **Table 1 (Training-time Correction):**\n   - Self-Verification (Weng et al., 2023) - 20",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Fail to answer",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0887-3dcb35feb2",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "List all the sections that discuss about the experiment setup?",
+            "gold_answer": "['Section 4.1', 'Section 4.2', 'Section 4.3', 'Appendix A']",
+            "audited_gold_pages": [
+              6,
+              7,
+              8,
+              9,
+              27
+            ],
+            "C5_pages": [
+              41,
+              16,
+              5,
+              27,
+              17
+            ],
+            "C3_pages": [
+              41,
+              16,
+              5
+            ],
+            "C5_raw_prediction": "Sections A, B, C, D, E, F, G, and H discuss about the experiment setup.",
+            "C3_raw_prediction": "The sections that discuss about the experiment setup are Section 6.1 and Section 6.2.",
+            "C5_extracted_answer": "['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']",
+            "C3_extracted_answer": "['Section 6.1', 'Section 6.2']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0202-9fc3dad6e5",
+            "doc_id": "Macbook_air.pdf",
+            "question": "List all the countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.). Your answer should be in English.",
+            "gold_answer": "['Canada', 'Europe', 'Korea', 'Singapore', 'Taiwan', 'China', 'Netherlands', 'Germany']",
+            "audited_gold_pages": [
+              65,
+              66,
+              67
+            ],
+            "C5_pages": [
+              5,
+              64,
+              67,
+              65,
+              74
+            ],
+            "C3_pages": [
+              5,
+              64,
+              67
+            ],
+            "C5_raw_prediction": "Taiwan, Korea, Singapore, Malaysia, Thailand, Indonesia, Philippines, Vietnam, China",
+            "C3_raw_prediction": "The countries/regions mentioned in the \"Regulatory Compliance Information\" part of this guidebook (except the U.S.) are:\n\n- European Union\n- Germany\n- Taiwan",
+            "C5_extracted_answer": "['Taiwan', 'Korea', 'Singapore', 'Malaysia', 'Thailand', 'Indonesia', 'Philippines', 'Vietnam', 'China']",
+            "C3_extracted_answer": "['European Union', 'Germany', 'Taiwan']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0083-e73f9774a4",
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "question": "What is the time on the gallery screenshot when demostrating how to set galley watch faces?",
+            "gold_answer": "10:08AM",
+            "audited_gold_pages": [
+              38,
+              39,
+              40
+            ],
+            "C5_pages": [
+              40,
+              38,
+              37,
+              39,
+              36
+            ],
+            "C3_pages": [
+              40,
+              38,
+              37
+            ],
+            "C5_raw_prediction": "The time on the gallery screenshot is 10:08.",
+            "C3_raw_prediction": "The time on the gallery screenshot is 10:08.",
+            "C5_extracted_answer": "10:08",
+            "C3_extracted_answer": "10:08",
+            "C5_score": 0.7142857142857143,
+            "C3_score": 0.7142857142857143
+          },
+          {
+            "sample_id": "mmlb-0341-fa191b19d3",
+            "doc_id": "welcome-to-nus.pdf",
+            "question": "How many Halls of Residence,  Residential colleges,  and student residences are there in NUS respectively? Please write the answer in list with ascending order, e.g., [\"1\",\"2\"]",
+            "gold_answer": "['2', '5', '7']",
+            "audited_gold_pages": [
+              16,
+              17
+            ],
+            "C5_pages": [
+              11,
+              16,
+              3,
+              10,
+              5
+            ],
+            "C3_pages": [
+              11,
+              16,
+              3
+            ],
+            "C5_raw_prediction": "[\"6\",\"7\",\"8\"]",
+            "C3_raw_prediction": "[\"5\",\"6\",\"7\"]",
+            "C5_extracted_answer": "[\"6\", \"7\", \"8\"]",
+            "C3_extracted_answer": "[\"5\", \"6\", \"7\"]",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0121-9fd9661520",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "Enumerate all chapter names (for example, Sharp divides in German and American views of security issues, from use of force to defense budgeting) that discussed the relationship between Germany or the U.S. with NATO. Your answer should be a list.",
+            "gold_answer": "['Sharp divides in German and American views of security issues, from use of force to defense budgeting', 'Americans and Germans differ in their views of international organizations and leaders']",
+            "audited_gold_pages": [
+              5,
+              16
+            ],
+            "C5_pages": [
+              3,
+              5,
+              7,
+              16,
+              13
+            ],
+            "C3_pages": [
+              3,
+              5,
+              7
+            ],
+            "C5_raw_prediction": "['Americans and Germans Differ in Their Views of NATO']",
+            "C3_raw_prediction": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans take opposing views on whether their country should defend NATO allies against Russia']",
+            "C5_extracted_answer": "['Americans and Germans Differ in Their Views of NATO']",
+            "C3_extracted_answer": "['Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans take opposing views on whether their country should defend NATO allies against Russia']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1066-796a863da4",
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "question": "what is the FY2015 operating cash flow ratio for Adobe?",
+            "gold_answer": "0.66",
+            "audited_gold_pages": [
+              58,
+              62
+            ],
+            "C5_pages": [
+              28,
+              38,
+              85,
+              15,
+              6
+            ],
+            "C3_pages": [
+              28,
+              38,
+              85
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0776-0bcfcbd9c5",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "Does llama-1 apply qknorm? Directly answer 'yse' or 'no'",
+            "gold_answer": "no",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              6,
+              5,
+              7,
+              15,
+              14
+            ],
+            "C3_pages": [
+              6,
+              5,
+              7
+            ],
+            "C5_raw_prediction": "yes",
+            "C3_raw_prediction": "yes",
+            "C5_extracted_answer": "yes",
+            "C3_extracted_answer": "yes",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0146-be00009431",
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "question": "When the complainant applied for return? Format your answer as YYYY-MM-DD.",
+            "gold_answer": "2014-10-06",
+            "audited_gold_pages": [
+              14
+            ],
+            "C5_pages": [
+              14,
+              13,
+              6,
+              5,
+              15
+            ],
+            "C3_pages": [
+              14,
+              13,
+              6
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0967-98b640f826",
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "question": "How many times does \"Barclays\" appear on page 4?",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              3
+            ],
+            "C5_pages": [
+              3,
+              0,
+              2,
+              38,
+              16
+            ],
+            "C3_pages": [
+              3,
+              0,
+              2
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1038-0263f361ad",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "what is operating leases occurred in FY 2015 for Netfilx?Answer in million.",
+            "gold_answer": "34.7",
+            "audited_gold_pages": [
+              53
+            ],
+            "C5_pages": [
+              39,
+              44,
+              71,
+              66,
+              41
+            ],
+            "C3_pages": [
+              39,
+              44,
+              71
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0101-9a98999d6f",
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "question": "Student from which major has a picture of playing badminton in this brochure?",
+            "gold_answer": "Medicine",
+            "audited_gold_pages": [
+              21
+            ],
+            "C5_pages": [
+              21,
+              11,
+              20,
+              13,
+              19
+            ],
+            "C3_pages": [
+              21,
+              11,
+              20
+            ],
+            "C5_raw_prediction": "The student from the Biological Sciences and Psychology major has a picture of playing badminton in this brochure.",
+            "C3_raw_prediction": "The student from the Communication Studies major has a picture of playing badminton in this brochure.",
+            "C5_extracted_answer": "Biological Sciences and Psychology",
+            "C3_extracted_answer": "Communication Studies",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0960-d6c6c8a968",
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "question": "Does CFCs causes skin burn? Directly answer 'yes' or 'no'.",
+            "gold_answer": "Yes",
+            "audited_gold_pages": [
+              19,
+              20
+            ],
+            "C5_pages": [
+              20,
+              19,
+              3,
+              13,
+              12
+            ],
+            "C3_pages": [
+              20,
+              19,
+              3
+            ],
+            "C5_raw_prediction": "Yes.",
+            "C3_raw_prediction": "Yes.",
+            "C5_extracted_answer": "Yes",
+            "C3_extracted_answer": "Yes",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0327-4201c6d38d",
+            "doc_id": "obs-productdesc-en.pdf",
+            "question": "How many common operations supported by each system-defined policy or role of OBS? Write down the answer in int format.",
+            "gold_answer": "42",
+            "audited_gold_pages": [
+              40,
+              41,
+              42,
+              43
+            ],
+            "C5_pages": [
+              40,
+              39,
+              38,
+              45,
+              23
+            ],
+            "C3_pages": [
+              40,
+              39,
+              38
+            ],
+            "C5_raw_prediction": "10",
+            "C3_raw_prediction": "10",
+            "C5_extracted_answer": "10",
+            "C3_extracted_answer": "10",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0305-f1576c2ab5",
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "question": "A transmitter operating at a frequency of 500 MHz has a rated maximum output power of 10 W. Using the recommended separation distances between portable and mobile RF communications equipment and the M270TF-XXX / M320TF-XXX, calculate the minimum separation distance required for this transmitter. Write down the answer in float format with 2 decimals.",
+            "gold_answer": "2.92",
+            "audited_gold_pages": [
+              22
+            ],
+            "C5_pages": [
+              22,
+              21,
+              19,
+              24,
+              20
+            ],
+            "C3_pages": [
+              22,
+              21,
+              19
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0248-a4551fa648",
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "question": "What is the sum of the number of cars in the figures on page 2 and the number of bars in the figures on page 4? Write the answer in int format.",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              1,
+              3
+            ],
+            "C5_pages": [
+              8,
+              2,
+              6,
+              3,
+              9
+            ],
+            "C3_pages": [
+              8,
+              2,
+              6
+            ],
+            "C5_raw_prediction": "108",
+            "C3_raw_prediction": "50",
+            "C5_extracted_answer": "108",
+            "C3_extracted_answer": "50",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0950-e84a06b38c",
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "question": "What is the date of the document? Format your answer as YYYY-MM-DD.",
+            "gold_answer": "2022-01-05",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              0,
+              1,
+              3,
+              2,
+              8
+            ],
+            "C3_pages": [
+              0,
+              1,
+              3
+            ],
+            "C5_raw_prediction": "2022-01-05",
+            "C3_raw_prediction": "2022-01-05",
+            "C5_extracted_answer": "2022-01-05",
+            "C3_extracted_answer": "2022-01-05",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0827-f998c6a769",
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "question": "Among the most important applications listed, which one is shown a picture of the interface as an example",
+            "gold_answer": "Electronic Medical Records",
+            "audited_gold_pages": [
+              6,
+              10
+            ],
+            "C5_pages": [
+              10,
+              3,
+              5,
+              19,
+              14
+            ],
+            "C3_pages": [
+              10,
+              3,
+              5
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0803-7ab3ef0ae2",
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "question": "What is the title of the page that contains a screenshot?",
+            "gold_answer": "ValueEdge insights",
+            "audited_gold_pages": [
+              9
+            ],
+            "C5_pages": [
+              9,
+              5,
+              10,
+              19,
+              18
+            ],
+            "C3_pages": [
+              9,
+              5,
+              10
+            ],
+            "C5_raw_prediction": "The title of the page that contains a screenshot is \"ValueEdge insights\".",
+            "C3_raw_prediction": "The title of the page that contains a screenshot is \"ValueEdge insights\".",
+            "C5_extracted_answer": "ValueEdge insights",
+            "C3_extracted_answer": "ValueEdge insights",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0912-23818b3e83",
+            "doc_id": "NYU_graduate.pdf",
+            "question": "List the STAFF MEMBERS IN the RESIDENCE HALL",
+            "gold_answer": "['Residence Hall Director', 'Residence Hall Assistant Director', 'Residence Hall Resource Manager', 'Resident Assistant']",
+            "audited_gold_pages": [
+              22
+            ],
+            "C5_pages": [
+              22,
+              25,
+              21,
+              2,
+              23
+            ],
+            "C3_pages": [
+              22,
+              25,
+              21
+            ],
+            "C5_raw_prediction": "The staff members in the residence hall include:\n\n1. Residence Hall Director (RHD)\n2. Residence Hall Assistant Director (RHAD)\n3. Residence Hall Resource Manager (RHRM)\n4. Resident Assistant (RA)",
+            "C3_raw_prediction": "The staff members in the residence hall include:\n\n1. Residence Hall Director (RHD)\n2. Residence Hall Assistant Director (RHAD)\n3. Residence Hall Resource Manager (RHRM)\n4. Resident Assistant (RA)",
+            "C5_extracted_answer": "['Residence Hall Director (RHD)', 'Residence Hall Assistant Director (RHAD)', 'Residence Hall Resource Manager (RHRM)', 'Resident Assistant (RA)']",
+            "C3_extracted_answer": "['Residence Hall Director (RHD)', 'Residence Hall Assistant Director (RHAD)', 'Residence Hall Resource Manager (RHRM)', 'Resident Assistant (RA)']",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0980-1262322878",
+            "doc_id": "2312.04350v3.pdf",
+            "question": "Which model performs the best on Cladder?",
+            "gold_answer": "GPT-4",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              1,
+              7,
+              23,
+              0,
+              24
+            ],
+            "C3_pages": [
+              1,
+              7,
+              23
+            ],
+            "C5_raw_prediction": "CAUSALCOAT achieves the highest performance with an accuracy of 66.64%.",
+            "C3_raw_prediction": "CAUSALCOT",
+            "C5_extracted_answer": "CAUSALCOAT",
+            "C3_extracted_answer": "CAUSALCOT",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0969-99693cba28",
+            "doc_id": "2310.09158v1.pdf",
+            "question": "The author mainly conducted experiments on which two tasks?",
+            "gold_answer": "['event relation extraction', 'deductive reasoning']",
+            "audited_gold_pages": [
+              0,
+              1,
+              2
+            ],
+            "C5_pages": [
+              1,
+              2,
+              10,
+              5,
+              0
+            ],
+            "C3_pages": [
+              1,
+              2,
+              10
+            ],
+            "C5_raw_prediction": "The author mainly conducted experiments on the tasks of Event Relation Extraction (ERE) and Event Timebank (ETB).",
+            "C3_raw_prediction": "The author mainly conducted experiments on the tasks of \"MAVEN-ERE\" and \"ProofWriter.\"",
+            "C5_extracted_answer": "['Event Relation Extraction (ERE)', 'Event Timebank (ETB)']",
+            "C3_extracted_answer": "['MAVEN-ERE', 'ProofWriter']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0345-f2db741463",
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "question": "What is the percentage difference between the proportion of people who are very confident in Trump's ability to make wise decisions about immigration policy and those who are not confident at all?",
+            "gold_answer": "16%",
+            "audited_gold_pages": [
+              6
+            ],
+            "C5_pages": [
+              6,
+              3,
+              7,
+              8,
+              15
+            ],
+            "C3_pages": [
+              6,
+              3,
+              7
+            ],
+            "C5_raw_prediction": "37",
+            "C3_raw_prediction": "45",
+            "C5_extracted_answer": "37",
+            "C3_extracted_answer": "45",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0925-d734c0993c",
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "question": "Among Republicans, which age group has the highest proportion of support for making Election Day a national holiday?",
+            "gold_answer": "18-34",
+            "audited_gold_pages": [
+              10
+            ],
+            "C5_pages": [
+              10,
+              3,
+              8,
+              12,
+              9
+            ],
+            "C3_pages": [
+              10,
+              3,
+              8
+            ],
+            "C5_raw_prediction": "65+",
+            "C3_raw_prediction": "65+",
+            "C5_extracted_answer": "65+",
+            "C3_extracted_answer": "65+",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1089-a907a2b286",
+            "doc_id": "3M_2018_10K.pdf",
+            "question": "what is the net fair value of derivative instruments for 3M in FY2018? Answer in million.",
+            "gold_answer": "93",
+            "audited_gold_pages": [
+              103
+            ],
+            "C5_pages": [
+              105,
+              102,
+              48,
+              40,
+              0
+            ],
+            "C3_pages": [
+              105,
+              102,
+              48
+            ],
+            "C5_raw_prediction": "6,439",
+            "C3_raw_prediction": "6,439",
+            "C5_extracted_answer": "6,439",
+            "C3_extracted_answer": "6,439",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0001-ff747b3f2e",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "According to the report, which one is greater in population in the survey? Foreign born Latinos, or the Latinos interviewed by cellphone?",
+            "gold_answer": "Latinos interviewed by cellphone",
+            "audited_gold_pages": [
+              18,
+              19
+            ],
+            "C5_pages": [
+              4,
+              9,
+              18,
+              13,
+              14
+            ],
+            "C3_pages": [
+              4,
+              9,
+              18
+            ],
+            "C5_raw_prediction": "Foreign born",
+            "C3_raw_prediction": "Foreign born",
+            "C5_extracted_answer": "Foreign born",
+            "C3_extracted_answer": "Foreign born",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0647-8370047b19",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "For the papers that adopted the Self-Refine strategy in Table 2, how many of them are not mentioned in the \"Self-Correction\" section of page 9? Write the answer in int format.",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              5,
+              8
+            ],
+            "C5_pages": [
+              8,
+              4,
+              5,
+              13,
+              3
+            ],
+            "C3_pages": [
+              8,
+              4,
+              5
+            ],
+            "C5_raw_prediction": "0",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "0",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0882-cbb1fb7658",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "In Figure 1, compared the second subfigure, what is the difference of the first subfigure on supervisor-student relationship?",
+            "gold_answer": "\"humans supervise models are weaker than humans\"",
+            "audited_gold_pages": [
+              1
+            ],
+            "C5_pages": [
+              31,
+              44,
+              11,
+              30,
+              32
+            ],
+            "C3_pages": [
+              31,
+              44,
+              11
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0200-4cae2fe03f",
+            "doc_id": "Macbook_air.pdf",
+            "question": "How many figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips?",
+            "gold_answer": "1",
+            "audited_gold_pages": [
+              32
+            ],
+            "C5_pages": [
+              32,
+              33,
+              31,
+              61,
+              71
+            ],
+            "C3_pages": [
+              32,
+              33,
+              31
+            ],
+            "C5_raw_prediction": "Two figures are shown in this guidebook to teach users \"Two-finger scrolling\" tips.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "2",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0551-2927e5a969",
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "question": "According to the PDF source, what is the telephone number of Prime Taxi?",
+            "gold_answer": "+65 6778-0808",
+            "audited_gold_pages": [
+              42
+            ],
+            "C5_pages": [
+              42,
+              11,
+              20,
+              34,
+              30
+            ],
+            "C3_pages": [
+              42,
+              11,
+              20
+            ],
+            "C5_raw_prediction": "The telephone number of Prime Taxi is +65 6778-0808.",
+            "C3_raw_prediction": "The telephone number of Prime Taxi is +65 6778-0808.",
+            "C5_extracted_answer": "+65 6778-0808",
+            "C3_extracted_answer": "+65 6778-0808",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0087-95f032b355",
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "question": "How many distinct button functions are there during a workout?",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              11,
+              12
+            ],
+            "C5_pages": [
+              11,
+              2,
+              10,
+              29,
+              17
+            ],
+            "C3_pages": [
+              11,
+              2,
+              10
+            ],
+            "C5_raw_prediction": "There are five distinct button functions during a workout.",
+            "C3_raw_prediction": "There are five distinct button functions during a workout.",
+            "C5_extracted_answer": "5",
+            "C3_extracted_answer": "5",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0338-fe02374923",
+            "doc_id": "welcome-to-nus.pdf",
+            "question": "How many NUSSU constituent clubs and NUSSU committees are there respectively? Please write the answer in list format.",
+            "gold_answer": "['15', '9']",
+            "audited_gold_pages": [
+              9
+            ],
+            "C5_pages": [
+              9,
+              11,
+              5,
+              2,
+              14
+            ],
+            "C3_pages": [
+              9,
+              11,
+              5
+            ],
+            "C5_raw_prediction": "['15', '9']",
+            "C3_raw_prediction": "There are 15 constituent clubs and nine committees.",
+            "C5_extracted_answer": "['15', '9']",
+            "C3_extracted_answer": "[15, 9]",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0122-a5bcae8f9f",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "List all titles of the charts (for example, Americans and Germans diverge sharply in their views of bilateral relations) in which the results are grouped by political affiliation.",
+            "gold_answer": "['Republican support for increased defense spending from Europe has waned since 2017', 'Supporters of CDU/CSU more likely to favor increased defense spending', 'Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel', 'Supporters of different parties take alternate stances on U.S.-German cooperation', 'Ideological differences in views of the UN, EU and Russia']",
+            "audited_gold_pages": [
+              7,
+              11,
+              13,
+              17
+            ],
+            "C5_pages": [
+              11,
+              10,
+              3,
+              12,
+              5
+            ],
+            "C3_pages": [
+              11,
+              10,
+              3
+            ],
+            "C5_raw_prediction": "Americans and Germans differ in foreign policy partners and cooperation;Americans want more cooperation with European allies, but Germans less likely to say the same about the U.S.;Americans and Germans take opposing views on whether their country should defend NATO allies against Russia;Americans and Germans Differ in Their Views of Each Other and the World Differences",
+            "C3_raw_prediction": "Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel;Americans and Germans differ on foreign policy partners and cooperation;Americans and Germans Differ in Their Views of Each Other and the World;Americans and Germans Differ in Their Views of Each Other and the",
+            "C5_extracted_answer": "['Americans and Germans differ in foreign policy partners and cooperation', 'Americans want more cooperation with European allies, but Germans less likely to say the same about the U.S.', 'Americans and Germans take opposing views on whether their country should defend NATO allies against Russia', 'Americans and Germans Differ in Their Views of Each Other and the World Differences']",
+            "C3_extracted_answer": "['Democrats and Republicans are about as likely to name Germany as a top foreign policy partner, but Republicans are keener on Israel', 'Americans and Germans differ on foreign policy partners and cooperation', 'Americans and Germans Differ in Their Views of Each Other and the World', 'Americans and Germans Differ in Their Views of Each Other and the']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1067-32584a3b1f",
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "question": "what is roa for ADBE in FY2015?",
+            "gold_answer": "0.053",
+            "audited_gold_pages": [
+              58,
+              59
+            ],
+            "C5_pages": [
+              32,
+              38,
+              85,
+              29,
+              3
+            ],
+            "C3_pages": [
+              32,
+              38,
+              85
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0775-2eadfd6058",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "How many subplots are related to obvious loss spikies?",
+            "gold_answer": "1",
+            "audited_gold_pages": [
+              5,
+              6
+            ],
+            "C5_pages": [
+              10,
+              26,
+              22,
+              11,
+              25
+            ],
+            "C3_pages": [
+              10,
+              26,
+              22
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0147-4bb0ec5e83",
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "question": "How many \"Redacted\" signals in Page 0286 in all?",
+            "gold_answer": "8",
+            "audited_gold_pages": [
+              15
+            ],
+            "C5_pages": [
+              9,
+              13,
+              10,
+              15,
+              12
+            ],
+            "C3_pages": [
+              9,
+              13,
+              10
+            ],
+            "C5_raw_prediction": "1",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "1",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0968-29b00416ae",
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "question": "What stages does high level lifecycle have more than basic lifecycle?",
+            "gold_answer": "['concept', 'production']",
+            "audited_gold_pages": [
+              9,
+              10
+            ],
+            "C5_pages": [
+              9,
+              10,
+              17,
+              18,
+              24
+            ],
+            "C3_pages": [
+              9,
+              10,
+              17
+            ],
+            "C5_raw_prediction": "High Level Lifecycle has more stages than Basic Lifecycle.",
+            "C3_raw_prediction": "High Level Lifecycle has more stages than Basic Agile Lifecycle.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0529-e94ea9b06e",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "Which metrics are NOT included in LinkedIn Metrics: Post Reach, Post Types, Video Views?",
+            "gold_answer": "['Post Reach', 'Video Views']",
+            "audited_gold_pages": [
+              12,
+              17,
+              22
+            ],
+            "C5_pages": [
+              22,
+              12,
+              17,
+              20,
+              23
+            ],
+            "C3_pages": [
+              22,
+              12,
+              17
+            ],
+            "C5_raw_prediction": "Post Reach, Post Types, Video Views",
+            "C3_raw_prediction": "Post Reach, Post Types, Video Views",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1036-c27a26ee50",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "what is sales to stockholder equity ratio  of Neflix in FY 2015? Round your answer to three decimal places.",
+            "gold_answer": "3.049",
+            "audited_gold_pages": [
+              39,
+              42
+            ],
+            "C5_pages": [
+              66,
+              33,
+              15,
+              37,
+              14
+            ],
+            "C3_pages": [
+              66,
+              33,
+              15
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0104-fafe766c2f",
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "question": "How many schools from College of Humanities, Arts, and Social Sciences are not individually introduced in detail?",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              11,
+              12
+            ],
+            "C5_pages": [
+              11,
+              1,
+              12,
+              13,
+              10
+            ],
+            "C3_pages": [
+              11,
+              1,
+              12
+            ],
+            "C5_raw_prediction": "There are 6 schools from College of Humanities, Arts, and Social Sciences that are not individually introduced in detail.",
+            "C3_raw_prediction": "There are 4 schools from College of Humanities, Arts, and Social Sciences that are not individually introduced in detail.",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0958-fe9a215e0e",
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "question": "What are two examples of reflecting surfaces?",
+            "gold_answer": "['shiny object', 'mirror']",
+            "audited_gold_pages": [
+              8
+            ],
+            "C5_pages": [
+              8,
+              12,
+              7,
+              11,
+              10
+            ],
+            "C3_pages": [
+              8,
+              12,
+              7
+            ],
+            "C5_raw_prediction": "Two examples of reflecting surfaces are shiny objects and mirrors.",
+            "C3_raw_prediction": "Two examples of reflecting surfaces are shiny objects and mirrors.",
+            "C5_extracted_answer": "['shiny objects', 'mirrors']",
+            "C3_extracted_answer": "['shiny objects', 'mirrors']",
+            "C5_score": 0.8571428571428572,
+            "C3_score": 0.8571428571428572
+          },
+          {
+            "sample_id": "mmlb-0322-86b02cd01a",
+            "doc_id": "obs-productdesc-en.pdf",
+            "question": "What are the compared item with blue color in Table1-1? Write the answer in list format with alphabetical order.",
+            "gold_answer": "['Data restore', 'Designed durability', 'Designed durability (multi-AZ)']",
+            "audited_gold_pages": [
+              6,
+              7
+            ],
+            "C5_pages": [
+              7,
+              6,
+              9,
+              22,
+              52
+            ],
+            "C3_pages": [
+              7,
+              6,
+              9
+            ],
+            "C5_raw_prediction": "[Feature, Application scenarios]",
+            "C3_raw_prediction": "['Feature', 'Application scenarios']",
+            "C5_extracted_answer": "['Application scenarios', 'Feature']",
+            "C3_extracted_answer": "['Application scenarios', 'Feature']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0309-74145208dc",
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "question": "In the Section Warning and Cautions, what is the subsection name contains a figure of screen in the guidebook?",
+            "gold_answer": "3.6.8  Flat surface for better maintenance ",
+            "audited_gold_pages": [
+              23,
+              24,
+              25,
+              26,
+              27
+            ],
+            "C5_pages": [
+              1,
+              23,
+              2,
+              19,
+              25
+            ],
+            "C3_pages": [
+              1,
+              23,
+              2
+            ],
+            "C5_raw_prediction": "The subsection name that contains a figure of screen in the guidebook is \"3.6 About the LCD Display Panel\".",
+            "C3_raw_prediction": "The subsection name that contains a figure of screen in the guidebook is \"3.6.3 About the screen protect panel\".",
+            "C5_extracted_answer": "3.6 About the LCD Display Panel",
+            "C3_extracted_answer": "3.6.3 About the screen protect panel",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0288-5943c00392",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "What is the average performance gap between the ProgramFC performance and our proposed system in the HOVER dataset? Please write down the answer in float format with 2 decimals.",
+            "gold_answer": "0.45",
+            "audited_gold_pages": [
+              5
+            ],
+            "C5_pages": [
+              5,
+              4,
+              1,
+              7,
+              3
+            ],
+            "C3_pages": [
+              5,
+              4,
+              1
+            ],
+            "C5_raw_prediction": "0.67",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "0.67",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0242-99685eafdd",
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "question": "What percentage of land area was rezoned in the Bronx from 2003-2007?",
+            "gold_answer": "18.40%",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              7,
+              2,
+              3,
+              16,
+              8
+            ],
+            "C3_pages": [
+              7,
+              2,
+              3
+            ],
+            "C5_raw_prediction": "18.4%",
+            "C3_raw_prediction": "18.4%",
+            "C5_extracted_answer": "18.4",
+            "C3_extracted_answer": "18.4",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0949-bb6d995500",
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "question": "WHAT IS USCA CASE NUMBER?",
+            "gold_answer": "21-13199",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              0,
+              1,
+              5,
+              3,
+              8
+            ],
+            "C3_pages": [
+              0,
+              1,
+              5
+            ],
+            "C5_raw_prediction": "21-13199",
+            "C3_raw_prediction": "21-13199",
+            "C5_extracted_answer": "21-13199",
+            "C3_extracted_answer": "21-13199",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0497-bc859cca89",
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "question": "What's the average value of all orange bars in the chart about the percentage of U.S. adults with Hispanic ancestry who self-identify as Hispanic or Non-Hispanic?",
+            "gold_answer": "21",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              11,
+              20,
+              4,
+              18,
+              15
+            ],
+            "C3_pages": [
+              11,
+              20,
+              4
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0938-80dfe4328a",
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "question": "How many times does \"HIT\" appear in slide?",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              0,
+              2,
+              3
+            ],
+            "C5_pages": [
+              3,
+              2,
+              0,
+              18,
+              17
+            ],
+            "C3_pages": [
+              3,
+              2,
+              0
+            ],
+            "C5_raw_prediction": "6",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0907-af206e0f0e",
+            "doc_id": "NYU_graduate.pdf",
+            "question": "How many steps are needed to apply for housing and themed engagement communities?",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              26
+            ],
+            "C5_pages": [
+              26,
+              4,
+              3,
+              23,
+              14
+            ],
+            "C3_pages": [
+              26,
+              4,
+              3
+            ],
+            "C5_raw_prediction": "There are three steps needed to apply for housing and themed engagement communities.",
+            "C3_raw_prediction": "There are three steps needed to apply for housing and themed engagement communities.",
+            "C5_extracted_answer": "3",
+            "C3_extracted_answer": "3",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0973-98791094ed",
+            "doc_id": "2310.09158v1.pdf",
+            "question": "Which baseline did the pre-trained Vicuna-13B perform best on MAVEN-ERE?",
+            "gold_answer": "CoT w. logical constraints ",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              7,
+              5,
+              6,
+              4,
+              2
+            ],
+            "C3_pages": [
+              7,
+              5,
+              6
+            ],
+            "C5_raw_prediction": "The pre-trained Vicuna-13B performed best on MAVEN-ERE with a micro-F1 score of 20.8 and an inconsistency accuracy of 39.9.",
+            "C3_raw_prediction": "The pre-trained Vicuna-13B performed best on MAVEN-ERE with a Micro-F1 score of 20.8 and an LI score of -3.9.",
+            "C5_extracted_answer": "MAVEN-ERE",
+            "C3_extracted_answer": "Vicuna-13B",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0350-2b6dff002b",
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "question": "Compared to Trump in January 2019, what higher percentage of Republicans believed that Clinton in February 1995 would be an unsuccessful president in the long run?",
+            "gold_answer": "45%",
+            "audited_gold_pages": [
+              14
+            ],
+            "C5_pages": [
+              4,
+              14,
+              13,
+              11,
+              24
+            ],
+            "C3_pages": [
+              4,
+              14,
+              13
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0922-c537307aed",
+            "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+            "question": "Compared to October 2018, by how much did the proportion of Democrats who support automatically registering all eligible citizens to vote increase by April 2021?",
+            "gold_answer": "4%",
+            "audited_gold_pages": [
+              5
+            ],
+            "C5_pages": [
+              9,
+              5,
+              4,
+              3,
+              8
+            ],
+            "C3_pages": [
+              9,
+              5,
+              4
+            ],
+            "C5_raw_prediction": "0.07",
+            "C3_raw_prediction": "0.07",
+            "C5_extracted_answer": "0.07",
+            "C3_extracted_answer": "0.07",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1087-caad1eea44",
+            "doc_id": "3M_2018_10K.pdf",
+            "question": "What is the FY2018 capital expenditure amount (in USD millions) for 3M based on cash flow statement?",
+            "gold_answer": "$1577.00",
+            "audited_gold_pages": [
+              59
+            ],
+            "C5_pages": [
+              46,
+              48,
+              38,
+              0,
+              128
+            ],
+            "C3_pages": [
+              46,
+              48,
+              38
+            ],
+            "C5_raw_prediction": "6,439",
+            "C3_raw_prediction": "6,439",
+            "C5_extracted_answer": "6,439",
+            "C3_extracted_answer": "6,439",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0005-35c023a2c5",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "According to this report, among the Hispanics shaped by four current personal financial situation, which situation involves the highest percentage that expects their future financial situation to get a lot worse?",
+            "gold_answer": "Poor Financial Condition",
+            "audited_gold_pages": [
+              15
+            ],
+            "C5_pages": [
+              15,
+              3,
+              7,
+              8,
+              13
+            ],
+            "C3_pages": [
+              15,
+              3,
+              7
+            ],
+            "C5_raw_prediction": "Among the report's other findings:",
+            "C3_raw_prediction": "Among the report's other findings:\n- In 2015, Latinos with some college experience or more (56%) and U.S.-born Latinos (50%) were most likely to say their personal financial situation is either excellent or good.\n- The lowest personal financial ratings in 2015 were",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0643-6c21746311",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "Among the three correction strategies: training-time correction, generation-time correction, and post-hoc correction, which one has the most representative papers in the survey? ",
+            "gold_answer": "post-hoc correction",
+            "audited_gold_pages": [
+              4,
+              5
+            ],
+            "C5_pages": [
+              1,
+              9,
+              3,
+              4,
+              5
+            ],
+            "C3_pages": [
+              1,
+              9,
+              3
+            ],
+            "C5_raw_prediction": "Training-time correction",
+            "C3_raw_prediction": "Training-time correction has the most representative papers in the survey.",
+            "C5_extracted_answer": "Training-time correction",
+            "C3_extracted_answer": "Training-time correction",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0889-269658d320",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "In Figure 9 including three subfigures, among six different methods, which one is the best?",
+            "gold_answer": "finetune g.t.",
+            "audited_gold_pages": [
+              13
+            ],
+            "C5_pages": [
+              12,
+              13,
+              33,
+              2,
+              7
+            ],
+            "C3_pages": [
+              12,
+              13,
+              33
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0199-0d04b9f4c0",
+            "doc_id": "Macbook_air.pdf",
+            "question": "Tell me all the pages introducing how to reinstall the software. Your answer should be formatted as a list about \"Page X\",  for example,  [\"Page 17\", \"Page 25\"]",
+            "gold_answer": "['Page 45', 'Page 49', 'Page 50']",
+            "audited_gold_pages": [
+              44,
+              48,
+              49
+            ],
+            "C5_pages": [
+              46,
+              5,
+              48,
+              44,
+              14
+            ],
+            "C3_pages": [
+              46,
+              5,
+              48
+            ],
+            "C5_raw_prediction": "[\"Page 45\", \"Page 49\"]",
+            "C3_raw_prediction": "[\"Page 45\", \"Page 49\", \"Page 47\"]",
+            "C5_extracted_answer": "['Page 45', 'Page 49']",
+            "C3_extracted_answer": "['Page 45', 'Page 49', 'Page 47']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0556-043416f504",
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "question": "What is the bank names shown in the figure of this document?",
+            "gold_answer": "['OCBC', 'citibank', 'DBS']",
+            "audited_gold_pages": [
+              33
+            ],
+            "C5_pages": [
+              12,
+              2,
+              31,
+              33,
+              34
+            ],
+            "C3_pages": [
+              12,
+              2,
+              31
+            ],
+            "C5_raw_prediction": "The bank names shown in the figure are OCBC Bank, POSB, State Bank of India, and United Overseas Bank.",
+            "C3_raw_prediction": "Development Bank of Singapore (DBS), Overseas-Chinese Banking Corporation (OCBC), POSBank, United Overseas Bank (UOB).",
+            "C5_extracted_answer": "['OCBC Bank', 'POSB', 'State Bank of India', 'United Overseas Bank']",
+            "C3_extracted_answer": "['Development Bank of Singapore (DBS)', 'Overseas-Chinese Banking Corporation (OCBC)', 'POSBank', 'United Overseas Bank (UOB)']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0085-7a250d8096",
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "question": "What are the colors of the icons that the users touch to move the app up and remove the app respectively?",
+            "gold_answer": "['gray', 'red']",
+            "audited_gold_pages": [
+              15
+            ],
+            "C5_pages": [
+              15,
+              33,
+              14,
+              20,
+              30
+            ],
+            "C3_pages": [
+              15,
+              33,
+              14
+            ],
+            "C5_raw_prediction": "The icon for moving the app up is white with a black circle in the middle, and the icon for removing the app is white with a red circle in the middle.",
+            "C3_raw_prediction": "The icon for moving the app up is white with a black circle in the middle, and the icon for removing the app is white with a red circle in the middle.",
+            "C5_extracted_answer": "['white with a black circle in the middle', 'white with a red circle in the middle']",
+            "C3_extracted_answer": "['white with a black circle', 'white with a red circle']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0340-85adde78e9",
+            "doc_id": "welcome-to-nus.pdf",
+            "question": "How many people are there in the Figure from page 19 to page 21? Please write the answer in float format.",
+            "gold_answer": "8",
+            "audited_gold_pages": [
+              10,
+              11
+            ],
+            "C5_pages": [
+              11,
+              14,
+              6,
+              10,
+              12
+            ],
+            "C3_pages": [
+              11,
+              14,
+              6
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0118-e1b8a58776",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "What's the percentage value of west Germany respondents viewing Germany's relationship with the United States is as important as its relationship with Russia?",
+            "gold_answer": "29%",
+            "audited_gold_pages": [
+              14
+            ],
+            "C5_pages": [
+              14,
+              13,
+              4,
+              3,
+              2
+            ],
+            "C3_pages": [
+              14,
+              13,
+              4
+            ],
+            "C5_raw_prediction": "36",
+            "C3_raw_prediction": "0.36",
+            "C5_extracted_answer": "36",
+            "C3_extracted_answer": "0.36",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1068-fd7dd90eea",
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "question": "What is Cash Flow to Total Debt Ratio for ADBE In FY2015?",
+            "gold_answer": "0.77",
+            "audited_gold_pages": [
+              62,
+              98
+            ],
+            "C5_pages": [
+              32,
+              85,
+              38,
+              28,
+              77
+            ],
+            "C3_pages": [
+              32,
+              85,
+              38
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0962-8506d73d5b",
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "question": "How many black arrows are part of the DISCIPLINED AGILE logo?",
+            "gold_answer": "2",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              0,
+              8,
+              15,
+              38,
+              37
+            ],
+            "C3_pages": [
+              0,
+              8,
+              15
+            ],
+            "C5_raw_prediction": "One",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "1",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0526-3ebea1b108",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "Which account tweets content tagged #WednesdayWisdom?",
+            "gold_answer": "Target",
+            "audited_gold_pages": [
+              15
+            ],
+            "C5_pages": [
+              15,
+              10,
+              0,
+              20,
+              17
+            ],
+            "C3_pages": [
+              15,
+              10,
+              0
+            ],
+            "C5_raw_prediction": "Target",
+            "C3_raw_prediction": "Target",
+            "C5_extracted_answer": "Target",
+            "C3_extracted_answer": "Target",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-1035-1a4dd8875b",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "what is research and development expense of Neflix in FY 2015? Answer in thousands.",
+            "gold_answer": "650788.00",
+            "audited_gold_pages": [
+              23
+            ],
+            "C5_pages": [
+              39,
+              41,
+              40,
+              43,
+              42
+            ],
+            "C3_pages": [
+              39,
+              41,
+              40
+            ],
+            "C5_raw_prediction": "658,788",
+            "C3_raw_prediction": "650,819",
+            "C5_extracted_answer": "658,788",
+            "C3_extracted_answer": "650,819",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0103-d14209fde7",
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "question": "Which colleges/schools/institutes from NTU use year 3 students as cover page student model?",
+            "gold_answer": "['College of Engineering', 'Nanyang Business School', 'National Institute of Education']",
+            "audited_gold_pages": [
+              9,
+              16,
+              17
+            ],
+            "C5_pages": [
+              5,
+              7,
+              0,
+              6,
+              23
+            ],
+            "C3_pages": [
+              5,
+              7,
+              0
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0961-5ec335c56a",
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "question": "Cold is the catalyst for what reaction?",
+            "gold_answer": "the chemical reaction involving CFCs.",
+            "audited_gold_pages": [
+              20
+            ],
+            "C5_pages": [
+              20,
+              5,
+              2,
+              4,
+              19
+            ],
+            "C3_pages": [
+              20,
+              5,
+              2
+            ],
+            "C5_raw_prediction": "The cold is a catalyst for the chemical reaction involving CFCs.",
+            "C3_raw_prediction": "Cold is the catalyst for the chemical reaction involving CFCs that causes the ozone layer to thin.",
+            "C5_extracted_answer": "CFCs",
+            "C3_extracted_answer": "The chemical reaction involving CFCs that causes the ozone layer to thin",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0312-cc2fd0a2d3",
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "question": "Among the tables in Appendix, how many columns does table has the largest layout contain? Write the answer in int format.",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              30,
+              31
+            ],
+            "C5_pages": [
+              34,
+              36,
+              2,
+              37,
+              30
+            ],
+            "C3_pages": [
+              34,
+              36,
+              2
+            ],
+            "C5_raw_prediction": "6",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0286-2bb64efd36",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "What is the color of the model rectangle in the figure of page 4 that appears both in QA model and Reasone moduler in the paper?",
+            "gold_answer": "Yellow",
+            "audited_gold_pages": [
+              1,
+              3,
+              4
+            ],
+            "C5_pages": [
+              1,
+              4,
+              2,
+              0,
+              3
+            ],
+            "C3_pages": [
+              1,
+              4,
+              2
+            ],
+            "C5_raw_prediction": "The color of the model rectangle in the figure of page 4 that appears both in QA model and Reasone module in the paper is blue.",
+            "C3_raw_prediction": "The color of the model rectangle in the figure of page 4 that appears both in the QA model and the Reasone module in the paper is red.",
+            "C5_extracted_answer": "blue",
+            "C3_extracted_answer": "red",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0006-9dac9dbae9",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "According to this report, from 2014 to 2015, one group has the most significant drop of percentage of households claiming their income was falling behind cost of living.\nWhich group is this, and what is the percentage droped?",
+            "gold_answer": "['White', '10%']",
+            "audited_gold_pages": [
+              10
+            ],
+            "C5_pages": [
+              10,
+              11,
+              5,
+              8,
+              13
+            ],
+            "C3_pages": [
+              10,
+              11,
+              5
+            ],
+            "C5_raw_prediction": "The group is Hispanic, and the percentage dropped by 16 points.",
+            "C3_raw_prediction": "The group is Latino, and the percentage dropped by 16%.",
+            "C5_extracted_answer": "Hispanic, 16",
+            "C3_extracted_answer": "16",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0948-ba026462d3",
+            "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+            "question": "What company is a plaintiff?",
+            "gold_answer": "LIBERTARIAN PARTY OF GEORGIA, INC",
+            "audited_gold_pages": [
+              0
+            ],
+            "C5_pages": [
+              0,
+              14,
+              6,
+              1,
+              16
+            ],
+            "C3_pages": [
+              0,
+              14,
+              6
+            ],
+            "C5_raw_prediction": "The Libertarian Party of Georgia, Inc. is a plaintiff.",
+            "C3_raw_prediction": "The Libertarian Party of Georgia, Inc. is a plaintiff.",
+            "C5_extracted_answer": "The Libertarian Party of Georgia, Inc.",
+            "C3_extracted_answer": "The Libertarian Party of Georgia, Inc.",
+            "C5_score": 0.868421052631579,
+            "C3_score": 0.868421052631579
+          },
+          {
+            "sample_id": "mmlb-0498-a2ea17c5e4",
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "question": "According to the 2015 National Survey of Latinos details, which group of Latinos has the largest sample size among the 1500 samples in total?",
+            "gold_answer": "Foreign born (excl. PR)",
+            "audited_gold_pages": [
+              25
+            ],
+            "C5_pages": [
+              25,
+              24,
+              21,
+              19,
+              15
+            ],
+            "C3_pages": [
+              25,
+              24,
+              21
+            ],
+            "C5_raw_prediction": "The group with the largest sample size among the 1500 samples in total is Total Latinos.",
+            "C3_raw_prediction": "The group with the largest sample size among the 1500 samples in total is the \"Third or higher generation\" group, with a sample size of 247.",
+            "C5_extracted_answer": "Total Latinos",
+            "C3_extracted_answer": "Third or higher generation",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0802-179c102f26",
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "question": "How many faces are shown in this document?",
+            "gold_answer": "10",
+            "audited_gold_pages": [
+              0,
+              5,
+              8,
+              10,
+              11,
+              17
+            ],
+            "C5_pages": [
+              8,
+              5,
+              10,
+              11,
+              0
+            ],
+            "C3_pages": [
+              8,
+              5,
+              10
+            ],
+            "C5_raw_prediction": "5",
+            "C3_raw_prediction": "Three",
+            "C5_extracted_answer": "5",
+            "C3_extracted_answer": "3",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0910-a606f0d842",
+            "doc_id": "NYU_graduate.pdf",
+            "question": "How many pictures are shown in Pages 25-28?",
+            "gold_answer": "13",
+            "audited_gold_pages": [
+              26,
+              27,
+              28,
+              29
+            ],
+            "C5_pages": [
+              0,
+              28,
+              13,
+              27,
+              26
+            ],
+            "C3_pages": [
+              0,
+              28,
+              13
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0977-998c333914",
+            "doc_id": "2312.04350v3.pdf",
+            "question": "What rung is the second ladder of causation refer to?",
+            "gold_answer": "intervention",
+            "audited_gold_pages": [
+              2
+            ],
+            "C5_pages": [
+              2,
+              22,
+              13,
+              15,
+              3
+            ],
+            "C3_pages": [
+              2,
+              22,
+              13
+            ],
+            "C5_raw_prediction": "Rung 2",
+            "C3_raw_prediction": "Rung 2",
+            "C5_extracted_answer": "Rung 2",
+            "C3_extracted_answer": "Rung 2",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0970-02af75ff3c",
+            "doc_id": "2310.09158v1.pdf",
+            "question": "According to the definition in the paper, how many possible combinations of relationships can there be between two events?",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              0,
+              1,
+              2
+            ],
+            "C5_pages": [
+              13,
+              4,
+              11,
+              17,
+              19
+            ],
+            "C3_pages": [
+              13,
+              4,
+              11
+            ],
+            "C5_raw_prediction": "There are 39 possible combinations of relationships between two events.",
+            "C3_raw_prediction": "There are 39 possible combinations of relationships between two events.",
+            "C5_extracted_answer": "39",
+            "C3_extracted_answer": "39",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0351-3af9f6dc14",
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "question": "In 2019, what is the percentage difference between those who are not too confident that Robert Mueller is conducting a fair investigation into Russian involvement in the 2016 election and those who were very confident in January 2018?",
+            "gold_answer": "10%",
+            "audited_gold_pages": [
+              15,
+              16
+            ],
+            "C5_pages": [
+              16,
+              5,
+              15,
+              3,
+              9
+            ],
+            "C3_pages": [
+              16,
+              5,
+              15
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1088-252d5fb69c",
+            "doc_id": "3M_2018_10K.pdf",
+            "question": "what kinds of business or segment does 3M have in FY2018?",
+            "gold_answer": "['Industrial Business', 'Safety and Graphics Business', 'Health Care Business', 'Electronics and Energy Business', 'Consumer Business']",
+            "audited_gold_pages": [
+              3,
+              4
+            ],
+            "C5_pages": [
+              4,
+              14,
+              3,
+              0,
+              31
+            ],
+            "C3_pages": [
+              4,
+              14,
+              3
+            ],
+            "C5_raw_prediction": "The Industrial business serves a broad range of markets, such as automotive original equipment manufacturer (OEM) and automotive aftermarket (auto body shops and retail), electronics and automotive electrification, appliance, paper and printing, packaging, food and beverage, and construction.",
+            "C3_raw_prediction": "The company has five segments: Industrial, Safety, Graphics, Health Care, Electronics and Energy, and Consumer.",
+            "C5_extracted_answer": "['automotive original equipment manufacturer (OEM)', 'automotive aftermarket (auto body shops and retail)', 'electronics and automotive electrification', 'appliance', 'paper and printing', 'packaging', 'food and beverage', 'construction']",
+            "C3_extracted_answer": "['Industrial', 'Safety', 'Graphics', 'Health Care', 'Electronics and Energy', 'Consumer']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0650-ff581409f0",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "Does Section 3.3 cite more papers than Section 3.1? Directly answer 'yes' or 'no'.",
+            "gold_answer": "Yes",
+            "audited_gold_pages": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "C5_pages": [
+              3,
+              4,
+              17,
+              2,
+              20
+            ],
+            "C3_pages": [
+              3,
+              4,
+              17
+            ],
+            "C5_raw_prediction": "Yes.",
+            "C3_raw_prediction": "Yes",
+            "C5_extracted_answer": "Yes",
+            "C3_extracted_answer": "Yes",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0886-eb09317d60",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "How many subfigures are in Figure 3?",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              42,
+              44,
+              30,
+              36,
+              7
+            ],
+            "C3_pages": [
+              42,
+              44,
+              30
+            ],
+            "C5_raw_prediction": "There are five subfigures in Figure 3.",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "5",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0201-e79dc2c386",
+            "doc_id": "Macbook_air.pdf",
+            "question": "According to this guideline, enumerate all jacks or ports located at the right side of MacBook Air.",
+            "gold_answer": "['Headphone jack', 'USB 2.0 port', 'Micro-DVI port']",
+            "audited_gold_pages": [
+              29
+            ],
+            "C5_pages": [
+              29,
+              30,
+              4,
+              9,
+              60
+            ],
+            "C3_pages": [
+              29,
+              30,
+              4
+            ],
+            "C5_raw_prediction": "Micro-DVI port",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "['Micro-DVI port']",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0555-4eb7e7d723",
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "question": "What is the coffee brand name shown in figure of the document?",
+            "gold_answer": "STARBUCKS",
+            "audited_gold_pages": [
+              33
+            ],
+            "C5_pages": [
+              33,
+              31,
+              23,
+              14,
+              25
+            ],
+            "C3_pages": [
+              33,
+              31,
+              23
+            ],
+            "C5_raw_prediction": "The coffee brand name shown in the figure is Starbucks.",
+            "C3_raw_prediction": "The coffee brand name shown in the figure is Starbucks.",
+            "C5_extracted_answer": "Starbucks",
+            "C3_extracted_answer": "Starbucks",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0084-af11087e51",
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "question": "What is the color on the watch that shows the aerobic zone?",
+            "gold_answer": "yellow",
+            "audited_gold_pages": [
+              22
+            ],
+            "C5_pages": [
+              22,
+              17,
+              20,
+              2,
+              21
+            ],
+            "C3_pages": [
+              22,
+              17,
+              20
+            ],
+            "C5_raw_prediction": "The color on the watch that shows the aerobic zone is red.",
+            "C3_raw_prediction": "The color on the watch that shows the aerobic zone is red.",
+            "C5_extracted_answer": "red",
+            "C3_extracted_answer": "Red",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0342-7736e222d4",
+            "doc_id": "welcome-to-nus.pdf",
+            "question": "For the learning resources, which facilities are opened on Saturday in NUS Kent Ridge Campus? Give me a list.",
+            "gold_answer": "['Computing Commons', 'Central Library', 'Medical Library', 'Chinese Library', 'Science Library', 'Hon Sui Sen Memorial Library']",
+            "audited_gold_pages": [
+              18,
+              19
+            ],
+            "C5_pages": [
+              3,
+              11,
+              9,
+              19,
+              5
+            ],
+            "C3_pages": [
+              3,
+              11,
+              9
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0123-dde7ce7a98",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "According to this report,  what percentage of Germany respondent view China or Japan as the top economic power? Give me a percantage value.",
+            "gold_answer": "59%",
+            "audited_gold_pages": [
+              15
+            ],
+            "C5_pages": [
+              15,
+              11,
+              14,
+              10,
+              13
+            ],
+            "C3_pages": [
+              15,
+              11,
+              14
+            ],
+            "C5_raw_prediction": "53",
+            "C3_raw_prediction": "53",
+            "C5_extracted_answer": "53",
+            "C3_extracted_answer": "53",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1069-c6ed3485a9",
+            "doc_id": "ADOBE_2015_10K.pdf",
+            "question": "what channel  is the majority of ADBE product sold by in FY2015?",
+            "gold_answer": "a software subscription model",
+            "audited_gold_pages": [
+              12
+            ],
+            "C5_pages": [
+              32,
+              38,
+              3,
+              12,
+              10
+            ],
+            "C3_pages": [
+              32,
+              38,
+              3
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Digital Media",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Digital Media",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0772-a076aa03fd",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "What do the green squares denote in Fig 1?",
+            "gold_answer": "text tokens",
+            "audited_gold_pages": [
+              1
+            ],
+            "C5_pages": [
+              1,
+              3,
+              6,
+              10,
+              12
+            ],
+            "C3_pages": [
+              1,
+              3,
+              6
+            ],
+            "C5_raw_prediction": "In Fig 1, the green squares represent mixed-modal pre-training.",
+            "C3_raw_prediction": "In Fig 1, the green squares represent mixed-modal auto-regressive LM.",
+            "C5_extracted_answer": "Mixed-modal pre-training",
+            "C3_extracted_answer": "\"mixed-modal auto-regressive LM\"",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0148-70e3ba6d3e",
+            "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+            "question": "What is the zip code of the address to which the attached consumer complaint form send?",
+            "gold_answer": "89706",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              10,
+              12,
+              4,
+              1,
+              11
+            ],
+            "C3_pages": [
+              10,
+              12,
+              4
+            ],
+            "C5_raw_prediction": "89101",
+            "C3_raw_prediction": "480",
+            "C5_extracted_answer": "89101",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0964-19ce752a64",
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "question": "How many different twitter accounts are shown in slide?",
+            "gold_answer": "2",
+            "audited_gold_pages": [
+              1,
+              2,
+              37
+            ],
+            "C5_pages": [
+              37,
+              1,
+              2,
+              16,
+              35
+            ],
+            "C3_pages": [
+              37,
+              1,
+              2
+            ],
+            "C5_raw_prediction": "2",
+            "C3_raw_prediction": "2",
+            "C5_extracted_answer": "2",
+            "C3_extracted_answer": "2",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0522-d865bc0997",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "How many likes does the post by Disneyland have on the platform with an audience of 10.6 for Age 65+?",
+            "gold_answer": "4257",
+            "audited_gold_pages": [
+              9,
+              10
+            ],
+            "C5_pages": [
+              9,
+              10,
+              19,
+              14,
+              20
+            ],
+            "C3_pages": [
+              9,
+              10,
+              19
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1034-e8579a9e5d",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "what is advertsing expense to sales ratio of Neflix in FY 2015? Round your answer to three decimal places.",
+            "gold_answer": "0.105",
+            "audited_gold_pages": [
+              39,
+              46
+            ],
+            "C5_pages": [
+              39,
+              14,
+              42,
+              0,
+              15
+            ],
+            "C3_pages": [
+              39,
+              14,
+              42
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0100-54190b859a",
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "question": "Among the top 10 reasons why NTU smart campus is for you, which is the reason that does not include any person in the corresponding figure?",
+            "gold_answer": "Most Beautiful Campus",
+            "audited_gold_pages": [
+              2
+            ],
+            "C5_pages": [
+              2,
+              4,
+              20,
+              22,
+              21
+            ],
+            "C3_pages": [
+              2,
+              4,
+              20
+            ],
+            "C5_raw_prediction": "The reason that does not include any person in the corresponding figure is \"Most Beautiful Campus\".",
+            "C3_raw_prediction": "The reason that does not include any person in the corresponding figure is \"Most Beautiful Campus\".",
+            "C5_extracted_answer": "Most Beautiful Campus",
+            "C3_extracted_answer": "Most Beautiful Campus",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0959-c17fd0ca50",
+            "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+            "question": "What are used for long-distance communication as introduced in this slide?",
+            "gold_answer": "['radiowaves', 'microwaves']",
+            "audited_gold_pages": [
+              16,
+              17
+            ],
+            "C5_pages": [
+              17,
+              16,
+              11,
+              15,
+              13
+            ],
+            "C3_pages": [
+              17,
+              16,
+              11
+            ],
+            "C5_raw_prediction": "Bluetooth or Wi-Fi are used for short-range communication. To send long-distance communication, different methods are used.",
+            "C3_raw_prediction": "Bluetooth or Wi-Fi",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0324-4d55c033c7",
+            "doc_id": "obs-productdesc-en.pdf",
+            "question": "What is the benefit of level-2 in the system has passed TRUCS in Page 8?",
+            "gold_answer": "Multi-AZ storage",
+            "audited_gold_pages": [
+              11
+            ],
+            "C5_pages": [
+              11,
+              36,
+              12,
+              35,
+              26
+            ],
+            "C3_pages": [
+              11,
+              36,
+              12
+            ],
+            "C5_raw_prediction": "The benefit of level-2 in the system having passed TRUCS is that it provides multi-level protection and authorization management.",
+            "C3_raw_prediction": "The benefit of level-2 in the system having passed TRUCS is that it provides multi-level protection and authorization management.",
+            "C5_extracted_answer": "Multi-level protection and authorization management",
+            "C3_extracted_answer": "Multi-level protection and authorization management",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0311-06c1016260",
+            "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+            "question": "In the table at page 28,  which signal has the least frequency in the guidebook?",
+            "gold_answer": "\"3840 x 2160\" at 30 Hz",
+            "audited_gold_pages": [
+              28
+            ],
+            "C5_pages": [
+              28,
+              35,
+              2,
+              22,
+              34
+            ],
+            "C3_pages": [
+              28,
+              35,
+              2
+            ],
+            "C5_raw_prediction": "The signal with the least frequency in the guidebook is 60 Hz.",
+            "C3_raw_prediction": "The signal with the least frequency in the guidebook is 60 Hz.",
+            "C5_extracted_answer": "60 Hz",
+            "C3_extracted_answer": "60 Hz",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0285-3ceaa7fe73",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "In the figure that locates at the top of page 5, what is the final step? Please write down the answer in string format.",
+            "gold_answer": "4. The final prediction result with rationale.",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              5,
+              4,
+              3,
+              1,
+              0
+            ],
+            "C3_pages": [
+              5,
+              4,
+              3
+            ],
+            "C5_raw_prediction": "Finish",
+            "C3_raw_prediction": "Finish",
+            "C5_extracted_answer": "Finish",
+            "C3_extracted_answer": "Finish",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0244-9608a533e3",
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "question": "What is the first subdivision topic in the title of the Areas for future research?",
+            "gold_answer": "The impact of rezonings",
+            "audited_gold_pages": [
+              14
+            ],
+            "C5_pages": [
+              14,
+              10,
+              15,
+              13,
+              3
+            ],
+            "C3_pages": [
+              14,
+              10,
+              15
+            ],
+            "C5_raw_prediction": "The first subdivision topic in the title of the Areas for future research is \"The impact of rezonings.\"",
+            "C3_raw_prediction": "The first subdivision topic in the title of the Areas for future research is \"The impact of rezonings.\"",
+            "C5_extracted_answer": "The impact of rezonings",
+            "C3_extracted_answer": "The impact of rezonings",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0499-3b9fd85c18",
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "question": "According to the Pew Research Center 2015 National Survey of Latinos, what is the percentages of Foreign born Latinos most often uses the name of their origin country to describe themselves?",
+            "gold_answer": "65%",
+            "audited_gold_pages": [
+              8,
+              9
+            ],
+            "C5_pages": [
+              9,
+              8,
+              12,
+              14,
+              7
+            ],
+            "C3_pages": [
+              9,
+              8,
+              12
+            ],
+            "C5_raw_prediction": "69",
+            "C3_raw_prediction": "69",
+            "C5_extracted_answer": "69",
+            "C3_extracted_answer": "69",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0936-7c09686aa3",
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "question": "Mention Tablet Capture Devices used by some hospitals?",
+            "gold_answer": "['Mircosoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+            "audited_gold_pages": [
+              5
+            ],
+            "C5_pages": [
+              5,
+              19,
+              6,
+              8,
+              3
+            ],
+            "C3_pages": [
+              5,
+              19,
+              6
+            ],
+            "C5_raw_prediction": "Microsoft Office OneNote, Windows Journal, Microsoft Educational Pack for Tablet PC, Microsoft Experience Pack for Tablet PC, Sticky Notes, Snipping Tool",
+            "C3_raw_prediction": "Some hospitals are using Tablet Capture Devices such as Microsoft Office OneNote, Windows Journal, Microsoft Educational Pack for Tablet PC, Microsoft Experience Pack for Tablet PC, Sticky Notes, and Snipping Tool.",
+            "C5_extracted_answer": "['Microsoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+            "C3_extracted_answer": "['Microsoft Office OneNote', 'Windows Journal', 'Microsoft Educational Pack for Tablet PC', 'Microsoft Experience Pack for Tablet PC', 'Sticky Notes', 'Snipping Tool']",
+            "C5_score": 0.9166666666666666,
+            "C3_score": 0.9166666666666666
+          },
+          {
+            "sample_id": "mmlb-0805-5790c05f1d",
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "question": "What is the name of the workspace shown as an example?",
+            "gold_answer": "default_workspace",
+            "audited_gold_pages": [
+              9
+            ],
+            "C5_pages": [
+              11,
+              5,
+              10,
+              0,
+              4
+            ],
+            "C3_pages": [
+              11,
+              5,
+              10
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0908-333b8a1aa2",
+            "doc_id": "NYU_graduate.pdf",
+            "question": "Where is Office of Residential Life & Housing Services?",
+            "gold_answer": "726 Broadway, 7th Floor New York, NY 10003",
+            "audited_gold_pages": [
+              29
+            ],
+            "C5_pages": [
+              29,
+              0,
+              22,
+              10,
+              3
+            ],
+            "C3_pages": [
+              29,
+              0,
+              22
+            ],
+            "C5_raw_prediction": "726 Broadway, 7th Floor, New York, NY 10003",
+            "C3_raw_prediction": "726 Broadway, 7th Floor, New York, NY 10003",
+            "C5_extracted_answer": "726 Broadway, 7th Floor, New York, NY 10003",
+            "C3_extracted_answer": "726 Broadway, 7th Floor, New York, NY 10003",
+            "C5_score": 0.9767441860465116,
+            "C3_score": 0.9767441860465116
+          },
+          {
+            "sample_id": "mmlb-0979-a30e045ea2",
+            "doc_id": "2312.04350v3.pdf",
+            "question": "According to the definition in the paper, how many directed edges are there in a chain-type causal graph?",
+            "gold_answer": "2",
+            "audited_gold_pages": [
+              3
+            ],
+            "C5_pages": [
+              18,
+              19,
+              22,
+              6,
+              3
+            ],
+            "C3_pages": [
+              18,
+              19,
+              22
+            ],
+            "C5_raw_prediction": "There are two directed edges in a chain-type causal graph.",
+            "C3_raw_prediction": "There are two directed edges in a chain-type causal graph.",
+            "C5_extracted_answer": "2",
+            "C3_extracted_answer": "2",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0000-6aeab63d84",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "According to the report, how do 5% of the Latinos see economic upward mobility for their children?",
+            "gold_answer": "Less well-off",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              2,
+              4,
+              16,
+              12,
+              13
+            ],
+            "C3_pages": [
+              2,
+              4,
+              16
+            ],
+            "C5_raw_prediction": "Less well off",
+            "C3_raw_prediction": "Less well off",
+            "C5_extracted_answer": "Less well off",
+            "C3_extracted_answer": "Less well off",
+            "C5_score": 0.9230769230769231,
+            "C3_score": 0.9230769230769231
+          },
+          {
+            "sample_id": "mmlb-0648-658522e3d6",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "For the papers that adopted the Model Debate strategy in Table 2, how many of them are not mentioned in Section 3.4? Write the answer in float format.",
+            "gold_answer": "2",
+            "audited_gold_pages": [
+              5,
+              9
+            ],
+            "C5_pages": [
+              9,
+              4,
+              5,
+              8,
+              14
+            ],
+            "C3_pages": [
+              9,
+              4,
+              5
+            ],
+            "C5_raw_prediction": "Not answerable",
+            "C3_raw_prediction": "Not answerable",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0884-2cb7610240",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "How many figures are in this paper from Page 3 to Page 10? ",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              2,
+              5,
+              7,
+              8,
+              9
+            ],
+            "C5_pages": [
+              31,
+              33,
+              12,
+              29,
+              19
+            ],
+            "C3_pages": [
+              31,
+              33,
+              12
+            ],
+            "C5_raw_prediction": "There are 7 figures in this paper from Page 3 to Page 10.",
+            "C3_raw_prediction": "There are 7 figures in this paper from Page 3 to Page 10.",
+            "C5_extracted_answer": "7",
+            "C3_extracted_answer": "7",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0203-2390941585",
+            "doc_id": "Macbook_air.pdf",
+            "question": "I'm a Macbook Air user in Mexico.  According to this guidebook, which number shall I call for seeking Applecare service and support?",
+            "gold_answer": "1-800-275-2273",
+            "audited_gold_pages": [
+              53,
+              54
+            ],
+            "C5_pages": [
+              53,
+              42,
+              40,
+              52,
+              24
+            ],
+            "C3_pages": [
+              53,
+              42,
+              40
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0554-7402658c7f",
+            "doc_id": "StudentSupport_Guidebook.pdf",
+            "question": "According to the document, how many SG University Holidays from 15 May 2016 to 15 Jan 2017?",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              27
+            ],
+            "C5_pages": [
+              26,
+              27,
+              2,
+              25,
+              12
+            ],
+            "C3_pages": [
+              26,
+              27,
+              2
+            ],
+            "C5_raw_prediction": "8",
+            "C3_raw_prediction": "14",
+            "C5_extracted_answer": "8",
+            "C3_extracted_answer": "14",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0088-26320f1987",
+            "doc_id": "honor_watch_gs_pro.pdf",
+            "question": "If \"--\" is displayed as the resting heart rate reading, what kind of environment should the user stay in?",
+            "gold_answer": "a quiet and relaxed environment ",
+            "audited_gold_pages": [
+              19,
+              20
+            ],
+            "C5_pages": [
+              23,
+              24,
+              22,
+              21,
+              19
+            ],
+            "C3_pages": [
+              23,
+              24,
+              22
+            ],
+            "C5_raw_prediction": "To measure your resting heart rate in a quiet and relaxed environment when you are awake.",
+            "C3_raw_prediction": "To measure your resting heart rate in a quiet and relaxed environment when you are awake.",
+            "C5_extracted_answer": "quiet and relaxed environment",
+            "C3_extracted_answer": "quiet and relaxed environment",
+            "C5_score": 0.935483870967742,
+            "C3_score": 0.935483870967742
+          },
+          {
+            "sample_id": "mmlb-0336-896138e1af",
+            "doc_id": "welcome-to-nus.pdf",
+            "question": "How many people with red shirt are there in the Page 14?",
+            "gold_answer": "1",
+            "audited_gold_pages": [
+              8
+            ],
+            "C5_pages": [
+              15,
+              9,
+              2,
+              14,
+              10
+            ],
+            "C3_pages": [
+              15,
+              9,
+              2
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0119-caee88e5b7",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "List all countries, except U.S. and German, that are mentioned in some illustrated surveys of this report. Note that we do not count EU as a single country.",
+            "gold_answer": "['UK', 'Israel', 'China', 'Canada', 'Mexico', 'Japan', 'France', 'Austria', 'Russia']",
+            "audited_gold_pages": [
+              10,
+              12
+            ],
+            "C5_pages": [
+              10,
+              7,
+              2,
+              12,
+              3
+            ],
+            "C3_pages": [
+              10,
+              7,
+              2
+            ],
+            "C5_raw_prediction": "The countries mentioned in the reports are: France, Japan, Russia, China, UK, Canada, Israel, Germany, Mexico, Austria, Italy, Spain, Poland, Romania, Slovakia, Czech Republic, Hungary, Bulgaria, Estonia, Latvia, Lithuania, Slovakia, Slovenia, Croatia, Bosnia and Herzegovina, Mont",
+            "C3_raw_prediction": "The countries mentioned in the reports are: United Kingdom, China, Canada, Israel, Germany, Mexico, France, Russia, UK, Austria.",
+            "C5_extracted_answer": "['France', 'Japan', 'Russia', 'China', 'UK', 'Canada', 'Israel', 'Mexico', 'Austria', 'Italy', 'Spain', 'Poland', 'Romania', 'Slovakia', 'Czech Republic', 'Hungary', 'Bulgaria', 'Estonia', 'Latvia', 'Lithuania', 'Slovakia', 'Slovenia', 'Croatia', 'Bosnia and Herzegovina', 'Mont']",
+            "C3_extracted_answer": "['United Kingdom', 'China', 'Canada', 'Israel', 'Mexico', 'France', 'Russia', 'UK', 'Austria']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0771-c71db64c13",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "Which figures include line plots in the paper?",
+            "gold_answer": "['Figure 5', 'Figure 6']",
+            "audited_gold_pages": [
+              5,
+              6
+            ],
+            "C5_pages": [
+              6,
+              5,
+              0,
+              11,
+              12
+            ],
+            "C3_pages": [
+              6,
+              5,
+              0
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0965-1d9d866b5f",
+            "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+            "question": "How many different Chinese characters are shown in slide?",
+            "gold_answer": "3",
+            "audited_gold_pages": [
+              38
+            ],
+            "C5_pages": [
+              38,
+              21,
+              32,
+              35,
+              16
+            ],
+            "C3_pages": [
+              38,
+              21,
+              32
+            ],
+            "C5_raw_prediction": "Three",
+            "C3_raw_prediction": "Three",
+            "C5_extracted_answer": "3",
+            "C3_extracted_answer": "3",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0519-3a7f27e391",
+            "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+            "question": "What is the Source of the data for the audience of the platform whose metrics are page likes, post clicks, video views, post reach, hide, report as spam, unlikes, 30-second views++, post types, engagement: reactions, shares, comments, and FB referral traffic?",
+            "gold_answer": "eMarketer",
+            "audited_gold_pages": [
+              9,
+              12
+            ],
+            "C5_pages": [
+              12,
+              22,
+              17,
+              10,
+              20
+            ],
+            "C3_pages": [
+              12,
+              22,
+              17
+            ],
+            "C5_raw_prediction": "The source of the data for the audience of the platform whose metrics are page likes, post clicks, video views, post reach, hide, report as spam, unlikes, 30-second views++, post types, engagement: reactions, shares, comments, and FB referral traffic is Facebook.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Facebook",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1033-460a2da851",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "what is advertsing expense of Neflix in FY 2015? Answer in millions",
+            "gold_answer": "714.3",
+            "audited_gold_pages": [
+              46
+            ],
+            "C5_pages": [
+              39,
+              42,
+              44,
+              40,
+              15
+            ],
+            "C3_pages": [
+              39,
+              42,
+              44
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0099-c6fcf5fa4a",
+            "doc_id": "2024.ug.eprospectus.pdf",
+            "question": "Which groups of applicants have the lastest end of application period according to this brochure?",
+            "gold_answer": "[\"Singapore-Cambridge GCE 'A' Level\", 'International Baccalaureate (IB) Diploma']",
+            "audited_gold_pages": [
+              24
+            ],
+            "C5_pages": [
+              24,
+              25,
+              23,
+              7,
+              16
+            ],
+            "C3_pages": [
+              24,
+              25,
+              23
+            ],
+            "C5_raw_prediction": "International Baccalaureate (IB) Diploma, Singapore High School Diploma, Nanyang Business School Diploma, and Nanyang Science School Diploma.",
+            "C3_raw_prediction": "International Baccalaureate Diploma, Nanyang Business School Diploma, Nanyang Engineering Undergraduate Scholarship, Nanyang Medical Undergraduate Scholarship, LKCMedicine Undergraduate Scholarships, Nanyang Science Scholarship, NTU Science Undergraduate Scholarship, NTU Engineering Undergraduate Scholarship, NTU Medical Under",
+            "C5_extracted_answer": "['International Baccalaureate (IB) Diploma', 'Singapore High School Diploma', 'Nanyang Business School Diploma', 'Nanyang Science School Diploma']",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0320-6bbd6e022d",
+            "doc_id": "obs-productdesc-en.pdf",
+            "question": "How many \"objects\" with black color does the figure in Page 2 contains?",
+            "gold_answer": "7",
+            "audited_gold_pages": [
+              5
+            ],
+            "C5_pages": [
+              12,
+              55,
+              3,
+              11,
+              9
+            ],
+            "C3_pages": [
+              12,
+              55,
+              3
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0283-72f7d02bbe",
+            "doc_id": "2310.07609v1.pdf",
+            "question": "In the proposed system, how many modules are implemented with Large Language Models backbone?",
+            "gold_answer": "5",
+            "audited_gold_pages": [
+              1
+            ],
+            "C5_pages": [
+              6,
+              8,
+              1,
+              0,
+              3
+            ],
+            "C3_pages": [
+              6,
+              8,
+              1
+            ],
+            "C5_raw_prediction": "In the proposed system, three modules are implemented with Large Language Models backbone: a) Claim verifier, b) Question generator, and c) QA model.",
+            "C3_raw_prediction": "Three",
+            "C5_extracted_answer": "3",
+            "C3_extracted_answer": "3",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0243-50e0895eaf",
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "question": "What is the residential capacity of Staten Island from 2003 to 2007? Give me an integer.",
+            "gold_answer": "435000000",
+            "audited_gold_pages": [
+              7
+            ],
+            "C5_pages": [
+              2,
+              7,
+              8,
+              4,
+              16
+            ],
+            "C3_pages": [
+              2,
+              7,
+              8
+            ],
+            "C5_raw_prediction": "22.9%",
+            "C3_raw_prediction": "415,000,000",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "415000000",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0500-81601fc54c",
+            "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+            "question": "What's the color of the Third of higher generation bar in the chart about Immigrant generations and U.S. Latinos?",
+            "gold_answer": "Gray",
+            "audited_gold_pages": [
+              8
+            ],
+            "C5_pages": [
+              8,
+              15,
+              14,
+              9,
+              6
+            ],
+            "C3_pages": [
+              8,
+              15,
+              14
+            ],
+            "C5_raw_prediction": "The color of the Third or higher generation bar in the chart about Immigrant generations and U.S. Latinos is #66B2FF (light blue).",
+            "C3_raw_prediction": "The color of the Third or higher generation bar in the chart about Immigrant generations and U.S. Latinos is #66B2FF (light blue).",
+            "C5_extracted_answer": "#66B2FF (light blue)",
+            "C3_extracted_answer": "#66B2FF (light blue)",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0828-bd7b803237",
+            "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+            "question": "How many slides include more than one figure? Here don't consider the charts.  ",
+            "gold_answer": "1",
+            "audited_gold_pages": [
+              19
+            ],
+            "C5_pages": [
+              16,
+              3,
+              19,
+              10,
+              8
+            ],
+            "C3_pages": [
+              16,
+              3,
+              19
+            ],
+            "C5_raw_prediction": "Not answerable",
+            "C3_raw_prediction": "Not answerable",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0806-400615fd84",
+            "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+            "question": "What are the five steps of ValueEdge Insights?",
+            "gold_answer": "['Plan', 'Build', 'Test', 'Deliver', 'Run']",
+            "audited_gold_pages": [
+              16
+            ],
+            "C5_pages": [
+              16,
+              9,
+              7,
+              12,
+              5
+            ],
+            "C3_pages": [
+              16,
+              9,
+              7
+            ],
+            "C5_raw_prediction": "The five steps of ValueEdge Insights are:\n\n1. Discover, visualize, and manage flow from strategy to delivery.\n2. Accelerate business decision-making with AI and analytics.\n3. Integrate your commercial and open source development tools.\n4. Align your business objectives with your development resources.\n5. Improve customer experience with",
+            "C3_raw_prediction": "The five steps of ValueEdge Insights are:\n\n1. Discover, visualize, and manage flow—from strategy to delivery.\n2. Accelerate business decision-making with AI and analytics.\n3. Integrate your commercial and open source development tools.\n4. Align your business objectives with your development resources.\n5. Improve customer experience with",
+            "C5_extracted_answer": "['Discover, visualize, and manage flow from strategy to delivery.', 'Accelerate business decision-making with AI and analytics.', 'Integrate your commercial and open source development tools.', 'Align your business objectives with your development resources.', 'Improve customer experience with']",
+            "C3_extracted_answer": "['Discover, visualize, and manage flow—from strategy to delivery.', 'Accelerate business decision-making with AI and analytics.', 'Integrate your commercial and open source development tools.', 'Align your business objectives with your development resources.', 'Improve customer experience with']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0913-4cf42b8822",
+            "doc_id": "NYU_graduate.pdf",
+            "question": "How many people can be found in the figures in Pages 18-19?",
+            "gold_answer": "9",
+            "audited_gold_pages": [
+              17,
+              18
+            ],
+            "C5_pages": [
+              20,
+              16,
+              19,
+              14,
+              17
+            ],
+            "C3_pages": [
+              20,
+              16,
+              19
+            ],
+            "C5_raw_prediction": "Two",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0976-52019dbcd7",
+            "doc_id": "2312.04350v3.pdf",
+            "question": "What subskill does we need to collect the available data?",
+            "gold_answer": "semantic parsing",
+            "audited_gold_pages": [
+              1
+            ],
+            "C5_pages": [
+              21,
+              5,
+              26,
+              6,
+              19
+            ],
+            "C3_pages": [
+              21,
+              5,
+              26
+            ],
+            "C5_raw_prediction": "Collect all the available data.",
+            "C3_raw_prediction": "Collect all the available data.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0347-6d4fcfa5b6",
+            "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+            "question": "How many Republicans are not confident at all that Trump keeps his own business interests separate from the decisions he makes as president?",
+            "gold_answer": "10%",
+            "audited_gold_pages": [
+              8
+            ],
+            "C5_pages": [
+              8,
+              7,
+              3,
+              21,
+              15
+            ],
+            "C3_pages": [
+              8,
+              7,
+              3
+            ],
+            "C5_raw_prediction": "10",
+            "C3_raw_prediction": "10",
+            "C5_extracted_answer": "10",
+            "C3_extracted_answer": "10",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0003-0b5599d36a",
+            "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+            "question": "Among all 12 references in this report, how many are from its own research center?",
+            "gold_answer": "8",
+            "audited_gold_pages": [
+              1,
+              21,
+              22
+            ],
+            "C5_pages": [
+              21,
+              2,
+              17,
+              22,
+              0
+            ],
+            "C3_pages": [
+              21,
+              2,
+              17
+            ],
+            "C5_raw_prediction": "9",
+            "C3_raw_prediction": "6",
+            "C5_extracted_answer": "9",
+            "C3_extracted_answer": "6",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0645-9edc6e4e8f",
+            "doc_id": "tacl_a_00660.pdf",
+            "question": "How many strategies are plotted for training-time correction, generation-time correction, and post-hoc correction, respectively? Write the answer in the list format, e.g., [\"1\",\"2\"]",
+            "gold_answer": "['3', '2', '3']",
+            "audited_gold_pages": [
+              5,
+              6,
+              8
+            ],
+            "C5_pages": [
+              3,
+              1,
+              5,
+              8,
+              4
+            ],
+            "C3_pages": [
+              3,
+              1,
+              5
+            ],
+            "C5_raw_prediction": "[\"3\",\"5\",\"5\"]",
+            "C3_raw_prediction": "[\"3\",\"5\",\"4\"]",
+            "C5_extracted_answer": "['3', '5', '5']",
+            "C3_extracted_answer": "['3', '5', '4']",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0888-9a14f62bb7",
+            "doc_id": "2312.09390v1.pdf",
+            "question": "For the paper by Long Ouyang published in 2022, how many times has it been cited? \n",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              0,
+              1,
+              4,
+              6,
+              31,
+              46
+            ],
+            "C5_pages": [
+              25,
+              23,
+              20,
+              26,
+              22
+            ],
+            "C3_pages": [
+              25,
+              23,
+              20
+            ],
+            "C5_raw_prediction": "The paper by Long Ouyang published in 2022 has been cited 27 times.",
+            "C3_raw_prediction": "The paper by Long Ouyang published in 2022 has been cited 27 times.",
+            "C5_extracted_answer": "27",
+            "C3_extracted_answer": "27",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0204-3825891cf1",
+            "doc_id": "Macbook_air.pdf",
+            "question": "According to this guideline, what is on the left side of the MacBook Air's camera?",
+            "gold_answer": "Ambient light sensor",
+            "audited_gold_pages": [
+              25
+            ],
+            "C5_pages": [
+              1,
+              25,
+              41,
+              44,
+              9
+            ],
+            "C3_pages": [
+              1,
+              25,
+              41
+            ],
+            "C5_raw_prediction": "Ambient light sensor",
+            "C3_raw_prediction": "Ambient light sensor",
+            "C5_extracted_answer": "Ambient light sensor",
+            "C3_extracted_answer": "Ambient light sensor",
+            "C5_score": 1.0,
+            "C3_score": 1.0
+          },
+          {
+            "sample_id": "mmlb-0120-1f9575b15d",
+            "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+            "question": "Among people who age 30-49, what is the difference of percentage value between Americen and Germen having positive view on their bilateral relationship?",
+            "gold_answer": "37%",
+            "audited_gold_pages": [
+              4
+            ],
+            "C5_pages": [
+              4,
+              9,
+              14,
+              3,
+              17
+            ],
+            "C3_pages": [
+              4,
+              9,
+              14
+            ],
+            "C5_raw_prediction": "Not answerable.",
+            "C3_raw_prediction": "Not answerable.",
+            "C5_extracted_answer": "Not answerable",
+            "C3_extracted_answer": "Not answerable",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0774-3589ed0605",
+            "doc_id": "2405.09818v1.pdf",
+            "question": "How many pictures are used in the chat example figures, excluding the Appendix?",
+            "gold_answer": "18",
+            "audited_gold_pages": [
+              2,
+              3,
+              4,
+              9,
+              10
+            ],
+            "C5_pages": [
+              22,
+              11,
+              9,
+              10,
+              6
+            ],
+            "C3_pages": [
+              22,
+              11,
+              9
+            ],
+            "C5_raw_prediction": "6",
+            "C3_raw_prediction": "4",
+            "C5_extracted_answer": "6",
+            "C3_extracted_answer": "4",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-1030-171972a7ca",
+            "doc_id": "NETFLIX_2015_10K.pdf",
+            "question": "What is Netflix working capital in FY2015?Answer in thousands.",
+            "gold_answer": "1902216.00",
+            "audited_gold_pages": [
+              42
+            ],
+            "C5_pages": [
+              51,
+              43,
+              18,
+              15,
+              39
+            ],
+            "C3_pages": [
+              51,
+              43,
+              18
+            ],
+            "C5_raw_prediction": "17",
+            "C3_raw_prediction": "427,940,440",
+            "C5_extracted_answer": "17",
+            "C3_extracted_answer": "427,940,440",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          },
+          {
+            "sample_id": "mmlb-0250-016ef56118",
+            "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+            "question": "How many research questions does this paper answer?",
+            "gold_answer": "6",
+            "audited_gold_pages": [
+              5,
+              7,
+              9,
+              10
+            ],
+            "C5_pages": [
+              0,
+              9,
+              14,
+              15,
+              10
+            ],
+            "C3_pages": [
+              0,
+              9,
+              14
+            ],
+            "C5_raw_prediction": "This paper answers five research questions.",
+            "C3_raw_prediction": "This paper answers five research questions.",
+            "C5_extracted_answer": "5",
+            "C3_extracted_answer": "5",
+            "C5_score": 0.0,
+            "C3_score": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "correctness_counts": {
+    "C3_vs_C5": {
+      "C3_positive_C5_zero": 9,
+      "C5_positive_C3_zero": 5,
+      "both_positive": 28,
+      "both_zero": 108
+    },
+    "C3_vs_S3": {
+      "C3_positive_S3_zero": 8,
+      "S3_positive_C3_zero": 6,
+      "both_positive": 29,
+      "both_zero": 107
+    },
+    "interpretation": "descriptive association only; no causal distraction claim"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "milestone": "F1.2",
+  "branch": "f12-final-reader64",
+  "preregistration_commit": "5d4a8b1068695b8483db6843595e8813229f2083",
+  "raw_lock_commit": "c66c0f838b9c58cafdcc0e2a9cedf6c909f1e433",
+  "results_commit": null,
+  "result_lock_commit": null,
+  "frozen_inputs": {
+    "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+    "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "correction_sha256": "ad922db73d064171c96dab20694f4fac65a84ab41d3e8a12db09e2c16dd22dd6",
+    "f11_tag_commit": "0200b3ea847a4130a5255a9980bfd1a09df8a6d5",
+    "frozen_answer_eval_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "f11_c3_pages_sha256": "236bc039ee085003a86455ef58c5d882a555c3e782ad63e54e6761e18e0584ee",
+    "f11_c5_pages_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "f11_s3_pages_sha256": "de9a4bab5387f0d1d9a7149580d4edbacf509789c84f8c442228c9daa19303df",
+    "population_count": 150,
+    "document_count": 30,
+    "all_checks_passed": true
+  },
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "cpu_parameter_offload_allowed": false,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408,
+      "use_fast": false
+    },
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "actual_returned_models": [
+      "gpt-4o-2024-08-06"
+    ]
+  },
+  "scoring_source_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "cluster_seed": 20260826
+  },
+  "resources": {
+    "C3": {
+      "logical_predictions": 150,
+      "unique_reader_calls": 150,
+      "reused_calls": 0,
+      "logical_average_reader_ms": 5100.970533333333,
+      "logical_median_reader_ms": 4928.595,
+      "logical_p95_reader_ms": 6339.15,
+      "logical_max_reader_ms": 7292.56,
+      "average_output_tokens": 12.906666666666666,
+      "peak_cuda_allocated_mb": 7639.58,
+      "peak_cuda_reserved_mb": 7926.0,
+      "oom_count": 0,
+      "generation_failure_count": 0,
+      "generation_process_starts": 1,
+      "completed_generation_runs": 1,
+      "restart_count": 0
+    },
+    "C5": {
+      "logical_predictions": 150,
+      "unique_reader_calls": 150,
+      "reused_calls": 0,
+      "logical_average_reader_ms": 37517.793,
+      "logical_median_reader_ms": 36178.130000000005,
+      "logical_p95_reader_ms": 43537.5,
+      "logical_max_reader_ms": 47475.61,
+      "average_output_tokens": 13.446666666666667,
+      "peak_cuda_allocated_mb": 16789.23,
+      "peak_cuda_reserved_mb": 17054.0,
+      "oom_count": 0,
+      "generation_failure_count": 0,
+      "generation_process_starts": 2,
+      "completed_generation_runs": 1,
+      "restart_count": 1
+    },
+    "S3": {
+      "logical_predictions": 150,
+      "unique_reader_calls": 132,
+      "reused_calls": 18,
+      "logical_average_reader_ms": 37683.752400000005,
+      "logical_median_reader_ms": 36453.25,
+      "logical_p95_reader_ms": 43225.17,
+      "logical_max_reader_ms": 45726.84,
+      "average_output_tokens": 14.426666666666666,
+      "peak_cuda_allocated_mb": 16789.23,
+      "peak_cuda_reserved_mb": 17052.0,
+      "oom_count": 0,
+      "generation_failure_count": 0,
+      "generation_process_starts": 1,
+      "completed_generation_runs": 1,
+      "restart_count": 0
+    },
+    "environment": {
+      "torch": "2.6.0+cu126",
+      "cuda": "12.6",
+      "transformers": "4.49.0",
+      "bitsandbytes": "0.45.3",
+      "accelerate": "1.4.0",
+      "gpu": "NVIDIA GeForce RTX 3060",
+      "model_parameter_devices": [
+        "cuda:0"
+      ],
+      "driver": "560.94",
+      "wddm_note": "CUDA allocator allocated/reserved values are not physical dedicated VRAM usage under Windows WDDM."
+    }
+  },
+  "deployment_cost": {
+    "C3": {
+      "pages": 3,
+      "retrieval_ms": 56.71636600003391,
+      "reader_ms": 5100.970533333333,
+      "total_query_ms": 5157.686899333367,
+      "index_build_time_excluded": true
+    },
+    "C5": {
+      "pages": 5,
+      "retrieval_ms": 56.71636600003391,
+      "reader_ms": 37517.793,
+      "total_query_ms": 37574.509366000035,
+      "index_build_time_excluded": true
+    },
+    "S3": {
+      "pages": 5,
+      "retrieval_ms": 84.81605260002394,
+      "reader_ms": 37683.752400000005,
+      "total_query_ms": 37768.568452600026,
+      "index_build_time_excluded": true
+    },
+    "S3_logical_bge_invocation_rate": 0.9
+  },
+  "interpretation": "The frozen S3 policy improved final end-to-end QA relative to C5.",
+  "scientific_configuration_changed": false,
+  "problems_deviations": [
+    {
+      "event": "The C5 generation process was interrupted after 36 rows by the execution environment",
+      "resolution": "the frozen run resumed from the validated per-QA checkpoint; 150/150 rows completed with one restart and no configuration change"
+    },
+    {
+      "event": "The first C3 GPT extraction attempt had no sandbox network access and persisted one failed checkpoint row",
+      "resolution": "the genuine checkpoint-recovery bug was fixed in commit 5554414; only that failed sample was retried, the other 149 successful API responses were preserved, and evaluator/model/prompt/scoring remained frozen"
+    },
+    {
+      "event": "Windows WDDM CUDA allocator telemetry exceeded the nominal 12 GB dedicated VRAM value for five-page runs",
+      "resolution": "reported allocated/reserved values are allocator telemetry, not physical dedicated-VRAM measurements; all runs completed with zero OOM"
+    }
+  ],
+  "artifact_sha256": {
+    "outputs/f12_acceptance_verification.json": "7f3008660a17a505be59cf21f1eab5b179dca14b749877ff9604bc320e5e0e3f",
+    "outputs/f12_answer_schema_example.json": "2fbaad68a2701d2391dd535d5de5088f0e726a671d083ac84b30225433908ca5",
+    "outputs/f12_c3_context_transitions.json": "13e1aeac4a1f54580bb41f0b39b0c486b51e30d470cc31371e4d4dcd31c28f31",
+    "outputs/f12_c3_metrics.json": "a5966cb6d175c63b2339366fede5c596e7a0efc992e822555fcbfb6626c11001",
+    "outputs/f12_c3_openai_extracted.jsonl": "01c4b111307aa4518d07819f1468cce8247ac47366858a2c9af5a1e36d4777bd",
+    "outputs/f12_c3_page_inputs.jsonl": "874b27979c5a24af2f703f8fa9cb693bd0ecb41f41d227721892968d007e9d54",
+    "outputs/f12_c3_raw_predictions.jsonl": "d40fd21736688d71f623a3208eab342132c9a9d753382a646009295a751c1ac0",
+    "outputs/f12_c3_vs_c5.json": "f3123de714e1f6408e03ba98c3a7e19c7e720f381f955b3139dcfef73543d2c9",
+    "outputs/f12_c3_vs_s3.json": "d0a00ac23ec9c66f3afabb6b49496caafe2eb23e99dd28835d1e829e54335528",
+    "outputs/f12_c5_metrics.json": "724a196c536f46d03dc1371307afb1cca3d9b657714613ad9e50900e6a42f29e",
+    "outputs/f12_c5_openai_extracted.jsonl": "f9af56aee958811fcd7b9676e91e61d0a0e591310eaed35d5fc10b3752a12143",
+    "outputs/f12_c5_page_inputs.jsonl": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+    "outputs/f12_c5_raw_predictions.jsonl": "a4059c6eeeefb442caa11f7ad75a995a8808a2b1656994430b3797da216d7f39",
+    "outputs/f12_category_metrics.json": "8151fc219a10054edd383e38a69cb97b359aaef680caec9aba981619ed5dea91",
+    "outputs/f12_deployment_cost_summary.json": "6e6a0cb69159418b5b8281a22328fecbde8568b67415fd85e5ff12080050912a",
+    "outputs/f12_generation_runs.jsonl": "2001b241bf4b3bfe4480ec32d63ffdffe1a749271e655c248231793430de2552",
+    "outputs/F12_MAIN_FINAL_RESULTS_LOCK.json": "367ef19467130fad66891f926fd1bcf98e768ea14137fc8939659a7f2fb35f48",
+    "outputs/f12_main_qa_table.json": "1907b11db59af983d4001f50537a08ace2067e5d0ee50424ca3bc4195fb03539",
+    "outputs/f12_page_input_verification.json": "3897c89c33b5e834f7efcbe57ecfffb2963c073948f5d1276ea9617356a613e9",
+    "outputs/f12_prediction_reuse_audit.json": "53010329f8a5ba3be777cb70179f20c695011169a28864f5b218cad798cbe7ad",
+    "outputs/f12_preregistration_record.json": "e5932f4d32e35cdb1384b4e9083c334d353d9f33953c224e4a7d7feaabc1cfae",
+    "outputs/f12_primary_s3_vs_c5.json": "e9feabad8c37bcd8544d429d789846ce0eb97439299fe07d355ab7cfdc89f4a1",
+    "outputs/F12_RAW_PREDICTIONS_LOCK.json": "98b620777390bb5e524889302b5d56dca5b8dc92ac0afd60a78a655c83a29454",
+    "outputs/f12_resource_telemetry.json": "f05feece8004e59fec4c65cb0645f1f9df250ce50002aa7d9535e3a4c6996afb",
+    "outputs/f12_s3_metrics.json": "e32ec57d03eaaa744b3b56a1635d5570b05ead038fe952bdaf9da776515808ce",
+    "outputs/f12_s3_openai_extracted.jsonl": "0f276cf6c55f96be578156562f8cb8a25958e2ba9d59575eaaffd4da104253f6",
+    "outputs/f12_s3_page_inputs.jsonl": "ea313185cc4307d37225751e581a77d65eea5510417905e1c8b564e26f28f0d7",
+    "outputs/f12_s3_raw_predictions.jsonl": "6c4df607e4cd9ef4bd3098ead6217ee2287936a79dfe5e5d7c4ce9abaefb4284",
+    "outputs/f12_s3_vs_c5_qa_transitions.json": "85d7f76336c2ef6054bdc319fb04c4856440250cf0328cc6df0623ca950b73e3",
+    "outputs/f12_significance.json": "ff198dd293de6f8e9b3f1e1f534e6cc8b6830ca7b95ee6d9d2ff1606cbb94694",
+    "F12_PREREGISTERED_CONFIG.json": "19b85db664f26c2e91485a8adfb2c548590a85b32cee103024b2b77910e71a60",
+    "F12_FINAL_READER64_REPORT.md": "5771ee38ebff4d933605bccc4d64e2d5d654c15d5c45fe0ce87b870fd6244879"
+  },
+  "manifest_canonical_sha256": "7d58c9bf665e9342e2c1fc3ff112377fddc22e7c9005aa5937ac5220b9d5a866"
+}

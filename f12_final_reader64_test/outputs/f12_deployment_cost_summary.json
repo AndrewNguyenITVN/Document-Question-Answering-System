@@ -1,0 +1,24 @@
+{
+  "C3": {
+    "pages": 3,
+    "retrieval_ms": 56.71636600003391,
+    "reader_ms": 5100.970533333333,
+    "total_query_ms": 5157.686899333367,
+    "index_build_time_excluded": true
+  },
+  "C5": {
+    "pages": 5,
+    "retrieval_ms": 56.71636600003391,
+    "reader_ms": 37517.793,
+    "total_query_ms": 37574.509366000035,
+    "index_build_time_excluded": true
+  },
+  "S3": {
+    "pages": 5,
+    "retrieval_ms": 84.81605260002394,
+    "reader_ms": 37683.752400000005,
+    "total_query_ms": 37768.568452600026,
+    "index_build_time_excluded": true
+  },
+  "S3_logical_bge_invocation_rate": 0.9
+}

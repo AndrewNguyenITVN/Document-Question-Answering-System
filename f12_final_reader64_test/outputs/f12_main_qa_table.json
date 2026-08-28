@@ -1,0 +1,26 @@
+{
+  "C3": {
+    "pages": 3,
+    "retrieval_hit": 0.76,
+    "retrieval_recall": 0.656,
+    "retrieval_all_evidence": 0.58,
+    "acc": 0.23804351435447293,
+    "f1": 0.2811537571115822
+  },
+  "C5": {
+    "pages": 5,
+    "retrieval_hit": 0.86,
+    "retrieval_recall": 0.7716666666666666,
+    "retrieval_all_evidence": 0.68,
+    "acc": 0.21461214180545332,
+    "f1": 0.24954900209936431
+  },
+  "S3": {
+    "pages": 5,
+    "retrieval_hit": 0.8466666666666667,
+    "retrieval_recall": 0.7523333333333333,
+    "retrieval_all_evidence": 0.6666666666666666,
+    "acc": 0.2265318864474962,
+    "f1": 0.25840139138497664
+  }
+}

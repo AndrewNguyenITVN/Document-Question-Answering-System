@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "F12_MAIN_FINAL_RESULTS_LOCKED",
+  "created_utc": "2026-08-28T02:18:57.877305+00:00",
+  "protocol_sha256": "00615e4409ab664ab95ea6204bf80c2c37d1fa4affcf91f13b7ce9107fee5b6e",
+  "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "raw_lock_commit": "c66c0f838b9c58cafdcc0e2a9cedf6c909f1e433",
+  "git_commit_before_result_lock": "5554414d735746310c9a9de8d966b5e39c0b4eae",
+  "artifact_sha256": {
+    "outputs/f12_c3_raw_predictions.jsonl": "d40fd21736688d71f623a3208eab342132c9a9d753382a646009295a751c1ac0",
+    "outputs/f12_c5_raw_predictions.jsonl": "a4059c6eeeefb442caa11f7ad75a995a8808a2b1656994430b3797da216d7f39",
+    "outputs/f12_s3_raw_predictions.jsonl": "6c4df607e4cd9ef4bd3098ead6217ee2287936a79dfe5e5d7c4ce9abaefb4284",
+    "outputs/f12_c3_openai_extracted.jsonl": "01c4b111307aa4518d07819f1468cce8247ac47366858a2c9af5a1e36d4777bd",
+    "outputs/f12_c5_openai_extracted.jsonl": "f9af56aee958811fcd7b9676e91e61d0a0e591310eaed35d5fc10b3752a12143",
+    "outputs/f12_s3_openai_extracted.jsonl": "0f276cf6c55f96be578156562f8cb8a25958e2ba9d59575eaaffd4da104253f6",
+    "outputs/f12_c3_metrics.json": "a5966cb6d175c63b2339366fede5c596e7a0efc992e822555fcbfb6626c11001",
+    "outputs/f12_c5_metrics.json": "724a196c536f46d03dc1371307afb1cca3d9b657714613ad9e50900e6a42f29e",
+    "outputs/f12_s3_metrics.json": "e32ec57d03eaaa744b3b56a1635d5570b05ead038fe952bdaf9da776515808ce",
+    "outputs/f12_significance.json": "ff198dd293de6f8e9b3f1e1f534e6cc8b6830ca7b95ee6d9d2ff1606cbb94694",
+    "outputs/f12_s3_vs_c5_qa_transitions.json": "85d7f76336c2ef6054bdc319fb04c4856440250cf0328cc6df0623ca950b73e3",
+    "outputs/f12_c3_context_transitions.json": "13e1aeac4a1f54580bb41f0b39b0c486b51e30d470cc31371e4d4dcd31c28f31",
+    "outputs/f12_resource_telemetry.json": "f05feece8004e59fec4c65cb0645f1f9df250ce50002aa7d9535e3a4c6996afb",
+    "outputs/f12_deployment_cost_summary.json": "6e6a0cb69159418b5b8281a22328fecbde8568b67415fd85e5ff12080050912a"
+  },
+  "scientific_configuration_changed": false,
+  "f1_3_started": false,
+  "lock_canonical_sha256": "913f8afebf3485e893cc22b37ed78d7674e00e1fa3cd4dd396f967df65e104f4"
+}
