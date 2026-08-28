@@ -1,2 +1,4 @@
 {"run_id": "2026-08-28T12:15:27.297277+00:00", "system": "C3", "event": "started", "existing_rows": 0}
 {"run_id": "2026-08-28T12:15:27.297277+00:00", "system": "C3", "event": "completed", "rows": 150}
+{"run_id": "2026-08-28T12:21:46.698619+00:00", "system": "C4", "event": "started", "existing_rows": 0}
+{"run_id": "2026-08-28T12:21:46.698619+00:00", "system": "C4", "event": "completed", "rows": 150}
