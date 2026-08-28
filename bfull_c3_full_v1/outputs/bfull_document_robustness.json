@@ -1,0 +1,1414 @@
+{
+  "documents": 135,
+  "qa_per_pdf": {
+    "min": 3,
+    "mean": 8.08148148148148,
+    "median": 8,
+    "max": 18
+  },
+  "document_macro_acc": 0.29121299773627324,
+  "document_macro_f1": 0.24082737806439836,
+  "zero_correct_documents": 17,
+  "at_least_one_correct_documents": 118,
+  "worst_documents": [
+    {
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2005.12872v3.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2303.05039v2.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2305.13186v3.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2310.09158v1.pdf",
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2401.18059v1.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "samples": 4,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "samples": 4,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "samples": 15,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "BRO-GL-MMONEY.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "DSA-278777.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "samples": 10,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "bdf54dxa.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "obs-productdesc-en.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "BESTBUY_2023_10K.pdf",
+      "samples": 17,
+      "acc": 0.058823529411764705,
+      "f1": 0.07999999999999999,
+      "precision": 0.125,
+      "recall": 0.058823529411764705,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "samples": 16,
+      "acc": 0.0625,
+      "f1": 0.09523809523809525,
+      "precision": 0.1,
+      "recall": 0.09090909090909091,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "samples": 12,
+      "acc": 0.08333333333333333,
+      "f1": 0.11764705882352941,
+      "precision": 0.2,
+      "recall": 0.08333333333333333,
+      "positive_score_answers": 1
+    }
+  ],
+  "all_documents": [
+    {
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2005.12872v3.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2303.05039v2.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2305.13186v3.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2310.09158v1.pdf",
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "2401.18059v1.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "3M_2018_10K.pdf",
+      "samples": 4,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "samples": 5,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "samples": 4,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "samples": 15,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "BRO-GL-MMONEY.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "DSA-278777.pdf",
+      "samples": 6,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "NIKE_2021_10K.pdf",
+      "samples": 10,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "bdf54dxa.pdf",
+      "samples": 7,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "obs-productdesc-en.pdf",
+      "samples": 8,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 0
+    },
+    {
+      "doc_id": "BESTBUY_2023_10K.pdf",
+      "samples": 17,
+      "acc": 0.058823529411764705,
+      "f1": 0.07999999999999999,
+      "precision": 0.125,
+      "recall": 0.058823529411764705,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2311.16502v3.pdf",
+      "samples": 16,
+      "acc": 0.0625,
+      "f1": 0.09523809523809525,
+      "precision": 0.1,
+      "recall": 0.09090909090909091,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "samples": 12,
+      "acc": 0.08333333333333333,
+      "f1": 0.11764705882352941,
+      "precision": 0.2,
+      "recall": 0.08333333333333333,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2405.09818v1.pdf",
+      "samples": 8,
+      "acc": 0.09375,
+      "f1": 0.125,
+      "precision": 0.125,
+      "recall": 0.125,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2023.acl-long.386.pdf",
+      "samples": 9,
+      "acc": 0.1111111111111111,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2210.02442v1.pdf",
+      "samples": 9,
+      "acc": 0.1111111111111111,
+      "f1": 0.13333333333333333,
+      "precision": 0.1111111111111111,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "samples": 7,
+      "acc": 0.12,
+      "f1": 0.13999999999999999,
+      "precision": 0.12,
+      "recall": 0.16799999999999998,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2307.09288v2.pdf",
+      "samples": 8,
+      "acc": 0.125,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "f1f5242528411b262be447e61e2eb10f.pdf",
+      "samples": 8,
+      "acc": 0.125,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "STEPBACK.pdf",
+      "samples": 8,
+      "acc": 0.125,
+      "f1": 0.14285714285714288,
+      "precision": 0.125,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2310.07609v1.pdf",
+      "samples": 8,
+      "acc": 0.125,
+      "f1": 0.15384615384615383,
+      "precision": 0.14285714285714285,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "tacl_a_00660.pdf",
+      "samples": 8,
+      "acc": 0.125,
+      "f1": 0.15384615384615383,
+      "precision": 0.14285714285714285,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "samples": 16,
+      "acc": 0.125,
+      "f1": 0.16666666666666666,
+      "precision": 0.25,
+      "recall": 0.125,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "samples": 7,
+      "acc": 0.13186813186813187,
+      "f1": 0.14201183431952663,
+      "precision": 0.15384615384615385,
+      "recall": 0.13186813186813187,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "nova_y70.pdf",
+      "samples": 5,
+      "acc": 0.13333333333333336,
+      "f1": 0.16666666666666669,
+      "precision": 0.16666666666666669,
+      "recall": 0.16666666666666669,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "NUS-FASS-Graduate-Guidebook-2021-small.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "Sinopolis-Chengdu.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2312.10997v5.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.16666666666666666,
+      "precision": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2310.05634v2.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.1818181818181818,
+      "precision": 0.2,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "2312.04350v3.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.1818181818181818,
+      "precision": 0.16666666666666666,
+      "recall": 0.2,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "Macbook_air.pdf",
+      "samples": 7,
+      "acc": 0.14285714285714285,
+      "f1": 0.2,
+      "precision": 0.25,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "PG_20.07.30_U.S.-Views-China_final.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "samples": 12,
+      "acc": 0.16666666666666666,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.1818181818181818,
+      "precision": 0.2,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "ISEP_student_handbook_2020.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.2,
+      "precision": 0.16666666666666666,
+      "recall": 0.25,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "NUS-Business-School-BBA-Brochure-2024.pdf",
+      "samples": 6,
+      "acc": 0.16666666666666666,
+      "f1": 0.20000000000000004,
+      "precision": 0.2,
+      "recall": 0.2,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "efis-140411041451-phpapp01_95.pdf",
+      "samples": 10,
+      "acc": 0.17777777777777776,
+      "f1": 0.1111111111111111,
+      "precision": 0.12962962962962962,
+      "recall": 0.09722222222222222,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "samples": 10,
+      "acc": 0.2,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+      "samples": 5,
+      "acc": 0.2,
+      "f1": 0.22222222222222224,
+      "precision": 0.2,
+      "recall": 0.25,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "RAR.pdf",
+      "samples": 9,
+      "acc": 0.21810699588477367,
+      "f1": 0.14814814814814817,
+      "precision": 0.1375661375661376,
+      "recall": 0.16049382716049385,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "samples": 9,
+      "acc": 0.2222222222222222,
+      "f1": 0.15384615384615383,
+      "precision": 0.16666666666666666,
+      "recall": 0.14285714285714285,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "samples": 9,
+      "acc": 0.2222222222222222,
+      "f1": 0.16666666666666666,
+      "precision": 0.2,
+      "recall": 0.14285714285714285,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "3276a5b991c49cf5f9a4af0f7d6fce67.pdf",
+      "samples": 8,
+      "acc": 0.22916666666666669,
+      "f1": 0.3055555555555556,
+      "precision": 0.3666666666666667,
+      "recall": 0.2619047619047619,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+      "samples": 7,
+      "acc": 0.23376623376623376,
+      "f1": 0.2727272727272727,
+      "precision": 0.2727272727272727,
+      "recall": 0.2727272727272727,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "samples": 8,
+      "acc": 0.23863636363636365,
+      "f1": 0.1652892561983471,
+      "precision": 0.22727272727272727,
+      "recall": 0.12987012987012986,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "05-03-18-political-release.pdf",
+      "samples": 12,
+      "acc": 0.25,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2312.09390v1.pdf",
+      "samples": 8,
+      "acc": 0.25,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "samples": 12,
+      "acc": 0.25,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "samples": 4,
+      "acc": 0.25,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "SnapNTell.pdf",
+      "samples": 8,
+      "acc": 0.25,
+      "f1": 0.15384615384615383,
+      "precision": 0.14285714285714285,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "samples": 8,
+      "acc": 0.25,
+      "f1": 0.16666666666666666,
+      "precision": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "camry_ebrochure.pdf",
+      "samples": 8,
+      "acc": 0.25,
+      "f1": 0.16666666666666666,
+      "precision": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "samples": 12,
+      "acc": 0.25,
+      "f1": 0.2105263157894737,
+      "precision": 0.2,
+      "recall": 0.2222222222222222,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+      "samples": 12,
+      "acc": 0.25,
+      "f1": 0.23529411764705882,
+      "precision": 0.25,
+      "recall": 0.2222222222222222,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2021-Apple-Catalog.pdf",
+      "samples": 4,
+      "acc": 0.25,
+      "f1": 0.3333333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 1
+    },
+    {
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.1818181818181818,
+      "precision": 0.16666666666666666,
+      "recall": 0.2,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "efd88e41c5f2606c57929cac6c1c0605.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.2,
+      "precision": 0.25,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "welcome-to-nus.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.25,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.3333333333333333,
+      "precision": 0.4,
+      "recall": 0.2857142857142857,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "samples": 7,
+      "acc": 0.2857142857142857,
+      "f1": 0.4444444444444445,
+      "precision": 0.5,
+      "recall": 0.4,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "samples": 10,
+      "acc": 0.2878787878787879,
+      "f1": 0.23484848484848486,
+      "precision": 0.20875420875420878,
+      "recall": 0.2683982683982684,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "samples": 17,
+      "acc": 0.2911764705882353,
+      "f1": 0.1625,
+      "precision": 0.1625,
+      "recall": 0.1625,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "san-francisco-11-contents.pdf",
+      "samples": 9,
+      "acc": 0.3015873015873016,
+      "f1": 0.2637362637362638,
+      "precision": 0.2448979591836735,
+      "recall": 0.28571428571428575,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "samples": 9,
+      "acc": 0.30952380952380953,
+      "f1": 0.3979591836734694,
+      "precision": 0.3482142857142857,
+      "recall": 0.46428571428571425,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "Independents-Report.pdf",
+      "samples": 6,
+      "acc": 0.3253968253968254,
+      "f1": 0.23809523809523808,
+      "precision": 0.23809523809523808,
+      "recall": 0.23809523809523808,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "guojixueshengshenghuozhinanyingwen9.1.pdf",
+      "samples": 6,
+      "acc": 0.32978723404255317,
+      "f1": 0.3957446808510638,
+      "precision": 0.3957446808510638,
+      "recall": 0.3957446808510638,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "mi_phone.pdf",
+      "samples": 9,
+      "acc": 0.3333333333333333,
+      "f1": 0.14285714285714285,
+      "precision": 0.14285714285714285,
+      "recall": 0.14285714285714285,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2306.05425v1.pdf",
+      "samples": 9,
+      "acc": 0.3333333333333333,
+      "f1": 0.1818181818181818,
+      "precision": 0.2,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "samples": 6,
+      "acc": 0.3333333333333333,
+      "f1": 0.25,
+      "precision": 0.3333333333333333,
+      "recall": 0.2,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "samples": 9,
+      "acc": 0.3333333333333333,
+      "f1": 0.2857142857142857,
+      "precision": 0.2857142857142857,
+      "recall": 0.2857142857142857,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "samples": 9,
+      "acc": 0.3333333333333333,
+      "f1": 0.28571428571428575,
+      "precision": 0.25,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2305.14160v4.pdf",
+      "samples": 6,
+      "acc": 0.3333333333333333,
+      "f1": 0.3333333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "379f44022bb27aa53efd5d322c7b57bf.pdf",
+      "samples": 6,
+      "acc": 0.3333333333333333,
+      "f1": 0.3333333333333333,
+      "precision": 0.5,
+      "recall": 0.25,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "samples": 6,
+      "acc": 0.3333333333333333,
+      "f1": 0.3636363636363636,
+      "precision": 0.4,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "t480_ug_en.pdf",
+      "samples": 9,
+      "acc": 0.3333333333333333,
+      "f1": 0.39999999999999997,
+      "precision": 0.375,
+      "recall": 0.42857142857142855,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "watch_d.pdf",
+      "samples": 5,
+      "acc": 0.34285714285714286,
+      "f1": 0.380952380952381,
+      "precision": 0.34285714285714286,
+      "recall": 0.4285714285714286,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "samples": 5,
+      "acc": 0.3529411764705882,
+      "f1": 0.2549019607843137,
+      "precision": 0.38235294117647056,
+      "recall": 0.19117647058823528,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "samples": 14,
+      "acc": 0.35714285714285715,
+      "f1": 0.125,
+      "precision": 0.14285714285714285,
+      "recall": 0.1111111111111111,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "User_Manual_1500S_Classic_EN.pdf",
+      "samples": 10,
+      "acc": 0.36,
+      "f1": 0.325,
+      "precision": 0.2888888888888889,
+      "recall": 0.37142857142857144,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "samples": 8,
+      "acc": 0.36780575539568344,
+      "f1": 0.1884892086330935,
+      "precision": 0.2356115107913669,
+      "recall": 0.15707434052757793,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "samples": 8,
+      "acc": 0.375,
+      "f1": 0.2,
+      "precision": 0.25,
+      "recall": 0.16666666666666666,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "samples": 8,
+      "acc": 0.375,
+      "f1": 0.20000000000000004,
+      "precision": 0.2,
+      "recall": 0.2,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "samples": 8,
+      "acc": 0.375,
+      "f1": 0.3333333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation.pdf",
+      "samples": 8,
+      "acc": 0.375,
+      "f1": 0.3636363636363636,
+      "precision": 0.4,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "samples": 18,
+      "acc": 0.38718820861678005,
+      "f1": 0.3451641526175688,
+      "precision": 0.3307823129251701,
+      "recall": 0.36085343228200367,
+      "positive_score_answers": 7
+    },
+    {
+      "doc_id": "a5879805d70c854ea4361e43a84e3bb2.pdf",
+      "samples": 10,
+      "acc": 0.4,
+      "f1": 0.3076923076923077,
+      "precision": 0.4,
+      "recall": 0.25,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "samples": 10,
+      "acc": 0.4,
+      "f1": 0.3333333333333333,
+      "precision": 0.4,
+      "recall": 0.2857142857142857,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "samples": 10,
+      "acc": 0.4,
+      "f1": 0.35294117647058826,
+      "precision": 0.375,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "samples": 10,
+      "acc": 0.4,
+      "f1": 0.375,
+      "precision": 0.375,
+      "recall": 0.375,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "SAO-StudentSupport_Guidebook-Content.pdf",
+      "samples": 5,
+      "acc": 0.4,
+      "f1": 0.4444444444444445,
+      "precision": 0.5,
+      "recall": 0.4,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0.pdf",
+      "samples": 5,
+      "acc": 0.4,
+      "f1": 0.4444444444444445,
+      "precision": 0.4,
+      "recall": 0.5,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "2303.08559v2.pdf",
+      "samples": 7,
+      "acc": 0.4181438998957247,
+      "f1": 0.4817518248175182,
+      "precision": 0.6423357664233577,
+      "recall": 0.3854014598540146,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "e639029d16094ea71d964e2fb953952b.pdf",
+      "samples": 7,
+      "acc": 0.42857142857142855,
+      "f1": 0.4,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "samples": 9,
+      "acc": 0.4444444444444444,
+      "f1": 0.4615384615384615,
+      "precision": 0.6,
+      "recall": 0.375,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "samples": 8,
+      "acc": 0.4453125,
+      "f1": 0.14062500000000003,
+      "precision": 0.1875,
+      "recall": 0.1125,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf",
+      "samples": 11,
+      "acc": 0.45454545454545453,
+      "f1": 0.16666666666666666,
+      "precision": 0.2,
+      "recall": 0.14285714285714285,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "samples": 4,
+      "acc": 0.4642857142857143,
+      "f1": 0.5306122448979592,
+      "precision": 0.6190476190476191,
+      "recall": 0.4642857142857143,
+      "positive_score_answers": 2
+    },
+    {
+      "doc_id": "Guide-for-international-students-web.pdf",
+      "samples": 6,
+      "acc": 0.4761904761904762,
+      "f1": 0.4761904761904762,
+      "precision": 0.4761904761904762,
+      "recall": 0.4761904761904762,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "samples": 8,
+      "acc": 0.484375,
+      "f1": 0.3409090909090909,
+      "precision": 0.375,
+      "recall": 0.3125,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "samples": 10,
+      "acc": 0.48872549019607836,
+      "f1": 0.5749711649365629,
+      "precision": 0.6981792717086834,
+      "recall": 0.48872549019607836,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "PP_2020.08.06_COVID-19-Restrictions_FINAL-1.pdf",
+      "samples": 8,
+      "acc": 0.5,
+      "f1": 0.22222222222222224,
+      "precision": 0.25,
+      "recall": 0.2,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "samples": 8,
+      "acc": 0.5,
+      "f1": 0.22222222222222224,
+      "precision": 0.25,
+      "recall": 0.2,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "samples": 16,
+      "acc": 0.5,
+      "f1": 0.28571428571428564,
+      "precision": 0.3,
+      "recall": 0.2727272727272727,
+      "positive_score_answers": 8
+    },
+    {
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "samples": 12,
+      "acc": 0.5,
+      "f1": 0.3076923076923077,
+      "precision": 0.4,
+      "recall": 0.25,
+      "positive_score_answers": 6
+    },
+    {
+      "doc_id": "stereo_headset.pdf",
+      "samples": 8,
+      "acc": 0.5,
+      "f1": 0.4000000000000001,
+      "precision": 0.4,
+      "recall": 0.4,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "samples": 10,
+      "acc": 0.5,
+      "f1": 0.4615384615384615,
+      "precision": 0.5,
+      "recall": 0.42857142857142855,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "samples": 6,
+      "acc": 0.5,
+      "f1": 0.5,
+      "precision": 0.6666666666666666,
+      "recall": 0.4,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "samples": 7,
+      "acc": 0.5306122448979592,
+      "f1": 0.5714285714285714,
+      "precision": 0.6190476190476191,
+      "recall": 0.5306122448979592,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+      "samples": 11,
+      "acc": 0.5426136363636364,
+      "f1": 0.4567307692307692,
+      "precision": 0.4947916666666667,
+      "recall": 0.42410714285714285,
+      "positive_score_answers": 6
+    },
+    {
+      "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "samples": 9,
+      "acc": 0.5555555555555556,
+      "f1": 0.5882352941176471,
+      "precision": 0.625,
+      "recall": 0.5555555555555556,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "11-21-16-Updated-Post-Election-Release.pdf",
+      "samples": 8,
+      "acc": 0.575,
+      "f1": 0.5538461538461539,
+      "precision": 0.6,
+      "recall": 0.5142857142857143,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "owners-manual-2170416.pdf",
+      "samples": 5,
+      "acc": 0.6,
+      "f1": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "samples": 5,
+      "acc": 0.6,
+      "f1": 0.5714285714285715,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "2309.17421v2.pdf",
+      "samples": 6,
+      "acc": 0.6041666666666666,
+      "f1": 0.725,
+      "precision": 0.90625,
+      "recall": 0.6041666666666666,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "samples": 6,
+      "acc": 0.6082949308755761,
+      "f1": 0.5299539170506913,
+      "precision": 0.5299539170506913,
+      "recall": 0.5299539170506913,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "NYU_graduate.pdf",
+      "samples": 8,
+      "acc": 0.622093023255814,
+      "f1": 0.5953488372093023,
+      "precision": 0.7441860465116279,
+      "recall": 0.49612403100775193,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+      "samples": 8,
+      "acc": 0.625,
+      "f1": 0.6666666666666666,
+      "precision": 0.8,
+      "recall": 0.5714285714285714,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "fd76bbefe469561966e5387aa709c482.pdf",
+      "samples": 6,
+      "acc": 0.6643835616438356,
+      "f1": 0.4965753424657534,
+      "precision": 0.4965753424657534,
+      "recall": 0.4965753424657534,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "samples": 6,
+      "acc": 0.6666666666666666,
+      "f1": 0.6,
+      "precision": 0.6,
+      "recall": 0.6,
+      "positive_score_answers": 4
+    },
+    {
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "samples": 12,
+      "acc": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "precision": 1.0,
+      "recall": 0.5,
+      "positive_score_answers": 8
+    },
+    {
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "samples": 7,
+      "acc": 0.7142857142857143,
+      "f1": 0.6666666666666665,
+      "precision": 0.75,
+      "recall": 0.6,
+      "positive_score_answers": 5
+    },
+    {
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "samples": 3,
+      "acc": 0.956140350877193,
+      "f1": 0.956140350877193,
+      "precision": 0.956140350877193,
+      "recall": 0.956140350877193,
+      "positive_score_answers": 3
+    },
+    {
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "samples": 4,
+      "acc": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "positive_score_answers": 4
+    }
+  ],
+  "descriptive_only": true,
+  "used_for_tuning": false
+}

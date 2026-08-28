@@ -1,0 +1,25 @@
+{
+  "overall": {
+    "samples": 1091,
+    "acc": 0.28680596669404157,
+    "f1": 0.23607023449295161,
+    "precision": 0.2553644363505486,
+    "recall": 0.21948678826824014
+  },
+  "answerable": {
+    "samples": 847,
+    "acc": 0.21948678826824014,
+    "f1": 0.2550141421991762,
+    "precision": 0.3042640092687388,
+    "recall": 0.21948678826824014
+  },
+  "unanswerable": {
+    "samples": 244,
+    "acc": 0.5204918032786885,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "unanswerable_not_answerable_prediction_rate": 0.5204918032786885,
+  "rate_label": "descriptive normalized prediction rate"
+}

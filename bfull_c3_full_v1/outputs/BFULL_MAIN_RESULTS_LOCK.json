@@ -1,0 +1,36 @@
+{
+  "status": "BFULL_MAIN_RESULTS_LOCKED",
+  "created_utc": "2026-08-28T10:57:04.290442+00:00",
+  "scientific_status": "SECONDARY / POST-CONFIRMATORY",
+  "artifact_sha256": {
+    "outputs/bfull_dataset_verification.json": "5000188e4f337edfad231535c4746f679946f6fff54f13dc48b20250cbc5f984",
+    "outputs/bfull_colpali_cache_manifest.json": "5bac8096e9afc87570e6865821a98339a7917dde140cb0d43e4fe4a216c448ee",
+    "outputs/bfull_colpali_full_rankings.jsonl": "0889a4b156f5d7c9df4bf746a618220a3c4cb8371cad47d556bb56e9693eefd0",
+    "outputs/bfull_c3_page_inputs.jsonl": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "outputs/BFULL_RETRIEVAL_LOCK.json": "fcd212f7d811940be4812bceec63fc4f0276d3438d3b387ea6abc979f69f7fd1",
+    "outputs/bfull_c3_raw_predictions.jsonl": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e",
+    "outputs/BFULL_RAW_PREDICTIONS_LOCK.json": "89bc1fc826fb820eb183e2aed77dc1008d82b298f0b3b13ec9f15d6bbacba6b6",
+    "outputs/bfull_c3_openai_extracted.jsonl": "a91f04728215c097ce66e131eee894ff9625b73a58eaf0b08f5767f5bbf3d4b8",
+    "outputs/bfull_c3_metrics.json": "64c41ffc2cd3a6bd4b32237118bb228160d7465cb60532db03c9e0babbc255be",
+    "outputs/bfull_answerability_metrics.json": "abbc42a61d63b7d2e956cc866f4972596a084f2aa7988e8c7ce792a6314373cf",
+    "outputs/bfull_category_metrics.json": "24d33f0e58bc83174f6b14b5f836a61e8930af5c91d4919fddbba74e35d9889d",
+    "outputs/bfull_exposure_diagnostic.json": "6358946217b14fbf778ff604bed183af527d9e1825dfdcebda4a78eeff8b90b9",
+    "outputs/bfull_document_robustness.json": "20d2ed07323458818d7b82196719329d5c6fcf5cb7449ed5b5990a93ef2b3aa8",
+    "outputs/bfull_resource_telemetry.json": "b3ca5d68c8b2f11db6ef280c0aadaf823c3394ed43c2b947f00399b2ee6345f3",
+    "outputs/bfull_bootstrap.json": "357ded0c1ae50c23f8ab207595eec3d348a56fad1b1ba6109746186c73962cfa",
+    "outputs/bfull_final150_context.json": "80fffb0cb6c3ba74187edd64753470c92014722c48e070a6c2fe0ce1fbd6adcc",
+    "outputs/bfull_experiment_manifest.json": "03ff93ccc7191b989beaee68c70285e6670408366d8de638b0437f87afb7df4f",
+    "outputs/bfull_acceptance_verification.json": "27b23d6b86316c9f39fe61e43d8f8496e35e0b40c3c56047026935f065216cc2",
+    "BFULL_PREREGISTERED_CONFIG.json": "69921dc2372104ccce556ec152bc6b2bc4a81b964ae23ebb5beb24c999c1255d",
+    "BFULL_C3_FULL_V1_REPORT.md": "cf827944ca1b76ce88747c1784782e06fd6d0d642f390a965adf5f27995ffc0e"
+  },
+  "artifact_count": 20,
+  "lock_canonical_sha256": "c33adbeae4152ad2b93b257d7b7b1f133e7434100e006316b2158d610ffde69d",
+  "deployment_policy_changed": false,
+  "prior_scientific_results_changed": false,
+  "systems_executed": [
+    "C3"
+  ],
+  "full_retrieval_gold_metrics_reported": false,
+  "stop": true
+}

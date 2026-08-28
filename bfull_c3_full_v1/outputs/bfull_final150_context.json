@@ -1,0 +1,26 @@
+{
+  "comparison": "DESCRIPTIVE ONLY; populations differ and are not independent",
+  "rows": [
+    {
+      "population": "Final150",
+      "status": "confirmatory held-out answerable",
+      "n": 150,
+      "acc": 0.23804351435447293,
+      "f1": 0.2811537571115822
+    },
+    {
+      "population": "BFULL answerable",
+      "status": "secondary full benchmark",
+      "n": 847,
+      "acc": 0.21948678826824014,
+      "f1": 0.2550141421991762
+    },
+    {
+      "population": "BFULL overall",
+      "status": "secondary full benchmark",
+      "n": 1091,
+      "acc": 0.28680596669404157,
+      "f1": 0.23607023449295161
+    }
+  ]
+}

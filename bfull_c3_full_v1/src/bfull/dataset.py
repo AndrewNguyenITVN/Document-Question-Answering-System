@@ -18,7 +18,8 @@ def gold_samples():
     for i,r in enumerate(rows):
         pages=[int(x) for x in _list(r["evidence_pages"])]
         sources=[str(x) for x in _list(r["evidence_sources"])]
-        out.append({"sample_id":sample_id(i,r),"source_index":i,"doc_id":str(r["doc_id"]),"question":str(r["question"]),"answer":str(r["answer"]),"answer_format":str(r["answer_format"]),"raw_evidence_pages":pages,"answerable":bool(pages),"evidence_sources":sources,"doc_type":str(r["doc_type"])})
+        answer=str(r["answer"])
+        out.append({"sample_id":sample_id(i,r),"source_index":i,"doc_id":str(r["doc_id"]),"question":str(r["question"]),"answer":answer,"answer_format":str(r["answer_format"]),"raw_evidence_pages":pages,"answerable":answer.strip().lower()!="not answerable","evidence_sources":sources,"doc_type":str(r["doc_type"])})
     return out
 def verify_dataset():
     c=cfg()["dataset"]; pdfs=sorted(PDFS.glob("*.pdf")); hashes={p.name:sha256_file(p) for p in pdfs}; aggregate=hashlib.sha256("".join(f"{n}:{v}\n" for n,v in hashes.items()).encode()).hexdigest(); blind=blind_samples()

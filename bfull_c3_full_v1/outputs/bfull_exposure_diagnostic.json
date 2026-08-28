@@ -1,0 +1,23 @@
+{
+  "status": "DESCRIPTIVE ONLY",
+  "registry_sha256": "dc43a0fbb7fc53c3a46966eb22e49368c26347f6151ab921e7e2dbbd49dfe807",
+  "classification_unit": "document-level membership in frozen exposure registry",
+  "previously_exposed": {
+    "documents": 33,
+    "samples": 311,
+    "acc": 0.31180633024914145,
+    "f1": 0.23543542128167663,
+    "precision": 0.25613954124363314,
+    "recall": 0.21782807139949997
+  },
+  "previously_unexposed_at_development_time": {
+    "documents": 102,
+    "samples": 780,
+    "acc": 0.2768378730201492,
+    "f1": 0.23631092986990612,
+    "precision": 0.2550728562489913,
+    "recall": 0.22011996893265315
+  },
+  "new_split_created": false,
+  "samples_excluded": false
+}

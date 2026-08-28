@@ -1,0 +1,44 @@
+{
+  "logical_qa": 1091,
+  "completed": 1091,
+  "failures": 0,
+  "oom": 0,
+  "restart_count": 0,
+  "reader_latency_ms": {
+    "mean": 5171.6975802016495,
+    "median": 4933.95,
+    "p95": 6601.28,
+    "p99": 7814.45,
+    "max": 8721.74
+  },
+  "retrieval_query_latency_ms": {
+    "mean": 46.58505041246563,
+    "median": 42.27,
+    "p95": 71.08,
+    "max": 598.91
+  },
+  "output_tokens": {
+    "mean": 12.92942254812099,
+    "median": 5,
+    "p95": 48,
+    "p99": 64,
+    "max": 64
+  },
+  "peak_cuda_allocated_mb": 7719.25,
+  "peak_cuda_reserved_mb": 8010.0,
+  "document_indexing": {
+    "documents": 135,
+    "cache_hit_documents": 30,
+    "cache_miss_documents": 105,
+    "cache_hit_rate": 0.2222222222222222,
+    "total_render_seconds": 302.89254999999997,
+    "total_embedding_seconds": 2182.3061199999997,
+    "cache_size_bytes": 1721728045,
+    "cold_generated_documents": 105
+  },
+  "cold_vs_warm": {
+    "cold_document_cost": "render_ms + embedding_ms persisted per document",
+    "warm_cached_query_cost_ms": 46.58505041246563
+  },
+  "wddm_caveat": "CUDA allocator values are not physical dedicated-VRAM measurements under Windows WDDM."
+}

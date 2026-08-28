@@ -1,0 +1,324 @@
+{
+  "status": "PASS",
+  "passed": 63,
+  "failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "name": "exact revision",
+      "status": "PASS"
+    },
+    {
+      "id": 2,
+      "name": "exact QA SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 3,
+      "name": "exact PDF aggregate SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 4,
+      "name": "1091 QA",
+      "status": "PASS"
+    },
+    {
+      "id": 5,
+      "name": "135 PDFs",
+      "status": "PASS"
+    },
+    {
+      "id": 6,
+      "name": "exact sample order",
+      "status": "PASS"
+    },
+    {
+      "id": 7,
+      "name": "C3 freeze predates BFULL",
+      "status": "PASS"
+    },
+    {
+      "id": 8,
+      "name": "deployment tag",
+      "status": "PASS"
+    },
+    {
+      "id": 9,
+      "name": "exact top3",
+      "status": "PASS"
+    },
+    {
+      "id": 10,
+      "name": "no policy mutation",
+      "status": "PASS"
+    },
+    {
+      "id": 11,
+      "name": "backbone revision",
+      "status": "PASS"
+    },
+    {
+      "id": 12,
+      "name": "adapter revision",
+      "status": "PASS"
+    },
+    {
+      "id": 13,
+      "name": "144 DPI",
+      "status": "PASS"
+    },
+    {
+      "id": 14,
+      "name": "MaxSim scoring",
+      "status": "PASS"
+    },
+    {
+      "id": 15,
+      "name": "deterministic ties",
+      "status": "PASS"
+    },
+    {
+      "id": 16,
+      "name": "closed-document",
+      "status": "PASS"
+    },
+    {
+      "id": 17,
+      "name": "correct doc",
+      "status": "PASS"
+    },
+    {
+      "id": 18,
+      "name": "no duplicate ranking pages",
+      "status": "PASS"
+    },
+    {
+      "id": 19,
+      "name": "complete ranking permutation",
+      "status": "PASS"
+    },
+    {
+      "id": 20,
+      "name": "cache identity",
+      "status": "PASS"
+    },
+    {
+      "id": 21,
+      "name": "retrieval without gold answer",
+      "status": "PASS"
+    },
+    {
+      "id": 22,
+      "name": "no gold evidence for C3",
+      "status": "PASS"
+    },
+    {
+      "id": 23,
+      "name": "retrieval lock before Reader",
+      "status": "PASS"
+    },
+    {
+      "id": 24,
+      "name": "raw lock before gold evaluation",
+      "status": "PASS"
+    },
+    {
+      "id": 25,
+      "name": "no retrieval rerun",
+      "status": "PASS"
+    },
+    {
+      "id": 26,
+      "name": "Reader revision",
+      "status": "PASS"
+    },
+    {
+      "id": 27,
+      "name": "NF4",
+      "status": "PASS"
+    },
+    {
+      "id": 28,
+      "name": "double quant",
+      "status": "PASS"
+    },
+    {
+      "id": 29,
+      "name": "BF16",
+      "status": "PASS"
+    },
+    {
+      "id": 30,
+      "name": "max pixels",
+      "status": "PASS"
+    },
+    {
+      "id": 31,
+      "name": "visual tokens/page",
+      "status": "PASS"
+    },
+    {
+      "id": 32,
+      "name": "max tokens 64",
+      "status": "PASS"
+    },
+    {
+      "id": 33,
+      "name": "deterministic reader",
+      "status": "PASS"
+    },
+    {
+      "id": 34,
+      "name": "reader prompt SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 35,
+      "name": "reader config SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 36,
+      "name": "rank page order",
+      "status": "PASS"
+    },
+    {
+      "id": 37,
+      "name": "GPT snapshot",
+      "status": "PASS"
+    },
+    {
+      "id": 38,
+      "name": "evaluator prompt SHA",
+      "status": "PASS"
+    },
+    {
+      "id": 39,
+      "name": "evaluator parameters",
+      "status": "PASS"
+    },
+    {
+      "id": 40,
+      "name": "retry <=5",
+      "status": "PASS"
+    },
+    {
+      "id": 41,
+      "name": "score_answer exact",
+      "status": "PASS"
+    },
+    {
+      "id": 42,
+      "name": "no manual score",
+      "status": "PASS"
+    },
+    {
+      "id": 43,
+      "name": "no global offset",
+      "status": "PASS"
+    },
+    {
+      "id": 44,
+      "name": "no retrieval gold headline",
+      "status": "PASS"
+    },
+    {
+      "id": 45,
+      "name": "no Oracle",
+      "status": "PASS"
+    },
+    {
+      "id": 46,
+      "name": "no C4",
+      "status": "PASS"
+    },
+    {
+      "id": 47,
+      "name": "no C5",
+      "status": "PASS"
+    },
+    {
+      "id": 48,
+      "name": "no S3",
+      "status": "PASS"
+    },
+    {
+      "id": 49,
+      "name": "no agent",
+      "status": "PASS"
+    },
+    {
+      "id": 50,
+      "name": "no OCR",
+      "status": "PASS"
+    },
+    {
+      "id": 51,
+      "name": "no tuning",
+      "status": "PASS"
+    },
+    {
+      "id": 52,
+      "name": "checkpoint recovery",
+      "status": "PASS"
+    },
+    {
+      "id": 53,
+      "name": "no duplicate predictions",
+      "status": "PASS"
+    },
+    {
+      "id": 54,
+      "name": "1091 logical outputs",
+      "status": "PASS"
+    },
+    {
+      "id": 55,
+      "name": "latency persisted",
+      "status": "PASS"
+    },
+    {
+      "id": 56,
+      "name": "CUDA telemetry",
+      "status": "PASS"
+    },
+    {
+      "id": 57,
+      "name": "OOM/failure persisted",
+      "status": "PASS"
+    },
+    {
+      "id": 58,
+      "name": "required files",
+      "status": "PASS"
+    },
+    {
+      "id": 59,
+      "name": "valid JSON/JSONL",
+      "status": "PASS"
+    },
+    {
+      "id": 60,
+      "name": "raw locks valid",
+      "status": "PASS"
+    },
+    {
+      "id": 61,
+      "name": "results lock prepared",
+      "status": "PASS"
+    },
+    {
+      "id": 62,
+      "name": "tests prepared",
+      "status": "PASS"
+    },
+    {
+      "id": 63,
+      "name": "pip check",
+      "status": "PASS"
+    }
+  ],
+  "pip_check": "PASS",
+  "policy_changed": false
+}
