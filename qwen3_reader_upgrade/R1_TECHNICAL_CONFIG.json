@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "milestone": "R1 supplementary post-confirmatory reader-upgrade study",
+  "scientific_status": ["SUPPLEMENTARY", "POST-CONFIRMATORY", "READER-UPGRADE"],
+  "model": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "official_weights": true,
+    "local_files_only_for_scientific_run": true
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "reader": {
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {"min_pixels": 200704, "max_pixels": 401408},
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826,
+    "mcnemar": "exact two-sided"
+  },
+  "interpretation_rules": {
+    "supported": "Qwen3 C3 improves ACC and F1 over old C3 and both paired-bootstrap 95% confidence intervals exclude zero",
+    "partially_supported": "Qwen3 C3 improves at least one of ACC or F1, but the two-metric supported rule is not met",
+    "unsupported": "Qwen3 C3 improves neither ACC nor F1",
+    "c4_benefit": "Qwen3 C4 improves both ACC and F1 over Qwen3 C3",
+    "no_c4_benefit": "Qwen3 C4 does not improve both ACC and F1 over Qwen3 C3",
+    "c4_infeasible": "Qwen3 C4 exceeds the frozen hardware budget at the feasibility gate"
+  },
+  "oom_policy": {
+    "c3_oom": "STOP_R1_AS_HARDWARE_INFEASIBLE",
+    "c4_only_oom": "COMPLETE_C3_AND_REPORT_C4_HARDWARE_INFEASIBLE",
+    "scientific_rescue_changes_allowed": false
+  }
+}
