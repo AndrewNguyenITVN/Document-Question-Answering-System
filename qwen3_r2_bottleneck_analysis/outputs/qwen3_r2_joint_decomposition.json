@@ -1,0 +1,71 @@
+{
+  "table": [
+    {
+      "system_condition": "Qwen3 C3 overall",
+      "n": 150,
+      "acc": 0.3032918747228023,
+      "f1": 0.37289984597065856,
+      "precision": 0.483976395834259,
+      "recall": 0.3032918747228023
+    },
+    {
+      "system_condition": "Qwen3 C3 NONE",
+      "n": 36,
+      "acc": 0.047227493147796756,
+      "f1": 0.06939550013553808,
+      "precision": 0.13078382717851408,
+      "recall": 0.047227493147796756
+    },
+    {
+      "system_condition": "Qwen3 C3 PARTIAL",
+      "n": 27,
+      "acc": 0.10052910052910054,
+      "f1": 0.12337662337662338,
+      "precision": 0.1596638655462185,
+      "recall": 0.10052910052910054
+    },
+    {
+      "system_condition": "Qwen3 C3 COMPLETE",
+      "n": 87,
+      "acc": 0.4721759280553327,
+      "f1": 0.5440967647789927,
+      "precision": 0.6418641522002179,
+      "recall": 0.4721759280553327
+    },
+    {
+      "system_condition": "Qwen3 Gold-page Oracle",
+      "n": 150,
+      "acc": 0.35955083430571655,
+      "f1": 0.3995009270063517,
+      "precision": 0.44943854288214563,
+      "recall": 0.35955083430571655
+    }
+  ],
+  "qwen3_c3_wrong_answer_decomposition": {
+    "definition": "qwen3_official_score == 0",
+    "total_wrong": 103,
+    "total_population": 150,
+    "wrong_percentage_of_population": 0.6866666666666666,
+    "by_condition": {
+      "NONE": {
+        "count": 34,
+        "percentage_of_wrong": 0.3300970873786408,
+        "percentage_of_condition": 0.9444444444444444
+      },
+      "PARTIAL": {
+        "count": 24,
+        "percentage_of_wrong": 0.23300970873786409,
+        "percentage_of_condition": 0.8888888888888888
+      },
+      "COMPLETE": {
+        "count": 45,
+        "percentage_of_wrong": 0.4368932038834951,
+        "percentage_of_condition": 0.5172413793103449
+      }
+    }
+  },
+  "qwen3_oracle_score_zero_failures": {
+    "count": 95,
+    "percentage": 0.6333333333333333
+  }
+}

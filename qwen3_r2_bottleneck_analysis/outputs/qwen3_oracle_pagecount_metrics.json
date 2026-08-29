@@ -1,0 +1,71 @@
+{
+  "scope": "descriptive only; no causal latency threshold inference",
+  "by_gold_page_count": {
+    "1": {
+      "n": 88,
+      "acc": 0.44637057379366857,
+      "f1": 0.48197068090604706,
+      "precision": 0.5237414732512378,
+      "recall": 0.44637057379366857,
+      "mean_latency_ms": 955.9143181818182,
+      "median_latency_ms": 806.295,
+      "descriptive_only": true,
+      "small_n_warning": false
+    },
+    "2": {
+      "n": 38,
+      "acc": 0.18319838056680163,
+      "f1": 0.22456575682382132,
+      "precision": 0.2900641025641026,
+      "recall": 0.18319838056680163,
+      "mean_latency_ms": 1344.4665789473684,
+      "median_latency_ms": 1222.245,
+      "descriptive_only": true,
+      "small_n_warning": false
+    },
+    "3": {
+      "n": 12,
+      "acc": 0.4761904761904762,
+      "f1": 0.49689440993788825,
+      "precision": 0.5194805194805195,
+      "recall": 0.4761904761904762,
+      "mean_latency_ms": 2122.866666666667,
+      "median_latency_ms": 1993.02,
+      "descriptive_only": true,
+      "small_n_warning": false
+    },
+    "4": {
+      "n": 4,
+      "acc": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_latency_ms": 3385.8275000000003,
+      "median_latency_ms": 2446.145,
+      "descriptive_only": true,
+      "small_n_warning": true
+    },
+    "5": {
+      "n": 4,
+      "acc": 0.24404761904761904,
+      "f1": 0.2789115646258503,
+      "precision": 0.3253968253968254,
+      "recall": 0.24404761904761904,
+      "mean_latency_ms": 3708.455,
+      "median_latency_ms": 3528.33,
+      "descriptive_only": true,
+      "small_n_warning": true
+    },
+    "6": {
+      "n": 4,
+      "acc": 0.25,
+      "f1": 0.28571428571428575,
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "mean_latency_ms": 3931.49,
+      "median_latency_ms": 3921.0699999999997,
+      "descriptive_only": true,
+      "small_n_warning": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "COMPLETE",
+  "logical_rows": 150,
+  "mean_latency_ms": 1365.2512,
+  "median_latency_ms": 1122.5549999999998,
+  "p95_latency_ms": 3286.28,
+  "max_latency_ms": 6287.68,
+  "peak_cuda_allocated_mb": 8352.53,
+  "peak_cuda_reserved_mb": 8476.0,
+  "peak_cpu_ram_mb": 1731.44,
+  "generated_tokens_total": 1131,
+  "oom": 0,
+  "failures": 0,
+  "cpu_offload": false,
+  "device_maps": [
+    "{'': '0'}"
+  ],
+  "generation_restarts": 0,
+  "successful_evaluator_requests": 150,
+  "api_extraction_total_tokens": 118583,
+  "hardware_scope": "tested RTX 3060 12GB / Windows WDDM; CUDA allocator telemetry is not physical dedicated VRAM"
+}

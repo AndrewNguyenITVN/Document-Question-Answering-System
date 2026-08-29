@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "checks_passed": 60,
+  "checks_total": 60,
+  "checks": [
+    {
+      "id": 1,
+      "check": "R1 tag verified",
+      "pass": true,
+      "evidence": "R1 tag target 5dca621257953594785d9cb70ad8a72a620086bf"
+    },
+    {
+      "id": 2,
+      "check": "R1 main lock verified",
+      "pass": true,
+      "evidence": "R1 main lock SHA-256 3351336de3694afe87f8afa6784a9d7a6da2a1bfd7b2501eb70147c5c522d22c"
+    },
+    {
+      "id": 3,
+      "check": "F1.3 tag verified",
+      "pass": true,
+      "evidence": "F1.3 tag target 1543ba8a00c90e3791f55cc31f9627ec5a03ae1c"
+    },
+    {
+      "id": 4,
+      "check": "F1.3 lock verified",
+      "pass": true,
+      "evidence": "F1.3 main lock SHA-256 616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7"
+    },
+    {
+      "id": 5,
+      "check": "final150 exact population",
+      "pass": true,
+      "evidence": "Exact frozen final150 order and population hash verified"
+    },
+    {
+      "id": 6,
+      "check": "150 QA / 30 PDFs",
+      "pass": true,
+      "evidence": "150 QA across 30 unique PDFs"
+    },
+    {
+      "id": 7,
+      "check": "R2 branch isolated",
+      "pass": true,
+      "evidence": "branch r2-qwen3-oracle-decomposition"
+    },
+    {
+      "id": 8,
+      "check": "rollback point persisted",
+      "pass": true,
+      "evidence": "R2_ROLLBACK_POINT.json persisted"
+    },
+    {
+      "id": 9,
+      "check": "no historical file modified",
+      "pass": true,
+      "evidence": "Historical directories clean against their immutable tags"
+    },
+    {
+      "id": 10,
+      "check": "no deployment mutation",
+      "pass": true,
+      "evidence": "No deployment path changed"
+    },
+    {
+      "id": 11,
+      "check": "exactly 150 one-to-one joins",
+      "pass": true,
+      "evidence": "Exact unique one-to-one sample_id join: 150"
+    },
+    {
+      "id": 12,
+      "check": "NONE=36",
+      "pass": true,
+      "evidence": "NONE=36"
+    },
+    {
+      "id": 13,
+      "check": "PARTIAL=27",
+      "pass": true,
+      "evidence": "PARTIAL=27"
+    },
+    {
+      "id": 14,
+      "check": "COMPLETE=87",
+      "pass": true,
+      "evidence": "COMPLETE=87"
+    },
+    {
+      "id": 15,
+      "check": "no inference",
+      "pass": true,
+      "evidence": "R2.0 used persisted scores only"
+    },
+    {
+      "id": 16,
+      "check": "no GPT call",
+      "pass": true,
+      "evidence": "R2.0 made zero GPT calls"
+    },
+    {
+      "id": 17,
+      "check": "no ColPali load",
+      "pass": true,
+      "evidence": "R2.0 did not load ColPali"
+    },
+    {
+      "id": 18,
+      "check": "R2.0 lock before R2.1",
+      "pass": true,
+      "evidence": "R2.0 lock committed at 0b6ace216132f8fb6ba564865904751aeb000053"
+    },
+    {
+      "id": 19,
+      "check": "exact audited F1.3 gold pages",
+      "pass": true,
+      "evidence": "Exact F1.3 audited internal zero-based pages"
+    },
+    {
+      "id": 20,
+      "check": "no global page offset",
+      "pass": true,
+      "evidence": "global_page_offset=false for all 150"
+    },
+    {
+      "id": 21,
+      "check": "no padding",
+      "pass": true,
+      "evidence": "padding=false for all 150"
+    },
+    {
+      "id": 22,
+      "check": "no truncation",
+      "pass": true,
+      "evidence": "truncation=false for all 150"
+    },
+    {
+      "id": 23,
+      "check": "no filler page",
+      "pass": true,
+      "evidence": "filler_pages=false for all 150"
+    },
+    {
+      "id": 24,
+      "check": "no duplicate invented page",
+      "pass": true,
+      "evidence": "No invented duplicate; audited pages unique per sample"
+    },
+    {
+      "id": 25,
+      "check": "exact PNG hash validation",
+      "pass": true,
+      "evidence": "260/260 PNG SHA-256 checks passed"
+    },
+    {
+      "id": 26,
+      "check": "exact official repo",
+      "pass": true,
+      "evidence": "Qwen/Qwen3-VL-8B-Instruct"
+    },
+    {
+      "id": 27,
+      "check": "immutable revision",
+      "pass": true,
+      "evidence": "revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    {
+      "id": 28,
+      "check": "NF4",
+      "pass": true,
+      "evidence": "NF4 4-bit"
+    },
+    {
+      "id": 29,
+      "check": "double quant",
+      "pass": true,
+      "evidence": "double quantization enabled"
+    },
+    {
+      "id": 30,
+      "check": "BF16 compute",
+      "pass": true,
+      "evidence": "BF16 compute"
+    },
+    {
+      "id": 31,
+      "check": "SDPA",
+      "pass": true,
+      "evidence": "SDPA"
+    },
+    {
+      "id": 32,
+      "check": "exact processor",
+      "pass": true,
+      "evidence": "min_pixels=200704, max_pixels=401408"
+    },
+    {
+      "id": 33,
+      "check": "same semantic prompt",
+      "pass": true,
+      "evidence": "semantic prompt SHA-256 93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac"
+    },
+    {
+      "id": 34,
+      "check": "max_new_tokens=64",
+      "pass": true,
+      "evidence": "max_new_tokens=64"
+    },
+    {
+      "id": 35,
+      "check": "do_sample=false",
+      "pass": true,
+      "evidence": "do_sample=false"
+    },
+    {
+      "id": 36,
+      "check": "prereg before Oracle generation",
+      "pass": true,
+      "evidence": "preregistration commit a22aa29 preceded first Oracle row"
+    },
+    {
+      "id": 37,
+      "check": "raw lock before evaluator",
+      "pass": true,
+      "evidence": "raw lock commit 747cf2b preceded evaluator"
+    },
+    {
+      "id": 38,
+      "check": "no parameter change after score inspection",
+      "pass": true,
+      "evidence": "No parameter changed after score inspection"
+    },
+    {
+      "id": 39,
+      "check": "exact GPT snapshot",
+      "pass": true,
+      "evidence": "gpt-4o-2024-08-06"
+    },
+    {
+      "id": 40,
+      "check": "exact extraction prompt SHA",
+      "pass": true,
+      "evidence": "extraction prompt SHA-256 ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+    },
+    {
+      "id": 41,
+      "check": "exact frozen scorer",
+      "pass": true,
+      "evidence": "Frozen score_answer SHA-256 a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+    },
+    {
+      "id": 42,
+      "check": "no manual score",
+      "pass": true,
+      "evidence": "No manual score replacement"
+    },
+    {
+      "id": 43,
+      "check": "150 logical Oracle outputs",
+      "pass": true,
+      "evidence": "150/150 logical Oracle rows completed"
+    },
+    {
+      "id": 44,
+      "check": "metrics complete",
+      "pass": true,
+      "evidence": "Overall, subgroup, and page-count metrics complete"
+    },
+    {
+      "id": 45,
+      "check": "paired bootstrap complete",
+      "pass": true,
+      "evidence": "Paired bootstrap 10,000 draws complete"
+    },
+    {
+      "id": 46,
+      "check": "document-cluster bootstrap complete",
+      "pass": true,
+      "evidence": "30-document cluster bootstrap 10,000 draws complete"
+    },
+    {
+      "id": 47,
+      "check": "resource telemetry complete",
+      "pass": true,
+      "evidence": "Generation/evaluator resource telemetry complete"
+    },
+    {
+      "id": 48,
+      "check": "deviations persisted",
+      "pass": true,
+      "evidence": "Scientific and operational deviations persisted"
+    },
+    {
+      "id": 49,
+      "check": "results lock valid",
+      "pass": true,
+      "evidence": "Finalizer writes and re-hashes every main-lock entry"
+    },
+    {
+      "id": 50,
+      "check": "tests PASS",
+      "pass": true,
+      "evidence": "..........                                                               [100%]\n10 passed in 0.26s"
+    },
+    {
+      "id": 51,
+      "check": "pip check PASS",
+      "pass": true,
+      "evidence": "No broken requirements found."
+    },
+    {
+      "id": 52,
+      "check": "no ROI",
+      "pass": true,
+      "evidence": "No ROI code or artifact implemented"
+    },
+    {
+      "id": 53,
+      "check": "no C4 experiment",
+      "pass": true,
+      "evidence": "No C4 experiment"
+    },
+    {
+      "id": 54,
+      "check": "no C5",
+      "pass": true,
+      "evidence": "No C5 experiment"
+    },
+    {
+      "id": 55,
+      "check": "no S3",
+      "pass": true,
+      "evidence": "No S3 experiment"
+    },
+    {
+      "id": 56,
+      "check": "no agent",
+      "pass": true,
+      "evidence": "No agent"
+    },
+    {
+      "id": 57,
+      "check": "no OCR",
+      "pass": true,
+      "evidence": "No OCR"
+    },
+    {
+      "id": 58,
+      "check": "no BEAI",
+      "pass": true,
+      "evidence": "No BEAI change"
+    },
+    {
+      "id": 59,
+      "check": "no DocumentChatCore",
+      "pass": true,
+      "evidence": "No DocumentChatCore change"
+    },
+    {
+      "id": 60,
+      "check": "no deployment revision",
+      "pass": true,
+      "evidence": "No deployment revision"
+    }
+  ]
+}

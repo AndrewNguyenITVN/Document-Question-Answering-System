@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scientific_deviations": [],
+  "parameter_changes_after_score_inspection": [],
+  "operational_events": [
+    {
+      "event": "initial evaluator invocation blocked by sandbox network isolation",
+      "impact": "No extracted row or score was persisted; raw lock unchanged.",
+      "resolution": "Reran identical committed evaluator with approved network access; no scientific parameter changed.",
+      "classification": "non-scientific operational event"
+    },
+    {
+      "event": "Transformers reported inactive generation flags from frozen model generation_config",
+      "impact": "do_sample=false deterministic generation remained active; no configured R2 parameter changed.",
+      "resolution": "Recorded without modifying the frozen R1 configuration.",
+      "classification": "informational runtime warning"
+    }
+  ],
+  "generation_failures": 0,
+  "generation_restarts": 0,
+  "evaluator_checkpoint_restarts": 1,
+  "oom": 0,
+  "status": "NO_SCIENTIFIC_DEVIATIONS"
+}

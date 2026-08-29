@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY / DIAGNOSTIC / READER-CONDITIONED GOLD-PAGE ORACLE",
+  "terminology": "Qwen3 Oracle under exact audited gold evidence pages",
+  "qwen3_c3": {
+    "n": 150,
+    "acc": 0.3032918747228023,
+    "f1": 0.37289984597065856,
+    "precision": 0.483976395834259,
+    "recall": 0.3032918747228023
+  },
+  "qwen3_gold_page_oracle": {
+    "n": 150,
+    "acc": 0.35955083430571655,
+    "f1": 0.3995009270063517,
+    "precision": 0.44943854288214563,
+    "recall": 0.35955083430571655
+  },
+  "oracle_minus_c3": {
+    "acc": 0.05625895958291427,
+    "f1": 0.02660108103569314
+  },
+  "oracle_score_zero_failures": {
+    "count": 95,
+    "percentage": 0.6333333333333333
+  }
+}
