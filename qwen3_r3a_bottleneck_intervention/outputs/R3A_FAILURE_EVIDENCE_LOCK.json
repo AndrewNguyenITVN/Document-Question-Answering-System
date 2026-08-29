@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T06:16:33.1205388Z",
+  "status": "R3A_FAILURE_EVIDENCE_LOCKED",
+  "git_commit_before_lock": "85401749b419b15aabf28f3f2ad57bcdd4ca775d",
+  "artifacts": {
+    "R3A_ARM_B_AMENDMENT_2.json": "1a45944d86cce6b945649f5c8bcd2fbfe5b42b3e272d9afbc894647f0735180b",
+    "outputs/r3a_generation_failures.jsonl": "08fa6a2f90c6de32850122791edcf3e0242a3c6376f994c245e3b541858381f2",
+    "outputs/r3a_reasoning_attempt_pre_amendment.jsonl": "7ea741a01a83a9721a73382623078ef2f5e2145816e5f58df6114d5cc53f5be3",
+    "outputs/r3a_reasoning_attempt_amendment_1.jsonl": "ab1294f9c095e0663e56aa7ed7a84fcb702eac1319f4a27903b7cc6cae174842",
+    "outputs/r3a_reasoning_evidence.jsonl": "c2404101bd0fe359913b65e642f0f1e37dc5302c8c4b5a2ae3b3e8bb39a99e3e"
+  },
+  "reasoning_raw_predictions_created": false,
+  "reasoning_raw_lock_created": false,
+  "evaluator_run": false,
+  "main_results_lock_created": false,
+  "final_scientific_tag_created": false
+}

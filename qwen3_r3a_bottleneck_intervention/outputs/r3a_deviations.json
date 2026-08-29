@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "DEVIATIONS_PRESENT",
+  "deviations": [
+    {
+      "id": "R3A-DEV-001",
+      "stage": "Arm B pre-inference plumbing",
+      "description": "Literal JSON braces were initially interpreted by Python str.format.",
+      "impact": "No Qwen call occurred; the failure was archived and interpolation was corrected without changing the semantic prompt or its hash.",
+      "fix_commit": "f5f5b936e8651be1f1f6eaabde83f6d05b3fdb0b"
+    },
+    {
+      "id": "R3A-DEV-002",
+      "stage": "Arm B evidence extraction",
+      "description": "The preregistered 96-token evidence budget truncated valid JSON at sample mmlb-0649-09a7be7785 page_idx 4.",
+      "impact": "User-authorized post-preregistration amendment increased the budget to 192; four prior rows were archived and not used.",
+      "amendment_commit": "df9b31e46a197694c95f557732e7057e8dbabd8b"
+    },
+    {
+      "id": "R3A-DEV-003",
+      "stage": "Arm B evidence extraction",
+      "description": "The 192-token budget still truncated the same JSON record.",
+      "impact": "A final technical schema-completion amendment set 768 tokens; four Amendment-1 rows were archived and not used. This was not score-based, but Arm B is no longer strictly preregistered.",
+      "amendment_commit": "85401749b419b15aabf28f3f2ad57bcdd4ca775d"
+    },
+    {
+      "id": "R3A-DEV-004",
+      "stage": "Arm B evidence extraction",
+      "description": "At evidence row 154, deterministic repetition exhausted 768 tokens and left JSON incomplete.",
+      "impact": "R3A failed closed. No automatic JSON repair, synthesis, evaluator, statistics, decision gate, main lock, or final tag was produced."
+    }
+  ]
+}
