@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:02:16.437280+00:00",
+  "r1": {
+    "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+    "target": "5dca621257953594785d9cb70ad8a72a620086bf",
+    "safe_system": "ColPali C3 -> Qwen3-VL-8B NF4"
+  },
+  "r2": {
+    "tag": "r2-qwen3-oracle-decomposition-v1",
+    "target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+    "main_lock_sha256": "998521f4b30bcf64bf8bda2a462a108b2433422dd745e513e2f05816761e99d6"
+  },
+  "r3a_preregistration_commit": "d989f9bdb8a9f1475734134daa58a54be6aa7f60",
+  "r3a_arm_a_raw_sha256": "b53351a7085d1eeb69a2be2aee724e5a1c1cee4a23f03052bdfb4f348f076bb7",
+  "r3a_arm_a_raw_lock_sha256": "91d618b19a84d7055ce9b5bad70acc945ed8420b3b4cc6d2a3c9cee4697fcc75",
+  "r3a_failure_status_commit": "5ccc2af1347bb8ad983d7d44de145ffc3dcfb4c5",
+  "current_starting_head": "5ccc2af1347bb8ad983d7d44de145ffc3dcfb4c5",
+  "rollback_instruction": "Delete only qwen3_r3b_auto_roi_evaluation and return to the recorded R3A failure commit; never modify R1/R2/R3A."
+}

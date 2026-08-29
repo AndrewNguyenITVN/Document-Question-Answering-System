@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:02:16.437280+00:00",
+  "scientific_status": "SUPPLEMENTARY / POST-FAILURE / SALVAGE ANALYSIS OF A PRE-EXISTING LOCKED ARM",
+  "arm_a": {
+    "raw_sha256": "b53351a7085d1eeb69a2be2aee724e5a1c1cee4a23f03052bdfb4f348f076bb7",
+    "raw_lock_sha256": "91d618b19a84d7055ce9b5bad70acc945ed8420b3b4cc6d2a3c9cee4697fcc75",
+    "n": 150,
+    "method": "exact audited R2 gold pages + maximum 2 frozen automatic 288-DPI ROI; full gold pages retained"
+  },
+  "baseline": {
+    "identity": "Frozen R2 Qwen3 gold-page Oracle",
+    "tag": "r2-qwen3-oracle-decomposition-v1",
+    "target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+    "main_lock_sha256": "998521f4b30bcf64bf8bda2a462a108b2433422dd745e513e2f05816761e99d6",
+    "rerun": false
+  },
+  "population": {
+    "identity": "exact final150",
+    "sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "pairing": "sample_id in exact persisted order",
+    "n": 150
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "manual_scoring": false
+  },
+  "metrics": [
+    "ACC",
+    "F1",
+    "precision",
+    "recall",
+    "delta_ACC",
+    "delta_F1"
+  ],
+  "statistics": {
+    "paired_bootstrap": {
+      "draws": 10000,
+      "seed": 20260825
+    },
+    "document_cluster_bootstrap": {
+      "draws": 10000,
+      "seed": 20260826,
+      "cluster": "doc_id"
+    },
+    "mcnemar": "exact two-sided on score>0 binary correctness"
+  },
+  "subgroups": {
+    "categories": [
+      "single_page",
+      "cross_page",
+      "text_layout",
+      "table",
+      "chart_figure"
+    ],
+    "descriptive_only": true,
+    "significance_tests": false,
+    "overlap": true
+  },
+  "transitions": {
+    "oracle95": "baseline official_score == 0",
+    "binary_correct": "official_score > 0",
+    "all150": true
+  },
+  "decision_gate": {
+    "AUTO_ROI_SIGNAL_SUPPORTED": "delta_ACC >= 0 AND delta_F1 >= 0.03 AND rescues > regressions AND at least one paired ACC/F1 CI fully above 0",
+    "AUTO_ROI_WEAK_SIGNAL": "delta_ACC >= 0 AND delta_F1 > 0, unless strong",
+    "AUTO_ROI_MIXED_TRADEOFF": "exactly one of delta_ACC and delta_F1 improves while the other decreases",
+    "AUTO_ROI_NOT_SUPPORTED": "delta_ACC <= 0 AND delta_F1 <= 0, or otherwise clearly fails the frozen quality gate"
+  },
+  "interpretation_limits": [
+    "Gold pages + AUTO ROI only",
+    "Do not claim production C3+ROI validation",
+    "Do not tune after scores"
+  ],
+  "forbidden_execution": [
+    "Qwen generation",
+    "ColPali",
+    "PDF rendering",
+    "ROI generation/ranking",
+    "Arm B",
+    "reasoning experiment",
+    "production C3+ROI"
+  ]
+}

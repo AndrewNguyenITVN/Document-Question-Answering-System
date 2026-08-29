@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-08-29T07:02:16.436280+00:00",
+  "status": "PASS",
+  "checks": {
+    "r1_tag_target": true,
+    "r2_tag_target": true,
+    "r2_lock_sha256": true,
+    "population_sha256": true,
+    "arm_a_raw_sha256": true,
+    "arm_a_raw_lock_sha256": true,
+    "r3a_fail_closed": true,
+    "r3a_evaluator_never_run": true,
+    "r3a_no_main_result": true,
+    "arm_a_150_rows": true,
+    "arm_a_150_unique": true,
+    "arm_a_all_complete": true,
+    "exact_population_order": true,
+    "exact_baseline_order": true,
+    "raw_lock_points_to_raw": true
+  },
+  "r3a_status": "FAIL-CLOSED / INCOMPLETE",
+  "r3a_cross_arm_decision": null,
+  "statement": "R3B-A does not retroactively complete R3A."
+}
