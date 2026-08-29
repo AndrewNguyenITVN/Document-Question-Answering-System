@@ -22,7 +22,7 @@ from .verify import git
 
 
 def _score_answer(gold: str, prediction: str, answer_format: str) -> float:
-    source_root = str(ANSWER_SCORER.parents[2])
+    source_root = str(ANSWER_SCORER.parents[1])
     if source_root not in sys.path:
         sys.path.insert(0, source_root)
     from b1_m3docrag.answer_eval import score_answer
@@ -205,4 +205,3 @@ def lock_evaluated() -> dict:
     }
     write_json(EVALUATED_LOCK, lock)
     return lock
-

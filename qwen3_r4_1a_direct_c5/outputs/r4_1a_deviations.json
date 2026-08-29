@@ -1,6 +1,19 @@
 {
   "schema_version": 1,
   "created_utc": "2026-08-29T11:42:36.394811+00:00",
-  "deviations": [],
+  "deviations": [
+    {
+      "observed_utc": "2026-08-29T11:54:49.4276721Z",
+      "stage": "frozen_evaluator_startup",
+      "type": "TECHNICAL_WRAPPER_IMPORT_PATH_FIX",
+      "description": "The first post-raw-lock evaluator response was not persisted because the new R4.1A wrapper added the scorer package parent rather than its src directory to sys.path. The wrapper path was corrected from ANSWER_SCORER.parents[2] to ANSWER_SCORER.parents[1] and covered by a regression test.",
+      "scientific_configuration_changed": false,
+      "raw_predictions_changed": false,
+      "frozen_evaluator_model_or_prompt_changed": false,
+      "frozen_score_answer_changed": false,
+      "manual_score_editing": false,
+      "recovery": "Rerun the same preregistered evaluator configuration from the first sample after committing this transparent technical fix."
+    }
+  ],
   "post_generation_config_changes": false
 }

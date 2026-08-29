@@ -7,7 +7,8 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 
-from r41a.config import C5_INPUT_SHA, EVALUATOR_PROMPT_SHA, QWEN_REVISION, READER_PROMPT_SHA, SCORER_SHA, reader_config
+from r41a.config import ANSWER_SCORER, C5_INPUT_SHA, EVALUATOR_PROMPT_SHA, QWEN_REVISION, READER_PROMPT_SHA, SCORER_SHA, reader_config
+from r41a.evaluator import _score_answer
 
 
 def test_frozen_reader():
@@ -30,3 +31,7 @@ def test_frozen_identities():
     assert EVALUATOR_PROMPT_SHA == "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
     assert SCORER_SHA == "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
 
+
+def test_frozen_scorer_import_path():
+    assert ANSWER_SCORER.is_file()
+    assert _score_answer("42", "42", "Integer") == 1.0
