@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:42:36.390810+00:00",
+  "starting_head": "57e48b18f79233099b79625ee0a7f2007cd3d684",
+  "historical_provenance": {
+    "R1": {
+      "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+      "expected": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "actual": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "pass": true
+    },
+    "R2": {
+      "tag": "r2-qwen3-oracle-decomposition-v1",
+      "expected": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "actual": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "pass": true
+    },
+    "R3B-A": {
+      "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+      "expected": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "actual": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "pass": true
+    },
+    "R3C": {
+      "expected_commit": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+      "status": "FAIL_CLOSED_BEFORE_FINAL150",
+      "decision": "SHOOTOUT_INCOMPLETE",
+      "final150_generation_calls": 0,
+      "evaluator_calls": 0,
+      "pass": true
+    },
+    "R4.0": {
+      "technical_commit": "57e48b18f79233099b79625ee0a7f2007cd3d684",
+      "decision": "R4_TECH_GATE_FAIL_FORMAT",
+      "direct_c5_technical_pass": true,
+      "direct_c5_complete": 20,
+      "pass": true
+    },
+    "frozen_evaluator": {
+      "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+      "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+      "pass": true
+    },
+    "R1_baseline": {
+      "raw_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+      "evaluated_sha256": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+      "metrics_sha256": "7535fdd2c2066be90f185aa7c7172e7f2017f7c2988cd750acf0681b515a7df9",
+      "pass": true
+    }
+  },
+  "c5_artifact_sha256": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+  "protected_scope_tree_sha256": {
+    "qwen3_reader_upgrade": "6cc0bb05c7a93ecef2e4e55aa316f065df63e12d402d2fddb8814ae9341d31ec",
+    "qwen3_r2_bottleneck_analysis": "1bfcb7728e798c638e3793f7846e5829e5a3b219be40b6998a6576ea8a8170f1",
+    "qwen3_r3a_bottleneck_intervention": "d41b5221b14f0f8e5d05cb2ee13207b2504117e99b4ef4252ae416c6746ec48c",
+    "qwen3_r3b_auto_roi_evaluation": "e094f67586d50b28d967e3a1ad5bb0d4badeaaa5a0fd8914fa0ea1f8015a158b",
+    "qwen3_r3c_minimal_quality_upgrade": "fbf9f88820c734e29173d4560f305a1dcf1ff328b1929e49215f6da4a85c2552",
+    "qwen3_r4_sleuth_lite": "5df5bbe70c34ecea8566827381f41c686aadd4b17cf1c432e6dc1e697034cda5",
+    "deployment_freeze": "92e1cbcabecfb2a0d9d19c2aa790807c2c974e2f26b330cf2a40708b3ede746e",
+    "bfull_c3_full_v1": "0d6a9ac7fdbc9038a0d441135fffc12aaa5fd7468b9f390158fd9d4bab727e12",
+    "BEAI": "341e14191165a85170e784b037830ecb24bca397fba3fe6f05e4800cff9b2c1b",
+    "DocumentChatCore": null,
+    "paper": "88d79acf9fa12571a8a3e1157b12ac252b2d381f5654b35b0745a2d39e8ef11b"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:42:20.246465+00:00",
+  "branch": "r4-1a-direct-qwen3-c5-evaluation",
+  "starting_head": "57e48b18f79233099b79625ee0a7f2007cd3d684",
+  "checks": {
+    "R1": {
+      "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+      "expected": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "actual": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "pass": true
+    },
+    "R2": {
+      "tag": "r2-qwen3-oracle-decomposition-v1",
+      "expected": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "actual": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "pass": true
+    },
+    "R3B-A": {
+      "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+      "expected": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "actual": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "pass": true
+    },
+    "R3C": {
+      "expected_commit": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+      "status": "FAIL_CLOSED_BEFORE_FINAL150",
+      "decision": "SHOOTOUT_INCOMPLETE",
+      "final150_generation_calls": 0,
+      "evaluator_calls": 0,
+      "pass": true
+    },
+    "R4.0": {
+      "technical_commit": "57e48b18f79233099b79625ee0a7f2007cd3d684",
+      "decision": "R4_TECH_GATE_FAIL_FORMAT",
+      "direct_c5_technical_pass": true,
+      "direct_c5_complete": 20,
+      "pass": true
+    },
+    "frozen_evaluator": {
+      "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+      "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+      "pass": true
+    },
+    "R1_baseline": {
+      "raw_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+      "evaluated_sha256": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+      "metrics_sha256": "7535fdd2c2066be90f185aa7c7172e7f2017f7c2988cd750acf0681b515a7df9",
+      "pass": true
+    }
+  },
+  "pass": true
+}

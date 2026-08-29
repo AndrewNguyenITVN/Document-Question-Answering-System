@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:42:20.833826+00:00",
+  "artifact": "f12_final_reader64_test\\outputs\\f12_c5_page_inputs.jsonl",
+  "artifact_sha256": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+  "supporting_ranking": "f11_final_retrieval_test\\outputs\\f11_c5_pages.jsonl",
+  "supporting_ranking_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+  "rows": 150,
+  "unique_samples": 150,
+  "logical_page_slots": 750,
+  "unique_page_images": 468,
+  "exact_five_pages_and_order": true,
+  "population_alignment": true,
+  "all_png_hashes_valid": true,
+  "retrieval_rerun": false,
+  "embedding_recomputation": false,
+  "pass": true
+}
