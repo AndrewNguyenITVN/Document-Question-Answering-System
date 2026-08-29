@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "RAW_PREDICTIONS_LOCKED_BEFORE_GPT_EVALUATION",
+  "created_utc": "2026-08-29T11:53:15.399020+00:00",
+  "system": "DIRECT_C5",
+  "logical_predictions": 150,
+  "unique_samples": 150,
+  "raw_sha256": "93ba0852127ad08f49e8617baa8ad5981fb99837105fcdfa24f3b10dd70b6544",
+  "c5_input_sha256": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+  "preregistration_sha256": "0a62cc3d594c5fc53a423212f8c94138c6c2a1f6513919bfc1d3a6da094dae8c",
+  "preregistration_commit": "cbca2cfde57eb6556c8db0d9680c257d19d9ce46",
+  "scientific_config_sha256": "2730a1afab5ecc7f7f10bb3fda168193fb5f4d75af3fcb9ef17d7a423c040fbd",
+  "gold_or_evaluator_loaded_during_generation": false,
+  "qwen_calls_per_query": 1,
+  "git_commit_before_lock": "cbca2cfde57eb6556c8db0d9680c257d19d9ce46"
+}
