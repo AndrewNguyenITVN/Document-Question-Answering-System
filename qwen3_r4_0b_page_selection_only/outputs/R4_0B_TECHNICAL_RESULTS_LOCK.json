@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "R4_0B_TECHNICAL_COMPLETE_STAGE_A_FAIL_CLOSED",
+  "created_utc": "2026-08-29T12:26:02.450108+00:00",
+  "decision": "R4_0B_FAIL_FORMAT",
+  "stage_a_scientific_feasibility": false,
+  "stage_b": "NOT_AUTHORIZED",
+  "final150_calls": 0,
+  "evaluator_calls": 0,
+  "ACC_F1_calculated": false,
+  "artifact_sha256": {
+    "R4_0B_ROLLBACK_POINT.json": "0b0d468d6c1add5504abcc63bb8bc3c248ed636def37654a5212adc245f74a04",
+    "R4_0B_SCREEN_CONFIG.json": "afbd2a7250d86a3fc65cc1afdbec093a01ce91e5c60a171bbc77c9fd02775210",
+    "outputs/r4_0b_provenance_verification.json": "163cd6c31c6230bba52727b45abc198946cdc48f646edd25eeae9cebdf7dfbef",
+    "outputs/r4_0b_c3_c5_identity_verification.json": "a4c0fc936065eaf54bbd588c12cf6882f10a28c6eecdab2df6945770f35ba3de",
+    "outputs/r4_0b_technical_population_verification.json": "da265bd8382b005351cd908238191b587929f737e4e67a843bfe497b2fb56d0c",
+    "outputs/r4_0b_screen_technical_outputs.jsonl": "59b21fcdec8d26de6d11c90e168003609cbea28bc7faccaf402e74fdb7e5f215",
+    "outputs/r4_0b_final_technical_outputs.jsonl": "17252d49621603e016ce81c2ac0390652bd38336698401400f316db83f7b4c74",
+    "outputs/r4_0b_technical_telemetry.json": "b101a7961b498e09ff3ad87e91beda4d73a0bb00795d868f5628450449b9a226",
+    "outputs/r4_0b_stage_a_gate.json": "07e5805cabc156291175b941c029e89aa2693627e4e198eda65ac5eaa1e7bff2",
+    "outputs/r4_0b_selection_distribution.json": "3b6c8834f682132af4eeef6e4a7153b9d6e8925700294b200d9f5389e38aae10",
+    "outputs/r4_0b_deviations.json": "5a5e4df39ecf69a59db82177b0420daa3fe4d78f36705ed07ca8a9eaf52fed99",
+    "outputs/r4_0b_software_verification.json": "794fee185a081ee7186e17f1665367170c9ca798e712e73322596cef1e398f8d",
+    "outputs/r4_0b_acceptance.json": "139b4b58aabb103ba78076224fc2f1fc732819f220662715bf8c60a35a8f28d3",
+    "R4_0B_PAGE_SELECTION_GATE_REPORT.md": "20dba9c3bfda799e6699c09859c94c4d1bab71e2a5bae95ee8927538eec21435"
+  },
+  "acceptance_pass": true,
+  "no_scientific_tag": true,
+  "no_automatic_next_milestone": true,
+  "canonical_artifact_map_sha256": "ab2764e6430143a68130dde491015443094b72bec5a29db774956dc1ac078616"
+}

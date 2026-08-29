@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:25:46.516172+00:00",
+  "denominator": "parser-valid Stage-A screens",
+  "valid_n": 19,
+  "invalid_n": 1,
+  "selection_count": {
+    "one_page": 10,
+    "two_pages": 4,
+    "three_pages": 5,
+    "mean_pages": 1.736842105263158
+  },
+  "rank_frequency": {
+    "P1": {
+      "count": 11,
+      "rate": 0.5789473684210527
+    },
+    "P2": {
+      "count": 6,
+      "rate": 0.3157894736842105
+    },
+    "P3": {
+      "count": 4,
+      "rate": 0.21052631578947367
+    },
+    "P4": {
+      "count": 9,
+      "rate": 0.47368421052631576
+    },
+    "P5": {
+      "count": 3,
+      "rate": 0.15789473684210525
+    }
+  },
+  "equals_fixed_P1_P2_P3": {
+    "count": 1,
+    "rate": 0.05263157894736842
+  },
+  "differs_from_fixed_C3": {
+    "count": 18,
+    "rate": 0.9473684210526315
+  },
+  "includes_P4_or_P5": {
+    "count": 10,
+    "rate": 0.5263157894736842
+  }
+}

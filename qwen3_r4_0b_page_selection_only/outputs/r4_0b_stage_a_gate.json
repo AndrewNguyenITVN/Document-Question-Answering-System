@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:23:24.576944+00:00",
+  "format": {
+    "pass": false,
+    "checks": {
+      "screen_complete_20": true,
+      "parser_valid_20": false,
+      "blank_screen_zero": true,
+      "screen_ceiling_zero": true,
+      "screen_repetition_zero": true,
+      "invalid_or_duplicate_ranks_zero": false,
+      "semantic_repairs_zero": true
+    }
+  },
+  "final_lifecycle": {
+    "pass": false,
+    "checks": {
+      "final_complete_20": false,
+      "blank_final_zero": true,
+      "final_ceiling_zero": true,
+      "final_repetition_zero": true,
+      "exactly_two_calls_per_query": false
+    }
+  },
+  "hardware": {
+    "pass": true,
+    "checks": {
+      "oom_zero": true,
+      "cpu_offload_zero": true,
+      "peak_allocated_under_10_5_gib": true
+    }
+  },
+  "latency": {
+    "pass": true,
+    "checks": {
+      "mean_screen_at_most_5000_ms": true,
+      "mean_final_at_most_4000_ms": true,
+      "mean_total_at_most_9000_ms": true,
+      "p95_total_at_most_15000_ms": true
+    }
+  },
+  "scientific_feasibility_pass": false,
+  "deployment_target": {
+    "pass": false,
+    "checks": {
+      "scientific_pass": false,
+      "peak_allocated_under_10_gib": true,
+      "mean_screen_at_most_4000_ms": true,
+      "mean_final_at_most_3000_ms": true,
+      "mean_total_at_most_7000_ms": true,
+      "p95_total_at_most_11000_ms": true
+    }
+  },
+  "failure_decision_if_stop": "R4_0B_FAIL_FORMAT",
+  "stage_b_authorized": false,
+  "telemetry_summary": {
+    "screen": {
+      "mean_ms": 3675.969,
+      "median_ms": 3580.245,
+      "p95_ms": 3984.949,
+      "max_ms": 4121.16
+    },
+    "final": {
+      "mean_ms": 1206.5736842105264,
+      "median_ms": 1040.24,
+      "p95_ms": 1955.6569999999988,
+      "max_ms": 2435.96
+    },
+    "total": {
+      "mean_ms": 5078.421,
+      "median_ms": 4798.795,
+      "p95_ms": 6011.3455,
+      "max_ms": 6399.05
+    },
+    "lifecycle_peak_cuda_allocated_mib": 7921.49,
+    "lifecycle_peak_cuda_reserved_mib": 8040.0
+  },
+  "frozen_R4_comparison": {
+    "R4_screen": {
+      "mean_ms": 7932.4475,
+      "median_ms": 7758.615,
+      "p95_ms": 10059.9505,
+      "max_ms": 10343.25
+    },
+    "R4_0B_screen": {
+      "mean_ms": 3675.969,
+      "median_ms": 3580.245,
+      "p95_ms": 3984.949,
+      "max_ms": 4121.16
+    },
+    "delta_R4_0B_minus_R4_ms": {
+      "mean": -4256.4785,
+      "median": -4178.37,
+      "p95": -6075.0015
+    },
+    "R4_rerun": false
+  }
+}

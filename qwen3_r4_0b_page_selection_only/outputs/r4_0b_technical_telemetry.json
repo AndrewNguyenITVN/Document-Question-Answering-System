@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:23:24.575444+00:00",
+  "technical_only": true,
+  "environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "processor_merge_size": 2,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "model_load": {
+    "model_load_ms": 9781.8,
+    "peak_cpu_rss_mib": 5523.02,
+    "peak_cuda_allocated_mib": 6151.36,
+    "peak_cuda_reserved_mib": 6328.0
+  },
+  "lifecycle": [
+    {
+      "sample_id": "mmlb-0690-8692db1686",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5558.46
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5794.99
+    },
+    {
+      "sample_id": "mmlb-0872-51317b4e4d",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 4139.27
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4426.3
+    },
+    {
+      "sample_id": "mmlb-0983-88e4b337fb",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5874.25
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4544.68
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4623.46
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5006.7
+    },
+    {
+      "sample_id": "mmlb-0921-ba8cce92a6",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4343.68
+    },
+    {
+      "sample_id": "mmlb-0515-71bb11e295",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4469.37
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5990.94
+    },
+    {
+      "sample_id": "mmlb-0862-4d263559a2",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5906.68
+    },
+    {
+      "sample_id": "mmlb-0874-e08044b154",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5944.34
+    },
+    {
+      "sample_id": "mmlb-0153-decc42fdfd",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4545.56
+    },
+    {
+      "sample_id": "mmlb-0821-3c18d94f47",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4574.33
+    },
+    {
+      "sample_id": "mmlb-0894-772b0462c8",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 6399.05
+    },
+    {
+      "sample_id": "mmlb-0030-443b8c2481",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 5351.5
+    },
+    {
+      "sample_id": "mmlb-0897-413414bd41",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4477.27
+    },
+    {
+      "sample_id": "mmlb-0856-00bcbb634e",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4721.46
+    },
+    {
+      "sample_id": "mmlb-0028-57192d57ce",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 4876.13
+    }
+  ],
+  "screen_config_sha256": "afbd2a7250d86a3fc65cc1afdbec093a01ce91e5c60a171bbc77c9fd02775210",
+  "answer_correctness_inspected": false
+}
