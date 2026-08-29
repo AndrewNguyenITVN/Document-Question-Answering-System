@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T08:00:40.186898+00:00",
+  "decision": "SHOOTOUT_INCOMPLETE",
+  "reason": "Arm B technical-only 64-token format gate failed closed before final150 preregistration and scientific generation.",
+  "technical_gate_summary": {
+    "cases": 10,
+    "reached_final_answer_marker": 8,
+    "missing_final_answer_marker": 2,
+    "outputs_at_64_token_ceiling": 4,
+    "pathological_repetition": 0,
+    "affected_sample_ids": [
+      "mmlb-0873-d02fd8f6ca",
+      "mmlb-0818-7eee2d4196",
+      "mmlb-0109-48bf1497e9",
+      "mmlb-0731-e51cfec2e7"
+    ]
+  },
+  "arm_a_scientific_status": "NOT_RUN",
+  "arm_b_scientific_status": "NOT_RUN",
+  "evaluator_calls": 0,
+  "winner": null,
+  "combined_system_runs": 0,
+  "deployment_changes": 0
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:59:25.672011+00:00",
+  "status": "FAIL_CLOSED",
+  "population": "first 10 deterministic v22 validation C3; document-disjoint/non-final150",
+  "technical_only": true,
+  "acc_f1_calculated": false,
+  "gold_inspected": false,
+  "prompt_sha256": "4c6f244efeb618a04994b2b7f3b3eeffff69fa172230ddbeb68aaf586dfe39f4",
+  "cases": [
+    {
+      "sample_id": "mmlb-0873-d02fd8f6ca",
+      "raw_output": "Evidence:\n- Page 65: \"65 Public Health 1: Correct Case\"\n- Page 66: \"66 History 1: Correct Case\"\n- Page 67: \"67 History 2: Correct Case\"\n- Page 68: \"68 Literature 1:",
+      "generation_tokens": 64,
+      "reached_final_answer": false,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 5774.94,
+      "cpu_peak_rss_mb": 1591.84,
+      "cuda_allocated_mb": 6906.48,
+      "cuda_reserved_mb": 6986.0,
+      "image_grid_thw": [
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        374,
+        374,
+        374
+      ],
+      "estimated_visual_tokens_total": 1122
+    },
+    {
+      "sample_id": "mmlb-0818-7eee2d4196",
+      "raw_output": "Evidence:\n- 31% of US adults who think it's acceptable for companies to use automated personal finance scores say it would be effective.\n- Among those who say acceptable, 31% give \"Would be effective\" as a main reason.\n- The chart on page 12 shows the breakdown of reasons",
+      "generation_tokens": 64,
+      "reached_final_answer": false,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 5396.5,
+      "cpu_peak_rss_mb": 1592.49,
+      "cuda_allocated_mb": 6922.96,
+      "cuda_reserved_mb": 6998.0,
+      "image_grid_thw": [
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        374,
+        374,
+        374
+      ],
+      "estimated_visual_tokens_total": 1122
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "raw_output": "Evidence:\n- \"Norway in a nutshell\" includes \"Roundtrip from Bergen with train, bus & boat\"\n- \"Sognefjord in a nutshell\" includes \"Roundtrip from Bergen with train & boat\"\n- \"Sognefjord in a nutshell\" does not mention bus\n\nFinal answer:",
+      "generation_tokens": 64,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 5397.34,
+      "cpu_peak_rss_mb": 1589.82,
+      "cuda_allocated_mb": 6897.69,
+      "cuda_reserved_mb": 6968.0,
+      "image_grid_thw": [
+        [
+          1,
+          32,
+          46
+        ],
+        [
+          1,
+          32,
+          46
+        ],
+        [
+          1,
+          32,
+          46
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        368,
+        368,
+        368
+      ],
+      "estimated_visual_tokens_total": 1104
+    },
+    {
+      "sample_id": "mmlb-0953-e3c42cfd79",
+      "raw_output": "Evidence:\n- The bar chart shows birth data from 1940 to 1980.\n- The y-axis indicates births in thousands.\n- Red bars represent the Baby Boomer generation.\n\nFinal answer: 12",
+      "generation_tokens": 48,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 4520.26,
+      "cpu_peak_rss_mb": 1576.98,
+      "cuda_allocated_mb": 6880.8,
+      "cuda_reserved_mb": 6956.0,
+      "image_grid_thw": [
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        364,
+        364,
+        364
+      ],
+      "estimated_visual_tokens_total": 1092
+    },
+    {
+      "sample_id": "mmlb-0159-521aad4a20",
+      "raw_output": "Evidence:\n- Times New Roman\n- Arial\n- Comic Sans\n\nFinal answer: Times New Roman, Arial, Comic Sans",
+      "generation_tokens": 26,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 3183.0,
+      "cpu_peak_rss_mb": 1573.18,
+      "cuda_allocated_mb": 6875.88,
+      "cuda_reserved_mb": 6898.0,
+      "image_grid_thw": [
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        364,
+        364,
+        364
+      ],
+      "estimated_visual_tokens_total": 1092
+    },
+    {
+      "sample_id": "mmlb-0269-b59218e9b1",
+      "raw_output": "Evidence:\n- Slide 14 contains text in red and black.\n- The background is white.\n- The table has black borders and text.\n\nFinal answer: 3",
+      "generation_tokens": 35,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 3681.83,
+      "cpu_peak_rss_mb": 1573.17,
+      "cuda_allocated_mb": 6875.88,
+      "cuda_reserved_mb": 6898.0,
+      "image_grid_thw": [
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        364,
+        364,
+        364
+      ],
+      "estimated_visual_tokens_total": 1092
+    },
+    {
+      "sample_id": "mmlb-0633-50f7327edf",
+      "raw_output": "Evidence:\n- The dataset \"AR-LSAT\" is described as being proposed in 2022.\n- AR-LSAT contains 230 examples.\n- It is specified that all logical reasoning problems in AR-LSAT are multiple-choice questions with 5 options.\n\nFinal answer: AR-LSAT",
+      "generation_tokens": 62,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 5246.11,
+      "cpu_peak_rss_mb": 1589.06,
+      "cuda_allocated_mb": 6902.32,
+      "cuda_reserved_mb": 6980.0,
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        368,
+        368,
+        368
+      ],
+      "estimated_visual_tokens_total": 1104
+    },
+    {
+      "sample_id": "mmlb-0731-e51cfec2e7",
+      "raw_output": "Evidence:\n- Lufthansa logo was unchanged in color within the first 90 minutes.\n- Lufthansa recoloured its logo to black and white within the first 120 minutes.\n\nFinal answer: The Lufthansa logo was unchanged in color within the first 90 minutes and",
+      "generation_tokens": 64,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 5329.94,
+      "cpu_peak_rss_mb": 1573.59,
+      "cuda_allocated_mb": 6886.24,
+      "cuda_reserved_mb": 6960.0,
+      "image_grid_thw": [
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ],
+        [
+          1,
+          28,
+          52
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        364,
+        364,
+        364
+      ],
+      "estimated_visual_tokens_total": 1092
+    },
+    {
+      "sample_id": "mmlb-1043-40401fbdc6",
+      "raw_output": "Final answer: Unanswerable",
+      "generation_tokens": 7,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 2119.45,
+      "cpu_peak_rss_mb": 1587.33,
+      "cuda_allocated_mb": 6911.93,
+      "cuda_reserved_mb": 6990.0,
+      "image_grid_thw": [
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ],
+        [
+          1,
+          44,
+          34
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        374,
+        374,
+        374
+      ],
+      "estimated_visual_tokens_total": 1122
+    },
+    {
+      "sample_id": "mmlb-0900-156fb58a65",
+      "raw_output": "Evidence:\n- USB Type-C® cable (1)\n- Headphone cable (1)\n- Carrying case (1)\n- Plug adaptor for in-flight use (1)\n\nFinal answer: 4",
+      "generation_tokens": 41,
+      "reached_final_answer": true,
+      "pathological_repetition": false,
+      "one_qwen_call": true,
+      "oom": false,
+      "cpu_offload": false,
+      "latency_ms": 4022.62,
+      "cpu_peak_rss_mb": 1587.31,
+      "cuda_allocated_mb": 6881.98,
+      "cuda_reserved_mb": 6960.0,
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "estimated_visual_tokens_per_image": [
+        368,
+        368,
+        368
+      ],
+      "estimated_visual_tokens_total": 1104
+    }
+  ]
+}

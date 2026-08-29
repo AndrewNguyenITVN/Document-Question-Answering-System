@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:39:00.946898+00:00",
+  "r1": {
+    "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+    "target": "5dca621257953594785d9cb70ad8a72a620086bf",
+    "safe_rollback": "ColPali C3 + Qwen3-VL-8B NF4"
+  },
+  "r2": {
+    "tag": "r2-qwen3-oracle-decomposition-v1",
+    "target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9"
+  },
+  "r3b_a": {
+    "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+    "target": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+    "main_lock_sha256": "db5136d05397fdb8b107ba3188ee618f76f35ce295b0e5a1c9f3970a3a5360b4"
+  },
+  "current_starting_head": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2"
+}

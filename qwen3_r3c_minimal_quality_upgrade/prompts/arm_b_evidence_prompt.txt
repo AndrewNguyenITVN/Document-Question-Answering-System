@@ -1,0 +1,14 @@
+Use only the supplied document pages to answer the question.
+
+Before the final answer, list at most three extremely concise factual evidence items that are directly needed to answer it. Do not include irrelevant details and do not explain your reasoning.
+
+Evidence:
+- ...
+- ...
+- ...
+
+Final answer: ...
+
+If fewer than three facts are needed, output fewer. If the answer is unanswerable, use `Final answer: Unanswerable`.
+
+Question: {question}

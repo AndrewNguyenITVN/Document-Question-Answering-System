@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T08:00:40.187898+00:00",
+  "status": "FAIL_CLOSED_BEFORE_FINAL150",
+  "checks": {
+    "R1_R2_R3BA_provenance": "PASS",
+    "exact_frozen_C3": "PASS",
+    "page_retrieval_rerun": "NO",
+    "real_C3_pages_accounted": "PASS_329_UNIQUE",
+    "region_geometry": "PASS",
+    "region_cache_locked": "PASS",
+    "exactly_one_ROI_selected_per_query": "PASS",
+    "arm_b_technical_gate": "FAIL_CLOSED",
+    "preregistration": "NOT_CREATED_BY_DESIGN_AFTER_FAILED_GATE",
+    "final150_arm_a": "NOT_RUN",
+    "final150_arm_b": "NOT_RUN",
+    "raw_locks": "NOT_CREATED",
+    "evaluator": "NOT_RUN",
+    "statistics": "NOT_RUN",
+    "winner": "SHOOTOUT_INCOMPLETE",
+    "historical_projects_unchanged": "PASS",
+    "paper_untouched": "PASS",
+    "tests": "PASS",
+    "pip_check": "PASS"
+  }
+}

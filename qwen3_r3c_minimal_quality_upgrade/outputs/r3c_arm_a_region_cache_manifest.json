@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:57:58.815280+00:00",
+  "status": "LOCKED_BEFORE_FINAL150",
+  "backbone": {
+    "repository": "vidore/colpaligemma-3b-pt-448-base",
+    "revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a"
+  },
+  "adapter": {
+    "repository": "vidore/colpali-v1.2",
+    "revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317"
+  },
+  "scoring": "multi-vector MaxSim",
+  "unique_pages": 329,
+  "unique_tiles": 2938,
+  "reused_embeddings": 1290,
+  "r3c_owned_embeddings": 1648,
+  "embedded_in_successful_locking_invocation": 1023,
+  "logical_cache_storage_bytes": 779560106,
+  "new_cache_storage_bytes": 437275376,
+  "embedding_elapsed_ms_successful_locking_invocation": 444311.26,
+  "embedding_elapsed_total_lower_bound_ms": 444311.26,
+  "interrupted_checkpoint_elapsed_not_captured": true,
+  "region_manifest_sha256": "1d853ff521f4f841c9613389a61d807ce3937b841cb0a364b35c2c4da3ef30b0",
+  "selected_sha256": "3a03921acf317e03fe9b18ff71f18851ee9e1d41d7a4c1c7aa075ce866fcbfbd",
+  "entries_canonical_sha256": "83689b1558d2abcf44f704341c86b3aaf6ea6b961552abf553307fd05d08988a",
+  "peak_cuda_allocated_mb": 7285.69,
+  "peak_cuda_reserved_mb": 7552.0
+}

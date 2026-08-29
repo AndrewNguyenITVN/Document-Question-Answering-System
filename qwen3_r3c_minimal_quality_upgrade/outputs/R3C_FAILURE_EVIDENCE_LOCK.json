@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T08:00:40.229922+00:00",
+  "status": "FAIL_CLOSED_BEFORE_FINAL150",
+  "decision": "SHOOTOUT_INCOMPLETE",
+  "artifacts_sha256": {
+    "qwen3_r3c_minimal_quality_upgrade/R3C_ROLLBACK_POINT.json": "0fb2d1e75f0a211a5d5391b4774f0dffa3b00726ed505b0fb37ea2cd9a18cfff",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_provenance_verification.json": "7c5e73efe467d975560ddbe3f34d8015ad6978babe82bebad5d471607a470db4",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_arm_a_page_manifest.jsonl": "5688f003b1934a17e563ff2419738c35ce01ad139a06cab511b571b44b4cecd1",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_arm_a_region_manifest.jsonl": "1d853ff521f4f841c9613389a61d807ce3937b841cb0a364b35c2c4da3ef30b0",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_arm_a_region_cache_manifest.json": "e0c2ff8deb27873edecd04d6d7a6d1d2d5adcf29bb4d29c21f6a55caf12c77e6",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_arm_a_selected_roi.jsonl": "3a03921acf317e03fe9b18ff71f18851ee9e1d41d7a4c1c7aa075ce866fcbfbd",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_arm_b_technical_gate.json": "743ce25fbf9ebdad98e22dd30edbb927124506a9821bbc7d918b8b5fe17881e9",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_decision.json": "210d338c76ad4ef1dae671bd34d112d8edf1a60e70cd236decd324bbd726005b",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_deviations.json": "1353338f28645633faaafe77ee60e4384a15bb124fcf4b1c62c5d45348e70344",
+    "qwen3_r3c_minimal_quality_upgrade/outputs/r3c_acceptance.json": "88e6c2167de4d9dda9d56d1302368acc20caa4693df864197628f801d3d488e7",
+    "qwen3_r3c_minimal_quality_upgrade/QWEN3_R3C_MINIMAL_QUALITY_UPGRADE_REPORT.md": "7feab011120b282f106d7d13f8a4b8e6912dacae85bd076178f59b7ea085d72a"
+  },
+  "canonical_sha256": "8d78d52a652bbab7584025cca352b271ce0a3d86a1cd82b64c623c269ec9a5d6",
+  "final150_generation_calls": 0,
+  "evaluator_calls": 0,
+  "scientific_scores_visible": false,
+  "main_results_lock_created": false,
+  "final_tag_created": false
+}

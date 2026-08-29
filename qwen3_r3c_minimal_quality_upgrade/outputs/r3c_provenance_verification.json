@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "verified_utc": "2026-08-29T07:39:01.371731+00:00",
+  "status": "PASS",
+  "checks": {
+    "r1_tag": true,
+    "r2_tag": true,
+    "r3ba_tag": true,
+    "r3ba_lock": true,
+    "r3ba_decision": true,
+    "r1_raw": true,
+    "r1_extracted": true,
+    "population": true,
+    "n150": true,
+    "order": true,
+    "c3_three_pages": true,
+    "page_hashes": true
+  },
+  "baseline": {
+    "acc": 0.3032918747228023,
+    "f1": 0.37289984597065856
+  }
+}

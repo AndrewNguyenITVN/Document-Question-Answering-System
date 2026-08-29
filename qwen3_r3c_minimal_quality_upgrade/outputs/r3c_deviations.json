@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "NO_SCIENTIFIC_PROTOCOL_DEVIATION",
+  "items": [
+    {
+      "type": "PRE_SCIENTIFIC_ENGINEERING_EVENT",
+      "description": "The region embedding preparation process was interrupted once and resumed from per-crop hash checkpoints; total interrupted wall time was not captured, so only a lower bound is reported.",
+      "scientific_configuration_changed": false
+    }
+  ],
+  "prompt_changed_after_gate": false,
+  "max_new_tokens_changed": false,
+  "final150_scores_visible": false
+}
