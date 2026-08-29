@@ -50,3 +50,19 @@ def test_reader_and_evaluator_are_frozen() -> None:
     assert cfg["evaluator"]["requested_model"] == "gpt-4o-2024-08-06"
     assert cfg["evaluator"]["prompt_sha256"] == "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
 
+
+def test_raw_checkpoint_or_lock_if_present() -> None:
+    raw_path = OUTPUTS / "qwen3_oracle_raw_predictions.jsonl"
+    if not raw_path.is_file():
+        return
+    rows = read_jsonl(raw_path)
+    manifest = read_jsonl(OUTPUTS / "qwen3_oracle_input_manifest.jsonl")
+    assert len(rows) == len({row["sample_id"] for row in rows}) == 150
+    assert [row["sample_id"] for row in rows] == [row["sample_id"] for row in manifest]
+    assert all(row["status"] == "completed" and row["error"] is None and row["oom"] is False for row in rows)
+    lock_path = OUTPUTS / "QWEN3_ORACLE_RAW_LOCK.json"
+    if lock_path.is_file():
+        lock = read_json(lock_path)
+        assert lock["status"] == "QWEN3_ORACLE_RAW_LOCKED_BEFORE_GOLD_EVALUATION"
+        assert lock["raw_sha256"] == sha256_file(raw_path)
+        assert lock["evaluator_calls_before_lock"] == 0

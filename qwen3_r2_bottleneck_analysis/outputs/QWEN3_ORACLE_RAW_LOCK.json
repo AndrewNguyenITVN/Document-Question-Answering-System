@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "QWEN3_ORACLE_RAW_LOCKED_BEFORE_GOLD_EVALUATION",
+  "created_utc": "2026-08-29T01:11:56.429221+00:00",
+  "logical_predictions": 150,
+  "unique_sample_ids": 150,
+  "completed": 150,
+  "failed": 0,
+  "oom": 0,
+  "raw_sha256": "d23736675fe70dbec3de44b38f6e24759a6c85332da874704b6b4a7706782fb9",
+  "manifest_sha256": "afe9ddf51eccb2316b2b9ce871fae40d4f25a7961f679f469aec4ca9c79a836f",
+  "preregistration_sha256": "1f845ec6821ebed884c81d1786bec04ab0c6c02899ddaf4722d878372553bb76",
+  "preregistration_commit": "a22aa2976540b32cb36844b9f292e2f98e9b40dc",
+  "model_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "reader_config_hash": "a5a9b8d34b0f1618e804f5d07902a8834df5b79d8618f4d9b115390b9709acfa",
+  "prompt_hash": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "gold_answers_loaded_during_generation": false,
+  "evaluator_loaded_during_generation": false,
+  "evaluator_calls_before_lock": 0,
+  "git_commit_before_raw_lock": "a22aa2976540b32cb36844b9f292e2f98e9b40dc"
+}
