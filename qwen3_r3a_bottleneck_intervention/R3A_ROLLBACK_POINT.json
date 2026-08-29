@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T02:23:15.322387+00:00",
+  "r1_tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+  "r2_tag": "r2-qwen3-oracle-decomposition-v1",
+  "r2_tag_target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+  "current_starting_head": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+  "abandoned_r3_0_freeze_commit": "90e6b9dd7cbfc7fb70a7636709ed56ae64fea935",
+  "safe_operational_research_baseline": "ColPali C3 -> Qwen3-VL-8B NF4",
+  "no_automatic_merge": true
+}

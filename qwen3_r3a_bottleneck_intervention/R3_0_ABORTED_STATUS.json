@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T02:23:15.322387+00:00",
+  "status": "ABORTED_BEFORE_HUMAN_ANNOTATION",
+  "superseded_by": "R3A_AUTOMATED_BOTTLENECK_INTERVENTION_STUDY",
+  "reason": "USER_CHOSE_AUTOMATED_INTERVENTION_DIAGNOSTIC",
+  "r3_0_freeze_commit": "90e6b9dd7cbfc7fb70a7636709ed56ae64fea935",
+  "human_labels_existed": false,
+  "taxonomy_result_existed": false,
+  "decision_existed": false,
+  "historical_score_changed": false,
+  "preparation_artifacts_deleted": false
+}

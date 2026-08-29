@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T02:23:15.322387+00:00",
+  "milestone": "R3A AUTOMATED BOTTLENECK INTERVENTION STUDY",
+  "scientific_status": [
+    "SUPPLEMENTARY",
+    "POST-CONFIRMATORY",
+    "DIAGNOSTIC",
+    "AUTOMATED INTERVENTION"
+  ],
+  "r2_provenance": {
+    "status": "PASS",
+    "tag": "r2-qwen3-oracle-decomposition-v1",
+    "tag_target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+    "main_lock_sha256": "998521f4b30bcf64bf8bda2a462a108b2433422dd745e513e2f05816761e99d6",
+    "qa": 150,
+    "pdfs": 30,
+    "page_count_histogram": {
+      "1": 88,
+      "2": 38,
+      "3": 12,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    },
+    "oracle_acc": 0.35955083430571655,
+    "oracle_f1": 0.3995009270063517,
+    "oracle_score_zero": 95
+  },
+  "population": {
+    "path": "final_heldout_population_f10/outputs/final_heldout_population.json",
+    "sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "qa": 150,
+    "pdfs": 30,
+    "exact_order": true
+  },
+  "baseline": {
+    "name": "B0 frozen R2 Qwen3 gold-page Oracle",
+    "raw_or_extracted_path": "qwen3_r2_bottleneck_analysis/outputs/qwen3_oracle_extracted.jsonl",
+    "sha256": "aeecafffb5e533dc4656845d1dac684eb6764089c78b8780df75cfd633f7605f",
+    "rerun": false,
+    "acc": 0.35955083430571655,
+    "f1": 0.3995009270063517
+  },
+  "model": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_verification_sha256": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "reader": {
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null
+  },
+  "arm_a": {
+    "name": "AUTO HIGH-RES ROI",
+    "source_dpi": 288,
+    "tile_generator": {
+      "grid": "3x3 overlapping",
+      "window_width_fraction": 0.5,
+      "window_height_fraction": 0.5,
+      "x_anchors": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "y_anchors": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "coordinate_semantics": "integer pixel bounds: left/top=floor(anchor*(size-window)); right/bottom=left/top+window; clamp to rendered page",
+      "maximum_tiles_per_page": 9
+    },
+    "region_scorer": {
+      "backbone": "vidore/colpaligemma-3b-pt-448-base",
+      "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+      "adapter": "vidore/colpali-v1.2",
+      "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+      "scoring": "M3DocRAG processor.score_multi_vector late-interaction MaxSim",
+      "training": false,
+      "ocr": false
+    },
+    "selection": {
+      "maximum_roi_total": 2,
+      "diversity": "maximum one ROI per page until all relevant pages represented where possible",
+      "tie_break": [
+        "score descending",
+        "page_idx ascending",
+        "region_idx ascending"
+      ],
+      "single_page": "top-2 distinct ROI allowed"
+    },
+    "input": {
+      "retain_all_exact_r2_gold_pages": true,
+      "ordering": "all exact R2 gold full pages in frozen order, then selected ROI crops in deterministic selection order",
+      "prompt_protocol": {
+        "full_page_label": "Audited gold full page {rank_1_based}:",
+        "roi_label": "Automatically selected high-resolution ROI {rank_1_based} from audited page_idx {page_idx}:",
+        "instruction": "Answer the question briefly using only the supplied gold pages and automatic ROI crops. If the answer is absent, say Not answerable.\nQuestion: {question}",
+        "input_order": "all exact R2 gold full pages in frozen order, then selected ROI crops in deterministic selection order"
+      },
+      "prompt_sha256": "e9bb261fcabe317eb587ce760e3443e54580f6ae3652ea8157d09240dc65cba8"
+    },
+    "feasibility": {
+      "page_plus_roi_counts": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "failure_decision": "ARM_A_HARDWARE_INFEASIBLE",
+      "no_rescue_changes": true
+    }
+  },
+  "arm_b": {
+    "name": "STRUCTURED EVIDENCE REASONING",
+    "stages": 2,
+    "page_extraction": {
+      "one_gold_page_per_call": true,
+      "prompt_protocol": {
+        "page_label": "Audited gold page_idx {page_idx}:",
+        "instruction": "Extract only concise factual evidence from this page that is relevant to the question. Do not answer the question and do not provide reasoning. Return only valid JSON with this schema: {\"relevant\": true_or_false, \"evidence\": [\"short factual item\"]}. Use an empty evidence list when irrelevant.\nQuestion: {question}"
+      },
+      "prompt_sha256": "f6b5bcc1922ee6d10e53d47a4d2cd9c11f9806d62b00851b6232af8f3807ead0",
+      "max_new_tokens": 96,
+      "do_sample": false,
+      "schema": {
+        "relevant": "boolean",
+        "evidence": [
+          "short factual string"
+        ]
+      },
+      "asks_for_final_answer": false,
+      "chain_of_thought": false
+    },
+    "synthesis": {
+      "page_images": false,
+      "prompt_protocol": {
+        "instruction": "Using only the compact evidence records below, answer the question briefly. Return only the final answer. If the evidence is insufficient, say Not answerable.\nQuestion: {question}\nEvidence records:\n{evidence_json}"
+      },
+      "prompt_sha256": "b4dc85242764793483a0dadd30d4ff05c2f564af3dff6039e5f1e9eaa67ec69b",
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "output": "final answer only",
+      "chain_of_thought": false
+    },
+    "agent_loop": false,
+    "repeated_retrieval": false
+  },
+  "run_order": [
+    "freeze both arms",
+    "Arm A generation",
+    "Arm A raw lock",
+    "Arm B page evidence",
+    "Arm B synthesis",
+    "Arm B raw lock",
+    "frozen evaluator"
+  ],
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "prompt_file_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "manual_score_replacement": false
+  },
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260829,
+    "document_cluster_seed": 20260830,
+    "mcnemar": "exact two-sided",
+    "subgroup_significance_tests": false
+  },
+  "decision_gates": {
+    "strong_signal": {
+      "delta_acc_gt": 0,
+      "delta_f1_gt": 0,
+      "at_least_one_paired_ci_fully_gt_zero": true,
+      "f1_gain_percentage_points_gte": 3.0
+    },
+    "both": "BOTH_INTERVENTIONS_SHOW_SIGNAL",
+    "neither_positive": "NO_INTERVENTION_JUSTIFIED",
+    "positive_but_not_strong": "WEAK_OR_MIXED_SIGNAL",
+    "ranking_if_both": [
+      "F1 gain",
+      "ACC gain",
+      "latency/call cost"
+    ]
+  },
+  "failure_policy": {
+    "checkpoint_each_logical_record": true,
+    "completed_records_never_rerun": true,
+    "persist_failure_and_stop": true,
+    "oom": "stop; no model/pixel/ROI/evidence truncation rescue"
+  },
+  "prohibited": [
+    "human annotation",
+    "fabricated human labels",
+    "OCR",
+    "manual ROI",
+    "gold answer localization",
+    "answer-dependent localization",
+    "training",
+    "parameter sweep",
+    "prompt tuning after score inspection",
+    "agent loop",
+    "repeated retrieval",
+    "chain-of-thought request",
+    "baseline rerun",
+    "historical mutation",
+    "deployment mutation",
+    "paper mutation"
+  ],
+  "scientific_config_sha256": "36809b2b50081bc0a51fd6b54395e3c140192af61255117d22a87b1673975597"
+}
