@@ -1,0 +1,21 @@
+{
+  "baseline_oracle_score_zero_count": 95,
+  "oracle95": {
+    "rescued_to_score_gt_zero": 13,
+    "still_score_zero": 82,
+    "partial_improvement_0_lt_score_lt_1": 0,
+    "partial_degradation": 0,
+    "partial_degradation_note": "Not mathematically possible from a baseline score of zero."
+  },
+  "all_150_binary": {
+    "baseline_correct_arm_a_wrong": 8,
+    "baseline_wrong_arm_a_correct": 13,
+    "both_correct": 47,
+    "both_wrong": 82
+  },
+  "all_150_score_change": {
+    "improved": 13,
+    "degraded": 8,
+    "unchanged": 129
+  }
+}

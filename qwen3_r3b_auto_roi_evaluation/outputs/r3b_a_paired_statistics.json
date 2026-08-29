@@ -1,0 +1,53 @@
+{
+  "comparison": "AUTO-ROI Arm A minus frozen R2 Gold-page Oracle",
+  "paired_bootstrap": {
+    "acc": {
+      "delta": 0.033333333333333326,
+      "ci95": [
+        -0.026666666666666672,
+        0.09333333333333332
+      ],
+      "draws": 10000,
+      "seed": 20260825,
+      "clusters": null
+    },
+    "f1": {
+      "delta": 0.0338271990661298,
+      "ci95": [
+        -0.03113704139726442,
+        0.10067994365055505
+      ],
+      "draws": 10000,
+      "seed": 20260825,
+      "clusters": null
+    }
+  },
+  "document_cluster_bootstrap": {
+    "acc": {
+      "delta": 0.033333333333333326,
+      "ci95": [
+        -0.028985507246376774,
+        0.09868421052631576
+      ],
+      "draws": 10000,
+      "seed": 20260826,
+      "clusters": 30
+    },
+    "f1": {
+      "delta": 0.0338271990661298,
+      "ci95": [
+        -0.039668602569706446,
+        0.10890928207675388
+      ],
+      "draws": 10000,
+      "seed": 20260826,
+      "clusters": 30
+    }
+  },
+  "mcnemar": {
+    "rescue": 13,
+    "regression": 8,
+    "discordant": 21,
+    "exact_two_sided_p": 0.38331031799316406
+  }
+}

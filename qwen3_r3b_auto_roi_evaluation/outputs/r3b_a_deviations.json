@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "NO_SCIENTIFIC_DEVIATIONS",
+  "items": [],
+  "notes": [
+    "R3B-A is a preregistered salvage evaluation after R3A fail-closed.",
+    "No R3A Arm B output was repaired or evaluated.",
+    "The existing untracked paper/ directory was not touched."
+  ]
+}

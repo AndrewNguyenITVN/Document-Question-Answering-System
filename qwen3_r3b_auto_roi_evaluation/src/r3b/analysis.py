@@ -69,6 +69,7 @@ def analyze():
     elif (delta["acc"]>0 and delta["f1"]<0) or (delta["acc"]<0 and delta["f1"]>0): decision,next_step="AUTO_ROI_MIXED_TRADEOFF","ONE_CALL_EVIDENCE_FOCUSED_REASONING_DIAGNOSTIC"
     else: decision,next_step="AUTO_ROI_NOT_SUPPORTED","ONE_CALL_EVIDENCE_FOCUSED_REASONING_DIAGNOSTIC"
     gate={"delta_acc_gte_0":delta["acc"]>=0,"delta_f1_gte_0_03":delta["f1"]>=.03,"rescues_gt_regressions":mc["rescue"]>mc["regression"],"at_least_one_paired_ci_fully_above_zero":any(paired[m]["ci95"][0]>0 for m in ("acc","f1"))}
-    decision_doc={"decision":decision,"next_recommended_milestone":next_step,"execute_automatically":False,"strong_gate":gate,"all_strong_conditions_met":all(gate.values()),"interpretation":"Fine-grained high-resolution localization is actionable only when the correct source pages are already available." if strong else "The tested frozen AUTO-ROI design does not satisfy the strong actionable-signal gate.","production_c3_roi_validated":False}
+    immediate = "RECOMMEND_R3C_DESIGN_ONLY" if strong else ("STOP_AND_REVIEW_COST_BENEFIT" if decision == "AUTO_ROI_WEAK_SIGNAL" else "STOP_ROI_RESEARCH_FOR_NOW")
+    decision_doc={"decision":decision,"protocol_recommendation":immediate,"next_recommended_milestone":next_step,"execute_automatically":False,"strong_gate":gate,"all_strong_conditions_met":all(gate.values()),"interpretation":"Fine-grained high-resolution localization is actionable only when the correct source pages are already available." if strong else "The tested frozen AUTO-ROI design does not satisfy the strong actionable-signal gate.","production_c3_roi_validated":False}
     write_json(OUTPUTS/"r3b_a_decision.json",decision_doc)
     return {"metrics":metrics,"statistics":stats,"transitions":transitions,"decision":decision_doc}

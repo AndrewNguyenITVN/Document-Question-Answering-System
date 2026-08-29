@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:08:01.992362+00:00",
+  "status": "PASS_LOCKED",
+  "scope": "R3B-A Arm A salvage analysis only; not R3A completion",
+  "decision": "AUTO_ROI_WEAK_SIGNAL",
+  "scientific_outputs_sha256": {
+    "qwen3_r3b_auto_roi_evaluation/R3B_A_ROLLBACK_POINT.json": "08259e5291ab46036e1ffa271a9a941a5c65788ab064db307dcca4b8ad0650c4",
+    "qwen3_r3b_auto_roi_evaluation/R3B_A_PREREGISTERED_ANALYSIS.json": "4851c5ff7384df091b7a7538afebb27478390ee6aa1954ca2c185124724d9c8e",
+    "qwen3_r3b_auto_roi_evaluation/QWEN3_R3B_A_AUTO_ROI_EVALUATION_REPORT.md": "e3b89fc4f4eb871da3807914daa7d1706ecf66a2437438f2a0f8f65abe38884a",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_provenance_verification.json": "a29296e8cf31572d8e31138ea20cab85ec44e3592fbbae178169718fd4886169",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_extracted_predictions.jsonl": "7f581f2bb17f68d82af5820edfcab76fdd268753a77d2eda8a047c0415941ce6",
+    "qwen3_r3b_auto_roi_evaluation/outputs/R3B_A_EVALUATED_LOCK.json": "d3e88d2c67fe81ed2d6bf9869a3cad198ad5ea248519cb4409d89183befe1f00",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_metrics.json": "c7eb69d801e4ec6f75729e12557f3cc07034a2e334f64330d3e02a7e850380c4",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_subgroups.json": "5b220d2f40524c98fcf0fddea7feb8fd91a71c5e7b45cb80b22152011e837993",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_paired_statistics.json": "7e6992c5fda6ceec46f3cae4580e63ecb76f1d70aaa079d186c9673476cfd570",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_oracle95_transitions.json": "d1b7df56e6c0fd9341f10c077963b7a3ee0446d06e52cf1cdc6eb35881bad319",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_resource_summary.json": "1fa932bf181bdae88837dbc7608da549072c6dbe5898abffd39b8b8122844c2c",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_decision.json": "9ee5a830fce29a650300aaab43d53eb338e1717c4ca8d981d55097c6c635f8a6",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_deviations.json": "1ca273ff0532b6ddfdc35146e7c2ff8b3720d9838abd1ebe3eb54f79f7651111",
+    "qwen3_r3b_auto_roi_evaluation/outputs/r3b_a_acceptance.json": "d1b2b04322a223935768734961a8d2de3df19966e86ada712c56ee84b5a60585"
+  },
+  "scientific_outputs_canonical_sha256": "35b33f911a8fdbe171612d2b4c4615e232bc7858fe9a5b3ef271e193de5946f1",
+  "historical_mutations": 0,
+  "new_qwen_generation": 0,
+  "new_colpali_execution": 0,
+  "roi_recomputations": 0
+}

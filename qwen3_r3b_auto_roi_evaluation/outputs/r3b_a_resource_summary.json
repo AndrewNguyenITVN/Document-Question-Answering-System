@@ -1,0 +1,35 @@
+{
+  "label": "resource telemetry inherited from original frozen Arm A execution",
+  "no_rerun_for_telemetry": true,
+  "generation": {
+    "mean_latency_ms": 2732.0076,
+    "median_latency_ms": 2422.73,
+    "p95_latency_ms": 5031.81,
+    "max_latency_ms": 9350.27,
+    "peak_cuda_allocated_mb": 9810.92,
+    "peak_cuda_reserved_mb": 10002.0,
+    "cpu_offload": false,
+    "oom_count": 0,
+    "failure_count": 0,
+    "qwen_calls": 150
+  },
+  "region_scoring": {
+    "mean_latency_ms": 140.52306666666667,
+    "median_latency_ms": 107.14500000000001,
+    "p95_latency_ms": 333.09,
+    "source_rows": 150,
+    "original_pipeline_total_elapsed_ms": 813209.08
+  },
+  "offline_roi_preparation": {
+    "render_elapsed_ms": 120961.87,
+    "rendered_unique_pages": 210,
+    "encoded_unique_tiles": 1889
+  },
+  "interpretation": "CUDA allocator telemetry is not physical dedicated VRAM.",
+  "new_execution": {
+    "qwen_generation": 0,
+    "colpali": 0,
+    "pdf_render": 0,
+    "roi_recomputation": 0
+  }
+}

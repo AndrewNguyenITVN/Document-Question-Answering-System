@@ -1,0 +1,15 @@
+{
+  "decision": "AUTO_ROI_WEAK_SIGNAL",
+  "protocol_recommendation": "STOP_AND_REVIEW_COST_BENEFIT",
+  "next_recommended_milestone": "ONE_CALL_EVIDENCE_FOCUSED_REASONING_DIAGNOSTIC",
+  "execute_automatically": false,
+  "strong_gate": {
+    "delta_acc_gte_0": true,
+    "delta_f1_gte_0_03": true,
+    "rescues_gt_regressions": true,
+    "at_least_one_paired_ci_fully_above_zero": false
+  },
+  "all_strong_conditions_met": false,
+  "interpretation": "The tested frozen AUTO-ROI design does not satisfy the strong actionable-signal gate.",
+  "production_c3_roi_validated": false
+}
