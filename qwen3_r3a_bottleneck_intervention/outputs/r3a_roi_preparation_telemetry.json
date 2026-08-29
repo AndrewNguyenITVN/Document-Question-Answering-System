@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "rendering": {
+    "unique_audited_pages": 210,
+    "candidate_positions": 1890,
+    "unique_crop_sha256": 1889,
+    "dpi": 288,
+    "elapsed_ms": 120961.87,
+    "cost_class": "offline_index_time"
+  },
+  "colpali": {
+    "encoded_unique_tiles": 1889,
+    "scored_queries": 150,
+    "elapsed_ms": 813209.08,
+    "peak_cuda_allocated_mb": 7285.69,
+    "peak_cuda_reserved_mb": 7552.0,
+    "cost_class": "offline_index_and_query_conditioned_region_scoring"
+  },
+  "source": "captured deterministic pipeline stdout",
+  "qa_scores_inspected": false
+}
