@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T01:03:10.173474+00:00",
+  "status": "PASS_1_TO_6_PAGES",
+  "input_scope": "synthetic non-evaluation safe input; no final150 QA generation and no score inspection",
+  "synthetic_page_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\qwen3_r2_bottleneck_analysis\\outputs\\qwen3_oracle_feasibility_synthetic_page.png",
+  "synthetic_page_sha256": "6a343c6f119f0b2a2c66722b0c90ad0fe42062b9d06bd6f8c0735ce4fc5b755e",
+  "r20_lock_commit": "0b6ace216132f8fb6ba564865904751aeb000053",
+  "r20_provenance_status": "PASS",
+  "exact_r1_plumbing_imported": "qwen3_reader_upgrade/src/r1/reader.py and prompt_protocol.py",
+  "config": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "reader": {
+      "dtype": "bfloat16",
+      "device_map": "auto",
+      "attn_implementation": "sdpa",
+      "batch_size": 1,
+      "processor": {
+        "min_pixels": 200704,
+        "max_pixels": 401408
+      },
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "temperature": null
+    },
+    "semantic_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac"
+  },
+  "model_load": {
+    "status": "PASS",
+    "model_load_ms": 18646.24,
+    "peak_cpu_rss_mb": 5480.74,
+    "peak_cuda_allocated_mb": 6151.36,
+    "peak_cuda_reserved_mb": 6328.0
+  },
+  "device_map": {
+    "": "0"
+  },
+  "cpu_offload": false,
+  "cases": {
+    "1": {
+      "status": "PASS",
+      "page_count": 1,
+      "prediction": "204",
+      "latency_ms": 1583.43,
+      "peak_cuda_allocated_mb": 6305.01,
+      "peak_cuda_reserved_mb": 6404.0,
+      "peak_cpu_rss_mb": 1438.05,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 368,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    },
+    "2": {
+      "status": "PASS",
+      "page_count": 2,
+      "prediction": "204",
+      "latency_ms": 1199.55,
+      "peak_cuda_allocated_mb": 6507.87,
+      "peak_cuda_reserved_mb": 6586.0,
+      "peak_cpu_rss_mb": 1531.88,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 736,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    },
+    "3": {
+      "status": "PASS",
+      "page_count": 3,
+      "prediction": "204",
+      "latency_ms": 1872.65,
+      "peak_cuda_allocated_mb": 6827.17,
+      "peak_cuda_reserved_mb": 6896.0,
+      "peak_cpu_rss_mb": 1573.49,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 1104,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    },
+    "4": {
+      "status": "PASS",
+      "page_count": 4,
+      "prediction": "204",
+      "latency_ms": 2499.07,
+      "peak_cuda_allocated_mb": 7222.45,
+      "peak_cuda_reserved_mb": 7324.0,
+      "peak_cpu_rss_mb": 1636.46,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 1472,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    },
+    "5": {
+      "status": "PASS",
+      "page_count": 5,
+      "prediction": "204",
+      "latency_ms": 3199.67,
+      "peak_cuda_allocated_mb": 7700.63,
+      "peak_cuda_reserved_mb": 7798.0,
+      "peak_cpu_rss_mb": 1680.22,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 1840,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    },
+    "6": {
+      "status": "PASS",
+      "page_count": 6,
+      "prediction": "204",
+      "latency_ms": 3778.72,
+      "peak_cuda_allocated_mb": 8254.34,
+      "peak_cuda_reserved_mb": 8388.0,
+      "peak_cpu_rss_mb": 1727.68,
+      "generated_tokens": 4,
+      "estimated_visual_tokens_total": 2208,
+      "input_dimensions": [
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ],
+        [
+          1240,
+          1754
+        ]
+      ],
+      "image_grid_thw": [
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ],
+        [
+          1,
+          46,
+          32
+        ]
+      ],
+      "device_map": {
+        "": "0"
+      },
+      "cpu_offload": false,
+      "oom": false
+    }
+  },
+  "final150_scores_inspected": false,
+  "parameter_devices": [
+    "cuda:0"
+  ],
+  "environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "processor_merge_size": 2,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "stop_before_scientific_oracle": false,
+  "oom": false
+}

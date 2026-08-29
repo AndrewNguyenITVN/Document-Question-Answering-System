@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T01:04:01.7889918Z",
+  "milestone": "R2.1 Qwen3 reader-conditioned gold-page Oracle",
+  "scientific_status": [
+    "SUPPLEMENTARY",
+    "POST-CONFIRMATORY",
+    "DIAGNOSTIC",
+    "READER-CONDITIONED GOLD-PAGE ORACLE"
+  ],
+  "not_claimed_as": [
+    "production performance",
+    "retrieval performance",
+    "new held-out result",
+    "theoretical upper bound",
+    "SOTA result"
+  ],
+  "population": {
+    "source": "final_heldout_population_f10/outputs/final_heldout_population.json",
+    "sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+    "qa": 150,
+    "pdfs": 30,
+    "exact_order": true,
+    "order_sha256": "99ae2465343d67ec3a5914d7aa4863999165c9e338f7ef104a4e524d8c3e90dd"
+  },
+  "stage_gates": {
+    "r2_0_lock_sha256": "55256c21e4c479b680d8e77e568375a63e1daedf67b58f6d4cb612d375e1cd69",
+    "r2_0_lock_commit": "0b6ace216132f8fb6ba564865904751aeb000053",
+    "feasibility_status": "PASS_1_TO_6_PAGES",
+    "feasibility_sha256": "2aff87f69992bcc161165c829b6bdde7bd68f626270e6fe2aab1c5c681ef6e13",
+    "raw_lock_before_evaluator": true
+  },
+  "gold_inputs": {
+    "source": "exact F1.3 audited internal zero-based gold page mappings",
+    "source_sha256": "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+    "manifest": "outputs/qwen3_oracle_input_manifest.jsonl",
+    "manifest_sha256": "afe9ddf51eccb2316b2b9ce871fae40d4f25a7961f679f469aec4ca9c79a836f",
+    "page_count_histogram": {
+      "1": 88,
+      "2": 38,
+      "3": 12,
+      "4": 4,
+      "5": 4,
+      "6": 4
+    },
+    "preserve_f13_order": true,
+    "global_page_offset": false,
+    "padding": false,
+    "truncation": false,
+    "filler_pages": false,
+    "invented_duplicates": false,
+    "reranking": false,
+    "nearest_page_substitution": false,
+    "png_hash_validation": "required before generation"
+  },
+  "model": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "official_bf16_weights": true,
+    "r1_model_verification_sha256": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd",
+    "r1_scientific_config_sha256": "a5a9b8d34b0f1618e804f5d07902a8834df5b79d8618f4d9b115390b9709acfa"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "reader": {
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "temperature": null,
+    "chat_template_plumbing": "exact qwen3_reader_upgrade/src/r1 reader and prompt protocol"
+  },
+  "prompt": {
+    "semantic_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "content": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\\nQuestion: {question}",
+    "page_label": "Retrieved page rank {rank_1_based}:"
+  },
+  "generation": {
+    "logical_qa": 150,
+    "checkpoint_each_qa": true,
+    "restartable": true,
+    "idempotent": true,
+    "valid_rows_never_rerun": true,
+    "failed_row_policy": "persist and STOP for review",
+    "raw_output": "outputs/qwen3_oracle_raw_predictions.jsonl"
+  },
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "manual_score_replacement": false
+  },
+  "metrics": [
+    "ACC",
+    "F1",
+    "single_page",
+    "cross_page",
+    "text_layout",
+    "table",
+    "chart_figure",
+    "gold_page_count_1_to_6",
+    "latency_by_page_count"
+  ],
+  "statistics": {
+    "draws": 10000,
+    "paired_seed": 20260825,
+    "document_cluster_seed": 20260826,
+    "document_cluster": "doc_id",
+    "mcnemar": "exact two-sided",
+    "subgroup_significance_tests": false
+  },
+  "hardware": {
+    "tested_gpu": "NVIDIA GeForce RTX 3060",
+    "tested_vram_gb": 12,
+    "feasibility_page_counts": [1, 2, 3, 4, 5, 6],
+    "cpu_offload_at_gate": false,
+    "device_map_at_gate": {
+      "": "0"
+    },
+    "oom_policy": "STOP before scientific Oracle; do not lower resolution, pixel budget, precision, model size, or max_new_tokens; do not truncate evidence",
+    "rescue_changes_allowed": false
+  },
+  "interpretation_rules": {
+    "large_oracle_headroom": "If Oracle is substantially above C3 with bootstrap CIs clearly above zero, retrieval/evidence selection remains material; recommend PROCEED_TO_R2_2_ORACLE_ROI_DIAGNOSTIC after human review only.",
+    "complete_still_weak": "If C3 COMPLETE and Oracle remain limited, evidence utilization and reasoning remain major bottlenecks; ROI diagnostic may be useful but structured reasoning remains an alternative.",
+    "slight_headroom": "If Oracle is only slightly above C3, frozen ColPali C3 captures much useful page-level headroom; do not prioritize page retrieval expansion.",
+    "no_improvement": "If Oracle does not improve, stop retrieval/localization expansion and keep R1.",
+    "hardware_infeasible": "Stop R2.1 without changing or truncating the frozen configuration.",
+    "human_review_required": true,
+    "automatic_roi_launch": false
+  },
+  "prohibited": [
+    "prompt engineering",
+    "resolution change",
+    "pixel budget change",
+    "precision change",
+    "model change",
+    "max_new_tokens change",
+    "ROI implementation",
+    "C4 experiment",
+    "C5",
+    "S3",
+    "agent",
+    "OCR",
+    "BEAI mutation",
+    "DocumentChatCore mutation",
+    "deployment mutation",
+    "historical artifact mutation"
+  ]
+}

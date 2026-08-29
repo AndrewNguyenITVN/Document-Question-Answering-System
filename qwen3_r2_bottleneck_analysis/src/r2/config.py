@@ -15,6 +15,8 @@ POPULATION = WORKSPACE / "final_heldout_population_f10" / "outputs" / "final_hel
 R1_LOCK = WORKSPACE / "qwen3_reader_upgrade" / "outputs" / "QWEN3_READER_UPGRADE_RESULTS_LOCK.json"
 R1_EXTRACTED = WORKSPACE / "qwen3_reader_upgrade" / "outputs" / "qwen3_extracted_predictions.jsonl"
 R1_METRICS = WORKSPACE / "qwen3_reader_upgrade" / "outputs" / "qwen3_metrics.json"
+R1_PREREGISTERED = WORKSPACE / "qwen3_reader_upgrade" / "R1_PREREGISTERED_CONFIG.json"
+R1_MODEL_VERIFICATION = WORKSPACE / "qwen3_reader_upgrade" / "outputs" / "qwen3_model_verification.json"
 OLD_C3_EXTRACTED = WORKSPACE / "f12_final_reader64_test" / "outputs" / "f12_c3_openai_extracted.jsonl"
 F13_LOCK = WORKSPACE / "f13_oracle_decomposition_test" / "outputs" / "F13_MAIN_ANALYSIS_LOCK.json"
 F13_CONDITIONS = WORKSPACE / "f13_oracle_decomposition_test" / "outputs" / "f13_retrieval_conditions.jsonl"
@@ -37,6 +39,8 @@ EXPECTED_FILES = {
     OLD_C3_EXTRACTED: "01c4b111307aa4518d07819f1468cce8247ac47366858a2c9af5a1e36d4777bd",
     F13_CONDITIONS: "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
     F13_ORACLE_INPUTS: "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+    R1_PREREGISTERED: "032f29c1593dfd2c4143edc53c071b40827162887e769e5fe0c617f566d6e377",
+    R1_MODEL_VERIFICATION: "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd",
     ANSWER_EVAL: "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
 }
 
