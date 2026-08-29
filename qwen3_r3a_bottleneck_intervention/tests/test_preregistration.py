@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from r3a.config import ARM_B_AMENDMENT, PREREG
+from r3a.config import ARM_B_AMENDMENT, ARM_B_AMENDMENT_1, PREREG
 from r3a.io_utils import canonical_sha, read_json
 from r3a.prompts import ARM_A_PROTOCOL, EVIDENCE_PROTOCOL, SYNTHESIS_PROTOCOL, protocol_hash
 from r3a.prompts import evidence_messages
@@ -50,7 +50,7 @@ def test_evidence_json_schema_braces_are_literal():
 
 def test_arm_b_amendment_changes_only_output_budget():
     cfg = read_json(PREREG)
-    amendment = read_json(ARM_B_AMENDMENT)
+    amendment = read_json(ARM_B_AMENDMENT_1)
     assert amendment["original_max_new_tokens"] == cfg["arm_b"]["page_extraction"]["max_new_tokens"] == 96
     assert amendment["amended_max_new_tokens"] == 192
     assert amendment["semantic_prompt_changed"] is False
@@ -58,3 +58,14 @@ def test_arm_b_amendment_changes_only_output_budget():
     assert amendment["model_changed"] is False
     assert amendment["arm_a_changed"] is False
     assert amendment["parameter_sweep"] is False
+
+
+def test_final_arm_b_amendment_is_prompt_preserving_and_terminal():
+    cfg = read_json(PREREG)
+    amendment = read_json(ARM_B_AMENDMENT)
+    assert amendment["budget_history"] == [96, 192, 768]
+    assert amendment["amended_max_new_tokens"] == 768
+    assert amendment["semantic_prompt_changed"] is False
+    assert amendment["prompt_sha256"] == cfg["arm_b"]["page_extraction"]["prompt_sha256"]
+    assert amendment["evaluator_or_scores_inspected"] is False
+    assert amendment["further_budget_escalation_allowed"] is False

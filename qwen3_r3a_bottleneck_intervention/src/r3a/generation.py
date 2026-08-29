@@ -109,12 +109,12 @@ def generate_reasoning() -> dict:
     if not ARM_B_AMENDMENT.is_file():
         raise RuntimeError("Arm B amendment is required after the reviewed 96-token truncation failure")
     amendment = read_json(ARM_B_AMENDMENT)
-    if amendment.get("status") != "USER_AUTHORIZED_POST_PREREGISTRATION_AMENDMENT" or amendment.get("semantic_prompt_changed") is not False:
+    if amendment.get("status") != "USER_AUTHORIZED_FINAL_TECHNICAL_BUDGET_AMENDMENT" or amendment.get("semantic_prompt_changed") is not False:
         raise RuntimeError("Arm B amendment status is invalid")
     if amendment.get("prompt_sha256") != cfg["arm_b"]["page_extraction"]["prompt_sha256"]:
         raise RuntimeError("Arm B amendment changed the frozen semantic prompt")
     evidence_max_new_tokens = int(amendment["amended_max_new_tokens"])
-    if evidence_max_new_tokens != 192:
+    if evidence_max_new_tokens != 768:
         raise RuntimeError("Unexpected amended Arm B evidence budget")
     amendment_sha = sha256_file(ARM_B_AMENDMENT)
     manifest = read_jsonl(R2_MANIFEST)
