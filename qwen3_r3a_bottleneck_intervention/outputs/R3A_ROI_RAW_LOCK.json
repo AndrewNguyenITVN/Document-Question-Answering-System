@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T02:54:14.965018+00:00",
+  "status": "R3A_ROI_RAW_LOCKED_BEFORE_GOLD_EVALUATION",
+  "arm": "A",
+  "logical_predictions": 150,
+  "raw_sha256": "b53351a7085d1eeb69a2be2aee724e5a1c1cee4a23f03052bdfb4f348f076bb7",
+  "preregistration_sha256": "86ffa7645168448b1bbbd071eb7bfce2a729bf2b123f851cc6e1847edaa71444",
+  "git_commit_before_lock": "09a491bab09ec19b0b7ab6170ea88635a38233a5",
+  "gold_or_evaluator_loaded_during_generation": false,
+  "selected_regions_sha256": "23b0998a847a0fc58a60980cab49096729bbdec5affac3bd356c92687f7fec1f"
+}
