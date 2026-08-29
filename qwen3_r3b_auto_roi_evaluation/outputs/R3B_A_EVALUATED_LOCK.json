@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T07:06:27.551551+00:00",
+  "status": "LOCKED",
+  "logical_rows": 150,
+  "arm_a_raw_sha256": "b53351a7085d1eeb69a2be2aee724e5a1c1cee4a23f03052bdfb4f348f076bb7",
+  "arm_a_raw_lock_sha256": "91d618b19a84d7055ce9b5bad70acc945ed8420b3b4cc6d2a3c9cee4697fcc75",
+  "extracted_predictions_sha256": "7f581f2bb17f68d82af5820edfcab76fdd268753a77d2eda8a047c0415941ce6",
+  "official_scores_canonical_sha256": "439e8de30fb6160c544f0c5879d7d03f33ef278f7325155567c399c794c89c36",
+  "evaluator_config": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "manual_scoring": false
+  },
+  "evaluator_config_canonical_sha256": "17647f9d9b984361aa6bb36f2706b5a94bacbec747a787eec44730a5d9e0ba4d",
+  "preregistration_commit": "e2ffcb9e783fe31394f457d52f24db0f0b94ca26",
+  "manual_scores": 0,
+  "new_qwen_generation": 0,
+  "colpali_reruns": 0,
+  "roi_recomputations": 0
+}
