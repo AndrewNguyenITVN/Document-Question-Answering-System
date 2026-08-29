@@ -47,10 +47,11 @@ def evidence_messages(question: str, page_idx: int, image) -> list[dict]:
     return [{"role": "user", "content": [
         {"type": "text", "text": EVIDENCE_PROTOCOL["page_label"].format(page_idx=page_idx)},
         {"type": "image", "image": image},
-        {"type": "text", "text": EVIDENCE_PROTOCOL["instruction"].format(question=question)},
+        # Replace only the declared question token. str.format would also parse
+        # the literal JSON-schema braces in the frozen semantic prompt.
+        {"type": "text", "text": EVIDENCE_PROTOCOL["instruction"].replace("{question}", question)},
     ]}]
 
 
 def synthesis_messages(question: str, evidence_json: str) -> list[dict]:
     return [{"role": "user", "content": SYNTHESIS_PROTOCOL["instruction"].format(question=question, evidence_json=evidence_json)}]
-

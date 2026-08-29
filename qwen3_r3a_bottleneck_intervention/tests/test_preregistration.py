@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from r3a.config import PREREG
 from r3a.io_utils import canonical_sha, read_json
 from r3a.prompts import ARM_A_PROTOCOL, EVIDENCE_PROTOCOL, SYNTHESIS_PROTOCOL, protocol_hash
+from r3a.prompts import evidence_messages
 from r3a.roi import _bounds
 
 
@@ -39,3 +40,9 @@ def test_no_human_or_answer_dependent_method():
     assert cfg["arm_b"]["agent_loop"] is False
     assert cfg["arm_b"]["repeated_retrieval"] is False
 
+
+def test_evidence_json_schema_braces_are_literal():
+    messages = evidence_messages("What is X?", 2, object())
+    text = messages[0]["content"][-1]["text"]
+    assert '{"relevant": true_or_false, "evidence": ["short factual item"]}' in text
+    assert text.endswith("Question: What is X?")
