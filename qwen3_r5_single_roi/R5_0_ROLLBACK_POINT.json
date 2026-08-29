@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "milestone": "R5.0_REAL_C3_SINGLE_ROI_TECHNICAL_GATE",
+  "created_utc": "2026-08-29T12:51:42.5543399Z",
+  "starting_branch": "r4-0b-page-selection-only-gate",
+  "starting_head": "ef30936bcc3522e077676f7f19e69892ed9afc5c",
+  "safe_rollback": "ColPali C3 + Qwen3-VL-8B NF4",
+  "provenance": {
+    "R1_tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+    "R1_commit": "5dca621257953594785d9cb70ad8a72a620086bf",
+    "R2_tag": "r2-qwen3-oracle-decomposition-v1",
+    "R2_commit": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+    "R3B_A_tag": "r3b-a-locked-auto-roi-evaluation-v1",
+    "R3B_A_commit": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+    "R3C_commit": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+    "R3C_status": "FAIL_CLOSED_BEFORE_FINAL150",
+    "R4_1A_commit": "93b0f8cf104a4b4a1dfc18558b8b354b4f816a78",
+    "R4_1A_status": ["DIRECT_C5_WEAK_OR_MIXED", "DIRECT_C5_NOT_SUPPORTED"],
+    "R4_0B_commit": "ef30936bcc3522e077676f7f19e69892ed9afc5c",
+    "R4_0B_status": "R4_0B_FAIL_FORMAT"
+  },
+  "artifact_sha256": {
+    "R5_PRE": "9afab38a2b3fb4e733f7724f97b0cbadab755507fce6f3d59537968c24e6b457",
+    "R3C_selected_roi": "3a03921acf317e03fe9b18ff71f18851ee9e1d41d7a4c1c7aa075ce866fcbfbd",
+    "R1_C3_input": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+    "R3C_region_crop_manifest": "1d853ff521f4f841c9613389a61d807ce3937b841cb0a364b35c2c4da3ef30b0",
+    "R3C_cache_manifest": "e0c2ff8deb27873edecd04d6d7a6d1d2d5adcf29bb4d29c21f6a55caf12c77e6",
+    "R3C_failure_lock": "6c6a3583f00bfd30b31c5332c93e810d9414c909e8bddb2b28781706d12814af",
+    "R4_1A_main_lock": "26b9e2b0801c6e1a9c11b1ef993cab39c8db3d418faa1a505e5500e9824dc1ea",
+    "R4_0B_technical_lock": "4af8482ec45d84740131d6879263e737e947a2a50fb96275b8128cb525cf38ee"
+  },
+  "scientific_tag_allowed": false
+}
