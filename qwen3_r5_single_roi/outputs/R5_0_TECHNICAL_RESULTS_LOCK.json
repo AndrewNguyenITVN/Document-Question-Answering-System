@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:57:12.851083+00:00",
+  "status": "R5_0_TECHNICAL_COMPLETE_FAIL_CLOSED",
+  "decision": "R5_0_TECH_POPULATION_UNAVAILABLE",
+  "starting_head": "ef30936bcc3522e077676f7f19e69892ed9afc5c",
+  "config_commit": "c39b6d0ffdd5e468d7a626d4e6030d996c8d788b",
+  "technical_population_n": 0,
+  "qwen_model_loaded": false,
+  "qwen_calls": 0,
+  "final150_calls": 0,
+  "evaluator_calls": 0,
+  "ACC_F1_calculated": false,
+  "R5_1_authorized": false,
+  "scientific_tag_created": false,
+  "artifact_sha256": {
+    "R5_0_ROLLBACK_POINT.json": "806e2bc3916e120f1e5f5039caa3ecf1f480cda84626b71ab9c4c09ee54b3340",
+    "R5_0_TECHNICAL_CONFIG.json": "b14b0f9a5ca92336b730bab8c0c43aabaa83c8a16abb1f8314c0e211fe9dfb3e",
+    "outputs/r5_0_provenance_verification.json": "826a705bba73c960fdd426844800edd1b7a67c6dd747579cf898a4c41e33edae",
+    "outputs/r5_0_embedding_inventory_snapshot.json": "b70bcf2796892dd33bad8e229c1f2f4d5564b8f2fa4d922a82481f5e85d74be6",
+    "outputs/r5_0_input_integrity.json": "ed8059f9d0badfdd1e3cbe7aba9b115bb7784f35d0a39f1b42951d2d91a8120d",
+    "outputs/r5_0_technical_population.json": "e3d18101f075afa97e7fb0fdedb9350331378fead00f832c0161ea07619abf37",
+    "outputs/r5_0_technical_predictions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs/r5_0_technical_telemetry.json": "08d16c18107b37f903e613192b94345b087de27c89c2d56d0c609480d4d95ffd",
+    "outputs/r5_0_scientific_feasibility_gate.json": "9c7c60f52257a39f02cd8cfa4ecf667894c615aab4d5d31e001e37071594fc4f",
+    "outputs/r5_0_deployment_gate.json": "853982d584b600d936a36b3adbe4971fe84d95f741413b93157765fa981bb379",
+    "outputs/r5_0_decision.json": "cec28930c47fd5fe1fea5f04e666b10a5e166132044a2ee818bbe60fc7a67701",
+    "outputs/r5_0_deviations.json": "da45099b3a41e5f3a253439ba20a7ff941ee11a278091705dca3769aa0c9c685",
+    "outputs/r5_0_acceptance.json": "8ec32fbc4a11dc8525c304e56b3ec2d025d478e7617379c69ac3864443a0b0fa",
+    "R5_0_SINGLE_ROI_TECHNICAL_GATE_REPORT.md": "5ecb866bcc94646609aa11e7ad1087e538d87f0353e0deb8b5df77448178db7c"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:57:03.550103+00:00",
+  "status": "NOT_RUN_POPULATION_UNAVAILABLE",
+  "n": 0,
+  "qwen_model_loaded": false,
+  "qwen_calls_total": 0,
+  "latency": null,
+  "cuda": null,
+  "cpu_rss": null,
+  "oom": 0,
+  "cpu_offload": false,
+  "token_ceiling_hits": 0,
+  "blank": 0,
+  "incomplete": 0,
+  "repetition": 0
+}

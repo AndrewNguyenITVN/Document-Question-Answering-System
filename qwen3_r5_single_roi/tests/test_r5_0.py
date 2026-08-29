@@ -6,7 +6,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "src"))
 
 from r50.io_utils import sha256_text
-from r50.preflight import audit_population, verify_final150_inputs
+from r50.preflight import audit_population, snapshot_embeddings, verify_final150_inputs
 
 
 def test_roi_label_hash_is_frozen():
@@ -38,3 +38,21 @@ def test_population_fails_closed_without_reselection():
     assert result["already_selected_real_C3_single_ROI_count"] == 0
     assert result["ROI_recomputed"] is False
     assert result["ROI_reselected"] is False
+
+
+def test_embedding_inventory_covers_every_physical_pt_file():
+    result = snapshot_embeddings()
+    assert result["file_count"] == 3537
+    assert result["total_bytes"] == 938496969
+    assert result["root_summary"] == [
+        {
+            "relative_root": "qwen3_r3a_bottleneck_intervention/cache/roi_embeddings",
+            "file_count": 1889,
+            "total_bytes": 501221593,
+        },
+        {
+            "relative_root": "qwen3_r3c_minimal_quality_upgrade/cache/roi_embeddings",
+            "file_count": 1648,
+            "total_bytes": 437275376,
+        },
+    ]

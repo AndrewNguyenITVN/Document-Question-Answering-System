@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:57:03.551603+00:00",
+  "deviations": [],
+  "protocol_stop_condition": "R5_0_TECH_POPULATION_UNAVAILABLE",
+  "interpretation": "The fail-closed stop is required by the preregistered protocol and is not a deviation."
+}

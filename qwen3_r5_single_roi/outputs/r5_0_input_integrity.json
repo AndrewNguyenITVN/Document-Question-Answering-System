@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:57:01.590219+00:00",
+  "status": "PASS",
+  "authoritative_scope": "frozen final150 input integrity only; never used as R5.0 technical population",
+  "sample_count": 150,
+  "selection_count": 150,
+  "unique_sample_ids": 150,
+  "source_rank_counts": {
+    "C1": 51,
+    "C2": 56,
+    "C3": 43
+  },
+  "region_index_counts": {
+    "0": 27,
+    "1": 23,
+    "2": 11,
+    "3": 19,
+    "4": 15,
+    "5": 18,
+    "6": 12,
+    "7": 18,
+    "8": 7
+  },
+  "C3_input_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+  "selected_roi_sha256": "3a03921acf317e03fe9b18ff71f18851ee9e1d41d7a4c1c7aa075ce866fcbfbd",
+  "region_manifest_sha256": "1d853ff521f4f841c9613389a61d807ce3937b841cb0a364b35c2c4da3ef30b0",
+  "cache_manifest_sha256": "e0c2ff8deb27873edecd04d6d7a6d1d2d5adcf29bb4d29c21f6a55caf12c77e6",
+  "errors": [],
+  "no_generation": true
+}

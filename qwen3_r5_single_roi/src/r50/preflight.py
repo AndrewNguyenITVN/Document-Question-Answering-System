@@ -116,18 +116,28 @@ def snapshot_embeddings() -> dict:
         WORKSPACE / "qwen3_r3c_minimal_quality_upgrade" / "cache" / "roi_embeddings",
     ]
     files = []
+    root_summary = []
     for root in roots:
+        root_files = []
         for path in sorted(root.glob("*.pt")):
-            files.append({
+            item = {
                 "relative_path": path.relative_to(WORKSPACE).as_posix(),
                 "byte_size": path.stat().st_size,
                 "sha256": sha256_file(path),
-            })
+            }
+            files.append(item)
+            root_files.append(item)
+        root_summary.append({
+            "relative_root": root.relative_to(WORKSPACE).as_posix(),
+            "file_count": len(root_files),
+            "total_bytes": sum(item["byte_size"] for item in root_files),
+        })
     return {
         "schema_version": 1,
         "created_utc": now(),
         "purpose": "read-only provenance snapshot; never used to recompute or reselect ROI",
         "roots": [root.relative_to(WORKSPACE).as_posix() for root in roots],
+        "root_summary": root_summary,
         "file_count": len(files),
         "total_bytes": sum(item["byte_size"] for item in files),
         "files": files,

@@ -26,7 +26,7 @@ def finalize(tests_pass: bool, pip_check_pass: bool) -> dict:
         "9_one_ROI_per_query": integrity["status"], "10_ROI_source_ranks": integrity["status"],
         "11_region_indices": integrity["status"], "12_crop_files": integrity["status"],
         "13_crop_SHA": integrity["status"], "14_sample_question_alignment": integrity["status"],
-        "15_embedding_inventory": "PASS" if inventory["file_count"] == 2938 else "FAIL",
+        "15_embedding_inventory": "PASS" if inventory["file_count"] == 3537 and inventory["total_bytes"] == 938496969 else "FAIL",
         "16_no_ROI_recomputation": "PASS", "17_no_ROI_reselection": "PASS",
         "18_no_final150_generation": "PASS", "19_no_evaluator": "PASS", "20_no_ACC_F1": "PASS",
         "21_no_correctness_inspection": "PASS", "22_no_retrieval_rerun": "PASS", "23_no_C5": "PASS",
