@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "R4_1A_COMPLETE_VALID_EVALUATION",
+  "created_utc": "2026-08-29T11:59:16.522603+00:00",
+  "scientific_status": [
+    "EXPLORATORY",
+    "INTERNAL_DESIGN_SELECTION",
+    "REUSED_FINAL150"
+  ],
+  "decision": "DIRECT_C5_WEAK_OR_MIXED",
+  "strength_classification": "DIRECT_C5_NOT_SUPPORTED",
+  "artifact_sha256": {
+    "R4_1A_ROLLBACK_POINT.json": "7cd27acf0fac8ac67e7d7f78690b0d06c2a1130db8c484152f0dde62c7098e0e",
+    "R4_1A_PREREGISTERED_CONFIG.json": "0a62cc3d594c5fc53a423212f8c94138c6c2a1f6513919bfc1d3a6da094dae8c",
+    "outputs/r4_1a_provenance_verification.json": "ca559067b9b3931f69d22b04d9b425b475d4b1b4953db91bdd0c46d0dc2f439a",
+    "outputs/r4_1a_c5_input_verification.json": "46f519410de7c3fe2777f1582b08e1ad7423a04e5bd36b648fd9019132f06c6d",
+    "outputs/r4_1a_direct_c5_raw_predictions.jsonl": "93ba0852127ad08f49e8617baa8ad5981fb99837105fcdfa24f3b10dd70b6544",
+    "outputs/R4_1A_DIRECT_C5_RAW_LOCK.json": "37ad55a2ed033edd3f0c820869e59daacc20221cbe8270e3048acb7cf6c6d65f",
+    "outputs/r4_1a_evaluated_predictions.jsonl": "bcfa338cc23d5346746a07b8386a7c65cb477812c838a8895f9aaa77b6522cab",
+    "outputs/R4_1A_EVALUATED_LOCK.json": "c4e3350b0881e7511f2799101ab43fbd5330f454232141dc4efe0de7a943afde",
+    "outputs/r4_1a_metrics.json": "efaffa71922ea50c093919be2b4293de9a4f4f0554cef0a9ceace05c397fbd97",
+    "outputs/r4_1a_paired_statistics.json": "af891e07fc197959cfcdc7840d56e64884c7441ac57fe79fc8f7124b5356c4c3",
+    "outputs/r4_1a_transitions.json": "76eacbc4c7042d9fbc1dbda718e849f82d9552f09530be84bc983d657ad94b5c",
+    "outputs/r4_1a_subgroups.json": "035e4b4fceb8b18d47e3a7592e6fb5859fe766290c4b75dd3a27050156fb0c80",
+    "outputs/r4_1a_page_addition_analysis.json": "a89c65d8720a0c8ea90f689221128d6bf4930a94e387b4954404fb4da2605812",
+    "outputs/r4_1a_resource_telemetry.json": "0304c5c5f9ed5c6e7a4d6a75a97167a24c407e3d62ab68524abdf1cb8c7da60d",
+    "outputs/r4_1a_decision.json": "a4af3fd99166c1ee0c201b12450d2ba787f5f3e5574ba22eae62372b340f9308",
+    "outputs/r4_1a_deviations.json": "7ed9ec2197dec066c4562b21043a4be4f9038e88ddb1f138b2a77e50a51e380a",
+    "outputs/r4_1a_acceptance.json": "4c6da7eaf6870a3256f2fc51b1ec8e2d08cacf5ec904ff4a7fd45e29c660dadd",
+    "outputs/r4_1a_software_verification.json": "6713e9a348568201e8453bb8c8483af08a4a50ea91bada3030fb3cacd89b9be8",
+    "QWEN3_R4_1A_DIRECT_C5_EVALUATION_REPORT.md": "44a9ddaf260083538b1e789169ea34c6e322bb29d10fb44ff937bc82546f0d42"
+  },
+  "canonical_artifact_map_sha256": "f501ae53cc9b0680a78a2e9c2338be012ed3fce42326b13c00c59622f9f2975c",
+  "acceptance_pass": true,
+  "no_automatic_merge_or_deployment": true
+}

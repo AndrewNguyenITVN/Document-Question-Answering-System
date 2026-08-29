@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:58:55.597659+00:00",
+  "practical_gate": {
+    "pass": false,
+    "checks": {
+      "delta_acc_pp_nonnegative": true,
+      "delta_f1_pp_at_least_3": false,
+      "rescues_greater_than_regressions": true
+    }
+  },
+  "engineering_gate": {
+    "pass": false,
+    "checks": {
+      "one_call_per_query": true,
+      "oom_zero": true,
+      "cpu_offload_zero": true,
+      "complete_150": true,
+      "no_systematic_truncation_or_repetition": false,
+      "peak_cuda_under_10000_mib": true,
+      "mean_latency_at_most_4000_ms": true,
+      "p95_latency_at_most_6000_ms": true,
+      "no_ocr": true,
+      "no_new_model": true,
+      "no_agent": true
+    }
+  },
+  "strength_classification": "DIRECT_C5_NOT_SUPPORTED",
+  "final_decision": "DIRECT_C5_WEAK_OR_MIXED",
+  "next_recommended_milestone": "R4.0B_PAGE_SELECTION_ONLY_GATE",
+  "do_not_run_automatically": true
+}

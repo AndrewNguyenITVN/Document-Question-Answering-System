@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:58:55.597158+00:00",
+  "DIRECT_C5": {
+    "status": "COMPLETE",
+    "n": 150,
+    "mean_latency_ms": 3642.4551333333334,
+    "median_latency_ms": 3301.755,
+    "p95_latency_ms": 5481.11,
+    "max_latency_ms": 7529.84,
+    "peak_cuda_allocated_mb": 7841.95,
+    "peak_cuda_reserved_mb": 7980.0,
+    "peak_cpu_rss_mb": 1733.0,
+    "oom": 0,
+    "cpu_offload": false,
+    "failures": 0,
+    "token_ceiling_hits": 4,
+    "blank_outputs": 0,
+    "repetition_anomalies": 1,
+    "qwen_calls_total": 150,
+    "qwen_calls_per_query": 1.0,
+    "cuda_reserved_interpretation": "allocator reserved memory; not physical dedicated VRAM"
+  },
+  "frozen_C3": {
+    "status": "COMPLETE",
+    "n": 150,
+    "mean_latency_ms": 2121.7826,
+    "median_latency_ms": 1922.33,
+    "p95_latency_ms": 3235.31,
+    "max_latency_ms": 5374.04,
+    "peak_cuda_allocated_mb": 6911.63,
+    "peak_cuda_reserved_mb": 6990.0,
+    "peak_cpu_rss_mb": 1613.03,
+    "oom": 0,
+    "failures": 0,
+    "generated_tokens_total": 1090,
+    "generated_tokens_mean": 7.266666666666667,
+    "cpu_offload": false,
+    "device_maps": [
+      "{'': '0'}"
+    ]
+  }
+}

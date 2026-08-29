@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "EVALUATED_PREDICTIONS_LOCKED",
+  "created_utc": "2026-08-29T11:58:46.597374+00:00",
+  "rows": 150,
+  "evaluated_sha256": "bcfa338cc23d5346746a07b8386a7c65cb477812c838a8895f9aaa77b6522cab",
+  "raw_sha256": "93ba0852127ad08f49e8617baa8ad5981fb99837105fcdfa24f3b10dd70b6544",
+  "raw_lock_sha256": "37ad55a2ed033edd3f0c820869e59daacc20221cbe8270e3048acb7cf6c6d65f",
+  "raw_lock_commit": "138323dbbdc8345e10f1d72e5bcbb70f0070524c",
+  "evaluator_model": "gpt-4o-2024-08-06",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "manual_score_edits": 0
+}
