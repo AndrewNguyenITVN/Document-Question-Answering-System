@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:20:37.628837+00:00",
+  "final150": {
+    "c3_artifact": "f12_final_reader64_test\\outputs\\f12_c3_page_inputs.jsonl",
+    "c3_sha256": "874b27979c5a24af2f703f8fa9cb693bd0ecb41f41d227721892968d007e9d54",
+    "c5_artifact": "f12_final_reader64_test\\outputs\\f12_c5_page_inputs.jsonl",
+    "c5_sha256": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+    "rows": 150,
+    "c3_equals_c5_P1_P2_P3": true,
+    "mismatches": []
+  },
+  "validation": {
+    "population_artifact": "validation_population_test\\outputs\\validation150_population.json",
+    "population_sha256": "60070ae8e70423bde8f377949e9de46c834b229a281f3a5a4f127aa3c6706781",
+    "full_ranking_artifact": "validation_retrieval_v11_test\\outputs\\b1_colpali_full_rankings.jsonl",
+    "full_ranking_sha256": "d78186d338abcf42c028caa59b67ef8b4b04c5221cdfca4506f9539fbe6d96ef",
+    "fixed_C3_definition": "persisted ColPali ranks P1,P2,P3 from the same frozen full ranking",
+    "persisted_C5_definition": "persisted ColPali ranks P1..P5 from the same frozen full ranking",
+    "c3_equals_c5_P1_P2_P3": true,
+    "rows": 150
+  },
+  "retrieval_rerun": false,
+  "embedding_rerun": false,
+  "pass": true
+}

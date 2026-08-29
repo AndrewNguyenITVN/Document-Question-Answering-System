@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:20:37.632338+00:00",
+  "status": "TECHNICAL_PLUS_NON_FINAL_EVIDENCE_RETENTION_DIAGNOSTIC",
+  "model": {
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "reader": {
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "screen_max_new_tokens": 16,
+    "final_max_new_tokens": 64,
+    "do_sample": false
+  },
+  "screen": {
+    "prompt": "You are given five retrieved document pages labeled P1 through P5\nand a question.\n\nSelect the one to three pages that are most useful for answering the\nquestion.\n\nReturn exactly one line:\n\nSELECT: <page ranks>\n\nValid examples:\n\nSELECT: P1\nSELECT: P1,P4\nSELECT: P2,P3,P5\n\nRules:\n\n- Select 1 to 3 distinct pages.\n- Only use P1, P2, P3, P4, or P5.\n- Do not answer the question.\n- Do not explain.\n- Do not provide evidence text.\n- Do not provide clues.\n- Do not provide reasoning.\n- Return only the SELECT line.\n\nQuestion:\n{question}",
+    "prompt_sha256": "e58542e19e5650e2d335b0bba98a31453da99f76a564221216a713470ee1cdc4",
+    "max_new_tokens": 16,
+    "do_sample": false,
+    "contract": "exactly one SELECT line; 1..3 distinct P1..P5 ranks",
+    "semantic_repairs": 0
+  },
+  "final_technical": {
+    "prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "max_new_tokens": 64,
+    "do_sample": false
+  },
+  "stage_a": {
+    "cohort_sha256": "478ef00d54a5e2ea15ee7fa4ad4f9f9b7c7a8d177af2320bdce0f8aa3aedba2e",
+    "n": 20,
+    "scientific_feasibility": {
+      "format": "20/20 parser valid; zero blank/ceiling/repetition/invalid/duplicate/repairs",
+      "final": "20/20 complete; zero blank/ceiling/repetition",
+      "calls_per_valid_query": 2,
+      "oom": 0,
+      "cpu_offload": 0,
+      "max_cuda_allocated_mib": 10752.0,
+      "mean_screen_ms": 5000,
+      "mean_final_ms": 4000,
+      "mean_total_ms": 9000,
+      "p95_total_ms": 15000
+    },
+    "deployment_target": {
+      "max_cuda_allocated_mib": 10240,
+      "mean_screen_ms": 4000,
+      "mean_final_ms": 3000,
+      "mean_total_ms": 7000,
+      "p95_total_ms": 11000
+    }
+  },
+  "stage_b": {
+    "authorized_only_if_stage_a_scientific_pass": true,
+    "population": "frozen non-final validation150",
+    "screen_only": true,
+    "raw_lock_before_gold_join": true,
+    "retention_gate": {
+      "hit_selected_gte_fixed_c3_hit3": true,
+      "recall_selected_gte_fixed_c3_recall3": true,
+      "evidence_rescues_gt_regressions": true,
+      "added_evidence_any_retained_gt_not_retained": true
+    }
+  },
+  "forbidden": {
+    "final150": true,
+    "evaluator": true,
+    "acc_f1": true,
+    "retrieval_rerun": true,
+    "ROI": true,
+    "clues": true,
+    "MORE_THAN_3": true,
+    "OCR": true,
+    "new_model": true,
+    "agent": true
+  }
+}

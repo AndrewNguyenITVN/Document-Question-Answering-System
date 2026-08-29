@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T12:20:36.981253+00:00",
+  "branch": "r4-0b-page-selection-only-gate",
+  "starting_head": "93b0f8cf104a4b4a1dfc18558b8b354b4f816a78",
+  "checks": {
+    "R1": {
+      "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+      "expected": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "actual": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "pass": true
+    },
+    "R2": {
+      "tag": "r2-qwen3-oracle-decomposition-v1",
+      "expected": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "actual": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "pass": true
+    },
+    "R3B-A": {
+      "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+      "expected": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "actual": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "pass": true
+    },
+    "R4.1A": {
+      "tag": "r4-1a-direct-qwen3-c5-evaluation-v1",
+      "expected": "93b0f8cf104a4b4a1dfc18558b8b354b4f816a78",
+      "actual": "93b0f8cf104a4b4a1dfc18558b8b354b4f816a78",
+      "pass": true
+    },
+    "R3C": {
+      "failure_commit": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+      "status": "FAIL_CLOSED_BEFORE_FINAL150",
+      "final150_generation_calls": 0,
+      "evaluator_calls": 0,
+      "pass": true
+    },
+    "R4.0": {
+      "commit": "57e48b18f79233099b79625ee0a7f2007cd3d684",
+      "decision": "R4_TECH_GATE_FAIL_FORMAT",
+      "direct_c5_pass": true,
+      "pass": true
+    },
+    "R4.1A_lock_and_result": {
+      "main_lock_expected": "26b9e2b0801c6e1a9c11b1ef993cab39c8db3d418faa1a505e5500e9824dc1ea",
+      "main_lock_actual": "26b9e2b0801c6e1a9c11b1ef993cab39c8db3d418faa1a505e5500e9824dc1ea",
+      "C3": {
+        "n": 150,
+        "acc": 0.3032918747228023,
+        "f1": 0.37289984597065856,
+        "precision": 0.483976395834259,
+        "recall": 0.3032918747228023
+      },
+      "DIRECT_C5": {
+        "n": 150,
+        "acc": 0.30983083958572183,
+        "f1": 0.36450687010084926,
+        "precision": 0.4426154851224598,
+        "recall": 0.30983083958572183
+      },
+      "delta": {
+        "acc": 0.00653896486291955,
+        "f1": -0.008392975869809305,
+        "acc_percentage_points": 0.653896486291955,
+        "f1_percentage_points": -0.8392975869809305
+      },
+      "decision": "DIRECT_C5_WEAK_OR_MIXED",
+      "strength": "DIRECT_C5_NOT_SUPPORTED",
+      "motivation": {
+        "C5_ADDS_AUDITED_EVIDENCE": {
+          "acc": 0.10422079772380445,
+          "f1": 0.11530396363217146,
+          "acc_percentage_points": 10.422079772380446,
+          "f1_percentage_points": 11.530396363217147
+        },
+        "C5_ADDS_NO_NEW_AUDITED_EVIDENCE": {
+          "acc": -0.018907563025210128,
+          "f1": -0.03671768389497859,
+          "acc_percentage_points": -1.8907563025210128,
+          "f1_percentage_points": -3.671768389497859
+        }
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}
