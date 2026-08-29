@@ -1,0 +1,37 @@
+{
+  "definitions": {
+    "wrong": "official_score == 0",
+    "correct": "official_score > 0",
+    "rescue": "old 3B wrong -> Qwen3 correct",
+    "regression": "old 3B correct -> Qwen3 wrong"
+  },
+  "overall": {
+    "rescue": 16,
+    "regression": 6,
+    "both_correct": 31,
+    "both_wrong": 97
+  },
+  "by_condition": {
+    "NONE": {
+      "n": 36,
+      "rescue": 0,
+      "regression": 1,
+      "both_correct": 2,
+      "both_wrong": 33
+    },
+    "PARTIAL": {
+      "n": 27,
+      "rescue": 1,
+      "regression": 2,
+      "both_correct": 2,
+      "both_wrong": 22
+    },
+    "COMPLETE": {
+      "n": 87,
+      "rescue": 15,
+      "regression": 3,
+      "both_correct": 27,
+      "both_wrong": 42
+    }
+  }
+}

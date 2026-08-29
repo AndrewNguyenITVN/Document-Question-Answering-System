@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+outputs/qwen3_oracle_feasibility_synthetic_page.png

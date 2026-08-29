@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T00:56:06.4381108Z",
+  "current_branch": "r2-qwen3-oracle-decomposition",
+  "current_head": "5dca621257953594785d9cb70ad8a72a620086bf",
+  "r1_tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+  "r1_tag_target": "5dca621257953594785d9cb70ad8a72a620086bf",
+  "d1_tag": "deployment-c3-freeze-v1",
+  "d1_tag_target": "8487be71d28ce69f43f5a3ce3541aa5dc67e9ade",
+  "bfull_tag": "bfull-c3-full-v1",
+  "bfull_tag_target": "2e59dcacc0d3bff65e344cd6630ca098502bfe66",
+  "f13_tag": "f13-oracle-decomposition-v1",
+  "f13_tag_target": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+  "pc4_tag": "pc4-top4-paper-comparability-v1",
+  "pc4_tag_target": "20b61fdd76724774074c62c3217019be503d6982",
+  "rollback_instruction": "Deleting this R2 directory/branch must restore the repository to the pre-R2 scientific state.",
+  "safe_rollback": "r1-qwen3-vl-8b-reader-upgrade-v1"
+}

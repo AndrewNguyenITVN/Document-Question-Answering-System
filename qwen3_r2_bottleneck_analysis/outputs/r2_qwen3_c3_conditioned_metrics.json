@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY / DIAGNOSTIC / ZERO-INFERENCE",
+  "source_system": "Qwen3-VL-8B NF4 C3 persisted R1 official scores",
+  "join": {
+    "key": "sample_id",
+    "rows": 150,
+    "unique": 150,
+    "one_to_one": true,
+    "fuzzy_matching": false
+  },
+  "overall": {
+    "n": 150,
+    "acc": 0.3032918747228023,
+    "f1": 0.37289984597065856,
+    "precision": 0.483976395834259,
+    "recall": 0.3032918747228023
+  },
+  "by_condition": {
+    "NONE": {
+      "n": 36,
+      "acc": 0.047227493147796756,
+      "f1": 0.06939550013553808,
+      "precision": 0.13078382717851408,
+      "recall": 0.047227493147796756,
+      "subgroups": {
+        "single_page": {
+          "n": 20,
+          "acc": 0.038235294117647055,
+          "f1": 0.054621848739495785,
+          "precision": 0.09558823529411764,
+          "recall": 0.038235294117647055
+        },
+        "cross_page": {
+          "n": 16,
+          "acc": 0.058467741935483875,
+          "f1": 0.08909370199692782,
+          "precision": 0.1870967741935484,
+          "recall": 0.058467741935483875
+        },
+        "text_layout": {
+          "n": 12,
+          "acc": 0.0,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "table": {
+          "n": 11,
+          "acc": 0.06951871657754011,
+          "f1": 0.08996539792387544,
+          "precision": 0.12745098039215685,
+          "recall": 0.06951871657754011
+        },
+        "chart_figure": {
+          "n": 18,
+          "acc": 0.0,
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "PARTIAL": {
+      "n": 27,
+      "acc": 0.10052910052910054,
+      "f1": 0.12337662337662338,
+      "precision": 0.1596638655462185,
+      "recall": 0.10052910052910054,
+      "subgroups": {
+        "single_page": {
+          "n": 0,
+          "acc": null,
+          "f1": null,
+          "precision": null,
+          "recall": null
+        },
+        "cross_page": {
+          "n": 27,
+          "acc": 0.10052910052910054,
+          "f1": 0.12337662337662338,
+          "precision": 0.1596638655462185,
+          "recall": 0.10052910052910054
+        },
+        "text_layout": {
+          "n": 17,
+          "acc": 0.058823529411764705,
+          "f1": 0.07407407407407408,
+          "precision": 0.1,
+          "recall": 0.058823529411764705
+        },
+        "table": {
+          "n": 6,
+          "acc": 0.16666666666666666,
+          "f1": 0.1818181818181818,
+          "precision": 0.2,
+          "recall": 0.16666666666666666
+        },
+        "chart_figure": {
+          "n": 12,
+          "acc": 0.05952380952380953,
+          "f1": 0.07936507936507937,
+          "precision": 0.11904761904761905,
+          "recall": 0.05952380952380953
+        }
+      }
+    },
+    "COMPLETE": {
+      "n": 87,
+      "acc": 0.4721759280553327,
+      "f1": 0.5440967647789927,
+      "precision": 0.6418641522002179,
+      "recall": 0.4721759280553327,
+      "subgroups": {
+        "single_page": {
+          "n": 67,
+          "acc": 0.509890135435034,
+          "f1": 0.5790277809177505,
+          "precision": 0.6698556681205349,
+          "recall": 0.509890135435034
+        },
+        "cross_page": {
+          "n": 20,
+          "acc": 0.3458333333333333,
+          "f1": 0.41919191919191917,
+          "precision": 0.532051282051282,
+          "recall": 0.3458333333333333
+        },
+        "text_layout": {
+          "n": 42,
+          "acc": 0.4923110035969133,
+          "f1": 0.5588395175964962,
+          "precision": 0.6461581922209487,
+          "recall": 0.4923110035969133
+        },
+        "table": {
+          "n": 20,
+          "acc": 0.25,
+          "f1": 0.2941176470588235,
+          "precision": 0.35714285714285715,
+          "recall": 0.25
+        },
+        "chart_figure": {
+          "n": 48,
+          "acc": 0.5101161858974359,
+          "f1": 0.5972091932457787,
+          "precision": 0.7201640271493213,
+          "recall": 0.5101161858974359
+        }
+      }
+    }
+  },
+  "wrong_answer_decomposition": {
+    "definition": "qwen3_official_score == 0",
+    "total_wrong": 103,
+    "total_population": 150,
+    "wrong_percentage_of_population": 0.6866666666666666,
+    "by_condition": {
+      "NONE": {
+        "count": 34,
+        "percentage_of_wrong": 0.3300970873786408,
+        "percentage_of_condition": 0.9444444444444444
+      },
+      "PARTIAL": {
+        "count": 24,
+        "percentage_of_wrong": 0.23300970873786409,
+        "percentage_of_condition": 0.8888888888888888
+      },
+      "COMPLETE": {
+        "count": 45,
+        "percentage_of_wrong": 0.4368932038834951,
+        "percentage_of_condition": 0.5172413793103449
+      }
+    }
+  },
+  "no_inference": true,
+  "no_gpt_call": true,
+  "no_colpali_load": true
+}

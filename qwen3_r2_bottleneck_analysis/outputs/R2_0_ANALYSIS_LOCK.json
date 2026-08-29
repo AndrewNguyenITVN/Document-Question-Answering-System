@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "R2_0_ANALYSIS_LOCKED_BEFORE_R2_1",
+  "created_utc": "2026-08-29T01:00:57.564484+00:00",
+  "scientific_status": "SUPPLEMENTARY / POST-CONFIRMATORY / DIAGNOSTIC / ZERO-INFERENCE",
+  "population": {
+    "qa": 150,
+    "pdfs": 30
+  },
+  "condition_counts": {
+    "NONE": 36,
+    "PARTIAL": 27,
+    "COMPLETE": 87
+  },
+  "artifacts": {
+    "R2_ROLLBACK_POINT.json": "2fec6c1ba8bf894fc193e17a5ad8c8866ce39379ca68db257a12626084693f9c",
+    "R2_0_ANALYSIS_PROTOCOL.json": "8414ee5b58300592eab0adc9781db045229eca89c9eb77ad30d5772e42ec7942",
+    "outputs/r2_0_provenance_verification.json": "cf96edbdf470d9d83bce1435578b711f2adcf3e46499ea77f14b0dc7a6fb44ed",
+    "outputs/r2_qwen3_c3_conditioned_metrics.json": "96d10874ee95f43763dae245abc8d2bd0b0ddaab26e7028a6a0b7942efead778",
+    "outputs/r2_qwen3_c3_conditioned_samples.jsonl": "04eaf0c8c0d7bf028f79d0811633f7e4956026ebccb0f6dfd369458d80ae35c7",
+    "outputs/r2_old_to_qwen3_transitions.json": "323d132a41185628bfc48f419eb0b2ffb09ca51be7f97abcf411edab1f391df4"
+  },
+  "no_inference": true,
+  "no_gpt_call": true,
+  "no_colpali_load": true,
+  "r1_modified": false,
+  "deployment_modified": false,
+  "canonical_sha256": "c3c04df75bde243f82efdae06e49a24e8fc8062c7e0aeb22c0753d14b03882fc"
+}

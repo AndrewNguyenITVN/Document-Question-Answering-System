@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "scientific_status": [
+    "SUPPLEMENTARY",
+    "POST-CONFIRMATORY",
+    "DIAGNOSTIC",
+    "ZERO-INFERENCE"
+  ],
+  "population": {
+    "source": "final_heldout_population_f10/outputs/final_heldout_population.json",
+    "qa": 150,
+    "pdfs": 30,
+    "exact_order": true,
+    "no_reseeding": true,
+    "no_replacement": true
+  },
+  "r1_source": {
+    "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+    "tag_target": "5dca621257953594785d9cb70ad8a72a620086bf",
+    "main_lock_sha256": "3351336de3694afe87f8afa6784a9d7a6da2a1bfd7b2501eb70147c5c522d22c",
+    "canonical_lock_sha256": "2bbb626a09d72a6b73f764f17f3276c1dee2d561c0856ebda014f344f2e99f36",
+    "qwen3_c3_scores": "qwen3_reader_upgrade/outputs/qwen3_extracted_predictions.jsonl",
+    "old_c3_predictions": "f12_final_reader64_test/outputs/f12_c3_openai_extracted.jsonl"
+  },
+  "f13_source": {
+    "tag": "f13-oracle-decomposition-v1",
+    "tag_target": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+    "main_lock_sha256": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+    "conditions": "f13_oracle_decomposition_test/outputs/f13_retrieval_conditions.jsonl"
+  },
+  "join_key": "sample_id",
+  "join_policy": "exact immutable one-to-one only",
+  "expected_condition_counts": {
+    "NONE": 36,
+    "PARTIAL": 27,
+    "COMPLETE": 87
+  },
+  "official_score_policy": "use persisted Qwen3 official_score and frozen score_answer for old 3B; no reinterpretation",
+  "wrong_definition": "official_score == 0",
+  "correct_definition": "official_score > 0",
+  "categories": [
+    "single_page",
+    "cross_page",
+    "text_layout",
+    "table",
+    "chart_figure"
+  ],
+  "category_overlap": true,
+  "subgroup_significance_tests": false,
+  "prohibited": [
+    "Qwen3 load",
+    "ColPali load",
+    "GPT call",
+    "new answer generation",
+    "PDF rerender",
+    "new retrieval ranking",
+    "fuzzy join",
+    "parameter tuning"
+  ]
+}

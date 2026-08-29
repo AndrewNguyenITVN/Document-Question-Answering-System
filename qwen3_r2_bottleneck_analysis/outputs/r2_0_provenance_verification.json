@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "tags": {
+    "r1-qwen3-vl-8b-reader-upgrade-v1": {
+      "expected": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "actual": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "pass": true
+    },
+    "f13-oracle-decomposition-v1": {
+      "expected": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+      "actual": "1543ba8a00c90e3791f55cc31f9627ec5a03ae1c",
+      "pass": true
+    },
+    "deployment-c3-freeze-v1": {
+      "expected": "8487be71d28ce69f43f5a3ce3541aa5dc67e9ade",
+      "actual": "8487be71d28ce69f43f5a3ce3541aa5dc67e9ade",
+      "pass": true
+    },
+    "bfull-c3-full-v1": {
+      "expected": "2e59dcacc0d3bff65e344cd6630ca098502bfe66",
+      "actual": "2e59dcacc0d3bff65e344cd6630ca098502bfe66",
+      "pass": true
+    },
+    "pc4-top4-paper-comparability-v1": {
+      "expected": "20b61fdd76724774074c62c3217019be503d6982",
+      "actual": "20b61fdd76724774074c62c3217019be503d6982",
+      "pass": true
+    }
+  },
+  "files": {
+    "qwen3_reader_upgrade/outputs/QWEN3_READER_UPGRADE_RESULTS_LOCK.json": {
+      "expected": "3351336de3694afe87f8afa6784a9d7a6da2a1bfd7b2501eb70147c5c522d22c",
+      "actual": "3351336de3694afe87f8afa6784a9d7a6da2a1bfd7b2501eb70147c5c522d22c",
+      "pass": true
+    },
+    "f13_oracle_decomposition_test/outputs/F13_MAIN_ANALYSIS_LOCK.json": {
+      "expected": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+      "actual": "616043131b21425b34c63c240de94476c5898d28765dd15f0ca27282ee0947b7",
+      "pass": true
+    },
+    "final_heldout_population_f10/outputs/final_heldout_population.json": {
+      "expected": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+      "actual": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+      "pass": true
+    },
+    "qwen3_reader_upgrade/outputs/qwen3_extracted_predictions.jsonl": {
+      "expected": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+      "actual": "66d014e56a6cb2c9b6c40e697dd8d6c9cb4587e3c9c98e9db3ae30ce5430e615",
+      "pass": true
+    },
+    "f12_final_reader64_test/outputs/f12_c3_openai_extracted.jsonl": {
+      "expected": "01c4b111307aa4518d07819f1468cce8247ac47366858a2c9af5a1e36d4777bd",
+      "actual": "01c4b111307aa4518d07819f1468cce8247ac47366858a2c9af5a1e36d4777bd",
+      "pass": true
+    },
+    "f13_oracle_decomposition_test/outputs/f13_retrieval_conditions.jsonl": {
+      "expected": "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
+      "actual": "db8654286c2231dc461dc261818b87a698bba493193526d7d89c808fdc6b2aa7",
+      "pass": true
+    },
+    "f13_oracle_decomposition_test/outputs/f13_oracle_page_inputs.jsonl": {
+      "expected": "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+      "actual": "b7120c24f300359d3c4da515f1e73cdbc31611e9a0355507ec2de02e51061a92",
+      "pass": true
+    },
+    "b1_m3docrag_test/src/b1_m3docrag/answer_eval.py": {
+      "expected": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+      "actual": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+      "pass": true
+    }
+  },
+  "historical_directories_clean_against_tags": true,
+  "population": {
+    "qa": 150,
+    "pdfs": 30,
+    "unique_sample_ids": 150
+  },
+  "c3_condition_counts": {
+    "NONE": 36,
+    "PARTIAL": 27,
+    "COMPLETE": 87
+  },
+  "r1_canonical_lock_sha256": "2bbb626a09d72a6b73f764f17f3276c1dee2d561c0856ebda014f344f2e99f36"
+}
