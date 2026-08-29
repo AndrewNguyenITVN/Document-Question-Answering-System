@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "milestone": "R5.0P_FROZEN_NONFINAL_SINGLE_ROI_POPULATION_PREPARATION",
+  "frozen_before_region_computation": true,
+  "reference_R3C_source": "qwen3_r3c_minimal_quality_upgrade/src/r3c/roi.py",
+  "reference_R3C_source_sha256": "dc3082d69179ab4cf08138df865f8b3b63e42574fcb88d3aa37abd6312f95a94",
+  "implementation_source": "qwen3_r5_0p_nonfinal_roi_preparation/src/r50p/pipeline.py",
+  "implementation_source_sha256": "6eabf18b5134874a9126bb26ac0e496d664163ef8f524c6db63480268cad699f",
+  "source_pages": ["C1", "C2", "C3"],
+  "pdf_render": {
+    "library": "PyMuPDF",
+    "matrix": [4, 4],
+    "alpha": false,
+    "effective_dpi": 288
+  },
+  "region_geometry": {
+    "grid": "3x3_overlapping_half_page",
+    "crop_width_fraction": 0.5,
+    "crop_height_fraction": 0.5,
+    "horizontal_positions": ["start", "middle", "end"],
+    "vertical_positions": ["start", "middle", "end"],
+    "candidates_per_page": 9,
+    "candidates_per_query": 27
+  },
+  "scorer": {
+    "backbone": "vidore/colpaligemma-3b-pt-448-base",
+    "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "adapter": "vidore/colpali-v1.2",
+    "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "method": "query-conditioned multi-vector MaxSim",
+    "training": false
+  },
+  "selection": {
+    "sort": ["score descending", "C3 rank ascending", "region_idx ascending"],
+    "roi_count": 1,
+    "threshold": null,
+    "category_rule": null,
+    "confidence_rule": null,
+    "adaptive_count": false
+  },
+  "identity_contract": {
+    "dpi": 288,
+    "matrix": [4, 4],
+    "alpha": false,
+    "grid": "3x3_overlapping_half_page",
+    "candidates_per_page": 9,
+    "candidates_per_query": 27,
+    "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "scoring": "query-conditioned multi-vector MaxSim",
+    "tie_break": ["score_desc", "c3_rank_asc", "region_idx_asc"],
+    "roi_count": 1
+  },
+  "forbidden": [
+    "gold_answer",
+    "gold_evidence_labels",
+    "correctness_state",
+    "page_retrieval_rerun",
+    "policy_tuning",
+    "DPI_tuning",
+    "geometry_tuning",
+    "ROI_count_tuning",
+    "Qwen",
+    "answer_generation",
+    "final150",
+    "evaluator",
+    "ACC_F1",
+    "OCR",
+    "new_model",
+    "agent",
+    "router"
+  ]
+}
