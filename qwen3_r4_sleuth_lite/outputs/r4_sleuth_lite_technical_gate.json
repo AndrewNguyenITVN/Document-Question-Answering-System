@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:09:34.026874+00:00",
+  "technical_only": true,
+  "population_n": 20,
+  "screen": {
+    "complete": 20,
+    "parser_valid": 4,
+    "token_ceiling_hits": 0,
+    "blank_or_incomplete": 0,
+    "repetition_anomalies": 0,
+    "invalid_rank_cases": 0,
+    "duplicate_rank_cases": 0,
+    "silent_semantic_repairs": 0,
+    "selected_page_count_distribution": {
+      "1": 1,
+      "2": 0,
+      "3": 3
+    },
+    "selected_page_count_distribution_all_outputs": {
+      "1": 10,
+      "2": 6,
+      "3": 4
+    },
+    "more_than_3": {
+      "YES": 0,
+      "NO": 4,
+      "MISSING": 16
+    },
+    "clue_count_distribution": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 4
+    },
+    "clue_count_distribution_all_outputs": {
+      "0": 0,
+      "1": 1,
+      "2": 4,
+      "3": 15
+    },
+    "output_token_distribution": {
+      "min": 29,
+      "median": 58.5,
+      "max": 89
+    },
+    "latency": {
+      "n": 20,
+      "mean_ms": 7932.45,
+      "median_ms": 7758.61,
+      "p95_ms": 10059.95,
+      "max_ms": 10343.25
+    },
+    "peak_cuda_allocated_mib": 8045.61,
+    "peak_cuda_reserved_mib": 8286.0
+  },
+  "final": {
+    "complete": 4,
+    "token_ceiling_hits": 0,
+    "blank_or_incomplete": 0,
+    "repetition_anomalies": 0,
+    "latency": {
+      "n": 4,
+      "mean_ms": 1661.09,
+      "median_ms": 1844.34,
+      "p95_ms": 1954.11,
+      "max_ms": 1968.51
+    },
+    "peak_cuda_allocated_mib": 6923.0,
+    "peak_cuda_reserved_mib": 6992.0
+  },
+  "lifecycle": {
+    "calls_per_query_exactly_2": false,
+    "latency": {
+      "n": 20,
+      "mean_ms": 8536.16,
+      "median_ms": 7987.91,
+      "p95_ms": 11442.11,
+      "max_ms": 11672.57
+    },
+    "peak_cuda_allocated_mib": 8045.61,
+    "peak_cuda_reserved_mib": 8286.0,
+    "max_cpu_rss_mib": 1669.05,
+    "cpu_offload": false,
+    "oom": false
+  },
+  "scientific_feasibility": {
+    "format_pass": false,
+    "hardware_pass": true,
+    "latency_pass": false,
+    "pass": false
+  },
+  "deployment_acceptability": {
+    "pass": false
+  },
+  "direct_c5_pass": true,
+  "decision": "R4_TECH_GATE_FAIL_FORMAT"
+}

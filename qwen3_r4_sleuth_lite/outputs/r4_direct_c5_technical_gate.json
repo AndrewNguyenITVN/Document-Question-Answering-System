@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:09:34.026874+00:00",
+  "technical_only": true,
+  "complete": 20,
+  "required": 20,
+  "calls_per_query": 1,
+  "latency": {
+    "n": 20,
+    "mean_ms": 3458.25,
+    "median_ms": 3298.89,
+    "p95_ms": 4961.75,
+    "max_ms": 4961.78
+  },
+  "peak_cuda_allocated_mib": 7761.16,
+  "peak_cuda_reserved_mib": 7912.0,
+  "oom": false,
+  "cpu_offload": false,
+  "token_ceiling_hits": 0,
+  "blank_or_incomplete": 0,
+  "repetition_anomalies": 0,
+  "pass": true
+}

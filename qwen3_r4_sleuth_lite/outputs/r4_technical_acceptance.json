@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:09:34.026874+00:00",
+  "decision": "R4_TECH_GATE_FAIL_FORMAT",
+  "scientific_feasibility_pass": false,
+  "deployment_acceptability_pass": false,
+  "direct_c5_technical_pass": true,
+  "next_milestone": null,
+  "stop_before_r4_1": true,
+  "confirmations": {
+    "no_final150_scientific_generation_or_evaluator": true,
+    "no_quality_statistics_or_correctness_analysis": true,
+    "same_qwen3_nf4_no_ocr_new_model_or_iterative_loop": true,
+    "historical_and_deployment_artifacts_unchanged": true
+  }
+}

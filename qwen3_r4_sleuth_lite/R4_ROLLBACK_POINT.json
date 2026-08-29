@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:03:43.372015+00:00",
+  "milestone": "R4.0 SLEUTH-Lite technical feasibility gate",
+  "starting_branch": "r4-sleuth-lite-technical-gate",
+  "starting_head": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+  "frozen_history": {
+    "R1": {
+      "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+      "target": "5dca621257953594785d9cb70ad8a72a620086bf"
+    },
+    "R2": {
+      "tag": "r2-qwen3-oracle-decomposition-v1",
+      "target": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9"
+    },
+    "R3B-A": {
+      "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+      "target": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2"
+    },
+    "R3C": {
+      "failure_commit": "204b2f4dc11b45acc2dff3097eb799c89028cbfc",
+      "status": "FAIL_CLOSED_BEFORE_FINAL150",
+      "decision": "SHOOTOUT_INCOMPLETE"
+    }
+  },
+  "r4_pre": {
+    "path": "R4_SLEUTH_LITE_DESIGN_REVIEW.md",
+    "sha256": "0349c26a40cbbf35dc976ff9f851615afed9cb11eb04e1e96c3de09cbd51b853",
+    "decision": "GO_R4_WITH_MODIFICATIONS"
+  },
+  "persisted_c5": {
+    "input_path": "f12_final_reader64_test\\outputs\\f12_c5_page_inputs.jsonl",
+    "input_sha256": "b0e1bf539e108cc642f523e8f2661bad9f9e0a74d858aff2d930773f1339c772",
+    "ranking_path": "f11_final_retrieval_test\\outputs\\f11_c5_pages.jsonl",
+    "ranking_sha256": "56af28e49c8165d1f54c1e9c58303c9a3869593fdcd7e8be99bc101feac59f5c",
+    "samples": 150,
+    "unique_page_images": 468,
+    "retrieval_rerun": false
+  }
+}

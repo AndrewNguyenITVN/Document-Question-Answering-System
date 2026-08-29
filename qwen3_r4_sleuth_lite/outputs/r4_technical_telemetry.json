@@ -1,0 +1,1983 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T11:07:16.893450+00:00",
+  "technical_only": true,
+  "environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "processor_merge_size": 2,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "model_load": {
+    "model_load_ms": 13258.75,
+    "peak_cpu_rss_mib": 5539.35,
+    "peak_cuda_allocated_mib": 6151.36,
+    "peak_cuda_reserved_mib": 6328.0
+  },
+  "lifecycle": [
+    {
+      "sample_id": "mmlb-0690-8692db1686",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7650.12,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2166,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 43,
+        "latency_ms": 7346.82,
+        "cpu_peak_rss_mib": 1666.09,
+        "pre_cuda_allocated_mib": 6130.29,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8030.41,
+        "peak_cuda_reserved_mib": 8270.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 2
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 10444.33,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 2159,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 59,
+        "latency_ms": 8165.19,
+        "cpu_peak_rss_mib": 1660.9,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8024.75,
+        "peak_cuda_reserved_mib": 8122.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": true,
+        "repetition_anomaly": false,
+        "selected_page_count": 3,
+        "clue_count": 3
+      },
+      "final": {
+        "input_image_count": 3,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 1260,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1122,
+        "output_tokens": 2,
+        "latency_ms": 1816.14,
+        "cpu_peak_rss_mib": 1560.23,
+        "pre_cuda_allocated_mib": 6120.87,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 6908.41,
+        "peak_cuda_reserved_mib": 6980.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "clue_count": 3,
+        "selected_page_count": 3,
+        "blank_or_incomplete": false,
+        "repetition_anomaly": false
+      }
+    },
+    {
+      "sample_id": "mmlb-0872-51317b4e4d",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 9659.03,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2169,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 74,
+        "latency_ms": 9363.63,
+        "cpu_peak_rss_mib": 1668.04,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8036.5,
+        "peak_cuda_reserved_mib": 8278.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 3,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0109-48bf1497e9",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 8496.92,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1679,
+            1191
+          ],
+          [
+            1679,
+            1191
+          ],
+          [
+            1679,
+            1191
+          ],
+          [
+            1679,
+            1191
+          ],
+          [
+            1679,
+            1191
+          ]
+        ],
+        "input_tokens": 2146,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          368,
+          368,
+          368,
+          368,
+          368
+        ],
+        "estimated_visual_tokens_total": 1840,
+        "output_tokens": 62,
+        "latency_ms": 8227.7,
+        "cpu_peak_rss_mib": 1661.67,
+        "pre_cuda_allocated_mib": 6137.71,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8001.93,
+        "peak_cuda_reserved_mib": 8106.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0983-88e4b337fb",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 10294.51,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ]
+        ],
+        "input_tokens": 2148,
+        "image_grid_thw": [
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          368,
+          368,
+          368,
+          368,
+          368
+        ],
+        "estimated_visual_tokens_total": 1840,
+        "output_tokens": 89,
+        "latency_ms": 10045.04,
+        "cpu_peak_rss_mib": 1661.62,
+        "pre_cuda_allocated_mib": 6137.71,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8006.19,
+        "peak_cuda_reserved_mib": 8106.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 9225.97,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2161,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 71,
+        "latency_ms": 8999.82,
+        "cpu_peak_rss_mib": 1661.04,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8025.36,
+        "peak_cuda_reserved_mib": 8126.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 11672.57,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2172,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 87,
+        "latency_ms": 10343.25,
+        "cpu_peak_rss_mib": 1661.07,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8040.44,
+        "peak_cuda_reserved_mib": 8278.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": true,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": {
+        "input_image_count": 1,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 539,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374
+        ],
+        "estimated_visual_tokens_total": 374,
+        "output_tokens": 5,
+        "latency_ms": 987.16,
+        "cpu_peak_rss_mib": 1478.99,
+        "pre_cuda_allocated_mib": 6103.33,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 6332.55,
+        "peak_cuda_reserved_mib": 6350.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "clue_count": 3,
+        "selected_page_count": 1,
+        "blank_or_incomplete": false,
+        "repetition_anomaly": false
+      }
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7029.53,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1536,
+            864
+          ],
+          [
+            1536,
+            864
+          ],
+          [
+            1536,
+            864
+          ],
+          [
+            1536,
+            864
+          ],
+          [
+            1536,
+            864
+          ]
+        ],
+        "input_tokens": 2120,
+        "image_grid_thw": [
+          [
+            1,
+            28,
+            52
+          ],
+          [
+            1,
+            28,
+            52
+          ],
+          [
+            1,
+            28,
+            52
+          ],
+          [
+            1,
+            28,
+            52
+          ],
+          [
+            1,
+            28,
+            52
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          364,
+          364,
+          364,
+          364,
+          364
+        ],
+        "estimated_visual_tokens_total": 1820,
+        "output_tokens": 45,
+        "latency_ms": 6820.95,
+        "cpu_peak_rss_mib": 1662.8,
+        "pre_cuda_allocated_mib": 6137.25,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 7961.13,
+        "peak_cuda_reserved_mib": 8056.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 2
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0921-ba8cce92a6",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7869.4,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1684,
+            1190
+          ],
+          [
+            1684,
+            1190
+          ],
+          [
+            1684,
+            1190
+          ],
+          [
+            1684,
+            1190
+          ],
+          [
+            1684,
+            1190
+          ]
+        ],
+        "input_tokens": 2130,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ],
+          [
+            1,
+            32,
+            46
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          368,
+          368,
+          368,
+          368,
+          368
+        ],
+        "estimated_visual_tokens_total": 1840,
+        "output_tokens": 57,
+        "latency_ms": 7629.25,
+        "cpu_peak_rss_mib": 1663.21,
+        "pre_cuda_allocated_mib": 6137.71,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 7981.11,
+        "peak_cuda_reserved_mib": 8084.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0515-71bb11e295",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7138.48,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2161,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 48,
+        "latency_ms": 6927.94,
+        "cpu_peak_rss_mib": 1662.39,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8025.36,
+        "peak_cuda_reserved_mib": 8126.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 9386.11,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ],
+          [
+            1191,
+            1684
+          ]
+        ],
+        "input_tokens": 2141,
+        "image_grid_thw": [
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ],
+          [
+            1,
+            46,
+            32
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          368,
+          368,
+          368,
+          368,
+          368
+        ],
+        "estimated_visual_tokens_total": 1840,
+        "output_tokens": 66,
+        "latency_ms": 9146.35,
+        "cpu_peak_rss_mib": 1662.65,
+        "pre_cuda_allocated_mib": 6137.71,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 7996.74,
+        "peak_cuda_reserved_mib": 8096.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0862-4d263559a2",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 10805.8,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 2161,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 61,
+        "latency_ms": 8491.77,
+        "cpu_peak_rss_mib": 1656.24,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8025.36,
+        "peak_cuda_reserved_mib": 8126.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": true,
+        "repetition_anomaly": false,
+        "selected_page_count": 3,
+        "clue_count": 3
+      },
+      "final": {
+        "input_image_count": 3,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 1264,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1122,
+        "output_tokens": 2,
+        "latency_ms": 1872.53,
+        "cpu_peak_rss_mib": 1562.22,
+        "pre_cuda_allocated_mib": 6120.87,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 6912.97,
+        "peak_cuda_reserved_mib": 6984.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "clue_count": 3,
+        "selected_page_count": 3,
+        "blank_or_incomplete": false,
+        "repetition_anomaly": false
+      }
+    },
+    {
+      "sample_id": "mmlb-0874-e08044b154",
+      "qwen_calls": 2,
+      "screen_complete": true,
+      "parser_success": true,
+      "final_complete": true,
+      "end_to_end_latency_ms": 11429.98,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2163,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 74,
+        "latency_ms": 9070.76,
+        "cpu_peak_rss_mib": 1669.05,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8029.74,
+        "peak_cuda_reserved_mib": 8126.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": true,
+        "repetition_anomaly": false,
+        "selected_page_count": 3,
+        "clue_count": 3
+      },
+      "final": {
+        "input_image_count": 3,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 1279,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1122,
+        "output_tokens": 4,
+        "latency_ms": 1968.51,
+        "cpu_peak_rss_mib": 1565.61,
+        "pre_cuda_allocated_mib": 6120.87,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 6923.0,
+        "peak_cuda_reserved_mib": 6992.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "clue_count": 3,
+        "selected_page_count": 3,
+        "blank_or_incomplete": false,
+        "repetition_anomaly": false
+      }
+    },
+    {
+      "sample_id": "mmlb-0153-decc42fdfd",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7010.25,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 2160,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 44,
+        "latency_ms": 6790.62,
+        "cpu_peak_rss_mib": 1658.86,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8025.0,
+        "peak_cuda_reserved_mib": 8122.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 2
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0821-3c18d94f47",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 8080.9,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2176,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 61,
+        "latency_ms": 7847.36,
+        "cpu_peak_rss_mib": 1662.58,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8045.61,
+        "peak_cuda_reserved_mib": 8140.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0894-772b0462c8",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7359.54,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2164,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 52,
+        "latency_ms": 7138.52,
+        "cpu_peak_rss_mib": 1662.66,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8029.99,
+        "peak_cuda_reserved_mib": 8270.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0030-443b8c2481",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 6809.52,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ]
+        ],
+        "input_tokens": 2174,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 43,
+        "latency_ms": 6600.27,
+        "cpu_peak_rss_mib": 1647.94,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8042.89,
+        "peak_cuda_reserved_mib": 8286.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 2,
+        "clue_count": 2
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0897-413414bd41",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 7894.92,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ],
+          [
+            1224,
+            1584
+          ]
+        ],
+        "input_tokens": 2160,
+        "image_grid_thw": [
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ],
+          [
+            1,
+            44,
+            34
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 58,
+        "latency_ms": 7669.87,
+        "cpu_peak_rss_mib": 1662.74,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8025.0,
+        "peak_cuda_reserved_mib": 8122.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0856-00bcbb634e",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 6836.84,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ],
+          [
+            1536,
+            1152
+          ]
+        ],
+        "input_tokens": 2165,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 43,
+        "latency_ms": 6606.92,
+        "cpu_peak_rss_mib": 1656.31,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8031.59,
+        "peak_cuda_reserved_mib": 8274.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 3
+      },
+      "final": null
+    },
+    {
+      "sample_id": "mmlb-0028-57192d57ce",
+      "qwen_calls": 1,
+      "screen_complete": true,
+      "parser_success": false,
+      "final_complete": false,
+      "end_to_end_latency_ms": 5628.54,
+      "screen": {
+        "input_image_count": 5,
+        "input_dimensions": [
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ],
+          [
+            1440,
+            1080
+          ]
+        ],
+        "input_tokens": 2172,
+        "image_grid_thw": [
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ],
+          [
+            1,
+            34,
+            44
+          ]
+        ],
+        "vision_merge_size": 2,
+        "estimated_visual_tokens_per_page": [
+          374,
+          374,
+          374,
+          374,
+          374
+        ],
+        "estimated_visual_tokens_total": 1870,
+        "output_tokens": 29,
+        "latency_ms": 5416.92,
+        "cpu_peak_rss_mib": 1647.5,
+        "pre_cuda_allocated_mib": 6138.42,
+        "pre_cuda_reserved_mib": 6328.0,
+        "peak_cuda_allocated_mib": 8040.44,
+        "peak_cuda_reserved_mib": 8278.0,
+        "cpu_offload": false,
+        "oom": false,
+        "token_ceiling_hit": false,
+        "post_cleanup_cuda_allocated_mib": 6094.56,
+        "post_cleanup_cuda_reserved_mib": 6328.0,
+        "parser_success": false,
+        "repetition_anomaly": false,
+        "selected_page_count": 1,
+        "clue_count": 1
+      },
+      "final": null
+    }
+  ]
+}
