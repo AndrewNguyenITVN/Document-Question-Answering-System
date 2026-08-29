@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-29T06:02:51.9033659Z",
+  "status": "USER_AUTHORIZED_POST_PREREGISTRATION_AMENDMENT",
+  "authorization": "User explicitly instructed: tiếp tục",
+  "scope": "Arm B page-wise evidence extraction only",
+  "reason": "The frozen 96-token budget truncated an otherwise valid JSON evidence record mid-string at sample mmlb-0649-09a7be7785 page_idx 4.",
+  "original_max_new_tokens": 96,
+  "amended_max_new_tokens": 192,
+  "semantic_prompt_changed": false,
+  "prompt_sha256": "f6b5bcc1922ee6d10e53d47a4d2cd9c11f9806d62b00851b6232af8f3807ead0",
+  "model_changed": false,
+  "quantization_changed": false,
+  "schema_changed": false,
+  "synthesis_changed": false,
+  "arm_a_changed": false,
+  "arm_a_raw_lock_sha256": "91d618b19a84d7055ce9b5bad70acc945ed8420b3b4cc6d2a3c9cee4697fcc75",
+  "evaluator_or_scores_inspected": false,
+  "parameter_sweep": false,
+  "restart_policy": "Archive all four pre-amendment evidence rows and restart Arm B evidence extraction from row zero.",
+  "interpretation": "Arm B results are post-preregistration amended and must be reported with this deviation; Arm A remains preregistered and raw-locked."
+}

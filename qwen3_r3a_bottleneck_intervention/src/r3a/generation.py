@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image
 
 from .config import (
-    FEASIBILITY, PREREG, R1_MODEL_VERIFICATION, R2_MANIFEST, REASONING_EVIDENCE,
+    ARM_B_AMENDMENT, FEASIBILITY, PREREG, R1_MODEL_VERIFICATION, R2_MANIFEST, REASONING_EVIDENCE,
     REASONING_RAW, REASONING_RAW_LOCK, ROI_RAW, ROI_RAW_LOCK, SELECTED, WORKSPACE,
 )
 from .io_utils import append_jsonl, canonical_sha, read_json, read_jsonl, sha256_file
@@ -106,6 +106,17 @@ def generate_reasoning() -> dict:
     if REASONING_RAW_LOCK.exists():
         raise RuntimeError("Arm B raw lock exists; generation closed")
     cfg = read_json(PREREG)
+    if not ARM_B_AMENDMENT.is_file():
+        raise RuntimeError("Arm B amendment is required after the reviewed 96-token truncation failure")
+    amendment = read_json(ARM_B_AMENDMENT)
+    if amendment.get("status") != "USER_AUTHORIZED_POST_PREREGISTRATION_AMENDMENT" or amendment.get("semantic_prompt_changed") is not False:
+        raise RuntimeError("Arm B amendment status is invalid")
+    if amendment.get("prompt_sha256") != cfg["arm_b"]["page_extraction"]["prompt_sha256"]:
+        raise RuntimeError("Arm B amendment changed the frozen semantic prompt")
+    evidence_max_new_tokens = int(amendment["amended_max_new_tokens"])
+    if evidence_max_new_tokens != 192:
+        raise RuntimeError("Unexpected amended Arm B evidence budget")
+    amendment_sha = sha256_file(ARM_B_AMENDMENT)
     manifest = read_jsonl(R2_MANIFEST)
     expected_pages = [(row, page_idx, path, digest) for row in manifest for page_idx, path, digest in zip(row["gold_page_idx"], row["png_paths"], row["png_sha256"])]
     evidence_rows = read_jsonl(REASONING_EVIDENCE)
@@ -113,13 +124,13 @@ def generate_reasoning() -> dict:
         raise RuntimeError("Arm B evidence checkpoint too long")
     reader = None
     for source, page_idx, path, digest in expected_pages[len(evidence_rows):]:
-        identity = canonical_sha({"sample_id": source["sample_id"], "page_idx": page_idx, "page_sha256": digest, "question_hash": source["question_hash"], "prompt": cfg["arm_b"]["page_extraction"]["prompt_sha256"], "config": cfg["scientific_config_sha256"]})
+        identity = canonical_sha({"sample_id": source["sample_id"], "page_idx": page_idx, "page_sha256": digest, "question_hash": source["question_hash"], "prompt": cfg["arm_b"]["page_extraction"]["prompt_sha256"], "config": cfg["scientific_config_sha256"], "arm_b_amendment_sha256": amendment_sha})
         image = Image.open(Path(path)).convert("RGB")
-        base = {"sample_id": source["sample_id"], "doc_id": source["doc_id"], "question": source["question"], "question_hash": source["question_hash"], "page_idx": page_idx, "page_path": path, "page_sha256": digest, "evidence_input_identity_sha256": identity, "prompt_sha256": cfg["arm_b"]["page_extraction"]["prompt_sha256"], "preregistration_commit": prereg_commit}
+        base = {"sample_id": source["sample_id"], "doc_id": source["doc_id"], "question": source["question"], "question_hash": source["question_hash"], "page_idx": page_idx, "page_path": path, "page_sha256": digest, "evidence_input_identity_sha256": identity, "prompt_sha256": cfg["arm_b"]["page_extraction"]["prompt_sha256"], "max_new_tokens": evidence_max_new_tokens, "arm_b_amendment_sha256": amendment_sha, "preregistration_commit": prereg_commit}
         try:
             if reader is None:
                 reader = _load_reader(cfg)
-            raw, telemetry = reader.generate(evidence_messages(source["question"], page_idx, image), max_new_tokens=96)
+            raw, telemetry = reader.generate(evidence_messages(source["question"], page_idx, image), max_new_tokens=evidence_max_new_tokens)
             parsed = _parse_evidence(raw)
             row = {**base, "raw_evidence_output": raw, "evidence_record": parsed, **telemetry, "status": "completed", "error": None, "oom": False, "cpu_offload": reader.cpu_offload, "device_map": reader.hf_device_map, "model_load_telemetry": reader.load_telemetry}
         except Exception as exc:
@@ -145,8 +156,8 @@ def generate_reasoning() -> dict:
         records = by_sample[source["sample_id"]]
         compact = [{"page_idx": row["page_idx"], **row["evidence_record"]} for row in records]
         compact_text = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
-        identity = canonical_sha({"sample_id": source["sample_id"], "evidence_rows": [row["raw_row_identity"] for row in records], "prompt": cfg["arm_b"]["synthesis"]["prompt_sha256"], "config": cfg["scientific_config_sha256"]})
-        base = {"sample_id": source["sample_id"], "doc_id": source["doc_id"], "question": source["question"], "question_hash": source["question_hash"], "gold_page_idx": source["gold_page_idx"], "gold_page_count": source["gold_page_count"], "evidence_records": compact, "evidence_row_identities": [row["raw_row_identity"] for row in records], "input_identity_sha256": identity, "prompt_sha256": cfg["arm_b"]["synthesis"]["prompt_sha256"], "preregistration_commit": prereg_commit, "page_extraction_calls": len(records), "synthesis_calls": 1, "qwen_calls": len(records) + 1}
+        identity = canonical_sha({"sample_id": source["sample_id"], "evidence_rows": [row["raw_row_identity"] for row in records], "prompt": cfg["arm_b"]["synthesis"]["prompt_sha256"], "config": cfg["scientific_config_sha256"], "arm_b_amendment_sha256": amendment_sha})
+        base = {"sample_id": source["sample_id"], "doc_id": source["doc_id"], "question": source["question"], "question_hash": source["question_hash"], "gold_page_idx": source["gold_page_idx"], "gold_page_count": source["gold_page_count"], "evidence_records": compact, "evidence_row_identities": [row["raw_row_identity"] for row in records], "input_identity_sha256": identity, "prompt_sha256": cfg["arm_b"]["synthesis"]["prompt_sha256"], "arm_b_amendment_sha256": amendment_sha, "preregistration_commit": prereg_commit, "page_extraction_calls": len(records), "synthesis_calls": 1, "qwen_calls": len(records) + 1}
         try:
             if reader is None:
                 reader = _load_reader(cfg)
@@ -165,4 +176,3 @@ def generate_reasoning() -> dict:
         if row["status"] != "completed":
             raise RuntimeError(f"Arm B synthesis failed closed at {row['sample_id']}: {row['error']}")
     return {"status": "COMPLETE", "evidence_rows": len(evidence_rows), "prediction_rows": len(raw_rows), "evidence_sha256": sha256_file(REASONING_EVIDENCE), "raw_sha256": sha256_file(REASONING_RAW)}
-

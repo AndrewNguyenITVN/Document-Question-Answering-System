@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from r3a.config import PREREG
+from r3a.config import ARM_B_AMENDMENT, PREREG
 from r3a.io_utils import canonical_sha, read_json
 from r3a.prompts import ARM_A_PROTOCOL, EVIDENCE_PROTOCOL, SYNTHESIS_PROTOCOL, protocol_hash
 from r3a.prompts import evidence_messages
@@ -46,3 +46,15 @@ def test_evidence_json_schema_braces_are_literal():
     text = messages[0]["content"][-1]["text"]
     assert '{"relevant": true_or_false, "evidence": ["short factual item"]}' in text
     assert text.endswith("Question: What is X?")
+
+
+def test_arm_b_amendment_changes_only_output_budget():
+    cfg = read_json(PREREG)
+    amendment = read_json(ARM_B_AMENDMENT)
+    assert amendment["original_max_new_tokens"] == cfg["arm_b"]["page_extraction"]["max_new_tokens"] == 96
+    assert amendment["amended_max_new_tokens"] == 192
+    assert amendment["semantic_prompt_changed"] is False
+    assert amendment["prompt_sha256"] == cfg["arm_b"]["page_extraction"]["prompt_sha256"]
+    assert amendment["model_changed"] is False
+    assert amendment["arm_a_changed"] is False
+    assert amendment["parameter_sweep"] is False
