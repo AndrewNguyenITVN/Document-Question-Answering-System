@@ -1,0 +1,2 @@
+# Binary crop/embedding cache is content-addressed and locked by JSON manifests.
+cache/
