@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "starting_head": "da0760d1227b969418ef3f8c8e4086a4970385f7",
+  "R1": {"tag": "r1-qwen3-vl-8b-reader-upgrade-v1", "target": "5dca621257953594785d9cb70ad8a72a620086bf"},
+  "R2": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+  "R3B_A": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+  "R3C": "FAIL_CLOSED_BEFORE_FINAL150 / SHOOTOUT_INCOMPLETE",
+  "R4_1A": "DIRECT_C5_WEAK_OR_MIXED / DIRECT_C5_NOT_SUPPORTED",
+  "R4_0B": "R4_0B_FAIL_FORMAT",
+  "R5_PRE_sha256": "9afab38a2b3fb4e733f7724f97b0cbadab755507fce6f3d59537968c24e6b457",
+  "R5_0": {"commit": "a8942dda6e65e5242be7dfcb52d5be2146fc5c35", "decision": "R5_0_TECH_POPULATION_UNAVAILABLE", "lock_sha256": "8cdf19bef4d8d18a95488b21f99a509e992c1e0334979b055a206bcc661741e3"},
+  "R5_0P": {"final_commit": "3ff85830d11be296f1600480df7d2be3a45cfa8e", "decision": "R5_0P_PREPARATION_PASS", "lock_sha256": "1cd1c48116f6dd1519024a87129dad73615bfc456db73e13049c518ac0edeb0f"},
+  "R5_0R": {"final_commit": "da0760d1227b969418ef3f8c8e4086a4970385f7", "decision": "R5_0R_TECH_PASS_DEPLOYMENT", "lock_sha256": "a356b7f9b04ea0e33dddb8eb08654d789330dc4e619568611809009b804fe731"},
+  "evaluator": {"model": "gpt-4o-2024-08-06", "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3", "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"}
+}
