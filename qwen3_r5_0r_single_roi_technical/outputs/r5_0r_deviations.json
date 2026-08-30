@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T00:37:50.375905+00:00",
+  "deviations": [
+    {
+      "type": "POST_GENERATION_FINALIZER_REPAIR",
+      "description": "Removed one duplicated boolean from the 76-item acceptance mapping after its length assertion stopped finalization.",
+      "impact": "No config, input, prompt, model, generation, prediction, telemetry, gate, or decision changed; no Qwen call was rerun."
+    }
+  ],
+  "quality_analysis_performed": false
+}

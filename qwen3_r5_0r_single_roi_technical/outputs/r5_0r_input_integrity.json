@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T00:36:30.726799+00:00",
+  "status": "PASS",
+  "C1_C2_C3_hashes": "PASS",
+  "ROI_hashes": "PASS",
+  "exactly_one_ROI_per_query": true,
+  "source_rank_distribution": {
+    "C1": 8,
+    "C2": 8,
+    "C3": 4
+  },
+  "hash_mismatch_count": 0,
+  "errors": [],
+  "image_order": [
+    "C1_FULL_PAGE",
+    "C2_FULL_PAGE",
+    "C3_FULL_PAGE",
+    "FROZEN_SELECTED_SINGLE_ROI"
+  ],
+  "colpali_loaded": false,
+  "retrieval_rerun": false,
+  "roi_recomputed": false,
+  "roi_reselected": false,
+  "region_embeddings_recomputed": false,
+  "maxsim_recomputed": false
+}

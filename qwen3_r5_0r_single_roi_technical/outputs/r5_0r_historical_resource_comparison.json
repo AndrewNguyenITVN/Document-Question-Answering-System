@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T00:37:50.374407+00:00",
+  "stored_telemetry_only": true,
+  "historical": {
+    "R1_C3": {
+      "mean_latency_ms": 2121.7826,
+      "p95_latency_ms": 3235.31,
+      "peak_cuda_allocated_mib": 6911.63,
+      "R5_0R_delta": {
+        "mean_latency_ms": 552.9,
+        "p95_latency_ms": -207.63,
+        "peak_cuda_allocated_mib": 361.47
+      }
+    },
+    "R1_C4": {
+      "mean_latency_ms": 2782.9807333333333,
+      "p95_latency_ms": 4059.56,
+      "peak_cuda_allocated_mib": 7334.65,
+      "R5_0R_delta": {
+        "mean_latency_ms": -108.3,
+        "p95_latency_ms": -1031.88,
+        "peak_cuda_allocated_mib": -61.55
+      }
+    },
+    "R3B_A_gold_plus_2ROI": {
+      "mean_latency_ms": 2732.0076,
+      "p95_latency_ms": 5031.81,
+      "peak_cuda_allocated_mib": 9810.92,
+      "R5_0R_delta": {
+        "mean_latency_ms": -57.33,
+        "p95_latency_ms": -2004.13,
+        "peak_cuda_allocated_mib": -2537.82
+      }
+    },
+    "R4_1A_direct_C5": {
+      "mean_latency_ms": 3642.455133333333,
+      "p95_latency_ms": 5481.11,
+      "peak_cuda_allocated_mib": 7841.95,
+      "R5_0R_delta": {
+        "mean_latency_ms": -967.78,
+        "p95_latency_ms": -2453.43,
+        "peak_cuda_allocated_mib": -568.85
+      }
+    }
+  },
+  "no_intrinsic_speed_claim": true
+}

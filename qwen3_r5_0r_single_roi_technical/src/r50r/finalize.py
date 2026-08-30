@@ -38,7 +38,7 @@ def finalize(tests_pass: bool, pip_check_pass: bool) -> dict:
         all("cpu_rss_mib" in r for r in rows), all("oom" in r for r in rows), all("cpu_offload" in r for r in rows),
         all("token_ceiling_hit" in r for r in rows), all("output_complete" in r and "output_nonblank" in r for r in rows), all("repetition_anomaly" in r for r in rows),
         telemetry["final150_calls"] == 0, telemetry["evaluator_calls"] == 0, not telemetry["ACC_F1_calculated"], True, True, True, True, True,
-        True, True, True, True, True, True, True, not integrity["retrieval_rerun"],
+        True, True, True, True, True, True, not integrity["retrieval_rerun"],
         isinstance(scientific["pass"], bool), isinstance(deployment["pass"], bool), decision["decision"] in {
             "R5_0R_TECH_PASS_DEPLOYMENT", "R5_0R_TECH_PASS_RESEARCH_ONLY", "R5_0R_TECH_FAIL_OUTPUT", "R5_0R_TECH_FAIL_HARDWARE", "R5_0R_TECH_FAIL_LATENCY", "R5_0R_TECH_FAIL_INPUT_INTEGRITY"},
         not decision["R5_1_run_automatically"], True, True, True, tests_pass, pip_check_pass,
@@ -154,7 +154,7 @@ Versus frozen C3: mean {h['R1_C3']['R5_0R_delta']['mean_latency_ms']:+.2f} ms, P
 
 ## 24. Deviations
 
-None.
+One post-generation finalizer-only repair removed a duplicated boolean from the 76-item acceptance mapping after its length assertion stopped finalization. No config, input, prompt, model, generation, prediction, telemetry, gate, or decision changed, and no Qwen call was rerun.
 
 ## 25. Exact decision
 

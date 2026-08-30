@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T00:37:50.375905+00:00",
+  "decision": "R5_0R_TECH_PASS_DEPLOYMENT",
+  "next_recommended_milestone": "R5.1_SINGLE_ROI_SCIENTIFIC_EVALUATION",
+  "R5_1_run_automatically": false
+}
