@@ -4,7 +4,7 @@ P=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P/"src"))
 from r51.config import PREREG
 from r51.evaluator import parse_extraction
 from r51.generation import anomalies
-from r51.io_utils import canonical_sha,sha256_text
+from r51.io_utils import canonical_sha,read_jsonl,sha256_text
 from r51.preflight import verify_all,verify_provenance
 
 def cfg():return json.loads(PREREG.read_text(encoding="utf-8"))
@@ -18,3 +18,5 @@ def test_technical_anomalies():
     assert anomalies("",1)["blank_output"];assert anomalies("Answer 12.",3)["output_complete"];assert anomalies("a b c a b c a b c",9)["repetition_anomaly"]
 def test_evaluator_parser():
     assert parse_extraction("Extracted answer: 12\nAnswer format: Integer")==('12','Integer');assert parse_extraction("Extracted answer: Not answerable.\nAnswer format: String")[0]=="Not answerable"
+def test_missing_checkpoint_is_empty(tmp_path):
+    assert read_jsonl(tmp_path/"not-created.jsonl")==[]

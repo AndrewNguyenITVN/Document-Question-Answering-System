@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "type": "PRE_REQUEST_EVALUATOR_CHECKPOINT_INITIALIZATION_REPAIR",
+  "description": "The first evaluator invocation stopped before API client creation because read_jsonl did not treat a not-yet-created checkpoint file as an empty checkpoint. The helper was aligned with the frozen R1 behavior.",
+  "external_api_requests_before_repair": 0,
+  "evaluated_rows_before_repair": 0,
+  "impact": "No Qwen output, preregistered config, evaluator payload, evaluator parameter, scorer, statistic, threshold, or decision rule changed."
+}

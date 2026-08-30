@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:38:31.4374973Z",
+  "authorization_granted": true,
+  "authorization_scope": "exact 150 frozen R5.1 evaluator payloads",
+  "raw_lock_commit": "8121661f33e00d5c7780e343f712395bac454a24",
+  "raw_prediction_rows": 150,
+  "unique_sample_ids": 150,
+  "evaluator_model": "gpt-4o-2024-08-06",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "payload_fields_sent": [
+    "frozen evaluator extraction prompt",
+    "question text",
+    "raw Arm-A Qwen answer"
+  ],
+  "qwen_regeneration_authorized": false,
+  "additional_files_or_images_authorized_for_upload": false,
+  "pdf_page_roi_images_or_embeddings_authorized_for_upload": false,
+  "evaluator_calls_before_authorization": 0,
+  "source": "explicit user authorization in R5.1 continuation request"
+}
