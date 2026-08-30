@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:43:28.842715+00:00",
+  "decision": "SINGLE_ROI_WEAK_OR_MIXED",
+  "next_recommended_milestone": "STOP_QUALITY_OPTIMIZATION_AND_MOVE_TO_SYSTEM_VALIDATION",
+  "R6_run_automatically": false,
+  "new_quality_experiment_started": false,
+  "stop_rule_applied": true
+}

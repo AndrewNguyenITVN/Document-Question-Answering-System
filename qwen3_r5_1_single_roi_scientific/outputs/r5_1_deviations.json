@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:43:28.842715+00:00",
+  "deviations": [
+    {
+      "type": "PRE_REQUEST_EVALUATOR_CHECKPOINT_INITIALIZATION_REPAIR",
+      "external_api_requests_before_repair": 0,
+      "evaluated_rows_before_repair": 0,
+      "impact": "No Qwen output, preregistered config, evaluator payload or parameter, scorer, statistic, threshold, gate, or decision rule changed."
+    }
+  ],
+  "evaluator_retry_policy": "27 rows used frozen identical-config transport retry; 123 rows succeeded on attempt 1, 25 on attempt 2, 2 on attempt 3; 0 failed rows and no second opinion after a valid response.",
+  "mechanism_diagnostics": "NOT_AVAILABLE_NO_UNAMBIGUOUS_JOIN_PERFORMED"
+}

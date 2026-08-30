@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:43:28.840715+00:00",
+  "pass": false,
+  "checks": {
+    "delta_ACC_pp_nonnegative": true,
+    "delta_F1_pp_at_least_3": false,
+    "rescues_greater_than_regressions": true
+  }
+}

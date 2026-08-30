@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:43:28.841715+00:00",
+  "pass": true,
+  "checks": {
+    "same_reliability": true,
+    "peak_cuda_lt_9000": true,
+    "mean_latency_lte_3000": true,
+    "p95_latency_lte_5000": true
+  }
+}

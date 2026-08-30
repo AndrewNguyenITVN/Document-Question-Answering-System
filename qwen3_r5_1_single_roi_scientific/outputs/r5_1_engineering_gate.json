@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:43:28.841215+00:00",
+  "pass": true,
+  "checks": {
+    "exactly_150_calls": true,
+    "one_call_per_query": true,
+    "complete_150": true,
+    "oom_zero": true,
+    "cpu_offload_zero": true,
+    "blank_zero": true,
+    "incomplete_zero": true,
+    "repetition_zero": true,
+    "token_ceiling_at_most_one": true,
+    "ceiling_hits_complete": true,
+    "peak_cuda_lt_10000": true,
+    "mean_latency_lte_3500": true,
+    "p95_latency_lte_5500": true,
+    "scope_constraints": true
+  }
+}

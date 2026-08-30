@@ -42,6 +42,7 @@ def finalize(tests_pass: bool, pip_pass: bool):
     checks={f"{i+1}_{name}":("PASS" if scope_true[i] else "FAIL") for i,name in enumerate(names)}
     acceptance={"schema_version":1,"created_utc":now(),"pass":all(scope_true),"checks":checks,"decision":decision["decision"]};write_json(OUTPUTS/"r5_1_acceptance.json",acceptance)
     d=metrics["delta"]; pb=stats["paired_bootstrap"]; cb=stats["document_cluster_bootstrap"]; g=sub["groups"]
+    deviations=read_json(OUTPUTS/"r5_1_deviations.json")
     report=f"""# Qwen3 R5.1 Single-ROI Scientific Evaluation
 
 ## 1. Scientific status
@@ -71,7 +72,7 @@ Population, treatment, gates, statistics, evaluator, failure rules and stop rule
 ## 13. Raw-lock verification
 150 raw rows locked in commit `{raw_commit}` before evaluator access.
 ## 14. Frozen evaluator
-GPT-4o `gpt-4o-2024-08-06`, frozen extraction prompt and exact score_answer; 150 evaluated rows, zero manual edits.
+GPT-4o `gpt-4o-2024-08-06`, frozen extraction prompt and exact score_answer; 150 evaluated rows, zero manual edits. 123 rows succeeded on attempt 1, 25 on attempt 2 and 2 on attempt 3 under the frozen identical-config transport retry rule; zero failed rows.
 ## 15. Overall ACC/F1
 Single ROI ACC {100*metrics['SINGLE_ROI']['acc']:.4f}%; F1 {100*metrics['SINGLE_ROI']['f1']:.4f}%.
 ## 16. ROI minus C3
@@ -119,7 +120,7 @@ The preregistered practical and engineering gates determine whether this is the 
 ## 37. Limitations
 Reused final150, internal design selection, no independent confirmation, one hardware configuration.
 ## 38. Deviations
-None.
+One pre-request checkpoint initialization repair aligned missing-file handling with frozen R1 behavior. It occurred before API client creation and before any external request; no frozen scientific setting or artifact changed. Identical-config evaluator retries were within the preregistered retry policy and are fully recorded.
 ## 39. Reproducibility
 All identities, raw/evaluated rows, seeds, telemetry and gates are persisted and hashed.
 ## 40. Stop-rule application
@@ -130,6 +131,6 @@ Applied: {decision['stop_rule_applied']}.
 No R6, deployment mutation, paper mutation, or further quality experiment was started.
 """
     report_path=PROJECT/"QWEN3_R5_1_SINGLE_ROI_SCIENTIFIC_EVALUATION_REPORT.md";report_path.write_text(report,encoding="utf-8")
-    artifacts=[PROJECT/"R5_1_ROLLBACK_POINT.json",PREREG,OUTPUTS/"r5_1_provenance_verification.json",OUTPUTS/"r5_1_population_verification.json",OUTPUTS/"r5_1_c3_input_verification.json",OUTPUTS/"r5_1_final150_roi_verification.json",OUTPUTS/"r5_1_baseline_verification.json",RAW,RAW_LOCK,EVALUATOR_RECORDS,EVALUATED,EVALUATED_LOCK,OUTPUTS/"r5_1_overall_metrics.json",OUTPUTS/"r5_1_paired_statistics.json",OUTPUTS/"r5_1_mcnemar.json",OUTPUTS/"r5_1_subgroups.json",OUTPUTS/"r5_1_roi_source_rank_analysis.json",OUTPUTS/"r5_1_region_distribution.json",OUTPUTS/"r5_1_resource_telemetry.json",OUTPUTS/"r5_1_practical_gate.json",OUTPUTS/"r5_1_engineering_gate.json",OUTPUTS/"r5_1_deployment_gate.json",OUTPUTS/"r5_1_strength_classification.json",OUTPUTS/"r5_1_decision.json",OUTPUTS/"r5_1_deviations.json",OUTPUTS/"r5_1_acceptance.json",report_path]
-    lock={"schema_version":1,"created_utc":now(),"status":"R5_1_VALID_SCIENTIFIC_EVALUATION_COMPLETE","scientific_status":cfg["scientific_status"],"decision":decision["decision"],"strength":strength["classification"],"starting_head":cfg["starting_head"],"preregistration_commit":prereg_commit,"raw_lock_commit":raw_commit,"rows":150,"new_arm_qwen_calls":150,"baseline_rerun_calls":0,"evaluator_rows":150,"acceptance_pass":acceptance["pass"],"R6_run_automatically":False,"artifact_sha256":{p.relative_to(PROJECT).as_posix():sha256_file(p) for p in artifacts}}
+    artifacts=[PROJECT/"R5_1_ROLLBACK_POINT.json",PREREG,OUTPUTS/"R5_1_EVALUATOR_AUTHORIZATION.json",OUTPUTS/"r5_1_evaluator_startup_deviation.json",OUTPUTS/"r5_1_provenance_verification.json",OUTPUTS/"r5_1_population_verification.json",OUTPUTS/"r5_1_c3_input_verification.json",OUTPUTS/"r5_1_final150_roi_verification.json",OUTPUTS/"r5_1_baseline_verification.json",RAW,RAW_LOCK,EVALUATOR_RECORDS,EVALUATED,EVALUATED_LOCK,OUTPUTS/"r5_1_overall_metrics.json",OUTPUTS/"r5_1_paired_statistics.json",OUTPUTS/"r5_1_mcnemar.json",OUTPUTS/"r5_1_subgroups.json",OUTPUTS/"r5_1_roi_source_rank_analysis.json",OUTPUTS/"r5_1_region_distribution.json",OUTPUTS/"r5_1_resource_telemetry.json",OUTPUTS/"r5_1_practical_gate.json",OUTPUTS/"r5_1_engineering_gate.json",OUTPUTS/"r5_1_deployment_gate.json",OUTPUTS/"r5_1_strength_classification.json",OUTPUTS/"r5_1_decision.json",OUTPUTS/"r5_1_deviations.json",OUTPUTS/"r5_1_acceptance.json",report_path]
+    lock={"schema_version":1,"created_utc":now(),"status":"R5_1_VALID_SCIENTIFIC_EVALUATION_COMPLETE","scientific_status":cfg["scientific_status"],"decision":decision["decision"],"strength":strength["classification"],"starting_head":cfg["starting_head"],"preregistration_commit":prereg_commit,"raw_lock_commit":raw_commit,"rows":150,"new_arm_qwen_calls":150,"baseline_rerun_calls":0,"evaluator_rows":150,"evaluator_total_request_attempts":eval_lock["total_request_attempts"],"evaluator_retried_rows":27,"evaluator_failed_rows":0,"manual_score_edits":0,"acceptance_pass":acceptance["pass"],"R6_run_automatically":False,"artifact_sha256":{p.relative_to(PROJECT).as_posix():sha256_file(p) for p in artifacts}}
     write_json(OUTPUTS/"R5_1_MAIN_RESULTS_LOCK.json",lock);return lock
