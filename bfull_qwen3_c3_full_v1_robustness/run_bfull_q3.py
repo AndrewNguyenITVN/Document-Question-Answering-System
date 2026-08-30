@@ -83,7 +83,7 @@ def preregistration_commit() -> str:
     if not commit:
         raise RuntimeError("BFULL-Q3 preregistration is not committed")
     committed = subprocess.check_output(["git", "show", f"{commit}:{relative}"], cwd=ROOT)
-    if committed != PREREG.read_bytes():
+    if json.loads(committed.decode("utf-8")) != read_json(PREREG):
         raise RuntimeError("Working preregistration differs from committed preregistration")
     return commit
 
@@ -443,7 +443,7 @@ def post_commit_verify(raw_lock_commit: str) -> dict[str, Any]:
     cfg, _, _, _ = verify_frozen()
     relative_lock = str(RAW_LOCK.relative_to(ROOT)).replace("\\", "/")
     committed = subprocess.check_output(["git", "show", f"{raw_lock_commit}:{relative_lock}"], cwd=ROOT)
-    if committed != RAW_LOCK.read_bytes():
+    if json.loads(committed.decode("utf-8")) != read_json(RAW_LOCK):
         raise RuntimeError("Raw lock differs from the supplied raw-lock commit")
     raw = read_jsonl(RAW)
     telemetry = read_json(TELEMETRY)

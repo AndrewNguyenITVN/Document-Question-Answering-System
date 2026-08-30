@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "deviations": [
+    {
+      "id": "WINDOWS_GIT_EOL_PREREGISTRATION_GUARD_FIX",
+      "stage": "before model load and before first Qwen call",
+      "observed": "Byte equality between the working JSON and Git blob failed because of CRLF/LF representation.",
+      "fix": "Compare parsed JSON objects for exact semantic equality; retain all committed preregistration fields unchanged.",
+      "qwen_calls_before_fix": 0,
+      "model_loads_before_fix": 0,
+      "scientific_configuration_changed": false,
+      "dataset_population_or_C3_changed": false,
+      "model_prompt_or_decoding_changed": false,
+      "external_evaluator_calls": 0
+    }
+  ]
+}
