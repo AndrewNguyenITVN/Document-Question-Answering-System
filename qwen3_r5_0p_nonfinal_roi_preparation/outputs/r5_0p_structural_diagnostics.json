@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T00:06:07.294057+00:00",
+  "descriptive_only": true,
+  "quality_inspected": false,
+  "source_rank_distribution": {
+    "C1": 8,
+    "C2": 8,
+    "C3": 4
+  },
+  "region_index_distribution": {
+    "0": 2,
+    "1": 5,
+    "2": 1,
+    "3": 1,
+    "4": 3,
+    "5": 3,
+    "6": 2,
+    "7": 2,
+    "8": 1
+  },
+  "selected_maxsim": {
+    "mean": 4.22734375,
+    "median": 3.9765625,
+    "min": 1.65625,
+    "max": 6.625
+  },
+  "top1_top2_margin": {
+    "mean": 0.1703125,
+    "median": 0.078125,
+    "min": 0.0,
+    "max": 1.03125
+  },
+  "unique_source_pages": 58,
+  "logical_regions": 522,
+  "unique_crop_hashes": 520,
+  "reused_crops": 0,
+  "new_or_owned_crops": 522,
+  "reused_embeddings": 2,
+  "new_embeddings": 518,
+  "owned_existing_embeddings": 0,
+  "embedding_total": 520,
+  "embedding_total_bytes": 137975240,
+  "exact_top_score_ties": 3
+}
