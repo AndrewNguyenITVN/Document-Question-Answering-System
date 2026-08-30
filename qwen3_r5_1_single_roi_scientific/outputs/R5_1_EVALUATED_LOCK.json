@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:42:59.045505+00:00",
+  "status": "R5_1_EVALUATED_LOCKED",
+  "rows": 150,
+  "raw_lock_sha256": "1873ded22e015d26e506ef836b2e14f07fcee23230577771ec637d8082feef9d",
+  "raw_predictions_sha256": "da9a059128ca93be6862daec78e9ca4b06ce74ad1fb02d7251595bd660f42409",
+  "evaluator_records_sha256": "71aa0945290a18a5006527f0a96ab3991eb989ba0ec229430948561e985c9427",
+  "evaluated_predictions_sha256": "43b268a09a35137281154f809ac6daf85e58a695bc3dddf9c29bb706b87df440",
+  "evaluator": {
+    "model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "successful_rows": 150,
+  "total_request_attempts": 179,
+  "manual_score_edits": 0
+}
