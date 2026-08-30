@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:12:17.645851+00:00",
+  "status": "R5_1_SINGLE_ROI_RAW_LOCKED_BEFORE_EVALUATOR",
+  "rows": 150,
+  "qwen_model_loads": 1,
+  "qwen_calls": 150,
+  "evaluator_calls": 0,
+  "population_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "C3_input_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+  "ROI_selected_sha256": "3a03921acf317e03fe9b18ff71f18851ee9e1d41d7a4c1c7aa075ce866fcbfbd",
+  "preregistered_config_sha256": "a73c0dd06eb6ade7723a9790563b5fa6132fa991b9844afa06ac620ee3fa6d61",
+  "raw_predictions_sha256": "da9a059128ca93be6862daec78e9ca4b06ce74ad1fb02d7251595bd660f42409",
+  "resource_telemetry_sha256": "2571b65d9276ade9a00a5398a6b0e7e7e511527333715e16e3416c59223ed643",
+  "failure_count": 0,
+  "raw_rows_identity_sha256": "75f1cf48304b89acd0bad0e0fa200e19be61858991b75cb66346de096dafe0d1",
+  "evaluator_forbidden_until_this_lock_committed": true
+}

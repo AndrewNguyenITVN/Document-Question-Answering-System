@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:04:34.392623+00:00",
+  "status": "PASS",
+  "tags": {
+    "R1": {
+      "tag": "r1-qwen3-vl-8b-reader-upgrade-v1",
+      "expected": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "actual": "5dca621257953594785d9cb70ad8a72a620086bf",
+      "status": "PASS"
+    },
+    "R2": {
+      "tag": "r2-qwen3-oracle-decomposition-v1",
+      "expected": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "actual": "f7e28bc0b50b96d94050ac696d5bc03690ae9ea9",
+      "status": "PASS"
+    },
+    "R3B_A": {
+      "tag": "r3b-a-locked-auto-roi-evaluation-v1",
+      "expected": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "actual": "b8a9f2b2c767ec145c9cc02e625fbf6b9979a7f2",
+      "status": "PASS"
+    }
+  },
+  "checks": {
+    "R3C": "PASS",
+    "R4_1A": "PASS",
+    "R4_0B": "PASS",
+    "R5_PRE": "PASS",
+    "R5_0": "PASS",
+    "R5_0P": "PASS",
+    "R5_0R_lock": "PASS",
+    "R5_0R_decision": "PASS",
+    "R5_0R_commit": "PASS"
+  },
+  "R5_0R_technical_facts": {
+    "complete": 20,
+    "calls": 20,
+    "decision": "R5_0R_TECH_PASS_DEPLOYMENT"
+  }
+}

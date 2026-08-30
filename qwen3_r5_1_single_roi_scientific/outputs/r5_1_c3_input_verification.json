@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:04:34.843123+00:00",
+  "status": "PASS",
+  "rows": 150,
+  "exact_C1_C2_C3": true,
+  "input_artifact_sha256": "33650a50596994c7ebd880442c4d39f8832fc8c5e8ce6e0431e0a9592ca2c184",
+  "retrieval_rerun": false,
+  "errors": []
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-30T01:04:34.842623+00:00",
+  "status": "PASS",
+  "rows": 150,
+  "unique_samples": 150,
+  "documents": 30,
+  "exact_R1_order": true,
+  "benchmark_sha256": "d7e9a18b90c48be316c0783306426050db593df197b450e13fae308f73f3e099",
+  "errors": []
+}
