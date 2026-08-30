@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "decision": "BASELINE_EVALUATOR_EXACT_MATCH",
+  "old_raw_predictions": "AVAILABLE",
+  "old_evaluated_predictions": "AVAILABLE",
+  "requested_and_returned_model": "gpt-4o-2024-08-06",
+  "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "request_config": {
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
+  },
+  "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "manual_scores": 0,
+  "future_new_payloads_requiring_authorization": 1091,
+  "baseline_reevaluation_required": false
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_HISTORICAL_C3_INPUTS_REUSED",
+  "historical_manifest": "bfull_c3_full_v1\\outputs\\bfull_c3_page_inputs.jsonl",
+  "historical_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "matched_samples": 1091,
+  "total_samples": 1091,
+  "mismatches": 0,
+  "C1_matches": 1091,
+  "C2_matches": 1091,
+  "C3_matches": 1091,
+  "rank_order_matches": 1091,
+  "image_references_checked": 3273,
+  "unique_images_checked": 1857,
+  "missing_images": 0,
+  "image_hash_mismatches": 0,
+  "byte_identical_historical_reader_images": true,
+  "retrieval_rerun": false,
+  "rendering_rerun": false
+}

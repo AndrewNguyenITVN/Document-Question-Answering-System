@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "branch": "bfull-qwen3-c3-full-v1-robustness",
+  "starting_scientific_head": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0",
+  "r5_tag": "r5-1-single-roi-scientific-evaluation-v1",
+  "r5_tag_commit": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0",
+  "r5_exact": true,
+  "phase2_p0a_branch_preserved": true,
+  "historical_artifacts_modified": false,
+  "paper_modified": false
+}

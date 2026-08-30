@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "milestone": "BFULL-Q3",
+  "scientific_status": [
+    "POST_SELECTION_FULL_POPULATION_ROBUSTNESS_VALIDATION",
+    "FULL_V1_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING",
+    "FROZEN_READER_TREATMENT"
+  ],
+  "starting_commit": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0",
+  "preregistration_commit_resolution": "git commit containing this exact file, persisted into every raw row and raw lock before generation",
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "samples": 1091,
+    "documents": 135,
+    "exact_order": true
+  },
+  "population": {
+    "primary": "answerable_847",
+    "secondary": [
+      "full_1091",
+      "unanswerable_244"
+    ],
+    "population_manifest_sha256": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409",
+    "answerable_manifest_sha256": "2e4757b48eb4b7481791fbd478e20049e44a1162e0ebdf0977cc7abccd84c3a2",
+    "unanswerable_manifest_sha256": "bb10c5254e8da37943f1b932f020d26766629b59216b702b8f4ee3fbbf8bbea3"
+  },
+  "historical_baseline": {
+    "reader": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "reader_revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "raw_predictions_sha256": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e",
+    "evaluated_predictions_sha256": "a91f04728215c097ce66e131eee894ff9625b73a58eaf0b08f5767f5bbf3d4b8",
+    "metrics": {
+      "overall": {
+        "samples": 1091,
+        "acc": 0.28680596669404157,
+        "f1": 0.23607023449295161,
+        "precision": 0.2553644363505486,
+        "recall": 0.21948678826824014
+      },
+      "answerable": {
+        "samples": 847,
+        "acc": 0.21948678826824014,
+        "f1": 0.2550141421991762,
+        "precision": 0.3042640092687388,
+        "recall": 0.21948678826824014
+      },
+      "unanswerable": {
+        "samples": 244,
+        "acc": 0.5204918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    },
+    "old_model_rerun": false
+  },
+  "C3_inputs": {
+    "manifest": "bfull_c3_full_v1\\outputs\\bfull_c3_page_inputs.jsonl",
+    "manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "matched": 1091,
+    "mismatches": 0,
+    "retrieval_rerun": false,
+    "exact_historical_image_hashes": true
+  },
+  "treatment": {
+    "model": {
+      "repository": "Qwen/Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "model_verification_sha256": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "reader": {
+      "dtype": "bfloat16",
+      "device_map": "auto",
+      "attn_implementation": "sdpa",
+      "batch_size": 1,
+      "processor": {
+        "min_pixels": 200704,
+        "max_pixels": 401408
+      },
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "temperature": null
+    },
+    "prompt": {
+      "semantic_protocol": {
+        "role": "user",
+        "content_pattern": [
+          {
+            "repeat_for_each_page": [
+              {
+                "type": "text",
+                "text": "Retrieved page rank {rank_1_based}:"
+              },
+              {
+                "type": "image"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}"
+          }
+        ]
+      },
+      "semantic_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+      "model_specific_change": "Qwen3 processor chat-template plumbing only"
+    },
+    "exact_images": 3,
+    "image_provenance": "C1_C2_C3_FULL_PAGE_NO_ROI",
+    "calls_per_query": 1
+  },
+  "scientific_config_sha256": "4c823d2b58f3d170d8b45006943caf3f03842ed41b15e8a444558f5783e4bbfe",
+  "evaluator_compatibility": "BASELINE_EVALUATOR_EXACT_MATCH",
+  "future_evaluator": {
+    "authorization_required": true,
+    "authorized_now": false,
+    "payloads": 1091,
+    "model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "metrics_after_authorization_only": {
+    "primary_answerable_847": [
+      "ACC",
+      "F1",
+      "delta_ACC_pp",
+      "delta_F1_pp"
+    ],
+    "secondary_full_1091": [
+      "ACC",
+      "F1"
+    ],
+    "secondary_unanswerable_244": [
+      "ACC",
+      "F1",
+      "precision",
+      "recall"
+    ]
+  },
+  "statistics_after_authorization_only": {
+    "paired_bootstrap_draws": 10000,
+    "paired_seed": 20260904,
+    "document_cluster_bootstrap_draws": 10000,
+    "document_cluster_seed": 20260905,
+    "cluster": "doc_id",
+    "mcnemar": "exact_two_sided"
+  },
+  "frozen_answerable_subgroups": {
+    "categories": [
+      "single_page",
+      "cross_page",
+      "text_layout",
+      "table",
+      "chart_figure"
+    ],
+    "identity_source": "outputs/bfull_q3_answerable_manifest.json",
+    "descriptive_only": true,
+    "router_construction": false
+  },
+  "interpretation_classification": {
+    "FULL_READER_GAIN_STRONG": "delta ACC > 0 and delta F1 > 0 and rescues > regressions and both paired and document-cluster F1 lower CI > 0",
+    "FULL_READER_GAIN_SUPPORTED": "delta ACC > 0 and delta F1 > 0 and rescues > regressions but one or both F1 lower CI <= 0",
+    "FULL_READER_GAIN_MIXED": "ACC/F1 directions disagree or rescues <= regressions despite positive movement",
+    "FULL_READER_GAIN_NOT_SUPPORTED": "delta ACC <= 0 and delta F1 <= 0"
+  },
+  "anomaly_definitions": {
+    "token_ceiling_hit": "generation_tokens >= 64",
+    "blank_output": "raw_prediction.strip() is empty",
+    "incomplete_output": "token_ceiling_hit; conservative potential truncation diagnostic",
+    "pathological_repetition": "at least 12 whitespace tokens and one normalized contiguous four-token window occurs at least three times",
+    "quality_retry": false
+  },
+  "infrastructure_policy": {
+    "checkpoint_each_completed_row": true,
+    "preserve_exact_order": true,
+    "never_regenerate_valid_completed_rows": true,
+    "failure": "record infrastructure event and stop; configuration changes forbidden"
+  },
+  "resource_metrics": [
+    "model loads",
+    "Qwen calls",
+    "calls/query",
+    "cold model-load latency",
+    "generation mean/median/P95/max",
+    "end-to-end reader latency",
+    "peak CUDA allocated/reserved",
+    "peak CPU RSS",
+    "OOM",
+    "CPU offload",
+    "token ceiling",
+    "blank",
+    "incomplete",
+    "pathological repetition"
+  ],
+  "raw_lock_required_before_evaluator": true,
+  "no_tuning": true,
+  "prohibited": [
+    "retrieval rerun",
+    "C4",
+    "C5",
+    "ROI",
+    "Joint-MaxSim",
+    "BM25",
+    "BGE",
+    "selector",
+    "confidence gate",
+    "abstention threshold",
+    "training",
+    "prompt change",
+    "decoding change",
+    "max_new_tokens change",
+    "OCR",
+    "agent",
+    "router",
+    "ACC/F1 before raw lock",
+    "external evaluator before explicit authorization"
+  ]
+}

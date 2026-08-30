@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "HISTORICAL_OLD_BFULL_EXACTLY_VERIFIED",
+  "old_reader_rerun": false,
+  "reader": {
+    "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+    "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "torch_dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408,
+      "use_fast": false
+    },
+    "visual_tokens_per_page": 512,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+  },
+  "raw_predictions": {
+    "status": "AVAILABLE",
+    "rows": 1091,
+    "sha256": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e"
+  },
+  "evaluated_predictions": {
+    "status": "AVAILABLE",
+    "rows": 1091,
+    "sha256": "a91f04728215c097ce66e131eee894ff9625b73a58eaf0b08f5767f5bbf3d4b8"
+  },
+  "raw_lock_sha256": "89bc1fc826fb820eb183e2aed77dc1008d82b298f0b3b13ec9f15d6bbacba6b6",
+  "results_lock_sha256": "53d8c6416a191f7d03d57b60668e6f1afd8807db3850456ffac8483d52d1f390",
+  "metrics": {
+    "overall": {
+      "samples": 1091,
+      "acc": 0.28680596669404157,
+      "f1": 0.23607023449295161,
+      "precision": 0.2553644363505486,
+      "recall": 0.21948678826824014
+    },
+    "answerable": {
+      "samples": 847,
+      "acc": 0.21948678826824014,
+      "f1": 0.2550141421991762,
+      "precision": 0.3042640092687388,
+      "recall": 0.21948678826824014
+    },
+    "unanswerable": {
+      "samples": 244,
+      "acc": 0.5204918032786885,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "sample_order_exact": true,
+  "raw_evaluated_order_exact": true
+}

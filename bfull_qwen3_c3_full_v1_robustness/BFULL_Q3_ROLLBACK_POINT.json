@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "milestone": "BFULL-Q3",
+  "branch": "bfull-qwen3-c3-full-v1-robustness",
+  "starting_commit": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0",
+  "rollback_instruction": "Return to starting_commit; preserve R1-R5.1, PHASE2 branches/artifacts, paper, deployment, and historical BFULL.",
+  "evaluated_results_lock_created": false,
+  "scientific_final_tag_created": false
+}
