@@ -278,8 +278,8 @@
       "evidence": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac"
     },
     "67_raw_lock_commit_exists": {
-      "pass": false,
-      "evidence": "PENDING_COMMIT"
+      "pass": true,
+      "evidence": "f8168514ee560e449fe49395c5e61710a82b6d60"
     },
     "68_evaluator_calls_zero": {
       "pass": true,
@@ -334,10 +334,10 @@
       "evidence": true
     }
   },
-  "passed": 79,
-  "failed": 1,
-  "status": "PENDING_RAW_LOCK_COMMIT",
-  "raw_lock_commit": null,
+  "passed": 80,
+  "failed": 0,
+  "status": "PASS",
+  "raw_lock_commit": "f8168514ee560e449fe49395c5e61710a82b6d60",
   "evaluator_calls": 0,
   "ACC_F1_computed": false,
   "external_evaluator_authorized": false

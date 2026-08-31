@@ -2,7 +2,7 @@
 
 Scientific status: POST_SELECTION_FULL_POPULATION_ROBUSTNESS_VALIDATION; FULL_V1_REUSED_POPULATION; NOT_INDEPENDENT_CONFIRMATION; NO_TUNING; FROZEN_READER_TREATMENT.
 
-Preregistration commit: `f19d527d81828da19857fcfe3470ee835201c707`. Raw-lock commit: `PENDING_COMMIT`.
+Preregistration commit: `f19d527d81828da19857fcfe3470ee835201c707`. Raw-lock commit: `f8168514ee560e449fe49395c5e61710a82b6d60`.
 
 Dataset: MMLongBench-Doc V1 `2ff6aa9237fc777b6627dc57a486e9225ac5fb86`, 1,091 QA / 135 documents / 847 answerable / 244 unanswerable. QA SHA `764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876`; PDF aggregate SHA `46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34`.
 
@@ -18,4 +18,4 @@ Raw prediction SHA: `da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52
 
 External evaluator payloads requiring explicit authorization: **1091**. No external request has occurred.
 
-Acceptance: 79/80 passed, 1 pending/failed. STOP before evaluator.
+Acceptance: 80/80 passed, 0 pending/failed. STOP before evaluator.
