@@ -921,7 +921,14 @@ def runs_path(arm: str) -> Path:
     return OUTPUTS / f"hybrid_v1_{arm.lower()}_generation_runs.jsonl"
 
 
-def input_identity(cfg: dict[str, Any], pop: dict[str, Any], page: dict[str, Any], prepared: dict[str, Any], arm: str) -> str:
+def input_identity(
+    cfg: dict[str, Any],
+    pop: dict[str, Any],
+    page: dict[str, Any],
+    prepared: dict[str, Any],
+    arm: str,
+    prepared_sha256: str,
+) -> str:
     return canonical_sha(
         {
             "sample_id": pop["sample_id"],
@@ -929,7 +936,7 @@ def input_identity(cfg: dict[str, Any], pop: dict[str, Any], page: dict[str, Any
             "question_hash": pop["question_hash"],
             "ordered_pages": page["ordered_pages"] if arm != "A1" else [],
             "page_image_sha256": page["page_image_sha256"] if arm != "A1" else [],
-            "prepared_evidence_sha256": sha256_file(PREPARED),
+            "prepared_evidence_sha256": prepared_sha256,
             "payload_sha256": prepared["payload_sha256"][arm],
             "scientific_config_sha256": cfg["scientific_config_sha256"],
             "reader_revision": QWEN_REVISION,
@@ -949,7 +956,8 @@ def generate(arm: str) -> dict[str, Any]:
     cfg = verify_prereg(require_commit=True)
     prereg_commit = preregistration_commit()
     input_lock = read_json(PREPARATION_LOCK)
-    if sha256_file(PREPARED) != input_lock["prepared_evidence_sha256"]:
+    prepared_sha256 = input_lock["prepared_evidence_sha256"]
+    if sha256_file(PREPARED) != prepared_sha256:
         raise RuntimeError("Prepared evidence drift")
     population, c3, _, _ = frozen_inputs()
     prepared_rows = read_jsonl(PREPARED)
@@ -969,7 +977,7 @@ def generate(arm: str) -> dict[str, Any]:
             old["sample_id"] == pop["sample_id"]
             and old["source_index"] == pop["source_index"]
             and old["arm"] == arm
-            and old["reader_input_identity"] == input_identity(cfg, pop, page, prepared, arm)
+            and old["reader_input_identity"] == input_identity(cfg, pop, page, prepared, arm, prepared_sha256)
             and old["status"] == "completed"
             and old["preregistration_commit"] == prereg_commit
         ):
@@ -1001,7 +1009,7 @@ def generate(arm: str) -> dict[str, Any]:
             raise RuntimeError("Generation input alignment mismatch")
         evidence = prepared["a2"]["accepted"] if arm == "A2" else prepared["a1_a3"]["accepted"]
         images = [] if arm == "A1" else page["ordered_png_paths"]
-        identity = input_identity(cfg, pop, page, prepared, arm)
+        identity = input_identity(cfg, pop, page, prepared, arm, prepared_sha256)
         append_jsonl(
             runs,
             {
