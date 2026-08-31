@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_GENERATION",
+  "arm": "A2",
+  "name": "SAME_PAGE_REPRESENTATION_SUPPORT_DIAGNOSTIC",
+  "images": 3,
+  "text": "exact C1/C2/C3 native text",
+  "quotas": [
+    342,
+    341,
+    341
+  ],
+  "text_cap": 1024,
+  "K_text": null,
+  "semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "wrapper_sha256": "47c0a10775ee55d0f85aeae1fbc7d1ccd424eea838509f3f16efc67d813a4433",
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "calls_per_arm_sample": 1
+  },
+  "one_call_per_query": true,
+  "no_quality_retry": true
+}

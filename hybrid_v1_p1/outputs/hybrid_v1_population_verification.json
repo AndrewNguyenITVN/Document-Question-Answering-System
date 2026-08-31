@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "PASS_EXACT_MMLONGBENCH_V1",
+  "repository": "mayubo2333/MMLongBench-Doc",
+  "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+  "rows": 1091,
+  "documents": 135,
+  "answerable": 847,
+  "unanswerable": 244,
+  "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+  "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+  "population_manifest_sha256": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409",
+  "primary_population": "answerable_847",
+  "secondary_population": "full_1091",
+  "diagnostic_population": "unanswerable_244",
+  "sample_order_sha256": "0715f30686b23b24a58b2aafa17dc11ed9497bbab96c0d6f97ab4568df219208"
+}

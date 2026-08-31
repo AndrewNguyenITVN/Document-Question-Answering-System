@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-P1",
+  "status": "PREREGISTERED_BEFORE_LOCAL_GENERATION",
+  "created_utc": "2026-08-31T03:43:26.299335+00:00",
+  "branch": "hybrid-v1-p1-locked-dual-channel",
+  "starting_commit": "197f11c65881bb227ba7f5e3c8a7b4e95c63f212",
+  "scientific_status": [
+    "REUSED_MMLONGBENCH_V1",
+    "POST_SELECTION_HYBRID_EVALUATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "BENCHMARK_FOCUSED_OPTIMIZATION_TRACK",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "samples": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "a0": {
+    "historical_only": true,
+    "qwen_calls": 0,
+    "evaluator_calls": 0,
+    "identity_sha256": "cbac973db89291e73a519427bfb96624442d5504f67a50a14f70a0f3188a5d24"
+  },
+  "c3": {
+    "manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "matched": 1091,
+    "rerun_colpali": false,
+    "changed": false
+  },
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attn_implementation": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "calls_per_arm_sample": 1
+  },
+  "text_retriever": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--BAAI--bge-m3\\snapshots\\5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "dense_dimensions": 1024,
+    "dense_only": true,
+    "normalized": true,
+    "similarity": "dot_product_of_l2_normalized_dense_vectors",
+    "query": "exact raw benchmark question",
+    "native_text": "PyMuPDF Page.get_text('text', sort=True)",
+    "chunk_size": 512,
+    "chunk_overlap": 64,
+    "page_local": true,
+    "ocr": false
+  },
+  "semantic_prompt": {
+    "schema_version": 1,
+    "frozen_bfull_semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "expected_frozen_bfull_semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "frozen_semantic_instruction_and_question_template": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}",
+    "frozen_semantic_instruction_sha256": "10dab94788263b972f3b7ae49c0aecde4890c17d86899019a2c0c16d1e7c2516",
+    "a0_wrapper_sha256": "abb51afcd6c48f0857e23e949a0ed606b174b16713a9681bcb07dd17b77429e7",
+    "a1_wrapper_sha256": "3a92ef543f3dacdf97d2e10a7647d91d676665bee4454468281150a134658da0",
+    "a2_wrapper_sha256": "47c0a10775ee55d0f85aeae1fbc7d1ccd424eea838509f3f16efc67d813a4433",
+    "a3_wrapper_sha256": "c73fb6e53a38ecb2c3305124a48a7a798cff5b247a82a8b6ca7b49396a0d6331",
+    "semantic_instruction_identical_across_arms": true,
+    "evidence_wrappers_only_change": true,
+    "status": "PASS"
+  },
+  "arms": {
+    "A1": {
+      "name": "TEXT_ONLY_DIAGNOSTIC",
+      "images": 0,
+      "text": "independent BGE top-3",
+      "text_cap": 1024
+    },
+    "A2": {
+      "name": "SAME_PAGE_REPRESENTATION_SUPPORT_DIAGNOSTIC",
+      "images": 3,
+      "text": "exact C1/C2/C3 native text",
+      "quotas": [
+        342,
+        341,
+        341
+      ],
+      "text_cap": 1024
+    },
+    "A3": {
+      "name": "PRIMARY_HYBRID",
+      "images": 3,
+      "text": "independent BGE top-3",
+      "text_cap": 1024
+    }
+  },
+  "arm_order": [
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "a3_ranking": [
+    "score_desc",
+    "page_idx_asc",
+    "chunk_idx_asc",
+    "chunk_id_lexicographic_asc"
+  ],
+  "dedup": [
+    "duplicate_chunk_id_retain_earliest",
+    "duplicate_normalized_text_sha256_retain_earliest"
+  ],
+  "packing": {
+    "K_text": 3,
+    "content_token_cap": 1024,
+    "complete_chunks_preferred": true,
+    "only_final_accepted_chunk_prefix_truncated": true
+  },
+  "new_qwen_calls": {
+    "A1": 1091,
+    "A2": 1091,
+    "A3": 1091,
+    "total": 3273
+  },
+  "external_evaluator": {
+    "authorized": false,
+    "calls": 0,
+    "client_initialization": false
+  },
+  "quality_metrics_stage_a": {
+    "ACC": "MUST_NOT_BE_CALCULATED",
+    "F1": "MUST_NOT_BE_CALCULATED"
+  },
+  "future_evaluation": {
+    "A3_only_payloads": 1091,
+    "optional_A1_A2_payloads": 2182,
+    "model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+  },
+  "prohibited": [
+    "OCR",
+    "RRF",
+    "router",
+    "learned component",
+    "query rewrite",
+    "reranker",
+    "training",
+    "quality retry",
+    "benchmark tuning during P1",
+    "OpenAI API",
+    "evaluator",
+    "ACC/F1"
+  ],
+  "scientific_config_sha256": "3cbd737d16f6c00be728e9b35c8bfb17e0e75f1b3b06b132331bab8734a63f76"
+}

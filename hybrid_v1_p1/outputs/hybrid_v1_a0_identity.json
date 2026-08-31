@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "A0_HISTORICAL_BFULL_Q3_EXACTLY_REUSED",
+  "rows_matched": 1091,
+  "a0_identity_sha256": "cbac973db89291e73a519427bfb96624442d5504f67a50a14f70a0f3188a5d24",
+  "raw_sha256": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+  "evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+  "c3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "new_qwen_calls": 0,
+  "new_evaluator_calls": 0,
+  "rerun": false,
+  "reevaluated": false,
+  "historical_metrics_not_recalculated": {
+    "answerable_847": {
+      "ACC_percent": 29.1383,
+      "F1_percent": 34.8343
+    },
+    "full_1091": {
+      "ACC_percent": 39.9451,
+      "F1_percent": 33.5328
+    }
+  }
+}

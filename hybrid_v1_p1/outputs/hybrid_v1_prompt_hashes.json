@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "frozen_bfull_semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "expected_frozen_bfull_semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "frozen_semantic_instruction_and_question_template": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}",
+  "frozen_semantic_instruction_sha256": "10dab94788263b972f3b7ae49c0aecde4890c17d86899019a2c0c16d1e7c2516",
+  "a0_wrapper_sha256": "abb51afcd6c48f0857e23e949a0ed606b174b16713a9681bcb07dd17b77429e7",
+  "a1_wrapper_sha256": "3a92ef543f3dacdf97d2e10a7647d91d676665bee4454468281150a134658da0",
+  "a2_wrapper_sha256": "47c0a10775ee55d0f85aeae1fbc7d1ccd424eea838509f3f16efc67d813a4433",
+  "a3_wrapper_sha256": "c73fb6e53a38ecb2c3305124a48a7a798cff5b247a82a8b6ca7b49396a0d6331",
+  "semantic_instruction_identical_across_arms": true,
+  "evidence_wrappers_only_change": true,
+  "status": "PASS"
+}

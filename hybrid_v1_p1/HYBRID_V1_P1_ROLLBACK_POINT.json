@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-P1",
+  "created_utc": "2026-08-31T03:43:26.299335+00:00",
+  "branch": "hybrid-v1-p1-locked-dual-channel",
+  "starting_commit": "197f11c65881bb227ba7f5e3c8a7b4e95c63f212",
+  "starting_tag": "bfull-qwen3-c3-full-v1-robustness-v1",
+  "starting_tag_commit": "197f11c65881bb227ba7f5e3c8a7b4e95c63f212",
+  "bfull_main_lock_sha256": "f6786da24b3afc9e9f4dcfb88d7cc805af910001e6d8e37b6fc8553290b25c5f",
+  "rollback_command": "git switch bfull-qwen3-c3-full-v1-robustness-v1",
+  "historical_artifacts_modified": false
+}
