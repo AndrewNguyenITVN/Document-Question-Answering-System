@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V1_A1_RAW_LOCKED",
+  "created_utc": "2026-08-31T09:20:18.281144+00:00",
+  "arm": "A1",
+  "summary": {
+    "arm": "A1",
+    "rows": 1091,
+    "unique_samples": 1091,
+    "answerable": 847,
+    "unanswerable": 244,
+    "qwen_calls": 1091,
+    "completed_calls": 1091,
+    "calls_per_query": 1.0,
+    "model_loads": 1,
+    "model_load_latency_ms": [
+      9763.64
+    ],
+    "generation_latency_ms": {
+      "mean": 1463.5371952337307,
+      "median": 1450.88,
+      "p95": 4882.59,
+      "max": 5038.49
+    },
+    "end_to_end_reader_latency_ms": {
+      "mean": 1536.5700733272226,
+      "median": 1525.04,
+      "p95": 4953.08,
+      "max": 5109.59
+    },
+    "peak_cuda_allocated_mb": 6865.49,
+    "peak_cuda_reserved_mb": 6944.0,
+    "peak_cpu_rss_mb": 1561.84,
+    "oom": 0,
+    "cpu_offload": false,
+    "anomalies": {
+      "token_ceiling_hits": 74,
+      "blank_outputs": 0,
+      "incomplete_outputs": 74,
+      "pathological_repetition": 3
+    },
+    "generation_tokens": {
+      "total": 11478,
+      "mean": 10.520623281393217,
+      "max": 64
+    },
+    "text_evidence": {
+      "accepted_chunks_total": 2354,
+      "accepted_chunks_mean": 2.157653528872594,
+      "content_tokens_mean": 673.2722273143904,
+      "content_tokens_p50": 977,
+      "content_tokens_p95": 1024,
+      "content_tokens_max": 1024,
+      "truncation_count": 517,
+      "SAME_PAGE_TEXT_SUPPORT": 126,
+      "NEW_PAGE_TEXT_SUPPORT": 710,
+      "EMPTY_TEXT_CHANNEL": 255
+    },
+    "raw_sha256": "d04e68cd44014d573c9c211ea071ad05214ca8e99495d7ab52f0c66bfa28cbda"
+  },
+  "raw_path": "hybrid_v1_p1/outputs/hybrid_v1_a1_raw.jsonl",
+  "raw_sha256": "d04e68cd44014d573c9c211ea071ad05214ca8e99495d7ab52f0c66bfa28cbda",
+  "scientific_config_sha256": "3cbd737d16f6c00be728e9b35c8bfb17e0e75f1b3b06b132331bab8734a63f76",
+  "preregistration_commit": "c700b0b800172a1ea8a13fa0a05d25a73ab83d23",
+  "preparation_lock_sha256": "588a2284eb2c007c73834f0bb069c41700e96183276787179b7fae74c697091d",
+  "evaluator_calls": 0,
+  "ACC_calculated": false,
+  "F1_calculated": false
+}

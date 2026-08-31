@@ -668,7 +668,11 @@ def prepare_cache() -> dict[str, Any]:
                     "accepted": a2,
                     "accepted_chunks": 3,
                     "retained_qwen_content_tokens": sum(item["retained_qwen_token_count"] for item in a2),
-                    "support_category": "SAME_PAGE_TEXT_SUPPORT",
+                    "support_category": (
+                        "EMPTY_TEXT_CHANNEL"
+                        if sum(item["retained_qwen_token_count"] for item in a2) == 0
+                        else "SAME_PAGE_TEXT_SUPPORT"
+                    ),
                 },
                 "payload_sha256": hashes,
             }
@@ -1128,6 +1132,51 @@ def percentile(values: list[float], probability: float) -> float:
     return sorted(values)[math.ceil(probability * len(values)) - 1]
 
 
+def repair_a2_provenance() -> dict[str, Any]:
+    if any((OUTPUTS / f"HYBRID_V1_{arm}_RAW_LOCK.json").exists() for arm in ARM_ORDER):
+        raise RuntimeError("Cannot repair provenance after raw lock")
+    path = raw_path("A2")
+    rows = read_jsonl(path)
+    if len(rows) != 1091:
+        raise RuntimeError("A2 must be complete before provenance repair")
+    old_sha = sha256_file(path)
+    answer_identities_before = [
+        canonical_sha({"sample_id": row["sample_id"], "raw_qwen_output": row["raw_qwen_output"]})
+        for row in rows
+    ]
+    changed = 0
+    for row in rows:
+        expected = "EMPTY_TEXT_CHANNEL" if row["text_evidence_content_tokens"] == 0 else "SAME_PAGE_TEXT_SUPPORT"
+        if row["text_evidence_support"] != expected:
+            row["text_evidence_support"] = expected
+            changed += 1
+    write_jsonl(path, rows)
+    reloaded = read_jsonl(path)
+    answer_identities_after = [
+        canonical_sha({"sample_id": row["sample_id"], "raw_qwen_output": row["raw_qwen_output"]})
+        for row in reloaded
+    ]
+    if answer_identities_before != answer_identities_after:
+        raise RuntimeError("A2 raw Qwen outputs changed during provenance repair")
+    artifact = {
+        "schema_version": 1,
+        "status": "A2_PROVENANCE_LABEL_REPAIRED_BEFORE_RAW_LOCK",
+        "created_utc": now(),
+        "reason": "All three deterministic A2 native-text page blocks were empty but support_category had been initialized as SAME_PAGE_TEXT_SUPPORT.",
+        "changed_rows": changed,
+        "changed_field_only": "text_evidence_support",
+        "old_raw_sha256": old_sha,
+        "new_raw_sha256": sha256_file(path),
+        "raw_qwen_outputs_unchanged": True,
+        "reader_inputs_unchanged": True,
+        "qwen_calls_added": 0,
+        "quality_inspection": False,
+        "evaluator_calls": 0,
+    }
+    write_json(OUTPUTS / "hybrid_v1_a2_provenance_repair.json", artifact)
+    return artifact
+
+
 def arm_summary(arm: str, rows: list[dict[str, Any]], events: list[dict[str, Any]]) -> dict[str, Any]:
     starts = sum(event.get("event") == "qwen_call_started" for event in events)
     completions = sum(event.get("event") == "qwen_call_completed" for event in events)
@@ -1400,6 +1449,7 @@ def main() -> None:
     generation = subparsers.add_parser("generate")
     generation.add_argument("--arm", required=True, choices=ARM_ORDER)
     subparsers.add_parser("lock")
+    subparsers.add_parser("repair-a2-provenance")
     subparsers.add_parser("verify-final-commit")
     args = parser.parse_args()
     if args.command == "preregister":
@@ -1408,6 +1458,8 @@ def main() -> None:
         result = prepare_cache()
     elif args.command == "generate":
         result = generate(args.arm)
+    elif args.command == "repair-a2-provenance":
+        result = repair_a2_provenance()
     elif args.command == "lock":
         result = lock_raw()
     else:

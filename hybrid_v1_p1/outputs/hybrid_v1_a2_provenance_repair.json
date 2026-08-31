@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "A2_PROVENANCE_LABEL_REPAIRED_BEFORE_RAW_LOCK",
+  "created_utc": "2026-08-31T09:20:02.353965+00:00",
+  "reason": "All three deterministic A2 native-text page blocks were empty but support_category had been initialized as SAME_PAGE_TEXT_SUPPORT.",
+  "changed_rows": 266,
+  "changed_field_only": "text_evidence_support",
+  "old_raw_sha256": "f7a98d1f9acb39cea94ee5ccbd408a72860ae1efa82f465e2244077a3b36484c",
+  "new_raw_sha256": "8552e9e695a53b6eaf018587ea779d3a51339b805e4ef5585a547b431f6663c0",
+  "raw_qwen_outputs_unchanged": true,
+  "reader_inputs_unchanged": true,
+  "qwen_calls_added": 0,
+  "quality_inspection": false,
+  "evaluator_calls": 0
+}
