@@ -1,0 +1,28 @@
+{
+  "historical_locked_r1_final150": {
+    "n": 150,
+    "old3b_c3": {
+      "acc": 0.238,
+      "f1": 0.2812
+    },
+    "qwen3_c3": {
+      "acc": 0.303292,
+      "f1": 0.3729
+    },
+    "delta": {
+      "acc": 0.06529200000000002,
+      "f1": 0.0917,
+      "acc_pp": 6.529200000000001,
+      "f1_pp": 9.17
+    },
+    "recomputed": false
+  },
+  "full_answerable_delta": {
+    "acc": 0.07189599862812612,
+    "f1": 0.0933291471462327,
+    "acc_pp": 7.189599862812612,
+    "f1_pp": 9.33291471462327
+  },
+  "relationship": "SAME_DIRECTION_LARGER",
+  "rule_source": "authorization artifact frozen before first evaluator request"
+}

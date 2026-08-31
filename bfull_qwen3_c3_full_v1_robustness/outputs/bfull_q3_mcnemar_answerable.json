@@ -1,0 +1,10 @@
+{
+  "n": 847,
+  "correct_definition": "frozen official score > 0",
+  "rescues": 96,
+  "regressions": 35,
+  "both_correct": 157,
+  "both_wrong": 559,
+  "discordant": 131,
+  "exact_two_sided_p": 9.395317211688933e-08
+}

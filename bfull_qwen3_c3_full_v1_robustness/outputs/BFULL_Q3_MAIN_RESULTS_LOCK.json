@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "status": "BFULL_Q3_MAIN_RESULTS_LOCKED",
+  "created_utc": "2026-08-31T00:55:08.202390+00:00",
+  "scientific_status": [
+    "POST_SELECTION_FULL_POPULATION_ROBUSTNESS_VALIDATION",
+    "FULL_V1_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING",
+    "FROZEN_READER_TREATMENT"
+  ],
+  "population_identities": {
+    "primary_answerable": 847,
+    "secondary_full_v1": 1091,
+    "unanswerable_diagnostic": 244,
+    "documents": 135
+  },
+  "raw_lock_commit": "f8168514ee560e449fe49395c5e61710a82b6d60",
+  "raw_prediction_sha256": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+  "raw_lock_sha256": "939d998b77a5018afecf2ac1497f5217c653393b8e1b36f47593b68d7be3edb2",
+  "evaluated_lock_commit": "10382dfe4c583fc466fc17657f8ce29b9dac0cca",
+  "evaluated_lock_sha256": "688d93ab7a524eeb53280f3c513733362f17cb6137bb85009fb149da061f4f81",
+  "baseline_identities": {
+    "schema_version": 1,
+    "status": "HISTORICAL_OLD_BFULL_EXACTLY_VERIFIED",
+    "old_reader_rerun": false,
+    "reader": {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "quantization": {
+        "load_in_4bit": true,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16"
+      },
+      "torch_dtype": "bfloat16",
+      "device_map": "auto",
+      "attn_implementation": "sdpa",
+      "processor": {
+        "min_pixels": 200704,
+        "max_pixels": 401408,
+        "use_fast": false
+      },
+      "visual_tokens_per_page": 512,
+      "max_new_tokens": 64,
+      "do_sample": false,
+      "reader_prompt_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+      "reader_config_sha256": "21fec7d630071b019d7b17cccfc881d630a9867efde9ea7c84dfd8f88d2327a2"
+    },
+    "raw_predictions": {
+      "status": "AVAILABLE",
+      "rows": 1091,
+      "sha256": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e"
+    },
+    "evaluated_predictions": {
+      "status": "AVAILABLE",
+      "rows": 1091,
+      "sha256": "a91f04728215c097ce66e131eee894ff9625b73a58eaf0b08f5767f5bbf3d4b8"
+    },
+    "raw_lock_sha256": "89bc1fc826fb820eb183e2aed77dc1008d82b298f0b3b13ec9f15d6bbacba6b6",
+    "results_lock_sha256": "53d8c6416a191f7d03d57b60668e6f1afd8807db3850456ffac8483d52d1f390",
+    "metrics": {
+      "overall": {
+        "samples": 1091,
+        "acc": 0.28680596669404157,
+        "f1": 0.23607023449295161,
+        "precision": 0.2553644363505486,
+        "recall": 0.21948678826824014
+      },
+      "answerable": {
+        "samples": 847,
+        "acc": 0.21948678826824014,
+        "f1": 0.2550141421991762,
+        "precision": 0.3042640092687388,
+        "recall": 0.21948678826824014
+      },
+      "unanswerable": {
+        "samples": 244,
+        "acc": 0.5204918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    },
+    "sample_order_exact": true,
+    "raw_evaluated_order_exact": true
+  },
+  "C3_identity_verification": {
+    "matched": 1091,
+    "mismatches": 0,
+    "manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389"
+  },
+  "qwen_identity": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "frozen": true
+  },
+  "evaluator_identity": {
+    "model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "config_identity": "0ef0c40a51f388651494e7c303076a683af04f3e24e2947310023e7643071734",
+    "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "primary_metrics": {
+    "label": "PRIMARY ANSWERABLE",
+    "old_qwen2_5_vl_3b_c3": {
+      "n": 847,
+      "acc": 0.21948678826824014,
+      "f1": 0.2550141421991762,
+      "precision": 0.3042640092687388,
+      "recall": 0.21948678826824014
+    },
+    "new_qwen3_vl_8b_nf4_c3": {
+      "n": 847,
+      "acc": 0.29138278689636626,
+      "f1": 0.34834328934540887,
+      "precision": 0.43298459737056527,
+      "recall": 0.29138278689636626
+    },
+    "delta": {
+      "acc": 0.07189599862812612,
+      "f1": 0.0933291471462327,
+      "acc_pp": 7.189599862812612,
+      "f1_pp": 9.33291471462327
+    }
+  },
+  "primary_statistics": {
+    "population": "answerable",
+    "n": 847,
+    "paired_bootstrap": {
+      "draws": 10000,
+      "seed": 20260904,
+      "cluster": null,
+      "clusters": null,
+      "acc": {
+        "delta": 0.07189599862812612,
+        "delta_pp": 7.189599862812612,
+        "ci95": [
+          0.0466332065137714,
+          0.09828216598477957
+        ],
+        "ci95_pp": [
+          4.6633206513771395,
+          9.828216598477956
+        ]
+      },
+      "f1": {
+        "delta": 0.0933291471462327,
+        "delta_pp": 9.33291471462327,
+        "ci95": [
+          0.06422466372599955,
+          0.12347551620326874
+        ],
+        "ci95_pp": [
+          6.422466372599955,
+          12.347551620326874
+        ]
+      }
+    },
+    "document_cluster_bootstrap": {
+      "draws": 10000,
+      "seed": 20260905,
+      "cluster": "doc_id",
+      "clusters": 135,
+      "acc": {
+        "delta": 0.07189599862812612,
+        "delta_pp": 7.189599862812612,
+        "ci95": [
+          0.04582505581953189,
+          0.0974941494140201
+        ],
+        "ci95_pp": [
+          4.582505581953189,
+          9.74941494140201
+        ]
+      },
+      "f1": {
+        "delta": 0.0933291471462327,
+        "delta_pp": 9.33291471462327,
+        "ci95": [
+          0.06474585033752184,
+          0.12121435871776587
+        ],
+        "ci95_pp": [
+          6.4745850337521835,
+          12.121435871776587
+        ]
+      }
+    }
+  },
+  "primary_mcnemar": {
+    "n": 847,
+    "correct_definition": "frozen official score > 0",
+    "rescues": 96,
+    "regressions": 35,
+    "both_correct": 157,
+    "both_wrong": 559,
+    "discordant": 131,
+    "exact_two_sided_p": 9.395317211688933e-08
+  },
+  "strength_classification": "FULL_READER_GAIN_STRONG",
+  "r1_robustness_comparison": {
+    "historical_locked_r1_final150": {
+      "n": 150,
+      "old3b_c3": {
+        "acc": 0.238,
+        "f1": 0.2812
+      },
+      "qwen3_c3": {
+        "acc": 0.303292,
+        "f1": 0.3729
+      },
+      "delta": {
+        "acc": 0.06529200000000002,
+        "f1": 0.0917,
+        "acc_pp": 6.529200000000001,
+        "f1_pp": 9.17
+      },
+      "recomputed": false
+    },
+    "full_answerable_delta": {
+      "acc": 0.07189599862812612,
+      "f1": 0.0933291471462327,
+      "acc_pp": 7.189599862812612,
+      "f1_pp": 9.33291471462327
+    },
+    "relationship": "SAME_DIRECTION_LARGER",
+    "rule_source": "authorization artifact frozen before first evaluator request"
+  },
+  "secondary_full_metrics": {
+    "label": "SECONDARY FULL-V1",
+    "old_qwen2_5_vl_3b_c3": {
+      "n": 1091,
+      "acc": 0.28680596669404157,
+      "f1": 0.23607023449295161,
+      "precision": 0.2553644363505486,
+      "recall": 0.21948678826824014
+    },
+    "new_qwen3_vl_8b_nf4_c3": {
+      "n": 1091,
+      "acc": 0.3994511645290765,
+      "f1": 0.33532774524622583,
+      "precision": 0.39488195280195554,
+      "recall": 0.29138278689636626
+    },
+    "delta": {
+      "acc": 0.1126451978350349,
+      "f1": 0.09925751075327421,
+      "acc_pp": 11.264519783503491,
+      "f1_pp": 9.92575107532742
+    }
+  },
+  "secondary_full_statistics": {
+    "population": "full V1",
+    "n": 1091,
+    "paired_bootstrap": {
+      "draws": 10000,
+      "seed": 20260904,
+      "cluster": null,
+      "clusters": null,
+      "acc": {
+        "delta": 0.1126451978350349,
+        "delta_pp": 11.264519783503491,
+        "ci95": [
+          0.08786613584431452,
+          0.13826765372485295
+        ],
+        "ci95_pp": [
+          8.786613584431452,
+          13.826765372485294
+        ]
+      },
+      "f1": {
+        "delta": 0.09925751075327421,
+        "delta_pp": 9.92575107532742,
+        "ci95": [
+          0.07232353638031197,
+          0.12739834712325693
+        ],
+        "ci95_pp": [
+          7.2323536380311975,
+          12.739834712325692
+        ]
+      }
+    },
+    "document_cluster_bootstrap": {
+      "draws": 10000,
+      "seed": 20260905,
+      "cluster": "doc_id",
+      "clusters": 135,
+      "acc": {
+        "delta": 0.1126451978350349,
+        "delta_pp": 11.264519783503491,
+        "ci95": [
+          0.0871830093753525,
+          0.13829315928965108
+        ],
+        "ci95_pp": [
+          8.71830093753525,
+          13.829315928965109
+        ]
+      },
+      "f1": {
+        "delta": 0.09925751075327421,
+        "delta_pp": 9.92575107532742,
+        "ci95": [
+          0.07210238469750996,
+          0.12606114045573913
+        ],
+        "ci95_pp": [
+          7.210238469750996,
+          12.606114045573912
+        ]
+      }
+    }
+  },
+  "secondary_full_mcnemar": {
+    "n": 1091,
+    "correct_definition": "frozen official score > 0",
+    "rescues": 169,
+    "regressions": 46,
+    "both_correct": 273,
+    "both_wrong": 603,
+    "discordant": 215,
+    "exact_two_sided_p": 1.0245890722131934e-17
+  },
+  "unanswerable_diagnostic": {
+    "label": "UNANSWERABLE DIAGNOSTIC",
+    "old_qwen2_5_vl_3b_c3": {
+      "n": 244,
+      "acc": 0.5204918032786885,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "new_qwen3_vl_8b_nf4_c3": {
+      "n": 244,
+      "acc": 0.7745901639344263,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "delta": {
+      "acc": 0.25409836065573776,
+      "f1": 0.0,
+      "acc_pp": 25.409836065573778,
+      "f1_pp": 0.0
+    },
+    "mcnemar": {
+      "n": 244,
+      "correct_definition": "frozen official score > 0",
+      "rescues": 73,
+      "regressions": 11,
+      "both_correct": 116,
+      "both_wrong": 44,
+      "discordant": 84,
+      "exact_two_sided_p": 2.2490938201170897e-12
+    }
+  },
+  "resource_telemetry": {
+    "stage_a_frozen_qwen_telemetry": {
+      "schema_version": 1,
+      "status": "COMPLETE",
+      "model_loads": 1,
+      "model_load_latency_ms": [
+        9647.89
+      ],
+      "qwen_calls": 1091,
+      "completed_calls": 1091,
+      "calls_per_query": 1.0,
+      "generation_latency_ms": {
+        "mean": 2023.605325389551,
+        "median": 1898.43,
+        "p95": 2924.7,
+        "max": 5319.72
+      },
+      "end_to_end_reader_latency_ms": {
+        "mean": 2148.64912923923,
+        "median": 2024.82,
+        "p95": 3064.2,
+        "max": 5447.83
+      },
+      "peak_cuda_allocated_mb": 6911.63,
+      "peak_cuda_reserved_mb": 6990.0,
+      "peak_cpu_rss_mb": 1610.88,
+      "OOM": 0,
+      "CPU_offload": false,
+      "token_ceiling_hits": 7,
+      "blank_outputs": 0,
+      "incomplete_outputs": 7,
+      "pathological_repetition": 1,
+      "output_tokens": {
+        "total": 6965,
+        "mean": 6.384051329055912,
+        "max": 64
+      },
+      "evaluator_calls": 0
+    },
+    "evaluator_transport": {
+      "unique_payloads": 1091,
+      "total_request_attempts": 1463,
+      "transport_retries": 372,
+      "failed_attempts": 372,
+      "successful_responses": 1091
+    },
+    "engineering_interpretation_separate_from_quality": true
+  },
+  "scope_limitations": [
+    "POST_SELECTION_FULL_POPULATION_ROBUSTNESS_VALIDATION",
+    "FULL_V1_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING",
+    "FROZEN_READER_TREATMENT"
+  ],
+  "scientific_interpretation": "The frozen Qwen3 reader improves both ACC and F1 over the frozen old 3B reader on the full answerable V1 population under identical C3 inputs. Preregistered strength: FULL_READER_GAIN_STRONG. Relationship to locked R1 final150: SAME_DIRECTION_LARGER. This is post-selection full-population robustness validation on a reused V1 population, not independent test confirmation.",
+  "decision": "MOVE_TO_SYSTEM_AND_DEPLOYMENT_VALIDATION",
+  "major_artifact_hashes": {
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_overall_metrics.json": "333ad64ed21477bd798e906350f9074c6e42abc24aab574f9968f21aef799b15",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_answerable_metrics.json": "9e9b8f9248cfaf503a2703540459e60c5772bcbc2901223f5d9fbc47d768b57c",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_unanswerable_metrics.json": "d9fcf9388c12c9fdde8b6dd69a04e2b45d2fc7fcd96086839b6a3363fcbfd4ad",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_paired_statistics_answerable.json": "47cd2e23cef8543aab538f69c15be9ee6063f763b40f1ae61a40895985e1a712",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_paired_statistics_full.json": "897fb5ac90bbb021bdab623e2c7013811eb2ac0c1b7c4cf9bb4c8cea5c08949f",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_mcnemar_answerable.json": "0e11e9031ea53f78827b4909bc4a318f94fa01f3bf5df596b193e197a2fe4925",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_mcnemar_full.json": "2dec466bed0b02ded6cd8dfcd5470886b009435c7ba504148894efad86de23ce",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_subgroups.json": "b024c83b68ca5ef1e3fb0da5801a2775accdc661b46f00a87a62b4c5525511a9",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_r1_robustness_comparison.json": "a52b6cb667ef09b2ca3170f1d2be8a291edfe5d959829bbbedb6e0688b6ebe1a",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_strength_classification.json": "c1e28cecbb37221bcb82f721e9763bd1987b35f58e18dd63824db040063e54d4",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_resource_summary.json": "2265b0a1b5d415b8b1a00f71d9d17725b853fd373fc9615506b4fed824df3c1d",
+    "bfull_qwen3_c3_full_v1_robustness/BFULL_Q3_FULL_V1_ROBUSTNESS_REPORT.md": "ebd6a8b1faf5b590ba4d15aa3f95045e70a6a1ac0e8cd14ba540448934864b7f"
+  },
+  "no_new_quality_treatment": true,
+  "final_commit_resolution": "git commit containing this exact lock and all Stage-B analysis artifacts"
+}

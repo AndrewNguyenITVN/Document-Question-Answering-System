@@ -1,0 +1,48 @@
+{
+  "stage_a_frozen_qwen_telemetry": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "model_loads": 1,
+    "model_load_latency_ms": [
+      9647.89
+    ],
+    "qwen_calls": 1091,
+    "completed_calls": 1091,
+    "calls_per_query": 1.0,
+    "generation_latency_ms": {
+      "mean": 2023.605325389551,
+      "median": 1898.43,
+      "p95": 2924.7,
+      "max": 5319.72
+    },
+    "end_to_end_reader_latency_ms": {
+      "mean": 2148.64912923923,
+      "median": 2024.82,
+      "p95": 3064.2,
+      "max": 5447.83
+    },
+    "peak_cuda_allocated_mb": 6911.63,
+    "peak_cuda_reserved_mb": 6990.0,
+    "peak_cpu_rss_mb": 1610.88,
+    "OOM": 0,
+    "CPU_offload": false,
+    "token_ceiling_hits": 7,
+    "blank_outputs": 0,
+    "incomplete_outputs": 7,
+    "pathological_repetition": 1,
+    "output_tokens": {
+      "total": 6965,
+      "mean": 6.384051329055912,
+      "max": 64
+    },
+    "evaluator_calls": 0
+  },
+  "evaluator_transport": {
+    "unique_payloads": 1091,
+    "total_request_attempts": 1463,
+    "transport_retries": 372,
+    "failed_attempts": 372,
+    "successful_responses": 1091
+  },
+  "engineering_interpretation_separate_from_quality": true
+}

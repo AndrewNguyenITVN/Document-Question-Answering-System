@@ -820,7 +820,6 @@ def analyze(evaluated_lock_commit: str) -> dict[str, Any]:
     unanswerable = metric_comparison(old_unanswerable, new_unanswerable, "UNANSWERABLE DIAGNOSTIC")
     write_json(OUTPUTS / "bfull_q3_overall_metrics.json", overall)
     write_json(OUTPUTS / "bfull_q3_answerable_metrics.json", answerable)
-    write_json(OUTPUTS / "bfull_q3_unanswerable_metrics.json", unanswerable)
 
     paired_answerable = paired_bootstrap(old_answerable, new_answerable, seed=20260904, cluster=False)
     cluster_answerable = paired_bootstrap(old_answerable, new_answerable, seed=20260905, cluster=True)
@@ -833,6 +832,9 @@ def analyze(evaluated_lock_commit: str) -> dict[str, Any]:
 
     answerable_mc = mcnemar(old_answerable, new_answerable)
     full_mc = mcnemar(old, new)
+    unanswerable_mc = mcnemar(old_unanswerable, new_unanswerable)
+    unanswerable["mcnemar"] = unanswerable_mc
+    write_json(OUTPUTS / "bfull_q3_unanswerable_metrics.json", unanswerable)
     write_json(OUTPUTS / "bfull_q3_mcnemar_answerable.json", answerable_mc)
     write_json(OUTPUTS / "bfull_q3_mcnemar_full.json", full_mc)
 
@@ -1017,6 +1019,7 @@ def render_report(
         "## Unanswerable diagnostic 244",
         "",
         f"Old ACC/F1: {pct(unanswerable['old_qwen2_5_vl_3b_c3']['acc'])} / {pct(unanswerable['old_qwen2_5_vl_3b_c3']['f1'])}. Qwen3: {pct(unanswerable['new_qwen3_vl_8b_nf4_c3']['acc'])} / {pct(unanswerable['new_qwen3_vl_8b_nf4_c3']['f1'])}. Delta: {unanswerable['delta']['acc_pp']:+.4f} / {unanswerable['delta']['f1_pp']:+.4f} pp.",
+        f"Unanswerable rescues/regressions/both-correct/both-wrong: {unanswerable['mcnemar']['rescues']} / {unanswerable['mcnemar']['regressions']} / {unanswerable['mcnemar']['both_correct']} / {unanswerable['mcnemar']['both_wrong']}.",
         "",
         "## Frozen answerable subgroups (descriptive)",
         "",

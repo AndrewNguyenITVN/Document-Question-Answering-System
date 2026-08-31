@@ -1,0 +1,17 @@
+{
+  "classification": "FULL_READER_GAIN_STRONG",
+  "rules": {
+    "FULL_READER_GAIN_STRONG": "delta ACC > 0 and delta F1 > 0 and rescues > regressions and both paired and document-cluster F1 lower CI > 0",
+    "FULL_READER_GAIN_SUPPORTED": "delta ACC > 0 and delta F1 > 0 and rescues > regressions but one or both F1 lower CI <= 0",
+    "FULL_READER_GAIN_MIXED": "ACC/F1 directions disagree or rescues <= regressions despite positive movement",
+    "FULL_READER_GAIN_NOT_SUPPORTED": "delta ACC <= 0 and delta F1 <= 0"
+  },
+  "inputs": {
+    "delta_acc": 0.07189599862812612,
+    "delta_f1": 0.0933291471462327,
+    "rescues": 96,
+    "regressions": 35,
+    "paired_f1_ci_lower": 0.06422466372599955,
+    "cluster_f1_ci_lower": 0.06474585033752184
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "checks": {
+    "authorization_before_first_request": {
+      "pass": true
+    },
+    "authorized_unique_payloads_1091": {
+      "pass": true
+    },
+    "successful_rows_1091": {
+      "pass": true
+    },
+    "zero_unauthorized_payloads": {
+      "pass": true
+    },
+    "raw_sha_unchanged": {
+      "pass": true
+    },
+    "qwen_regeneration_zero": {
+      "pass": true
+    },
+    "old3b_rerun_zero": {
+      "pass": true
+    },
+    "old3b_reevaluation_zero": {
+      "pass": true
+    },
+    "retrieval_rerun_zero": {
+      "pass": true
+    },
+    "c3_identity_1091": {
+      "pass": true
+    },
+    "evaluator_model_exact": {
+      "pass": true
+    },
+    "evaluator_prompt_exact": {
+      "pass": true
+    },
+    "evaluator_config_exact": {
+      "pass": true
+    },
+    "manual_score_edits_zero": {
+      "pass": true
+    },
+    "evaluated_lock_before_interpretation": {
+      "pass": true
+    },
+    "evaluated_rows_1091": {
+      "pass": true
+    },
+    "answerable_847": {
+      "pass": true
+    },
+    "unanswerable_244": {
+      "pass": true
+    },
+    "paired_bootstrap_10k": {
+      "pass": true
+    },
+    "cluster_bootstrap_10k": {
+      "pass": true
+    },
+    "exact_mcnemar": {
+      "pass": true
+    },
+    "frozen_subgroups_only": {
+      "pass": true
+    },
+    "all_anomalies_retained": {
+      "pass": true
+    },
+    "no_tuning": {
+      "pass": true
+    },
+    "no_new_treatment": {
+      "pass": true
+    },
+    "r5_ancestor_unchanged": {
+      "pass": true
+    },
+    "phase2_tracked_unchanged": {
+      "pass": true
+    },
+    "paper_tracked_unchanged": {
+      "pass": true
+    },
+    "main_results_lock_exists": {
+      "pass": true
+    },
+    "decision_fixed": {
+      "pass": true
+    },
+    "valid_responses_1091": {
+      "pass": true
+    }
+  },
+  "passed": 31,
+  "failed": 0,
+  "failed_checks": [],
+  "main_results_lock_sha256": "f6786da24b3afc9e9f4dcfb88d7cc805af910001e6d8e37b6fc8553290b25c5f",
+  "evaluated_lock_commit": "10382dfe4c583fc466fc17657f8ce29b9dac0cca",
+  "final_tag_allowed": true
+}
