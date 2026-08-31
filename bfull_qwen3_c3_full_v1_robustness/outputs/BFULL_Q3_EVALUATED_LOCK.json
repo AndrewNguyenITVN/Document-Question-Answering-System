@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "BFULL_Q3_EVALUATED_LOCKED_BEFORE_INTERPRETATION",
+  "created_utc": "2026-08-31T00:52:56.341925+00:00",
+  "scientific_status": [
+    "POST_SELECTION_FULL_POPULATION_ROBUSTNESS_VALIDATION",
+    "FULL_V1_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING",
+    "FROZEN_READER_TREATMENT"
+  ],
+  "authorization_sha256": "2bb023c60180a64932a87321a60e566aa6d14e2cfd567f008e2ca8392b5c60da",
+  "authorized_unique_payloads": 1091,
+  "successful_rows": 1091,
+  "failed_rows": 0,
+  "unique_samples": 1091,
+  "answerable": 847,
+  "unanswerable": 244,
+  "total_request_attempts": 1463,
+  "transport_retries": 372,
+  "failed_transport_attempts": 372,
+  "manual_score_edits": 0,
+  "raw_lock_commit": "f8168514ee560e449fe49395c5e61710a82b6d60",
+  "raw_predictions_sha256": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+  "raw_lock_sha256": "939d998b77a5018afecf2ac1497f5217c653393b8e1b36f47593b68d7be3edb2",
+  "evaluator_records_sha256": "385d49b2e3e32b33266302174239c301b5bf3bf0bf61f674ce86b43147bc2ec4",
+  "evaluator_transport_sha256": "c10fe5e24b6d8c893e9b7cc77ac9af439bf976934b6cbb58a173cb322bb3f814",
+  "evaluated_predictions_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+  "population_manifest_sha256": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409",
+  "evaluator_configuration": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "evaluator_configuration_identity": "0ef0c40a51f388651494e7c303076a683af04f3e24e2947310023e7643071734",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "historical_baseline_identity": {
+    "old_raw_sha256": "9a17f11131714b3da53ffb5ab713941de6ff05ba48018025876a2df0791dd99e",
+    "old_evaluated_sha256": "a91f04728215c097ce66e131eee894ff9625b73a58eaf0b08f5767f5bbf3d4b8",
+    "old_results_lock_sha256": "53d8c6416a191f7d03d57b60668e6f1afd8807db3850456ffac8483d52d1f390",
+    "reevaluated": false
+  },
+  "interpretation_calculated_before_lock": false,
+  "git_commit_before_evaluated_lock": "efd5ba7ba63cd22909eca4bbd6654a26b7fae77b"
+}
