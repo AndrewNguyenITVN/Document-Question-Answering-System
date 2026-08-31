@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "AUTHORIZED_BEFORE_FIRST_EVALUATOR_REQUEST",
+  "authorized": true,
+  "authorized_payloads": 1091,
+  "authorization_scope": "BFULL-Q3 Stage B only",
+  "authorization_timestamp": "2026-08-31T00:20:12.898340+00:00",
+  "authorization_source": "explicit user authorization in attached BFULL-Q3 Stage B protocol",
+  "branch": "bfull-qwen3-c3-full-v1-robustness",
+  "stage_a_final_verification_commit": "7d0d5a71679e3c3dc87de36294e23fe4fb9651c9",
+  "raw_lock_commit": "f8168514ee560e449fe49395c5e61710a82b6d60",
+  "raw_prediction_sha256": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+  "raw_lock_sha256": "939d998b77a5018afecf2ac1497f5217c653393b8e1b36f47593b68d7be3edb2",
+  "evaluator_model": "gpt-4o-2024-08-06",
+  "evaluator_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "evaluator_config": {
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "top_p": 1,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "evaluator_config_identity": "0ef0c40a51f388651494e7c303076a683af04f3e24e2947310023e7643071734",
+  "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "data_minimization": {
+    "sent_fields": [
+      "frozen extraction prompt",
+      "question",
+      "raw Qwen3 output"
+    ],
+    "pdfs": false,
+    "page_images": false,
+    "embeddings_or_caches": false,
+    "gold_answer": false
+  },
+  "transport_retry_policy": "identical payload/config transport retries only; no quality retry; no second opinion after valid response",
+  "r1_relationship_rule_frozen_before_evaluation": {
+    "NO_FULL_POPULATION_GAIN": "both answerable deltas <= 0",
+    "MIXED_DIRECTION": "answerable delta directions are not both positive",
+    "SAME_DIRECTION_ATTENUATED": "both positive and both smaller than the corresponding locked R1 deltas",
+    "SAME_DIRECTION_LARGER": "both positive and both larger than the corresponding locked R1 deltas",
+    "SAME_DIRECTION_SIMILAR_MAGNITUDE": "both positive and neither both-smaller nor both-larger"
+  },
+  "old_baseline_reevaluation": false,
+  "qwen_regeneration": false,
+  "retrieval_rerun": false,
+  "external_requests_before_authorization": 0,
+  "verified_raw_rows": 1091
+}

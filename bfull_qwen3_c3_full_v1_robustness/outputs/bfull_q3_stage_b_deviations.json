@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "scientific_deviations": [],
+  "infrastructure_notes": [
+    {
+      "issue": "Initial preflight compared committed and working-tree JSON bytes on Windows; Git LF normalization differed from working-tree CRLF.",
+      "resolution": "Changed committed-lock guards to parsed JSON semantic equality; report verification normalizes line endings.",
+      "external_api_requests_before_resolution": 0,
+      "scientific_configuration_changed": false,
+      "raw_predictions_changed": false,
+      "raw_lock_changed": false
+    },
+    {
+      "issue": "Initial preflight used two incorrect Stage-A artifact field names (population records and C3 matched fields).",
+      "resolution": "Aligned the runner with the committed Stage-A schemas: population.rows, matched_samples, and byte_identical_historical_reader_images.",
+      "external_api_requests_before_resolution": 0,
+      "scientific_configuration_changed": false,
+      "raw_predictions_changed": false,
+      "raw_lock_changed": false
+    }
+  ],
+  "status": "NO_SCIENTIFIC_DEVIATION"
+}
