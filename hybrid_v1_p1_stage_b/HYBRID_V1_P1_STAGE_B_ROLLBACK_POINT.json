@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V1_P1_STAGE_B_ROLLBACK_POINT",
+  "created_utc": "2026-08-31T14:17:01.902888+00:00",
+  "branch": "hybrid-v1-p1-stage-b-official-a3-eval",
+  "starting_commit": "f5655b619f9a7a55d999a476adef1b3e1652f7dc",
+  "Stage_A_lock_sha256": "b62be4613b1f2159440fc375360cd735467fa0e1320b04282643a9e589c7522e"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "A3_ONLY_OFFICIAL_EVALUATOR_AUTHORIZED_BEFORE_CALL_1",
+  "authorized": true,
+  "authorized_unique_payloads": 1091,
+  "model": "gpt-4o-2024-08-06",
+  "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "A0_calls": 0,
+  "A1_calls": 0,
+  "A2_calls": 0,
+  "authorization_source": "explicit user authorization in attached HYBRID-V1-P1 Stage B protocol",
+  "created_utc": "2026-08-31T14:17:01.902888+00:00"
+}

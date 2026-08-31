@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-P1-STAGE-B",
+  "status": "PREREGISTERED_BEFORE_FIRST_API_CALL",
+  "created_utc": "2026-08-31T14:17:01.902888+00:00",
+  "scientific_status": [
+    "REUSED_MMLONGBENCH_V1",
+    "POST_SELECTION_HYBRID_EVALUATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "BENCHMARK_FOCUSED_OPTIMIZATION_TRACK",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "branch": "hybrid-v1-p1-stage-b-official-a3-eval",
+  "starting_commit": "f5655b619f9a7a55d999a476adef1b3e1652f7dc",
+  "dataset": {
+    "repository": "mayubo2333/MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "population": {
+    "primary": "answerable847",
+    "secondary": "full1091",
+    "diagnostic": "unanswerable244"
+  },
+  "provenance_hashes": {
+    "hybrid_v1_p1/outputs/HYBRID_V1_STAGE_A_RAW_LOCK.json": "b62be4613b1f2159440fc375360cd735467fa0e1320b04282643a9e589c7522e",
+    "hybrid_v1_p1/outputs/hybrid_v1_a3_raw.jsonl": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_raw_predictions.jsonl": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_evaluated_predictions.jsonl": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/BFULL_Q3_MAIN_RESULTS_LOCK.json": "f6786da24b3afc9e9f4dcfb88d7cc805af910001e6d8e37b6fc8553290b25c5f",
+    "b1_m3docrag_test/data/MMLongBench-Doc/samples.json": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "b1_m3docrag_test/eval/prompt_for_answer_extraction.md": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "b1_m3docrag_test/src/b1_m3docrag/answer_eval.py": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "pairing_identity": "c2614931126980188ad8b75793ca7edb0e58411dd5a837ab3635f901762014b3",
+  "evaluator": {
+    "requested_model": "gpt-4o-2024-08-06",
+    "temperature": 0.0,
+    "top_p": 1,
+    "max_tokens": 256,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5,
+    "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+    "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e"
+  },
+  "message_serialization": "exact historical BFULL two-message contract: user=frozen prompt, assistant=Question/Analysis",
+  "sent_fields": [
+    "frozen extraction prompt",
+    "question",
+    "raw A3 Qwen output"
+  ],
+  "gold_sent": false,
+  "pdf_sent": false,
+  "images_sent": false,
+  "scope": {
+    "A3_unique_payloads": 1091,
+    "A0_calls": 0,
+    "A1_calls": 0,
+    "A2_calls": 0,
+    "reader_calls": 0,
+    "retrieval_reruns": 0
+  },
+  "retry_policy": "maximum 5 identical scientific payload attempts; only verified transient transport/API errors; no quality retry",
+  "statistics": {
+    "paired_bootstrap_draws": 10000,
+    "paired_seed": 20260912,
+    "document_cluster_bootstrap_draws": 10000,
+    "cluster_seed": 20260913,
+    "cluster": "doc_id",
+    "mcnemar": "exact two-sided"
+  },
+  "classification": {
+    "HYBRID_V1_QUALITY_GAIN_STRONG": "both deltas >0, all four CI lower bounds >0, rescues>regressions",
+    "HYBRID_V1_QUALITY_GAIN_DIRECTIONAL": "both deltas >0 but one or more CI lower bounds <=0",
+    "HYBRID_V1_QUALITY_MIXED": "ACC and F1 directions disagree",
+    "HYBRID_V1_NO_QUALITY_GAIN": "both deltas <=0"
+  },
+  "predeclared_groups": [
+    "NEW_PAGE_TEXT_SUPPORT",
+    "SAME_PAGE_TEXT_SUPPORT",
+    "EMPTY_TEXT_CHANNEL",
+    "A3_TOKEN_CEILING_HIT",
+    "A3_NO_TOKEN_CEILING_HIT",
+    "A3_NEW_GOLD_PAGE_SUPPORT"
+  ],
+  "engineering": {
+    "deployment_mean_e2e_gate_ms": 3000,
+    "quality_and_deployment_separate": true
+  },
+  "local_proxy_used": false,
+  "tuning": false
+}
