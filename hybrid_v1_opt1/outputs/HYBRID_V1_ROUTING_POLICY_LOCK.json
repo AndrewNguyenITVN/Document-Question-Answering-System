@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V1_ROUTING_POLICY_LOCKED",
+  "final_decision": "HYBRID_V1_ROUTING_CANDIDATE_READY",
+  "labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_ROUTING_OPTIMIZATION",
+    "OUTCOME_GUIDED_POLICY_SELECTION",
+    "NOT_INDEPENDENT_CONFIRMATION"
+  ],
+  "feature_definitions_sha256": "7f840d5d43c842036db9cc8eeecdb6e5e0efd96c6876472abcaf86389bc1b35c",
+  "threshold_manifest_sha256": "af22c5433b9212108c3e7fd864c16e20aaad770e3d85cdefebaebc30d6ff5024",
+  "quality_replay_sha256": "65c7bea861a5d78570f06fc8516ab062a3eb82bac61e93822a1e77683ec901cf",
+  "latency_model_sha256": "60d9935c9a6896030b80fb4f67a879498a3ab8a38a92c1d89db0788da57c3ee6",
+  "selected_statistics_sha256": "e05fa776fa7bf446f0769229ea5f529a70a2fffb87e4f1c63da766776e955305",
+  "routing_diagnostics_sha256": "22032305b9300abd11a77fd15959e81c9391dbd740d8536ba74a95c2ab5a4d5d",
+  "selected_policy": {
+    "policy_id": "P3-T09",
+    "family": "TOP1_BGE_SCORE",
+    "description": "Non-empty and top1_bge_score >= 0.6046266555786133",
+    "threshold": 0.6046266555786133,
+    "threshold_provenance": [
+      "empirical_quantile_0.6"
+    ],
+    "primary_answerable847": {
+      "n": 847,
+      "acc": 0.3121053230802556,
+      "f1": 0.3689507447996881,
+      "precision": 0.4511146905272637,
+      "recall": 0.3121053230802556,
+      "delta_vs_A0": {
+        "acc": 0.020722536183889362,
+        "f1": 0.020607455454279222,
+        "acc_pp": 2.0722536183889364,
+        "f1_pp": 2.060745545427922
+      },
+      "delta_vs_A3": {
+        "acc": -0.004395151176109502,
+        "f1": -0.0020885655050056906,
+        "acc_pp": -0.4395151176109502,
+        "f1_pp": -0.20885655050056906
+      },
+      "mcnemar_vs_A0": {
+        "n": 847,
+        "rescues": 27,
+        "regressions": 10,
+        "both_correct": 243,
+        "both_wrong": 567,
+        "discordant": 37,
+        "exact_two_sided_p": 0.007632078602910042
+      }
+    },
+    "secondary_full1091": {
+      "n": 1091,
+      "acc": 0.4155391463327009,
+      "f1": 0.3553134524851835,
+      "precision": 0.4124075017924751,
+      "recall": 0.3121053230802556,
+      "delta_vs_A0": {
+        "acc": 0.016087981803624418,
+        "f1": 0.01998570723895765,
+        "acc_pp": 1.6087981803624418,
+        "f1_pp": 1.998570723895765
+      },
+      "delta_vs_A3": {
+        "acc": -0.0015790037086753084,
+        "f1": -0.0016451383205971504,
+        "acc_pp": -0.15790037086753084,
+        "f1_pp": -0.16451383205971504
+      }
+    },
+    "diagnostic_unanswerable244": {
+      "n": 244,
+      "acc": 0.7745901639344263,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "delta_vs_A0": {
+        "acc": 0.0,
+        "f1": 0.0,
+        "acc_pp": 0.0,
+        "f1_pp": 0.0
+      },
+      "delta_vs_A3": {
+        "acc": 0.008196721311475419,
+        "f1": 0.0,
+        "acc_pp": 0.8196721311475419,
+        "f1_pp": 0.0
+      },
+      "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+    },
+    "latency_estimate_full1091": {
+      "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+      "n": 1091,
+      "mean_reader_e2e_ms": 2878.763519706691,
+      "median_reader_e2e_ms": 2053.02,
+      "p95_reader_e2e_ms": 5604.53,
+      "a3_count": 335,
+      "a0_count": 756,
+      "a3_activation_rate": 0.307057745187901,
+      "a0_activation_rate": 0.6929422548120989,
+      "deployment_pass_not_claimed_from_estimate": true
+    },
+    "choices_sha256": "f1181145be3ae6530af4668ae4fe41909be43ebe69e7b980f11560cda0f40454",
+    "selection_gate": {
+      "eligible": true,
+      "failure_reasons": []
+    },
+    "paired_bootstrap": {
+      "draws": 10000,
+      "seed": 20260914,
+      "cluster": null,
+      "clusters": null,
+      "post_selection_descriptive": true,
+      "acc": {
+        "delta": 0.020722536183889362,
+        "delta_pp": 2.0722536183889364,
+        "ci95": [
+          0.007174643538279957,
+          0.03510858303746861
+        ],
+        "ci95_pp": [
+          0.7174643538279957,
+          3.5108583037468613
+        ]
+      },
+      "f1": {
+        "delta": 0.020607455454279222,
+        "delta_pp": 2.060745545427922,
+        "ci95": [
+          0.004983094588069725,
+          0.037185212295857084
+        ],
+        "ci95_pp": [
+          0.4983094588069725,
+          3.7185212295857086
+        ]
+      }
+    },
+    "document_cluster_bootstrap": {
+      "draws": 10000,
+      "seed": 20260915,
+      "cluster": "doc_id",
+      "clusters": 135,
+      "post_selection_descriptive": true,
+      "acc": {
+        "delta": 0.020722536183889362,
+        "delta_pp": 2.0722536183889364,
+        "ci95": [
+          0.005684455149377821,
+          0.03816082400419746
+        ],
+        "ci95_pp": [
+          0.5684455149377821,
+          3.816082400419746
+        ]
+      },
+      "f1": {
+        "delta": 0.020607455454279222,
+        "delta_pp": 2.060745545427922,
+        "ci95": [
+          0.003117590476011789,
+          0.041216144757617756
+        ],
+        "ci95_pp": [
+          0.3117590476011789,
+          4.121614475761776
+        ]
+      }
+    },
+    "pseudocode": [
+      "if not EMPTY_TEXT_CHANNEL and top1_bge_score >= 0.6046266555786133: route A3",
+      "else: route A0"
+    ]
+  },
+  "selection_provenance": [
+    "eligible_candidates=9",
+    "best_feasible_f1=0.3689507447996881",
+    "secondary shortlist retained policies within 0.25 pp F1 of best",
+    "secondary_max_acc=0.3121053230802556",
+    "remaining ties resolved by latency, activation, conditions, scalar-threshold use, then policy_id"
+  ],
+  "frozen_identities": {
+    "a0_evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "a3_raw_sha256": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "a3_evaluated_sha256": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967",
+    "stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e"
+  },
+  "population": {
+    "full": 1091,
+    "answerable": 847,
+    "unanswerable": 244,
+    "documents": 135
+  },
+  "latency_estimation_method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+  "artifact_sha256": {
+    "hybrid_v1_opt1_input_verification.json": "411d1e4c78e183e746d334063dc6a040756c55f28359f084b20e7df6d4eb14a6",
+    "hybrid_v1_opt1_feature_manifest.json": "7f840d5d43c842036db9cc8eeecdb6e5e0efd96c6876472abcaf86389bc1b35c",
+    "hybrid_v1_opt1_p0_a0.json": "e67000e30887e9aeb8e572425ab31342fef26e69c47c83d7bef6ba231996c71f",
+    "hybrid_v1_opt1_p1_a3.json": "3ca157aa938db5814db111f29e3b730c35cb0d07b2343f9c5b9c790d4779129b",
+    "hybrid_v1_opt1_p2_empty_fallback.json": "b2381d5b18cc22dd4c4f596ba2083f116b694d7f2a4d8fcd4c7e940222b1db7e",
+    "hybrid_v1_opt1_threshold_candidates.json": "af22c5433b9212108c3e7fd864c16e20aaad770e3d85cdefebaebc30d6ff5024",
+    "hybrid_v1_opt1_all_policy_results.json": "65c7bea861a5d78570f06fc8516ab062a3eb82bac61e93822a1e77683ec901cf",
+    "hybrid_v1_opt1_pareto_frontier.json": "2e7090a8ba87ceddf88bd730b20f456a9280d0a1968740868afe5f8d1936b86c",
+    "hybrid_v1_opt1_selected_policy_stats.json": "e05fa776fa7bf446f0769229ea5f529a70a2fffb87e4f1c63da766776e955305",
+    "hybrid_v1_opt1_routing_diagnostics.json": "22032305b9300abd11a77fd15959e81c9391dbd740d8536ba74a95c2ab5a4d5d",
+    "hybrid_v1_opt1_latency_model.json": "60d9935c9a6896030b80fb4f67a879498a3ab8a38a92c1d89db0788da57c3ee6",
+    "hybrid_v1_opt1_acceptance.json": "01f985555de9295521ee109d713d232fcb1eda451aa589918f5fab3910f2d6d2"
+  },
+  "external_calls": {
+    "qwen": 0,
+    "openai": 0,
+    "evaluator": 0,
+    "colpali_rerun": 0,
+    "bge_query_rerun": 0
+  },
+  "runtime_validation_performed": false,
+  "recommended_next_milestone": "HYBRID-V1-OPT-2 — ROUTED RUNTIME VALIDATION",
+  "stop": true
+}

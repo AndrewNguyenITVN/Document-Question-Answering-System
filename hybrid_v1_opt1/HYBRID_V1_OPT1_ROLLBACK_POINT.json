@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-OPT-1",
+  "status": "ROLLBACK_POINT_CREATED",
+  "branch": "hybrid-v1-opt1-offline-routing",
+  "starting_commit": "b55d28e42202276baa03121f8f952a3ed1065e92",
+  "starting_tag": "hybrid-v1-a3-official-evaluation-v1",
+  "stage_b_main_results_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e",
+  "scope": "OFFLINE_REPLAY_ONLY",
+  "preserve_unrelated_untracked_files": true
+}

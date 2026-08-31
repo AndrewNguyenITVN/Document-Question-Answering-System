@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "policy_id": "P3-T09",
+  "full1091": {
+    "routed_A3": {
+      "n": 335,
+      "numeric_score_relation": {
+        "A3_worse_than_A0": 13,
+        "same_score": 289,
+        "A3_better_than_A0": 33
+      },
+      "binary_correctness_relation": {
+        "A3_regression": 13,
+        "both_wrong": 184,
+        "both_correct": 108,
+        "A3_rescue": 30
+      },
+      "support_composition": {
+        "NEW_PAGE_TEXT_SUPPORT": 271,
+        "SAME_PAGE_TEXT_SUPPORT": 64
+      }
+    },
+    "routed_A0": {
+      "n": 756,
+      "numeric_score_relation": {
+        "same_score": 686,
+        "A3_better_than_A0": 35,
+        "A3_worse_than_A0": 35
+      },
+      "binary_correctness_relation": {
+        "both_wrong": 402,
+        "both_correct": 290,
+        "A3_rescue": 33,
+        "A3_regression": 31
+      },
+      "support_composition": {
+        "NEW_PAGE_TEXT_SUPPORT": 439,
+        "EMPTY_TEXT_CHANNEL": 255,
+        "SAME_PAGE_TEXT_SUPPORT": 62
+      }
+    }
+  },
+  "answerable847": {
+    "routed_A3": {
+      "n": 278,
+      "numeric_score_relation": {
+        "A3_worse_than_A0": 10,
+        "same_score": 238,
+        "A3_better_than_A0": 30
+      },
+      "binary_correctness_relation": {
+        "A3_regression": 10,
+        "both_wrong": 177,
+        "both_correct": 64,
+        "A3_rescue": 27
+      },
+      "support_composition": {
+        "NEW_PAGE_TEXT_SUPPORT": 226,
+        "SAME_PAGE_TEXT_SUPPORT": 52
+      }
+    },
+    "routed_A0": {
+      "n": 569,
+      "numeric_score_relation": {
+        "same_score": 523,
+        "A3_worse_than_A0": 22,
+        "A3_better_than_A0": 24
+      },
+      "binary_correctness_relation": {
+        "both_wrong": 368,
+        "both_correct": 161,
+        "A3_regression": 18,
+        "A3_rescue": 22
+      },
+      "support_composition": {
+        "NEW_PAGE_TEXT_SUPPORT": 334,
+        "EMPTY_TEXT_CHANNEL": 185,
+        "SAME_PAGE_TEXT_SUPPORT": 50
+      }
+    }
+  },
+  "gold_evidence_used_for_routing": false,
+  "outcomes_used_for_explanation_after_routing": true
+}

@@ -1,0 +1,4308 @@
+{
+  "schema_version": 1,
+  "candidate_count": 45,
+  "policy_family_count": 9,
+  "outcome_guided_selection": true,
+  "policies": [
+    {
+      "policy_id": "P0",
+      "family": "ALWAYS_A0",
+      "description": "Always route to A0",
+      "threshold": null,
+      "threshold_provenance": [],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.29138278689636626,
+        "f1": 0.34834328934540887,
+        "precision": 0.43298459737056527,
+        "recall": 0.29138278689636626,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": -0.025117687359998864,
+          "f1": -0.022696020959284913,
+          "acc_pp": -2.5117687359998864,
+          "f1_pp": -2.2696020959284913
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 0,
+          "regressions": 0,
+          "both_correct": 253,
+          "both_wrong": 594,
+          "discordant": 0,
+          "exact_two_sided_p": 1.0
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.3994511645290765,
+        "f1": 0.33532774524622583,
+        "precision": 0.39488195280195554,
+        "recall": 0.29138278689636626,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": -0.017666985512299727,
+          "f1": -0.0216308455595548,
+          "acc_pp": -1.7666985512299727,
+          "f1_pp": -2.1630845559554803
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2148.64912923923,
+        "median_reader_e2e_ms": 2024.82,
+        "p95_reader_e2e_ms": 3064.2,
+        "a3_count": 0,
+        "a0_count": 1091,
+        "a3_activation_rate": 0.0,
+        "a0_activation_rate": 1.0,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "e59ed40ab5269f8936ed0d1c85c0eaea48ed553bc328bff5feb0756d0d27fd7a",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "acc_not_above_a0",
+          "f1_not_above_a0",
+          "rescues_not_above_regressions"
+        ]
+      }
+    },
+    {
+      "policy_id": "P1",
+      "family": "ALWAYS_A3",
+      "description": "Always route to A3",
+      "threshold": null,
+      "threshold_provenance": [],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3165004742563651,
+        "f1": 0.3710393103046938,
+        "precision": 0.44828746102866435,
+        "recall": 0.3165004742563651,
+        "delta_vs_A0": {
+          "acc": 0.025117687359998864,
+          "f1": 0.022696020959284913,
+          "acc_pp": 2.5117687359998864,
+          "f1_pp": 2.2696020959284913
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 49,
+          "regressions": 28,
+          "both_correct": 225,
+          "both_wrong": 545,
+          "discordant": 77,
+          "exact_two_sided_p": 0.02203345876482212
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4171181500413762,
+        "f1": 0.35695859080578063,
+        "precision": 0.40927618579410885,
+        "recall": 0.3165004742563651,
+        "delta_vs_A0": {
+          "acc": 0.017666985512299727,
+          "f1": 0.0216308455595548,
+          "acc_pp": 1.7666985512299727,
+          "f1_pp": 2.1630845559554803
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7663934426229508,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": -0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3900.128139321723,
+        "median_reader_e2e_ms": 3751.31,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 1091,
+        "a0_count": 0,
+        "a3_activation_rate": 1.0,
+        "a0_activation_rate": 0.0,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "6e1c6730d619719aff46201b4a05572051bd3dc458aa3b26178ad6df6df80d8f",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P2",
+      "family": "EMPTY_FALLBACK",
+      "description": "A3 only when text channel is non-empty",
+      "threshold": null,
+      "threshold_provenance": [],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3197421676279287,
+        "f1": 0.37483960689391776,
+        "precision": 0.4528789564897251,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.02835938073156241,
+          "f1": 0.026496317548508896,
+          "acc_pp": 2.835938073156241,
+          "f1_pp": 2.6496317548508896
+        },
+        "delta_vs_A3": {
+          "acc": 0.0032416933715635476,
+          "f1": 0.0038002965892239837,
+          "acc_pp": 0.32416933715635476,
+          "f1_pp": 0.3800296589223984
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 547,
+          "discordant": 70,
+          "exact_two_sided_p": 0.005582667351023375
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.3610954879744741,
+        "precision": 0.4147344808282628,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.025767742728248277,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.576774272824828
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.004136897168693476,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.41368971686934763
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3885.352850595784,
+        "median_reader_e2e_ms": 3752.08,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 836,
+        "a0_count": 255,
+        "a3_activation_rate": 0.766269477543538,
+        "a0_activation_rate": 0.23373052245646198,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "edbb1c36942e2dbe892921572cf0ebd0ae3ecc9e811e545c318ee9c67af65781",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P7",
+      "family": "NEW_PAGE_RELATIVE_TO_C3",
+      "description": "A3 only when accepted text reaches outside C3",
+      "threshold": null,
+      "threshold_provenance": [],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3137559773492164,
+        "f1": 0.36884290467007114,
+        "precision": 0.4473927825164752,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.022373190452850134,
+          "f1": 0.020499615324662268,
+          "acc_pp": 2.2373190452850134,
+          "f1_pp": 2.049961532466227
+        },
+        "delta_vs_A3": {
+          "acc": -0.00274449690714873,
+          "f1": -0.0021964056346226446,
+          "acc_pp": -0.274449690714873,
+          "f1_pp": -0.21964056346226446
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 38,
+          "regressions": 19,
+          "both_correct": 234,
+          "both_wrong": 556,
+          "discordant": 57,
+          "exact_two_sided_p": 0.01634810389737615
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41590404474315895,
+        "f1": 0.35504517410125086,
+        "precision": 0.40884817356120967,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.016452880214082477,
+          "f1": 0.019717428855025032,
+          "acc_pp": 1.6452880214082477,
+          "f1_pp": 1.9717428855025032
+        },
+        "delta_vs_A3": {
+          "acc": -0.0012141052982172496,
+          "f1": -0.001913416704529769,
+          "acc_pp": -0.12141052982172496,
+          "f1_pp": -0.1913416704529769
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3596.5502658111823,
+        "median_reader_e2e_ms": 3600.27,
+        "p95_reader_e2e_ms": 8472.91,
+        "a3_count": 710,
+        "a0_count": 381,
+        "a3_activation_rate": 0.6507791017415215,
+        "a0_activation_rate": 0.34922089825847846,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "acd2e51f7c9d95ff31ee3eac3d8d8e2c6bb9db1418b9fa6355af92556f1cc463",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T01",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.42596420645713806",
+      "threshold": 0.42596420645713806,
+      "threshold_provenance": [
+        "empirical_quantile_0.1"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3205292593241113,
+        "f1": 0.37654408134191714,
+        "precision": 0.456282827979029,
+        "recall": 0.3205292593241113,
+        "delta_vs_A0": {
+          "acc": 0.02914647242774504,
+          "f1": 0.028200791996508268,
+          "acc_pp": 2.914647242774504,
+          "f1_pp": 2.8200791996508268
+        },
+        "delta_vs_A3": {
+          "acc": 0.004028785067746177,
+          "f1": 0.005504771037223355,
+          "acc_pp": 0.4028785067746177,
+          "f1_pp": 0.5504771037223355
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 45,
+          "regressions": 20,
+          "both_correct": 233,
+          "both_wrong": 549,
+          "discordant": 65,
+          "exact_two_sided_p": 0.0026263768106840383
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4211624955522662,
+        "f1": 0.3624676670861446,
+        "precision": 0.4170326922388975,
+        "recall": 0.3205292593241113,
+        "delta_vs_A0": {
+          "acc": 0.02171133102318973,
+          "f1": 0.027139921839918757,
+          "acc_pp": 2.171133102318973,
+          "f1_pp": 2.7139921839918757
+        },
+        "delta_vs_A3": {
+          "acc": 0.004044345510890002,
+          "f1": 0.005509076280363956,
+          "acc_pp": 0.40443455108900017,
+          "f1_pp": 0.5509076280363956
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3772.4684051329054,
+        "median_reader_e2e_ms": 3740.47,
+        "p95_reader_e2e_ms": 8546.0,
+        "a3_count": 753,
+        "a0_count": 338,
+        "a3_activation_rate": 0.69019248395967,
+        "a0_activation_rate": 0.30980751604032997,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "29ffe6cd251af53c9cd5692cf04e40649caab5db6cebdc1cf5731bcb0bcfde35",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T02",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.4733320474624634",
+      "threshold": 0.4733320474624634,
+      "threshold_provenance": [
+        "empirical_quantile_0.2"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31957109221061764,
+        "f1": 0.3736048517631375,
+        "precision": 0.44962909485447367,
+        "recall": 0.31957109221061764,
+        "delta_vs_A0": {
+          "acc": 0.028188305314251372,
+          "f1": 0.025261562417728645,
+          "acc_pp": 2.818830531425137,
+          "f1_pp": 2.5261562417728642
+        },
+        "delta_vs_A3": {
+          "acc": 0.003070617954252508,
+          "f1": 0.002565541458443732,
+          "acc_pp": 0.3070617954252508,
+          "f1_pp": 0.2565541458443732
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 42,
+          "regressions": 18,
+          "both_correct": 235,
+          "both_wrong": 552,
+          "discordant": 60,
+          "exact_two_sided_p": 0.002670436282807066
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42041862062547497,
+        "f1": 0.359703275883579,
+        "precision": 0.4113627889094121,
+        "recall": 0.31957109221061764,
+        "delta_vs_A0": {
+          "acc": 0.020967456096398496,
+          "f1": 0.02437553063735315,
+          "acc_pp": 2.0967456096398496,
+          "f1_pp": 2.437553063735315
+        },
+        "delta_vs_A3": {
+          "acc": 0.003300470584098769,
+          "f1": 0.002744685077798348,
+          "acc_pp": 0.3300470584098769,
+          "f1_pp": 0.2744685077798348
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3624.9927497708522,
+        "median_reader_e2e_ms": 3635.47,
+        "p95_reader_e2e_ms": 8513.88,
+        "a3_count": 669,
+        "a0_count": 422,
+        "a3_activation_rate": 0.613198900091659,
+        "a0_activation_rate": 0.386801099908341,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "7fb850a5abc35829a1d66ed8d22b5c2ae8dfe3b7c860aad0bdc4ab30e5c710c8",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T03",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.506866455078125",
+      "threshold": 0.506866455078125,
+      "threshold_provenance": [
+        "empirical_quantile_0.3"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31761566127791396,
+        "f1": 0.3728627374946544,
+        "precision": 0.4513766192993173,
+        "recall": 0.31761566127791396,
+        "delta_vs_A0": {
+          "acc": 0.0262328743815477,
+          "f1": 0.024519448149245504,
+          "acc_pp": 2.6232874381547697,
+          "f1_pp": 2.45194481492455
+        },
+        "delta_vs_A3": {
+          "acc": 0.0011151870215488358,
+          "f1": 0.0018234271899605914,
+          "acc_pp": 0.11151870215488358,
+          "f1_pp": 0.18234271899605914
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 38,
+          "regressions": 16,
+          "both_correct": 237,
+          "both_wrong": 556,
+          "discordant": 54,
+          "exact_two_sided_p": 0.003838265880326097
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41890051796736316,
+        "f1": 0.35893324229805623,
+        "precision": 0.41260807531041893,
+        "recall": 0.31761566127791396,
+        "delta_vs_A0": {
+          "acc": 0.019449353438286687,
+          "f1": 0.023605497051830404,
+          "acc_pp": 1.9449353438286687,
+          "f1_pp": 2.3605497051830406
+        },
+        "delta_vs_A3": {
+          "acc": 0.0017823679259869607,
+          "f1": 0.001974651492275603,
+          "acc_pp": 0.17823679259869607,
+          "f1_pp": 0.1974651492275603
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3432.4363794683777,
+        "median_reader_e2e_ms": 3278.33,
+        "p95_reader_e2e_ms": 8425.83,
+        "a3_count": 586,
+        "a0_count": 505,
+        "a3_activation_rate": 0.537121906507791,
+        "a0_activation_rate": 0.462878093492209,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "0041ef003c60f4bccc545e07470fc16f348118eeb721f77ac3d9f9c6c0587f42",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T04",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.5345984697341919",
+      "threshold": 0.5345984697341919,
+      "threshold_provenance": [
+        "target_activation_0.48"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3175107157184229,
+        "f1": 0.3735160780743113,
+        "precision": 0.4535102465657743,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.026127928822056612,
+          "f1": 0.02517278872890244,
+          "acc_pp": 2.612792882205661,
+          "f1_pp": 2.5172788728902438
+        },
+        "delta_vs_A3": {
+          "acc": 0.0010102414620577482,
+          "f1": 0.002476767769617527,
+          "acc_pp": 0.10102414620577482,
+          "f1_pp": 0.24767677696175272
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 36,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 558,
+          "discordant": 50,
+          "exact_two_sided_p": 0.0026021714567221466
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4169858627071533,
+        "f1": 0.3590541738498053,
+        "precision": 0.41310533980569,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.017534698178076846,
+          "f1": 0.023726428603579486,
+          "acc_pp": 1.7534698178076846,
+          "f1_pp": 2.3726428603579484
+        },
+        "delta_vs_A3": {
+          "acc": -0.0001322873342228803,
+          "f1": 0.0020955830440246848,
+          "acc_pp": -0.01322873342228803,
+          "f1_pp": 0.20955830440246848
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7622950819672131,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.012295081967213184,
+          "f1": 0.0,
+          "acc_pp": -1.2295081967213184,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3298.3898533455545,
+        "median_reader_e2e_ms": 2587.1,
+        "p95_reader_e2e_ms": 8344.75,
+        "a3_count": 524,
+        "a0_count": 567,
+        "a3_activation_rate": 0.48029330889092575,
+        "a0_activation_rate": 0.5197066911090742,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "d0dbbbaedcc2863aceb45ba8953f7051c55ae1b515ce6533eafb71694d334e7f",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T05",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.542734682559967",
+      "threshold": 0.542734682559967,
+      "threshold_provenance": [
+        "empirical_quantile_0.4"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3175107157184229,
+        "f1": 0.3727395373714542,
+        "precision": 0.4512274768682956,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.026127928822056612,
+          "f1": 0.024396248026045342,
+          "acc_pp": 2.612792882205661,
+          "f1_pp": 2.439624802604534
+        },
+        "delta_vs_A3": {
+          "acc": 0.0010102414620577482,
+          "f1": 0.0017002270667604291,
+          "acc_pp": 0.10102414620577482,
+          "f1_pp": 0.1700227066760429
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 36,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 558,
+          "discordant": 50,
+          "exact_two_sided_p": 0.0026021714567221466
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4169858627071533,
+        "f1": 0.3583365439220575,
+        "precision": 0.4112103611827281,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.017534698178076846,
+          "f1": 0.023008798675831665,
+          "acc_pp": 1.7534698178076846,
+          "f1_pp": 2.3008798675831663
+        },
+        "delta_vs_A3": {
+          "acc": -0.0001322873342228803,
+          "f1": 0.0013779531162768643,
+          "acc_pp": -0.01322873342228803,
+          "f1_pp": 0.13779531162768643
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7622950819672131,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.012295081967213184,
+          "f1": 0.0,
+          "acc_pp": -1.2295081967213184,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3262.904647112741,
+        "median_reader_e2e_ms": 2426.63,
+        "p95_reader_e2e_ms": 8344.75,
+        "a3_count": 502,
+        "a0_count": 589,
+        "a3_activation_rate": 0.46012832263978004,
+        "a0_activation_rate": 0.5398716773602199,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "717ba40f5dfa79b7b087ce6a52f66f3b52576bea1415204f183a56463666a358",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T06",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.5465654134750366",
+      "threshold": 0.5465654134750366,
+      "threshold_provenance": [
+        "target_activation_0.45"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3175107157184229,
+        "f1": 0.37325687191326046,
+        "precision": 0.4527467613021956,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.026127928822056612,
+          "f1": 0.02491358256785159,
+          "acc_pp": 2.612792882205661,
+          "f1_pp": 2.491358256785159
+        },
+        "delta_vs_A3": {
+          "acc": 0.0010102414620577482,
+          "f1": 0.002217561608566676,
+          "acc_pp": 0.10102414620577482,
+          "f1_pp": 0.2217561608566676
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 36,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 558,
+          "discordant": 50,
+          "exact_two_sided_p": 0.0026021714567221466
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4169858627071533,
+        "f1": 0.3588146447144818,
+        "precision": 0.41247174265874875,
+        "recall": 0.3175107157184229,
+        "delta_vs_A0": {
+          "acc": 0.017534698178076846,
+          "f1": 0.023486899468255995,
+          "acc_pp": 1.7534698178076846,
+          "f1_pp": 2.3486899468255995
+        },
+        "delta_vs_A3": {
+          "acc": -0.0001322873342228803,
+          "f1": 0.001856053908701194,
+          "acc_pp": -0.01322873342228803,
+          "f1_pp": 0.1856053908701194
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7622950819672131,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.012295081967213184,
+          "f1": 0.0,
+          "acc_pp": -1.2295081967213184,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3246.880238313474,
+        "median_reader_e2e_ms": 2356.45,
+        "p95_reader_e2e_ms": 8344.75,
+        "a3_count": 491,
+        "a0_count": 600,
+        "a3_activation_rate": 0.45004582951420713,
+        "a0_activation_rate": 0.5499541704857929,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "400d5aa2acbda98a977d63d177ae5bf7d30375b127eeefb6d590b2aa6a25bb11",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T07",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.5733949542045593",
+      "threshold": 0.5733949542045593,
+      "threshold_provenance": [
+        "target_activation_0.40"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3140885288428281,
+        "f1": 0.3689777863105068,
+        "precision": 0.44711425870567295,
+        "recall": 0.3140885288428281,
+        "delta_vs_A0": {
+          "acc": 0.022705741946461855,
+          "f1": 0.020634496965097948,
+          "acc_pp": 2.2705741946461853,
+          "f1_pp": 2.063449696509795
+        },
+        "delta_vs_A3": {
+          "acc": -0.002411945413537009,
+          "f1": -0.0020615239941869645,
+          "acc_pp": -0.2411945413537009,
+          "f1_pp": -0.20615239941869645
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 33,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 561,
+          "discordant": 47,
+          "exact_two_sided_p": 0.007942726509483578
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41524563146643034,
+        "f1": 0.35494727675767235,
+        "precision": 0.4080260489722015,
+        "recall": 0.3140885288428281,
+        "delta_vs_A0": {
+          "acc": 0.015794466937353868,
+          "f1": 0.01961953151144652,
+          "acc_pp": 1.5794466937353868,
+          "f1_pp": 1.961953151144652
+        },
+        "delta_vs_A3": {
+          "acc": -0.0018725185749458584,
+          "f1": -0.0020113140481082814,
+          "acc_pp": -0.18725185749458584,
+          "f1_pp": -0.20113140481082814
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7663934426229508,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": -0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3136.602658111824,
+        "median_reader_e2e_ms": 2151.04,
+        "p95_reader_e2e_ms": 7874.85,
+        "a3_count": 436,
+        "a0_count": 655,
+        "a3_activation_rate": 0.3996333638863428,
+        "a0_activation_rate": 0.6003666361136573,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "7f88e42ca782a4af44bf5049289d840d465c3fb3ac38df300b76d647b381676c",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T08",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.5786988735198975",
+      "threshold": 0.5786988735198975,
+      "threshold_provenance": [
+        "empirical_quantile_0.5"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3117272537542803,
+        "f1": 0.367222508942803,
+        "precision": 0.4467563179862528,
+        "recall": 0.3117272537542803,
+        "delta_vs_A0": {
+          "acc": 0.020344466857914023,
+          "f1": 0.018879219597394137,
+          "acc_pp": 2.0344466857914023,
+          "f1_pp": 1.8879219597394137
+        },
+        "delta_vs_A3": {
+          "acc": -0.004773220502084841,
+          "f1": -0.003816801361890776,
+          "acc_pp": -0.47732205020848406,
+          "f1_pp": -0.3816801361890776
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 31,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 563,
+          "discordant": 45,
+          "exact_two_sided_p": 0.016094360031274846
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4134124508981444,
+        "f1": 0.3532213831837798,
+        "precision": 0.4074583085337583,
+        "recall": 0.3117272537542803,
+        "delta_vs_A0": {
+          "acc": 0.013961286369067905,
+          "f1": 0.017893637937553997,
+          "acc_pp": 1.3961286369067905,
+          "f1_pp": 1.7893637937553997
+        },
+        "delta_vs_A3": {
+          "acc": -0.003705699143231822,
+          "f1": -0.0037372076220008044,
+          "acc_pp": -0.3705699143231822,
+          "f1_pp": -0.37372076220008044
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7663934426229508,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": -0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3086.97235563703,
+        "median_reader_e2e_ms": 2118.9,
+        "p95_reader_e2e_ms": 7654.1,
+        "a3_count": 419,
+        "a0_count": 672,
+        "a3_activation_rate": 0.384051329055912,
+        "a0_activation_rate": 0.615948670944088,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "ddf49a896586af143cfe619c5777103d53717ce8b0aa8ff5d85cde1d3c3f05f7",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P3-T09",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.6046266555786133",
+      "threshold": 0.6046266555786133,
+      "threshold_provenance": [
+        "empirical_quantile_0.6"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3121053230802556,
+        "f1": 0.3689507447996881,
+        "precision": 0.4511146905272637,
+        "recall": 0.3121053230802556,
+        "delta_vs_A0": {
+          "acc": 0.020722536183889362,
+          "f1": 0.020607455454279222,
+          "acc_pp": 2.0722536183889364,
+          "f1_pp": 2.060745545427922
+        },
+        "delta_vs_A3": {
+          "acc": -0.004395151176109502,
+          "f1": -0.0020885655050056906,
+          "acc_pp": -0.4395151176109502,
+          "f1_pp": -0.20885655050056906
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 27,
+          "regressions": 10,
+          "both_correct": 243,
+          "both_wrong": 567,
+          "discordant": 37,
+          "exact_two_sided_p": 0.007632078602910042
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4155391463327009,
+        "f1": 0.3553134524851835,
+        "precision": 0.4124075017924751,
+        "recall": 0.3121053230802556,
+        "delta_vs_A0": {
+          "acc": 0.016087981803624418,
+          "f1": 0.01998570723895765,
+          "acc_pp": 1.6087981803624418,
+          "f1_pp": 1.998570723895765
+        },
+        "delta_vs_A3": {
+          "acc": -0.0015790037086753084,
+          "f1": -0.0016451383205971504,
+          "acc_pp": -0.15790037086753084,
+          "f1_pp": -0.16451383205971504
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2878.763519706691,
+        "median_reader_e2e_ms": 2053.02,
+        "p95_reader_e2e_ms": 5604.53,
+        "a3_count": 335,
+        "a0_count": 756,
+        "a3_activation_rate": 0.307057745187901,
+        "a0_activation_rate": 0.6929422548120989,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "f1181145be3ae6530af4668ae4fe41909be43ebe69e7b980f11560cda0f40454",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P3-T10",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.6310741305351257",
+      "threshold": 0.6310741305351257,
+      "threshold_provenance": [
+        "empirical_quantile_0.7"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.29805011421985195,
+        "f1": 0.35381702416848576,
+        "precision": 0.43525594266243894,
+        "recall": 0.29805011421985195,
+        "delta_vs_A0": {
+          "acc": 0.006667327323485683,
+          "f1": 0.005473734823076892,
+          "acc_pp": 0.6667327323485683,
+          "f1_pp": 0.5473734823076892
+        },
+        "delta_vs_A3": {
+          "acc": -0.01845036003651318,
+          "f1": -0.01722228613620802,
+          "acc_pp": -1.845036003651318,
+          "f1_pp": -1.722228613620802
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 15,
+          "regressions": 10,
+          "both_correct": 243,
+          "both_wrong": 579,
+          "discordant": 25,
+          "exact_two_sided_p": 0.42435622215270996
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4046273572357605,
+        "f1": 0.340686162947658,
+        "precision": 0.3975566090460072,
+        "recall": 0.29805011421985195,
+        "delta_vs_A0": {
+          "acc": 0.005176192706684013,
+          "f1": 0.005358417701432194,
+          "acc_pp": 0.5176192706684013,
+          "f1_pp": 0.5358417701432194
+        },
+        "delta_vs_A3": {
+          "acc": -0.012490792805615714,
+          "f1": -0.016272427858122607,
+          "acc_pp": -1.2490792805615714,
+          "f1_pp": -1.6272427858122607
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2699.1798625114575,
+        "median_reader_e2e_ms": 2041.41,
+        "p95_reader_e2e_ms": 5020.09,
+        "a3_count": 252,
+        "a0_count": 839,
+        "a3_activation_rate": 0.230980751604033,
+        "a0_activation_rate": 0.769019248395967,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "251ceeb3e84b4a64a4dfe86dc85fd42bfad56894a1f8b0101f8d91cec0e1643c",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P3-T11",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.6645506620407104",
+      "threshold": 0.6645506620407104,
+      "threshold_provenance": [
+        "empirical_quantile_0.8"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.2955074501119386,
+        "f1": 0.35178469465187906,
+        "precision": 0.4345396011194652,
+        "recall": 0.2955074501119386,
+        "delta_vs_A0": {
+          "acc": 0.004124663215572311,
+          "f1": 0.003441405306470191,
+          "acc_pp": 0.41246632155723106,
+          "f1_pp": 0.3441405306470191
+        },
+        "delta_vs_A3": {
+          "acc": -0.020993024144426553,
+          "f1": -0.01925461565281472,
+          "acc_pp": -2.099302414442655,
+          "f1_pp": -1.9254615652814722
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 7,
+          "regressions": 4,
+          "both_correct": 249,
+          "both_wrong": 587,
+          "discordant": 11,
+          "exact_two_sided_p": 0.548828125
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4026533549448324,
+        "f1": 0.3386939245531962,
+        "precision": 0.3966637246352012,
+        "recall": 0.2955074501119386,
+        "delta_vs_A0": {
+          "acc": 0.0032021904157559233,
+          "f1": 0.0033661793069703627,
+          "acc_pp": 0.32021904157559233,
+          "f1_pp": 0.33661793069703627
+        },
+        "delta_vs_A3": {
+          "acc": -0.014464795096543803,
+          "f1": -0.01826466625258444,
+          "acc_pp": -1.4464795096543803,
+          "f1_pp": -1.8264666252584438
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2523.1278551787354,
+        "median_reader_e2e_ms": 2035.11,
+        "p95_reader_e2e_ms": 4261.53,
+        "a3_count": 168,
+        "a0_count": 923,
+        "a3_activation_rate": 0.153987167736022,
+        "a0_activation_rate": 0.8460128322639779,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "782684bc36043b95a5fb12c5a63f0d4818128347d66458768c3d32e0e12a2398",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P3-T12",
+      "family": "TOP1_BGE_SCORE",
+      "description": "Non-empty and top1_bge_score >= 0.7098796367645264",
+      "threshold": 0.7098796367645264,
+      "threshold_provenance": [
+        "empirical_quantile_0.9"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.2940316531815962,
+        "f1": 0.35101453170516134,
+        "precision": 0.43539302490351744,
+        "recall": 0.2940316531815962,
+        "delta_vs_A0": {
+          "acc": 0.0026488662852299227,
+          "f1": 0.002671242359752468,
+          "acc_pp": 0.2648866285229923,
+          "f1_pp": 0.2671242359752468
+        },
+        "delta_vs_A3": {
+          "acc": -0.02246882107476894,
+          "f1": -0.020024778599532445,
+          "acc_pp": -2.2468821074768943,
+          "f1_pp": -2.0024778599532445
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 4,
+          "regressions": 2,
+          "both_correct": 251,
+          "both_wrong": 590,
+          "discordant": 6,
+          "exact_two_sided_p": 0.6875
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.40242420737379664,
+        "f1": 0.3381463818666829,
+        "precision": 0.39783516013548237,
+        "recall": 0.2940316531815962,
+        "delta_vs_A0": {
+          "acc": 0.002973042844720164,
+          "f1": 0.00281863662045706,
+          "acc_pp": 0.2973042844720164,
+          "f1_pp": 0.281863662045706
+        },
+        "delta_vs_A3": {
+          "acc": -0.014693942667579563,
+          "f1": -0.01881220893909774,
+          "acc_pp": -1.4693942667579563,
+          "f1_pp": -1.881220893909774
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7786885245901639,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2340.790384967919,
+        "median_reader_e2e_ms": 2030.39,
+        "p95_reader_e2e_ms": 4056.0,
+        "a3_count": 85,
+        "a0_count": 1006,
+        "a3_activation_rate": 0.07791017415215398,
+        "a0_activation_rate": 0.922089825847846,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "fc1f4f5e6ee0b86c6104c5aa75753a66e3bdfbbfbe4e89a003402fc43cc6e308",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P4-T01",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.0024100542068481445",
+      "threshold": 0.0024100542068481445,
+      "threshold_provenance": [
+        "empirical_quantile_0.1"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31738089253938084,
+        "f1": 0.3733633555289661,
+        "precision": 0.45332481615658615,
+        "recall": 0.31738089253938084,
+        "delta_vs_A0": {
+          "acc": 0.02599810564301458,
+          "f1": 0.025020066183557232,
+          "acc_pp": 2.5998105643014577,
+          "f1_pp": 2.5020066183557232
+        },
+        "delta_vs_A3": {
+          "acc": 0.0008804182830157159,
+          "f1": 0.0023240452242723197,
+          "acc_pp": 0.08804182830157159,
+          "f1_pp": 0.23240452242723197
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 42,
+          "regressions": 20,
+          "both_correct": 233,
+          "both_wrong": 552,
+          "discordant": 62,
+          "exact_two_sided_p": 0.007148733833163067
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41871825479455155,
+        "f1": 0.35938718714018125,
+        "precision": 0.41420896144970043,
+        "recall": 0.31738089253938084,
+        "delta_vs_A0": {
+          "acc": 0.019267090265475073,
+          "f1": 0.024059441893955424,
+          "acc_pp": 1.9267090265475073,
+          "f1_pp": 2.4059441893955427
+        },
+        "delta_vs_A3": {
+          "acc": 0.0016001047531753465,
+          "f1": 0.0024285963344006234,
+          "acc_pp": 0.16001047531753465,
+          "f1_pp": 0.24285963344006234
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3700.1504307974337,
+        "median_reader_e2e_ms": 3690.22,
+        "p95_reader_e2e_ms": 8489.97,
+        "a3_count": 745,
+        "a0_count": 346,
+        "a3_activation_rate": 0.6828597616865261,
+        "a0_activation_rate": 0.31714023831347393,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "48fe36f70382e817653a19d7b9b78b87e9d4a3e87c6c8e530062b9ff14971997",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T02",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.00520247220993042",
+      "threshold": 0.00520247220993042,
+      "threshold_provenance": [
+        "empirical_quantile_0.2"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31265834236228524,
+        "f1": 0.3685756659441275,
+        "precision": 0.44885019657772135,
+        "recall": 0.31265834236228524,
+        "delta_vs_A0": {
+          "acc": 0.02127555546591897,
+          "f1": 0.020232376598718627,
+          "acc_pp": 2.127555546591897,
+          "f1_pp": 2.023237659871863
+        },
+        "delta_vs_A3": {
+          "acc": -0.003842131894079892,
+          "f1": -0.002463644360566286,
+          "acc_pp": -0.3842131894079892,
+          "f1_pp": -0.2463644360566286
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 36,
+          "regressions": 18,
+          "both_correct": 235,
+          "both_wrong": 558,
+          "discordant": 54,
+          "exact_two_sided_p": 0.019834326728068286
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41413530337383664,
+        "f1": 0.3545135421430463,
+        "precision": 0.4093069798776748,
+        "recall": 0.31265834236228524,
+        "delta_vs_A0": {
+          "acc": 0.014684138844760164,
+          "f1": 0.019185796896820484,
+          "acc_pp": 1.4684138844760164,
+          "f1_pp": 1.9185796896820484
+        },
+        "delta_vs_A3": {
+          "acc": -0.0029828466675395626,
+          "f1": -0.002445048662734317,
+          "acc_pp": -0.29828466675395626,
+          "f1_pp": -0.2445048662734317
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7663934426229508,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": -0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3516.887250229148,
+        "median_reader_e2e_ms": 3513.24,
+        "p95_reader_e2e_ms": 8429.14,
+        "a3_count": 663,
+        "a0_count": 428,
+        "a3_activation_rate": 0.6076993583868011,
+        "a0_activation_rate": 0.3923006416131989,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "930ca930133058256ffc5469e3d636d575481c64c051311eb2a021b9266f81d2",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T03",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.009168028831481934",
+      "threshold": 0.009168028831481934,
+      "threshold_provenance": [
+        "empirical_quantile_0.3"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30804823385607283,
+        "f1": 0.3641547160866625,
+        "precision": 0.44525060422541585,
+        "recall": 0.30804823385607283,
+        "delta_vs_A0": {
+          "acc": 0.016665446959706565,
+          "f1": 0.01581142674125363,
+          "acc_pp": 1.6665446959706565,
+          "f1_pp": 1.5811426741253631
+        },
+        "delta_vs_A3": {
+          "acc": -0.008452240400292299,
+          "f1": -0.006884594218031281,
+          "acc_pp": -0.8452240400292299,
+          "f1_pp": -0.6884594218031281
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 30,
+          "regressions": 16,
+          "both_correct": 237,
+          "both_wrong": 564,
+          "discordant": 46,
+          "exact_two_sided_p": 0.054076031858869555
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4114728268341832,
+        "f1": 0.35045917270126753,
+        "precision": 0.40641254528986553,
+        "recall": 0.30804823385607283,
+        "delta_vs_A0": {
+          "acc": 0.012021662305106706,
+          "f1": 0.015131427455041702,
+          "acc_pp": 1.2021662305106706,
+          "f1_pp": 1.5131427455041702
+        },
+        "delta_vs_A3": {
+          "acc": -0.00564532320719302,
+          "f1": -0.006499418104513099,
+          "acc_pp": -0.564532320719302,
+          "f1_pp": -0.6499418104513099
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3340.2988267644364,
+        "median_reader_e2e_ms": 3004.65,
+        "p95_reader_e2e_ms": 8382.64,
+        "a3_count": 580,
+        "a0_count": 511,
+        "a3_activation_rate": 0.5316223648029331,
+        "a0_activation_rate": 0.4683776351970669,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "f984ff2255d5701a84d1cf46df3f30fed4d84fb14a618809bea4f21bc902819c",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T04",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.012410283088684082",
+      "threshold": 0.012410283088684082,
+      "threshold_provenance": [
+        "target_activation_0.48"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30694515644244463,
+        "f1": 0.363611954554896,
+        "precision": 0.44593918954845735,
+        "recall": 0.30694515644244463,
+        "delta_vs_A0": {
+          "acc": 0.01556236954607837,
+          "f1": 0.015268665209487109,
+          "acc_pp": 1.556236954607837,
+          "f1_pp": 1.526866520948711
+        },
+        "delta_vs_A3": {
+          "acc": -0.009555317813920494,
+          "f1": -0.007427355749797804,
+          "acc_pp": -0.9555317813920494,
+          "f1_pp": -0.7427355749797804
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 29,
+          "regressions": 16,
+          "both_correct": 237,
+          "both_wrong": 565,
+          "discordant": 45,
+          "exact_two_sided_p": 0.07245426016254441
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41153304079445535,
+        "f1": 0.35014484512693683,
+        "precision": 0.40749615596669375,
+        "recall": 0.30694515644244463,
+        "delta_vs_A0": {
+          "acc": 0.012081876265378877,
+          "f1": 0.014817099880711004,
+          "acc_pp": 1.2081876265378877,
+          "f1_pp": 1.4817099880711004
+        },
+        "delta_vs_A3": {
+          "acc": -0.00558510924692085,
+          "f1": -0.006813745678843797,
+          "acc_pp": -0.558510924692085,
+          "f1_pp": -0.6813745678843797
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3222.3574793767184,
+        "median_reader_e2e_ms": 2499.93,
+        "p95_reader_e2e_ms": 7726.71,
+        "a3_count": 524,
+        "a0_count": 567,
+        "a3_activation_rate": 0.48029330889092575,
+        "a0_activation_rate": 0.5197066911090742,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "784c6fe71385328144c196064c51ff689ea47e68239f096c3c485e006509cd12",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T05",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.013627290725708008",
+      "threshold": 0.013627290725708008,
+      "threshold_provenance": [
+        "empirical_quantile_0.4"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30576451889817075,
+        "f1": 0.3624668264615124,
+        "precision": 0.44498719502878115,
+        "recall": 0.30576451889817075,
+        "delta_vs_A0": {
+          "acc": 0.014381732001804481,
+          "f1": 0.014123537116103535,
+          "acc_pp": 1.4381732001804481,
+          "f1_pp": 1.4123537116103535
+        },
+        "delta_vs_A3": {
+          "acc": -0.010735955358194382,
+          "f1": -0.008572483843181378,
+          "acc_pp": -1.0735955358194382,
+          "f1_pp": -0.8572483843181378
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 28,
+          "regressions": 16,
+          "both_correct": 237,
+          "both_wrong": 566,
+          "discordant": 44,
+          "exact_two_sided_p": 0.09614175442061423
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41153304079445535,
+        "f1": 0.34926843898415455,
+        "precision": 0.40720526337539403,
+        "recall": 0.30576451889817075,
+        "delta_vs_A0": {
+          "acc": 0.012081876265378877,
+          "f1": 0.013940693737928722,
+          "acc_pp": 1.2081876265378877,
+          "f1_pp": 1.3940693737928722
+        },
+        "delta_vs_A3": {
+          "acc": -0.00558510924692085,
+          "f1": -0.007690151821626079,
+          "acc_pp": -0.558510924692085,
+          "f1_pp": -0.7690151821626079
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7786885245901639,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3162.7719248395965,
+        "median_reader_e2e_ms": 2324.25,
+        "p95_reader_e2e_ms": 7147.7,
+        "a3_count": 497,
+        "a0_count": 594,
+        "a3_activation_rate": 0.4555453712190651,
+        "a0_activation_rate": 0.5444546287809349,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "bd872db2a04930ab48dfa76ac09e6e05ffd726f91632e89d5bf07a0f355ba95b",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T06",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.013978898525238037",
+      "threshold": 0.013978898525238037,
+      "threshold_provenance": [
+        "target_activation_0.45"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30576451889817075,
+        "f1": 0.3624668264615124,
+        "precision": 0.44498719502878115,
+        "recall": 0.30576451889817075,
+        "delta_vs_A0": {
+          "acc": 0.014381732001804481,
+          "f1": 0.014123537116103535,
+          "acc_pp": 1.4381732001804481,
+          "f1_pp": 1.4123537116103535
+        },
+        "delta_vs_A3": {
+          "acc": -0.010735955358194382,
+          "f1": -0.008572483843181378,
+          "acc_pp": -1.0735955358194382,
+          "f1_pp": -0.8572483843181378
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 28,
+          "regressions": 16,
+          "both_correct": 237,
+          "both_wrong": 566,
+          "discordant": 44,
+          "exact_two_sided_p": 0.09614175442061423
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41153304079445535,
+        "f1": 0.34926843898415455,
+        "precision": 0.40720526337539403,
+        "recall": 0.30576451889817075,
+        "delta_vs_A0": {
+          "acc": 0.012081876265378877,
+          "f1": 0.013940693737928722,
+          "acc_pp": 1.2081876265378877,
+          "f1_pp": 1.3940693737928722
+        },
+        "delta_vs_A3": {
+          "acc": -0.00558510924692085,
+          "f1": -0.007690151821626079,
+          "acc_pp": -0.558510924692085,
+          "f1_pp": -0.7690151821626079
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7786885245901639,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3149.7751237396883,
+        "median_reader_e2e_ms": 2295.38,
+        "p95_reader_e2e_ms": 7107.9,
+        "a3_count": 491,
+        "a0_count": 600,
+        "a3_activation_rate": 0.45004582951420713,
+        "a0_activation_rate": 0.5499541704857929,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "97c6268e0c1802cc9447efb2bf482075aa37d6c384f06c47d38c96d764d43262",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T07",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.017048239707946777",
+      "threshold": 0.017048239707946777,
+      "threshold_provenance": [
+        "target_activation_0.40"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30694515644244463,
+        "f1": 0.36386640658747466,
+        "precision": 0.4467054080872004,
+        "recall": 0.30694515644244463,
+        "delta_vs_A0": {
+          "acc": 0.01556236954607837,
+          "f1": 0.015523117242065787,
+          "acc_pp": 1.556236954607837,
+          "f1_pp": 1.5523117242065787
+        },
+        "delta_vs_A3": {
+          "acc": -0.009555317813920494,
+          "f1": -0.007172903717219126,
+          "acc_pp": -0.9555317813920494,
+          "f1_pp": -0.7172903717219126
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 27,
+          "regressions": 14,
+          "both_correct": 239,
+          "both_wrong": 567,
+          "discordant": 41,
+          "exact_two_sided_p": 0.05958388801809633
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4133662213627413,
+        "f1": 0.35085364035998734,
+        "precision": 0.4094213346563002,
+        "recall": 0.30694515644244463,
+        "delta_vs_A0": {
+          "acc": 0.01391505683366484,
+          "f1": 0.015525895113761512,
+          "acc_pp": 1.391505683366484,
+          "f1_pp": 1.5525895113761512
+        },
+        "delta_vs_A3": {
+          "acc": -0.003751928678634886,
+          "f1": -0.006104950445793289,
+          "acc_pp": -0.3751928678634886,
+          "f1_pp": -0.6104950445793289
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7827868852459017,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3034.4951604033,
+        "median_reader_e2e_ms": 2127.99,
+        "p95_reader_e2e_ms": 6639.91,
+        "a3_count": 436,
+        "a0_count": 655,
+        "a3_activation_rate": 0.3996333638863428,
+        "a0_activation_rate": 0.6003666361136573,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "3e248d225e0139eb9f9de9183197f64627e89e1e39edc772e79fb97379266348",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency"
+        ]
+      }
+    },
+    {
+      "policy_id": "P4-T08",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.0182037353515625",
+      "threshold": 0.0182037353515625,
+      "threshold_provenance": [
+        "empirical_quantile_0.5"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.30684676998042176,
+        "f1": 0.3642595853867095,
+        "precision": 0.44810209340244356,
+        "recall": 0.30684676998042176,
+        "delta_vs_A0": {
+          "acc": 0.0154639830840555,
+          "f1": 0.015916296041300626,
+          "acc_pp": 1.54639830840555,
+          "f1_pp": 1.5916296041300626
+        },
+        "delta_vs_A3": {
+          "acc": -0.009653704275943364,
+          "f1": -0.006779724917984287,
+          "acc_pp": -0.9653704275943364,
+          "f1_pp": -0.6779724917984287
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 26,
+          "regressions": 13,
+          "both_correct": 240,
+          "both_wrong": 568,
+          "discordant": 39,
+          "exact_two_sided_p": 0.05325191409792751
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4132898388390628,
+        "f1": 0.3512151542884017,
+        "precision": 0.4105832767352563,
+        "recall": 0.30684676998042176,
+        "delta_vs_A0": {
+          "acc": 0.01383867430998631,
+          "f1": 0.015887409042175893,
+          "acc_pp": 1.383867430998631,
+          "f1_pp": 1.5887409042175893
+        },
+        "delta_vs_A3": {
+          "acc": -0.003828311202313417,
+          "f1": -0.005743436517378908,
+          "acc_pp": -0.3828311202313417,
+          "f1_pp": -0.5743436517378908
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7827868852459017,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2985.057057745188,
+        "median_reader_e2e_ms": 2103.62,
+        "p95_reader_e2e_ms": 6264.11,
+        "a3_count": 415,
+        "a0_count": 676,
+        "a3_activation_rate": 0.38038496791934007,
+        "a0_activation_rate": 0.6196150320806599,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "87d1cc541caeda63d06e6dc96f331b3ce11ee2595013a12de7e498acf9bbbe3d",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P4-T09",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.025533169507980347",
+      "threshold": 0.025533169507980347,
+      "threshold_provenance": [
+        "empirical_quantile_0.6"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.2999346738121273,
+        "f1": 0.3568043099984155,
+        "precision": 0.44028538772768083,
+        "recall": 0.2999346738121273,
+        "delta_vs_A0": {
+          "acc": 0.008551886915761031,
+          "f1": 0.008461020653006635,
+          "acc_pp": 0.8551886915761031,
+          "f1_pp": 0.8461020653006635
+        },
+        "delta_vs_A3": {
+          "acc": -0.016565800444237833,
+          "f1": -0.014235000306278278,
+          "acc_pp": -1.6565800444237833,
+          "f1_pp": -1.4235000306278278
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 18,
+          "regressions": 11,
+          "both_correct": 242,
+          "both_wrong": 576,
+          "discordant": 29,
+          "exact_two_sided_p": 0.26493089646101
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4079236193573529,
+        "f1": 0.34400090550964363,
+        "precision": 0.40324550590297115,
+        "recall": 0.2999346738121273,
+        "delta_vs_A0": {
+          "acc": 0.00847245482827641,
+          "f1": 0.0086731602634178,
+          "acc_pp": 0.847245482827641,
+          "f1_pp": 0.8673160263417801
+        },
+        "delta_vs_A3": {
+          "acc": -0.009194530684023317,
+          "f1": -0.012957685296137,
+          "acc_pp": -0.9194530684023317,
+          "f1_pp": -1.2957685296137
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7827868852459017,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2805.8369752520625,
+        "median_reader_e2e_ms": 2053.06,
+        "p95_reader_e2e_ms": 5438.8,
+        "a3_count": 332,
+        "a0_count": 759,
+        "a3_activation_rate": 0.304307974335472,
+        "a0_activation_rate": 0.695692025664528,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "9858f50b37e63e473ae22a6ceca697b7f0a9499f9dadf1b3b43e54af18f5d3fd",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P4-T10",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.033384859561920166",
+      "threshold": 0.033384859561920166,
+      "threshold_provenance": [
+        "empirical_quantile_0.7"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.2994934828354444,
+        "f1": 0.35652983831570123,
+        "precision": 0.44040100687781497,
+        "recall": 0.2994934828354444,
+        "delta_vs_A0": {
+          "acc": 0.00811069593907815,
+          "f1": 0.008186548970292362,
+          "acc_pp": 0.811069593907815,
+          "f1_pp": 0.8186548970292362
+        },
+        "delta_vs_A3": {
+          "acc": -0.017006991420920714,
+          "f1": -0.01450947198899255,
+          "acc_pp": -1.7006991420920714,
+          "f1_pp": -1.450947198899255
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 15,
+          "regressions": 8,
+          "both_correct": 245,
+          "both_wrong": 579,
+          "discordant": 23,
+          "exact_two_sided_p": 0.21003961563110352
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4066645095890207,
+        "f1": 0.3434948950055808,
+        "precision": 0.4026523491454308,
+        "recall": 0.2994934828354444,
+        "delta_vs_A0": {
+          "acc": 0.007213345059944198,
+          "f1": 0.008167149759354952,
+          "acc_pp": 0.7213345059944198,
+          "f1_pp": 0.8167149759354952
+        },
+        "delta_vs_A3": {
+          "acc": -0.010453640452355528,
+          "f1": -0.013463695800199849,
+          "acc_pp": -1.0453640452355528,
+          "f1_pp": -1.3463695800199849
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7786885245901639,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2633.1317598533456,
+        "median_reader_e2e_ms": 2042.05,
+        "p95_reader_e2e_ms": 4732.57,
+        "a3_count": 249,
+        "a0_count": 842,
+        "a3_activation_rate": 0.22823098075160403,
+        "a0_activation_rate": 0.7717690192483959,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "433112cf5b685b9d41134f9cfa2ab0d4d420a99a9270a9e722a513b8b5aa8949",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P4-T11",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.04536724090576172",
+      "threshold": 0.04536724090576172,
+      "threshold_provenance": [
+        "empirical_quantile_0.8"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.29511399688128315,
+        "f1": 0.35255508513180084,
+        "precision": 0.4377610426592764,
+        "recall": 0.29511399688128315,
+        "delta_vs_A0": {
+          "acc": 0.0037312099849168834,
+          "f1": 0.00421179578639197,
+          "acc_pp": 0.37312099849168834,
+          "f1_pp": 0.42117957863919697
+        },
+        "delta_vs_A3": {
+          "acc": -0.02138647737508198,
+          "f1": -0.018484225172892943,
+          "acc_pp": -2.1386477375081983,
+          "f1_pp": -1.8484225172892943
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 9,
+          "regressions": 6,
+          "both_correct": 247,
+          "both_wrong": 585,
+          "discordant": 15,
+          "exact_two_sided_p": 0.60723876953125
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.40143130646970393,
+        "f1": 0.33916086208744484,
+        "precision": 0.3986627677168211,
+        "recall": 0.29511399688128315,
+        "delta_vs_A0": {
+          "acc": 0.0019801419406274556,
+          "f1": 0.0038331168412190086,
+          "acc_pp": 0.19801419406274556,
+          "f1_pp": 0.38331168412190086
+        },
+        "delta_vs_A3": {
+          "acc": -0.01568684357167227,
+          "f1": -0.017797728718335792,
+          "acc_pp": -1.568684357167227,
+          "f1_pp": -1.7797728718335792
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2454.001283226398,
+        "median_reader_e2e_ms": 2035.3,
+        "p95_reader_e2e_ms": 4211.03,
+        "a3_count": 166,
+        "a0_count": 925,
+        "a3_activation_rate": 0.152153987167736,
+        "a0_activation_rate": 0.847846012832264,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "cd26537b046e5b84bc3ce5e0f73d1e2780f91285c53b0a84981902ae3f89fdcc",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P4-T12",
+      "family": "BGE_MARGIN",
+      "description": "Non-empty and top1_top2_bge_margin >= 0.06712931394577026",
+      "threshold": 0.06712931394577026,
+      "threshold_provenance": [
+        "empirical_quantile_0.9"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.296160088836466,
+        "f1": 0.3535554548900447,
+        "precision": 0.43854474693092077,
+        "recall": 0.296160088836466,
+        "delta_vs_A0": {
+          "acc": 0.004777301940099732,
+          "f1": 0.005212165544635827,
+          "acc_pp": 0.4777301940099732,
+          "f1_pp": 0.5212165544635827
+        },
+        "delta_vs_A3": {
+          "acc": -0.020340385419899132,
+          "f1": -0.017483855414649085,
+          "acc_pp": -2.034038541989913,
+          "f1_pp": -1.7483855414649085
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 6,
+          "regressions": 2,
+          "both_correct": 251,
+          "both_wrong": 588,
+          "discordant": 8,
+          "exact_two_sided_p": 0.2890625
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.40316003230475417,
+        "f1": 0.34036308717026686,
+        "precision": 0.40007590948084,
+        "recall": 0.296160088836466,
+        "delta_vs_A0": {
+          "acc": 0.0037088677756776933,
+          "f1": 0.005035341924041037,
+          "acc_pp": 0.37088677756776933,
+          "f1_pp": 0.5035341924041037
+        },
+        "delta_vs_A3": {
+          "acc": -0.013958117736622033,
+          "f1": -0.016595503635513764,
+          "acc_pp": -1.3958117736622033,
+          "f1_pp": -1.6595503635513764
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2288.2037946837763,
+        "median_reader_e2e_ms": 2030.57,
+        "p95_reader_e2e_ms": 3969.69,
+        "a3_count": 84,
+        "a0_count": 1007,
+        "a3_activation_rate": 0.076993583868011,
+        "a0_activation_rate": 0.923006416131989,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "96274535a2609da6a0580d4585e1b2cf82ec8365738b0f66d21717b0d50ddc51",
+      "selection_gate": {
+        "eligible": true,
+        "failure_reasons": []
+      }
+    },
+    {
+      "policy_id": "P5-T01",
+      "family": "TEXT_TOKEN_COUNT",
+      "description": "Non-empty and text_content_token_count <= 471.0",
+      "threshold": 471.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.1"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.28653314454340073,
+        "f1": 0.3430297857643257,
+        "precision": 0.42727741800750074,
+        "recall": 0.28653314454340073,
+        "delta_vs_A0": {
+          "acc": -0.004849642352965533,
+          "f1": -0.005313503581083179,
+          "acc_pp": -0.4849642352965533,
+          "f1_pp": -0.5313503581083179
+        },
+        "delta_vs_A3": {
+          "acc": -0.029967329712964397,
+          "f1": -0.02800952454036809,
+          "acc_pp": -2.9967329712964395,
+          "f1_pp": -2.800952454036809
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 0,
+          "regressions": 4,
+          "both_correct": 249,
+          "both_wrong": 594,
+          "discordant": 4,
+          "exact_two_sided_p": 0.125
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.3975193156995972,
+        "f1": 0.33064519540634935,
+        "precision": 0.3908109072918847,
+        "recall": 0.28653314454340073,
+        "delta_vs_A0": {
+          "acc": -0.0019318488294792768,
+          "f1": -0.004682549839876482,
+          "acc_pp": -0.19318488294792768,
+          "f1_pp": -0.4682549839876482
+        },
+        "delta_vs_A3": {
+          "acc": -0.019598834341779003,
+          "f1": -0.026313395399431283,
+          "acc_pp": -1.9598834341779003,
+          "f1_pp": -2.631339539943128
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7827868852459017,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2201.7085976168655,
+        "median_reader_e2e_ms": 2030.44,
+        "p95_reader_e2e_ms": 3200.71,
+        "a3_count": 84,
+        "a0_count": 1007,
+        "a3_activation_rate": 0.076993583868011,
+        "a0_activation_rate": 0.923006416131989,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "b529eec6cfa0b2ad8bd91527fde8267dcb201d321a955d8aba116f3b1ab40309",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "acc_not_above_a0",
+          "f1_not_above_a0",
+          "rescues_not_above_regressions"
+        ]
+      }
+    },
+    {
+      "policy_id": "P5-T02",
+      "family": "TEXT_TOKEN_COUNT",
+      "description": "Non-empty and text_content_token_count <= 724.0",
+      "threshold": 724.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.2"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.2833847777586703,
+        "f1": 0.33902105474801375,
+        "precision": 0.4218399064351384,
+        "recall": 0.2833847777586703,
+        "delta_vs_A0": {
+          "acc": -0.007998009137695938,
+          "f1": -0.009322234597395118,
+          "acc_pp": -0.7998009137695938,
+          "f1_pp": -0.9322234597395118
+        },
+        "delta_vs_A3": {
+          "acc": -0.0331156964976948,
+          "f1": -0.03201825555668003,
+          "acc_pp": -3.3115696497694804,
+          "f1_pp": -3.201825555668003
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 0,
+          "regressions": 7,
+          "both_correct": 246,
+          "both_wrong": 594,
+          "discordant": 7,
+          "exact_two_sided_p": 0.015625
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.3969082555101685,
+        "f1": 0.3272350467097393,
+        "precision": 0.38714017219611896,
+        "recall": 0.2833847777586703,
+        "delta_vs_A0": {
+          "acc": -0.0025429090189079684,
+          "f1": -0.008092698536486531,
+          "acc_pp": -0.25429090189079684,
+          "f1_pp": -0.8092698536486531
+        },
+        "delta_vs_A3": {
+          "acc": -0.020209894531207695,
+          "f1": -0.029723544096041332,
+          "acc_pp": -2.0209894531207695,
+          "f1_pp": -2.972354409604133
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7909836065573771,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.024590163934426257,
+          "f1": 0.0,
+          "acc_pp": 2.4590163934426257,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2318.0073693858844,
+        "median_reader_e2e_ms": 2036.52,
+        "p95_reader_e2e_ms": 3648.31,
+        "a3_count": 170,
+        "a0_count": 921,
+        "a3_activation_rate": 0.15582034830430797,
+        "a0_activation_rate": 0.8441796516956921,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "5ade6f046727ddcc0b3a6ab44cbfb6203667f66b146dcaaef6f5f8dac2dd842e",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "acc_not_above_a0",
+          "f1_not_above_a0",
+          "rescues_not_above_regressions"
+        ]
+      }
+    },
+    {
+      "policy_id": "P5-T03",
+      "family": "TEXT_TOKEN_COUNT",
+      "description": "Non-empty and text_content_token_count <= 909.0",
+      "threshold": 909.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.3"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.28692669039149205,
+        "f1": 0.34398712917423035,
+        "precision": 0.4293761603561727,
+        "recall": 0.28692669039149205,
+        "delta_vs_A0": {
+          "acc": -0.0044560965048742185,
+          "f1": -0.004356160171178514,
+          "acc_pp": -0.44560965048742185,
+          "f1_pp": -0.43561601711785136
+        },
+        "delta_vs_A3": {
+          "acc": -0.029573783864873082,
+          "f1": -0.027052181130463426,
+          "acc_pp": -2.957378386487308,
+          "f1_pp": -2.7052181130463424
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 4,
+          "regressions": 8,
+          "both_correct": 245,
+          "both_wrong": 590,
+          "discordant": 12,
+          "exact_two_sided_p": 0.3876953125
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.3987414360784545,
+        "f1": 0.3317773471148037,
+        "precision": 0.39324742194432644,
+        "recall": 0.28692669039149205,
+        "delta_vs_A0": {
+          "acc": -0.0007097284506219492,
+          "f1": -0.0035503981314221056,
+          "acc_pp": -0.07097284506219492,
+          "f1_pp": -0.35503981314221056
+        },
+        "delta_vs_A3": {
+          "acc": -0.018376713962921676,
+          "f1": -0.025181243690976907,
+          "acc_pp": -1.8376713962921676,
+          "f1_pp": -2.5181243690976904
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7868852459016393,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.020491803278688492,
+          "f1": 0.0,
+          "acc_pp": 2.049180327868849,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2459.7314848762603,
+        "median_reader_e2e_ms": 2044.76,
+        "p95_reader_e2e_ms": 4011.01,
+        "a3_count": 251,
+        "a0_count": 840,
+        "a3_activation_rate": 0.23006416131989002,
+        "a0_activation_rate": 0.76993583868011,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "95db85f577d1ef721a2a0374de22d92f51121bb7ddb7407bae1ea4a33ff1fd54",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "acc_not_above_a0",
+          "f1_not_above_a0",
+          "rescues_not_above_regressions"
+        ]
+      }
+    },
+    {
+      "policy_id": "P5-T04",
+      "family": "TEXT_TOKEN_COUNT",
+      "description": "Non-empty and text_content_token_count <= 1023.0",
+      "threshold": 1023.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.4",
+        "target_activation_0.40",
+        "target_activation_0.45",
+        "target_activation_0.48"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.29042643739773255,
+        "f1": 0.34769073141467066,
+        "precision": 0.43308308534485823,
+        "recall": 0.29042643739773255,
+        "delta_vs_A0": {
+          "acc": -0.0009563494986337129,
+          "f1": -0.0006525579307382068,
+          "acc_pp": -0.09563494986337129,
+          "f1_pp": -0.06525579307382068
+        },
+        "delta_vs_A3": {
+          "acc": -0.026074036858632577,
+          "f1": -0.02334857889002312,
+          "acc_pp": -2.6074036858632574,
+          "f1_pp": -2.334857889002312
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 9,
+          "regressions": 10,
+          "both_correct": 243,
+          "both_wrong": 585,
+          "discordant": 19,
+          "exact_two_sided_p": 1.0
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4023750618477356,
+        "f1": 0.33559507841184105,
+        "precision": 0.39740095715004764,
+        "recall": 0.29042643739773255,
+        "delta_vs_A0": {
+          "acc": 0.0029238973186591077,
+          "f1": 0.00026733316561522447,
+          "acc_pp": 0.2923897318659108,
+          "f1_pp": 0.026733316561522447
+        },
+        "delta_vs_A3": {
+          "acc": -0.014743088193640619,
+          "f1": -0.021363512393939577,
+          "acc_pp": -1.4743088193640619,
+          "f1_pp": -2.1363512393939574
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7909836065573771,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.016393442622950838,
+          "f1": 0.0,
+          "acc_pp": 1.6393442622950838,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.024590163934426257,
+          "f1": 0.0,
+          "acc_pp": 2.4590163934426257,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 2648.288909257562,
+        "median_reader_e2e_ms": 2057.9,
+        "p95_reader_e2e_ms": 4432.43,
+        "a3_count": 343,
+        "a0_count": 748,
+        "a3_activation_rate": 0.31439046746104493,
+        "a0_activation_rate": 0.6856095325389551,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "5b5f32234e3a37bcb997944d6e90f35b7c155e42dffe2ed52a06337449329433",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "acc_not_above_a0",
+          "f1_not_above_a0",
+          "rescues_not_above_regressions"
+        ]
+      }
+    },
+    {
+      "policy_id": "P5-T05",
+      "family": "TEXT_TOKEN_COUNT",
+      "description": "Non-empty and text_content_token_count <= 1024.0",
+      "threshold": 1024.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.5",
+        "empirical_quantile_0.6",
+        "empirical_quantile_0.7",
+        "empirical_quantile_0.8",
+        "empirical_quantile_0.9"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3197421676279287,
+        "f1": 0.37483960689391776,
+        "precision": 0.4528789564897251,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.02835938073156241,
+          "f1": 0.026496317548508896,
+          "acc_pp": 2.835938073156241,
+          "f1_pp": 2.6496317548508896
+        },
+        "delta_vs_A3": {
+          "acc": 0.0032416933715635476,
+          "f1": 0.0038002965892239837,
+          "acc_pp": 0.32416933715635476,
+          "f1_pp": 0.3800296589223984
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 547,
+          "discordant": 70,
+          "exact_two_sided_p": 0.005582667351023375
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.3610954879744741,
+        "precision": 0.4147344808282628,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.025767742728248277,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.576774272824828
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.004136897168693476,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.41368971686934763
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3885.352850595784,
+        "median_reader_e2e_ms": 3752.08,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 836,
+        "a0_count": 255,
+        "a3_activation_rate": 0.766269477543538,
+        "a0_activation_rate": 0.23373052245646198,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "edbb1c36942e2dbe892921572cf0ebd0ae3ecc9e811e545c318ee9c67af65781",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P6-T01",
+      "family": "ACCEPTED_CHUNK_COUNT",
+      "description": "Non-empty and accepted_text_chunk_count >= 2.0",
+      "threshold": 2.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.1"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3209228051722026,
+        "f1": 0.37622368993890054,
+        "precision": 0.4545511972924007,
+        "recall": 0.3209228051722026,
+        "delta_vs_A0": {
+          "acc": 0.029540018275836355,
+          "f1": 0.027880400593491672,
+          "acc_pp": 2.9540018275836353,
+          "f1_pp": 2.788040059349167
+        },
+        "delta_vs_A3": {
+          "acc": 0.004422330915837491,
+          "f1": 0.005184379634206759,
+          "acc_pp": 0.4422330915837491,
+          "f1_pp": 0.5184379634206759
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 22,
+          "both_correct": 231,
+          "both_wrong": 547,
+          "discordant": 69,
+          "exact_two_sided_p": 0.0035448128470210523
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.36218736306576366,
+        "precision": 0.41562938223372414,
+        "recall": 0.3209228051722026,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.02685961781953783,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.685961781953783
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.005228772259983028,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.5228772259983028
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3882.036168652612,
+        "median_reader_e2e_ms": 3751.31,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 828,
+        "a0_count": 263,
+        "a3_activation_rate": 0.7589367552703942,
+        "a0_activation_rate": 0.24106324472960583,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "0c08772c7d09ad4071a0d6cfc8d550e7f65c9d1441e410eb457a33048cdc6bf6",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P6-T02",
+      "family": "ACCEPTED_CHUNK_COUNT",
+      "description": "Non-empty and accepted_text_chunk_count >= 3.0",
+      "threshold": 3.0,
+      "threshold_provenance": [
+        "empirical_quantile_0.2",
+        "empirical_quantile_0.3",
+        "empirical_quantile_0.4",
+        "empirical_quantile_0.5",
+        "empirical_quantile_0.6",
+        "empirical_quantile_0.7",
+        "empirical_quantile_0.8",
+        "empirical_quantile_0.9",
+        "target_activation_0.40",
+        "target_activation_0.45",
+        "target_activation_0.48"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3032348654063407,
+        "f1": 0.3584646629437132,
+        "precision": 0.4382933976095061,
+        "recall": 0.3032348654063407,
+        "delta_vs_A0": {
+          "acc": 0.01185207850997444,
+          "f1": 0.01012137359830434,
+          "acc_pp": 1.185207850997444,
+          "f1_pp": 1.012137359830434
+        },
+        "delta_vs_A3": {
+          "acc": -0.013265608850024424,
+          "f1": -0.012574647360980573,
+          "acc_pp": -1.3265608850024424,
+          "f1_pp": -1.2574647360980573
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 28,
+          "regressions": 18,
+          "both_correct": 235,
+          "both_wrong": 566,
+          "discordant": 46,
+          "exact_two_sided_p": 0.18392482137699062
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4095691393209631,
+        "f1": 0.3454471163405119,
+        "precision": 0.401312392186204,
+        "recall": 0.3032348654063407,
+        "delta_vs_A0": {
+          "acc": 0.010117974791886641,
+          "f1": 0.010119371094286067,
+          "acc_pp": 1.0117974791886641,
+          "f1_pp": 1.0119371094286067
+        },
+        "delta_vs_A3": {
+          "acc": -0.007549010720413085,
+          "f1": -0.011511474465268734,
+          "acc_pp": -0.7549010720413085,
+          "f1_pp": -1.1511474465268734
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7786885245901639,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.012295081967213073,
+          "f1": 0.0,
+          "acc_pp": 1.2295081967213073,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3584.1713473877176,
+        "median_reader_e2e_ms": 3505.17,
+        "p95_reader_e2e_ms": 8513.81,
+        "a3_count": 690,
+        "a0_count": 401,
+        "a3_activation_rate": 0.6324472960586618,
+        "a0_activation_rate": 0.3675527039413382,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "91a3a3b2a11d7d624f713a16d6e1156f0ad84c14ba3f547cf136dc513f68ba59",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T01",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.42596420645713806",
+      "threshold": 0.42596420645713806,
+      "threshold_provenance": [
+        "empirical_quantile_0.1"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3197421676279287,
+        "f1": 0.37483960689391776,
+        "precision": 0.4528789564897251,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.02835938073156241,
+          "f1": 0.026496317548508896,
+          "acc_pp": 2.835938073156241,
+          "f1_pp": 2.6496317548508896
+        },
+        "delta_vs_A3": {
+          "acc": 0.0032416933715635476,
+          "f1": 0.0038002965892239837,
+          "acc_pp": 0.32416933715635476,
+          "f1_pp": 0.3800296589223984
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 547,
+          "discordant": 70,
+          "exact_two_sided_p": 0.005582667351023375
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.3610954879744741,
+        "precision": 0.4147344808282628,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.025767742728248277,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.576774272824828
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.004136897168693476,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.41368971686934763
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3881.9598625114572,
+        "median_reader_e2e_ms": 3751.06,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 834,
+        "a0_count": 257,
+        "a3_activation_rate": 0.7644362969752521,
+        "a0_activation_rate": 0.23556370302474794,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "d7a4970ad93b94466f8e1a0b1db6e5fd9b92e9f7f3ef5d0e7afebc0f89653715",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T02",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.4733320474624634",
+      "threshold": 0.4733320474624634,
+      "threshold_provenance": [
+        "empirical_quantile_0.2"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3197421676279287,
+        "f1": 0.37432151483186676,
+        "precision": 0.4513693599680927,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.02835938073156241,
+          "f1": 0.025978225486457895,
+          "acc_pp": 2.835938073156241,
+          "f1_pp": 2.5978225486457895
+        },
+        "delta_vs_A3": {
+          "acc": 0.0032416933715635476,
+          "f1": 0.0032822045271729827,
+          "acc_pp": 0.32416933715635476,
+          "f1_pp": 0.32822045271729827
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 547,
+          "discordant": 70,
+          "exact_two_sided_p": 0.005582667351023375
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.36061466841658535,
+        "precision": 0.41346811600130623,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.02528692317035952,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.528692317035952
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.00365607761080472,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.365607761080472
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3863.6384692942256,
+        "median_reader_e2e_ms": 3748.54,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 825,
+        "a0_count": 266,
+        "a3_activation_rate": 0.7561869844179652,
+        "a0_activation_rate": 0.24381301558203483,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "07bb8bafa77d713b479924f2b42566011cc25f99536ab4c8d2f15630ccff1b6a",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T03",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.506866455078125",
+      "threshold": 0.506866455078125,
+      "threshold_provenance": [
+        "empirical_quantile_0.3"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3197421676279287,
+        "f1": 0.37432151483186676,
+        "precision": 0.4513693599680927,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.02835938073156241,
+          "f1": 0.025978225486457895,
+          "acc_pp": 2.835938073156241,
+          "f1_pp": 2.5978225486457895
+        },
+        "delta_vs_A3": {
+          "acc": 0.0032416933715635476,
+          "f1": 0.0032822045271729827,
+          "acc_pp": 0.32416933715635476,
+          "f1_pp": 0.32822045271729827
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 47,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 547,
+          "discordant": 70,
+          "exact_two_sided_p": 0.005582667351023375
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.42146802564698055,
+        "f1": 0.36061466841658535,
+        "precision": 0.41346811600130623,
+        "recall": 0.3197421676279287,
+        "delta_vs_A0": {
+          "acc": 0.022016861117904074,
+          "f1": 0.02528692317035952,
+          "acc_pp": 2.2016861117904076,
+          "f1_pp": 2.528692317035952
+        },
+        "delta_vs_A3": {
+          "acc": 0.0043498756056043475,
+          "f1": 0.00365607761080472,
+          "acc_pp": 0.43498756056043475,
+          "f1_pp": 0.365607761080472
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3840.059752520623,
+        "median_reader_e2e_ms": 3745.29,
+        "p95_reader_e2e_ms": 8560.82,
+        "a3_count": 814,
+        "a0_count": 277,
+        "a3_activation_rate": 0.7461044912923923,
+        "a0_activation_rate": 0.2538955087076077,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "ac96d408c8f358e62a39de7d47ca4ffc35e75362dedddd782d7b1af66a434b6f",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T04",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.542734682559967",
+      "threshold": 0.542734682559967,
+      "threshold_provenance": [
+        "empirical_quantile_0.4"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3185615300836548,
+        "f1": 0.3729393448249559,
+        "precision": 0.449702693301426,
+        "recall": 0.3185615300836548,
+        "delta_vs_A0": {
+          "acc": 0.027178743187288523,
+          "f1": 0.02459605547954702,
+          "acc_pp": 2.7178743187288523,
+          "f1_pp": 2.459605547954702
+        },
+        "delta_vs_A3": {
+          "acc": 0.0020610558272896595,
+          "f1": 0.001900034520262106,
+          "acc_pp": 0.20610558272896595,
+          "f1_pp": 0.1900034520262106
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 46,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 548,
+          "discordant": 69,
+          "exact_two_sided_p": 0.007620521855025697
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.4196348450786946,
+        "f1": 0.3590440665081246,
+        "precision": 0.4113134389952067,
+        "recall": 0.3185615300836548,
+        "delta_vs_A0": {
+          "acc": 0.02018368054961811,
+          "f1": 0.023716321261898765,
+          "acc_pp": 2.018368054961811,
+          "f1_pp": 2.3716321261898763
+        },
+        "delta_vs_A3": {
+          "acc": 0.002516695037318384,
+          "f1": 0.002085475702343964,
+          "acc_pp": 0.2516695037318384,
+          "f1_pp": 0.2085475702343964
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3816.068084326306,
+        "median_reader_e2e_ms": 3743.74,
+        "p95_reader_e2e_ms": 8546.0,
+        "a3_count": 805,
+        "a0_count": 286,
+        "a3_activation_rate": 0.7378551787351054,
+        "a0_activation_rate": 0.2621448212648946,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "1e916d9db81a8aed8d2f99050de42584301202fc85377e2c20b8caf13fa45153",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T05",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.5786988735198975",
+      "threshold": 0.5786988735198975,
+      "threshold_provenance": [
+        "empirical_quantile_0.5"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31620025499510696,
+        "f1": 0.3709440664554786,
+        "precision": 0.44861242207848506,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.02481746809874069,
+          "f1": 0.022600777110069747,
+          "acc_pp": 2.4817468098740694,
+          "f1_pp": 2.260077711006975
+        },
+        "delta_vs_A3": {
+          "acc": -0.0003002192612581722,
+          "f1": -9.524384921516527e-05,
+          "acc_pp": -0.030021926125817222,
+          "f1_pp": -0.009524384921516527
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 44,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 550,
+          "discordant": 67,
+          "exact_two_sided_p": 0.013933875024287792
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41780166451040857,
+        "f1": 0.3570954879744741,
+        "precision": 0.41014030012382174,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.01835049998133209,
+          "f1": 0.021767742728248274,
+          "acc_pp": 1.8350499981332091,
+          "f1_pp": 2.1767742728248276
+        },
+        "delta_vs_A3": {
+          "acc": 0.0006835144690323647,
+          "f1": 0.0001368971686934728,
+          "acc_pp": 0.06835144690323647,
+          "f1_pp": 0.01368971686934728
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3771.293308890926,
+        "median_reader_e2e_ms": 3732.24,
+        "p95_reader_e2e_ms": 8513.81,
+        "a3_count": 787,
+        "a0_count": 304,
+        "a3_activation_rate": 0.7213565536205316,
+        "a0_activation_rate": 0.27864344637946836,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "511fad0a3a911e428702f955fd25ae944e22b743ed6bf47e20661483e9cc5463",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T06",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.6046266555786133",
+      "threshold": 0.6046266555786133,
+      "threshold_provenance": [
+        "empirical_quantile_0.6"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31620025499510696,
+        "f1": 0.3709440664554786,
+        "precision": 0.44861242207848506,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.02481746809874069,
+          "f1": 0.022600777110069747,
+          "acc_pp": 2.4817468098740694,
+          "f1_pp": 2.260077711006975
+        },
+        "delta_vs_A3": {
+          "acc": -0.0003002192612581722,
+          "f1": -9.524384921516527e-05,
+          "acc_pp": -0.030021926125817222,
+          "f1_pp": -0.009524384921516527
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 44,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 550,
+          "discordant": 67,
+          "exact_two_sided_p": 0.013933875024287792
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41871825479455155,
+        "f1": 0.3573337104481062,
+        "precision": 0.41076934966388895,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.019267090265475073,
+          "f1": 0.022005965201880362,
+          "acc_pp": 1.9267090265475073,
+          "f1_pp": 2.200596520188036
+        },
+        "delta_vs_A3": {
+          "acc": 0.0016001047531753465,
+          "f1": 0.00037511964232556094,
+          "acc_pp": 0.16001047531753465,
+          "f1_pp": 0.037511964232556094
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3745.1050229147572,
+        "median_reader_e2e_ms": 3720.47,
+        "p95_reader_e2e_ms": 8494.24,
+        "a3_count": 774,
+        "a0_count": 317,
+        "a3_activation_rate": 0.7094408799266728,
+        "a0_activation_rate": 0.2905591200733272,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "076a029fb6cdfcd87eef26d41453768843ba2735c449c4d4720987953e4cc068",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T07",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.6310741305351257",
+      "threshold": 0.6310741305351257,
+      "threshold_provenance": [
+        "empirical_quantile_0.7"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.31620025499510696,
+        "f1": 0.3709440664554786,
+        "precision": 0.44861242207848506,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.02481746809874069,
+          "f1": 0.022600777110069747,
+          "acc_pp": 2.4817468098740694,
+          "f1_pp": 2.260077711006975
+        },
+        "delta_vs_A3": {
+          "acc": -0.0003002192612581722,
+          "f1": -9.524384921516527e-05,
+          "acc_pp": -0.030021926125817222,
+          "f1_pp": -0.009524384921516527
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 44,
+          "regressions": 23,
+          "both_correct": 230,
+          "both_wrong": 550,
+          "discordant": 67,
+          "exact_two_sided_p": 0.013933875024287792
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41871825479455155,
+        "f1": 0.3573337104481062,
+        "precision": 0.41076934966388895,
+        "recall": 0.31620025499510696,
+        "delta_vs_A0": {
+          "acc": 0.019267090265475073,
+          "f1": 0.022005965201880362,
+          "acc_pp": 1.9267090265475073,
+          "f1_pp": 2.200596520188036
+        },
+        "delta_vs_A3": {
+          "acc": 0.0016001047531753465,
+          "f1": 0.00037511964232556094,
+          "acc_pp": 0.16001047531753465,
+          "f1_pp": 0.037511964232556094
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7745901639344263,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": 0.0,
+          "f1": 0.0,
+          "acc_pp": 0.0,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.008196721311475419,
+          "f1": 0.0,
+          "acc_pp": 0.8196721311475419,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3711.787057745188,
+        "median_reader_e2e_ms": 3701.71,
+        "p95_reader_e2e_ms": 8488.69,
+        "a3_count": 763,
+        "a0_count": 328,
+        "a3_activation_rate": 0.6993583868011,
+        "a0_activation_rate": 0.30064161319890004,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "d26caa3e68c21f31dbe00865e1f3542e7a9f79ac2a78c07286cb264ea10e6a59",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T08",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.6645506620407104",
+      "threshold": 0.6645506620407104,
+      "threshold_provenance": [
+        "empirical_quantile_0.8"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3149366148934903,
+        "f1": 0.36997408157390604,
+        "precision": 0.4483215341424979,
+        "recall": 0.3149366148934903,
+        "delta_vs_A0": {
+          "acc": 0.02355382799712402,
+          "f1": 0.021630792228497175,
+          "acc_pp": 2.355382799712402,
+          "f1_pp": 2.1630792228497175
+        },
+        "delta_vs_A3": {
+          "acc": -0.001563859362874842,
+          "f1": -0.0010652287307877373,
+          "acc_pp": -0.1563859362874842,
+          "f1_pp": -0.10652287307877373
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 40,
+          "regressions": 20,
+          "both_correct": 233,
+          "both_wrong": 554,
+          "discordant": 60,
+          "exact_two_sided_p": 0.01348929373119186
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.416820635027302,
+        "f1": 0.3561432747860965,
+        "precision": 0.4097562408829282,
+        "recall": 0.3149366148934903,
+        "delta_vs_A0": {
+          "acc": 0.017369470498225514,
+          "f1": 0.020815529539870647,
+          "acc_pp": 1.7369470498225514,
+          "f1_pp": 2.0815529539870647
+        },
+        "delta_vs_A3": {
+          "acc": -0.0002975150140742122,
+          "f1": -0.0008153160196841536,
+          "acc_pp": -0.02975150140742122,
+          "f1_pp": -0.08153160196841536
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3659.425600366636,
+        "median_reader_e2e_ms": 3648.31,
+        "p95_reader_e2e_ms": 8485.12,
+        "a3_count": 739,
+        "a0_count": 352,
+        "a3_activation_rate": 0.6773602199816682,
+        "a0_activation_rate": 0.3226397800183318,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "b002960d86d2777caa348fc509fff016090313dafe456aa21a6b20bf8b49a781",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T09",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.7098796367645264",
+      "threshold": 0.7098796367645264,
+      "threshold_provenance": [
+        "empirical_quantile_0.9"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3137559773492164,
+        "f1": 0.36858711902189495,
+        "precision": 0.44664086187359037,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.022373190452850134,
+          "f1": 0.02024382967648608,
+          "acc_pp": 2.2373190452850134,
+          "f1_pp": 2.024382967648608
+        },
+        "delta_vs_A3": {
+          "acc": -0.00274449690714873,
+          "f1": -0.0024521912827988324,
+          "acc_pp": -0.274449690714873,
+          "f1_pp": -0.24521912827988324
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 39,
+          "regressions": 20,
+          "both_correct": 233,
+          "both_wrong": 555,
+          "discordant": 59,
+          "exact_two_sided_p": 0.018337087779101986
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41590404474315895,
+        "f1": 0.3548081613014503,
+        "precision": 0.4082201425726364,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.016452880214082477,
+          "f1": 0.019480416055224492,
+          "acc_pp": 1.6452880214082477,
+          "f1_pp": 1.9480416055224492
+        },
+        "delta_vs_A3": {
+          "acc": -0.0012141052982172496,
+          "f1": -0.002150429504330309,
+          "acc_pp": -0.12141052982172496,
+          "f1_pp": -0.2150429504330309
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3637.7537305224564,
+        "median_reader_e2e_ms": 3630.25,
+        "p95_reader_e2e_ms": 8485.12,
+        "a3_count": 727,
+        "a0_count": 364,
+        "a3_activation_rate": 0.6663611365719523,
+        "a0_activation_rate": 0.3336388634280477,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "5077de25cad67b3026f6f804d66536a200977855ad787c813a38f2fde0211082",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    },
+    {
+      "policy_id": "P8-T10",
+      "family": "NEW_PAGE_OR_TOP1_BGE",
+      "description": "Non-empty and top1_bge_score >=_OR_NEW_PAGE 0.8613592386245728",
+      "threshold": 0.8613592386245728,
+      "threshold_provenance": [
+        "target_activation_0.40",
+        "target_activation_0.45",
+        "target_activation_0.48"
+      ],
+      "primary_answerable847": {
+        "n": 847,
+        "acc": 0.3137559773492164,
+        "f1": 0.36884290467007114,
+        "precision": 0.4473927825164752,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.022373190452850134,
+          "f1": 0.020499615324662268,
+          "acc_pp": 2.2373190452850134,
+          "f1_pp": 2.049961532466227
+        },
+        "delta_vs_A3": {
+          "acc": -0.00274449690714873,
+          "f1": -0.0021964056346226446,
+          "acc_pp": -0.274449690714873,
+          "f1_pp": -0.21964056346226446
+        },
+        "mcnemar_vs_A0": {
+          "n": 847,
+          "rescues": 38,
+          "regressions": 19,
+          "both_correct": 234,
+          "both_wrong": 556,
+          "discordant": 57,
+          "exact_two_sided_p": 0.01634810389737615
+        }
+      },
+      "secondary_full1091": {
+        "n": 1091,
+        "acc": 0.41590404474315895,
+        "f1": 0.35504517410125086,
+        "precision": 0.40884817356120967,
+        "recall": 0.3137559773492164,
+        "delta_vs_A0": {
+          "acc": 0.016452880214082477,
+          "f1": 0.019717428855025032,
+          "acc_pp": 1.6452880214082477,
+          "f1_pp": 1.9717428855025032
+        },
+        "delta_vs_A3": {
+          "acc": -0.0012141052982172496,
+          "f1": -0.001913416704529769,
+          "acc_pp": -0.12141052982172496,
+          "f1_pp": -0.1913416704529769
+        }
+      },
+      "diagnostic_unanswerable244": {
+        "n": 244,
+        "acc": 0.7704918032786885,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "delta_vs_A0": {
+          "acc": -0.004098360655737765,
+          "f1": 0.0,
+          "acc_pp": -0.4098360655737765,
+          "f1_pp": 0.0
+        },
+        "delta_vs_A3": {
+          "acc": 0.004098360655737654,
+          "f1": 0.0,
+          "acc_pp": 0.4098360655737654,
+          "f1_pp": 0.0
+        },
+        "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+      },
+      "latency_estimate_full1091": {
+        "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+        "n": 1091,
+        "mean_reader_e2e_ms": 3598.4134647112737,
+        "median_reader_e2e_ms": 3600.97,
+        "p95_reader_e2e_ms": 8472.91,
+        "a3_count": 711,
+        "a0_count": 380,
+        "a3_activation_rate": 0.6516956920256646,
+        "a0_activation_rate": 0.3483043079743354,
+        "deployment_pass_not_claimed_from_estimate": true
+      },
+      "choices_sha256": "47fc3c84e25eb93c09a9b47a465f1d0da978d349d5bbd90a5a0102251867e314",
+      "selection_gate": {
+        "eligible": false,
+        "failure_reasons": [
+          "latency",
+          "activation_bound"
+        ]
+      }
+    }
+  ]
+}

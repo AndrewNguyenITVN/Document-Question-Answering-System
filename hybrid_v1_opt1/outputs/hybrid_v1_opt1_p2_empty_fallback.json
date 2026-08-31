@@ -1,0 +1,94 @@
+{
+  "policy_id": "P2",
+  "family": "EMPTY_FALLBACK",
+  "description": "A3 only when text channel is non-empty",
+  "threshold": null,
+  "threshold_provenance": [],
+  "primary_answerable847": {
+    "n": 847,
+    "acc": 0.3197421676279287,
+    "f1": 0.37483960689391776,
+    "precision": 0.4528789564897251,
+    "recall": 0.3197421676279287,
+    "delta_vs_A0": {
+      "acc": 0.02835938073156241,
+      "f1": 0.026496317548508896,
+      "acc_pp": 2.835938073156241,
+      "f1_pp": 2.6496317548508896
+    },
+    "delta_vs_A3": {
+      "acc": 0.0032416933715635476,
+      "f1": 0.0038002965892239837,
+      "acc_pp": 0.32416933715635476,
+      "f1_pp": 0.3800296589223984
+    },
+    "mcnemar_vs_A0": {
+      "n": 847,
+      "rescues": 47,
+      "regressions": 23,
+      "both_correct": 230,
+      "both_wrong": 547,
+      "discordant": 70,
+      "exact_two_sided_p": 0.005582667351023375
+    }
+  },
+  "secondary_full1091": {
+    "n": 1091,
+    "acc": 0.42146802564698055,
+    "f1": 0.3610954879744741,
+    "precision": 0.4147344808282628,
+    "recall": 0.3197421676279287,
+    "delta_vs_A0": {
+      "acc": 0.022016861117904074,
+      "f1": 0.025767742728248277,
+      "acc_pp": 2.2016861117904076,
+      "f1_pp": 2.576774272824828
+    },
+    "delta_vs_A3": {
+      "acc": 0.0043498756056043475,
+      "f1": 0.004136897168693476,
+      "acc_pp": 0.43498756056043475,
+      "f1_pp": 0.41368971686934763
+    }
+  },
+  "diagnostic_unanswerable244": {
+    "n": 244,
+    "acc": 0.7745901639344263,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "delta_vs_A0": {
+      "acc": 0.0,
+      "f1": 0.0,
+      "acc_pp": 0.0,
+      "f1_pp": 0.0
+    },
+    "delta_vs_A3": {
+      "acc": 0.008196721311475419,
+      "f1": 0.0,
+      "acc_pp": 0.8196721311475419,
+      "f1_pp": 0.0
+    },
+    "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+  },
+  "latency_estimate_full1091": {
+    "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+    "n": 1091,
+    "mean_reader_e2e_ms": 3885.352850595784,
+    "median_reader_e2e_ms": 3752.08,
+    "p95_reader_e2e_ms": 8560.82,
+    "a3_count": 836,
+    "a0_count": 255,
+    "a3_activation_rate": 0.766269477543538,
+    "a0_activation_rate": 0.23373052245646198,
+    "deployment_pass_not_claimed_from_estimate": true
+  },
+  "choices_sha256": "edbb1c36942e2dbe892921572cf0ebd0ae3ecc9e811e545c318ee9c67af65781",
+  "selection_gate": {
+    "eligible": false,
+    "failure_reasons": [
+      "latency",
+      "activation_bound"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "starting_commit_required": "b55d28e42202276baa03121f8f952a3ed1065e92",
+  "current_branch_start_is_ancestor": true,
+  "dataset_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+  "rows": 1091,
+  "unique_samples": 1091,
+  "answerable": 847,
+  "unanswerable": 244,
+  "documents": 135,
+  "hashes": {
+    "stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e",
+    "a0_evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "a3_raw_sha256": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "a3_evaluated_sha256": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967"
+  },
+  "pairing_sha256": "3d6b755bffcf5dd218c78e3d7b95991da727878a1bf37ac4abd2fca8b2f88171",
+  "offline_firewall": {
+    "qwen_calls": 0,
+    "openai_calls": 0,
+    "evaluator_calls": 0,
+    "colpali_reruns": 0,
+    "bge_query_reruns": 0,
+    "a1_a2_evaluations": 0,
+    "new_generation": 0
+  }
+}

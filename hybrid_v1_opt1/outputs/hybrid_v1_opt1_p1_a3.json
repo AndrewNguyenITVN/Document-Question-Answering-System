@@ -1,0 +1,94 @@
+{
+  "policy_id": "P1",
+  "family": "ALWAYS_A3",
+  "description": "Always route to A3",
+  "threshold": null,
+  "threshold_provenance": [],
+  "primary_answerable847": {
+    "n": 847,
+    "acc": 0.3165004742563651,
+    "f1": 0.3710393103046938,
+    "precision": 0.44828746102866435,
+    "recall": 0.3165004742563651,
+    "delta_vs_A0": {
+      "acc": 0.025117687359998864,
+      "f1": 0.022696020959284913,
+      "acc_pp": 2.5117687359998864,
+      "f1_pp": 2.2696020959284913
+    },
+    "delta_vs_A3": {
+      "acc": 0.0,
+      "f1": 0.0,
+      "acc_pp": 0.0,
+      "f1_pp": 0.0
+    },
+    "mcnemar_vs_A0": {
+      "n": 847,
+      "rescues": 49,
+      "regressions": 28,
+      "both_correct": 225,
+      "both_wrong": 545,
+      "discordant": 77,
+      "exact_two_sided_p": 0.02203345876482212
+    }
+  },
+  "secondary_full1091": {
+    "n": 1091,
+    "acc": 0.4171181500413762,
+    "f1": 0.35695859080578063,
+    "precision": 0.40927618579410885,
+    "recall": 0.3165004742563651,
+    "delta_vs_A0": {
+      "acc": 0.017666985512299727,
+      "f1": 0.0216308455595548,
+      "acc_pp": 1.7666985512299727,
+      "f1_pp": 2.1630845559554803
+    },
+    "delta_vs_A3": {
+      "acc": 0.0,
+      "f1": 0.0,
+      "acc_pp": 0.0,
+      "f1_pp": 0.0
+    }
+  },
+  "diagnostic_unanswerable244": {
+    "n": 244,
+    "acc": 0.7663934426229508,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "delta_vs_A0": {
+      "acc": -0.008196721311475419,
+      "f1": 0.0,
+      "acc_pp": -0.8196721311475419,
+      "f1_pp": 0.0
+    },
+    "delta_vs_A3": {
+      "acc": 0.0,
+      "f1": 0.0,
+      "acc_pp": 0.0,
+      "f1_pp": 0.0
+    },
+    "f1_artifact_caveat": "MMLongBench unanswerable F1 aggregation artifact; ACC is descriptive only."
+  },
+  "latency_estimate_full1091": {
+    "method": "ESTIMATED_LATENCY_USING_ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY",
+    "n": 1091,
+    "mean_reader_e2e_ms": 3900.128139321723,
+    "median_reader_e2e_ms": 3751.31,
+    "p95_reader_e2e_ms": 8560.82,
+    "a3_count": 1091,
+    "a0_count": 0,
+    "a3_activation_rate": 1.0,
+    "a0_activation_rate": 0.0,
+    "deployment_pass_not_claimed_from_estimate": true
+  },
+  "choices_sha256": "6e1c6730d619719aff46201b4a05572051bd3dc458aa3b26178ad6df6df80d8f",
+  "selection_gate": {
+    "eligible": false,
+    "failure_reasons": [
+      "latency",
+      "activation_bound"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "timing": "ALL_ROUTER_FEATURES_AVAILABLE_BEFORE_QWEN_GENERATION",
+  "source": "hybrid_v1_p1/outputs/hybrid_v1_a3_raw.jsonl",
+  "allowed_features": {
+    "EMPTY_TEXT_CHANNEL": "accepted_text_chunk_count == 0",
+    "accepted_text_chunk_count": "count of accepted text_evidence_provenance records",
+    "text_content_token_count": "frozen text_evidence_content_tokens",
+    "top1_bge_score": "highest-ranked accepted frozen BGE score",
+    "top1_top2_bge_margin": "top1 score minus top2 score when top2 exists",
+    "top1_top3_bge_margin": "top1 score minus top3 score when top3 exists",
+    "NEW_PAGE_RELATIVE_TO_C3": "any accepted chunk with inside_visual_C3=false",
+    "distinct_text_evidence_pages": "distinct page_idx among accepted chunks",
+    "accepted_chunks_inside_c3": "accepted records with inside_visual_C3=true",
+    "accepted_chunks_outside_c3": "accepted records with inside_visual_C3=false"
+  },
+  "forbidden_features_verified_absent": [
+    "gold_answer",
+    "gold_evidence_page",
+    "official_evaluator_output",
+    "A0_correctness",
+    "A3_correctness",
+    "A3_generated_answer_length",
+    "A3_token_ceiling",
+    "A3_post_reader_latency"
+  ],
+  "feature_population_sha256": "8b26226135bbe4543390f59cfbb4a7710f9cb57ca43c44a7ff8983dc64a14425"
+}

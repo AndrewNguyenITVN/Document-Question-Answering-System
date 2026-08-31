@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-OPT-1_OFFLINE_DETERMINISTIC_ROUTING_SEARCH",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_ROUTING_OPTIMIZATION",
+    "OUTCOME_GUIDED_POLICY_SELECTION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "starting_commit": "b55d28e42202276baa03121f8f952a3ed1065e92",
+  "dataset_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+  "population": {
+    "full": 1091,
+    "answerable": 847,
+    "unanswerable": 244,
+    "documents": 135
+  },
+  "frozen_identities": {
+    "a0_evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "a3_raw_sha256": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "a3_evaluated_sha256": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967",
+    "stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e"
+  },
+  "offline_firewall": {
+    "qwen_calls": 0,
+    "openai_calls": 0,
+    "evaluator_calls": 0,
+    "colpali_reruns": 0,
+    "bge_query_reruns": 0,
+    "a1_a2_evaluations": 0,
+    "new_generation": 0
+  },
+  "latency": {
+    "gate_ms": 3000.0,
+    "a0_locked_mean_ms": 2148.64912923923,
+    "a3_locked_mean_ms": 3900.128139321723,
+    "preferred_method": "ALIGNED_PER_SAMPLE_HISTORICAL_TELEMETRY"
+  },
+  "threshold_quantiles": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  "target_a3_activation_rates": [0.4, 0.45, 0.48],
+  "statistics": {
+    "paired_bootstrap_draws": 10000,
+    "paired_bootstrap_seed": 20260914,
+    "cluster_bootstrap_draws": 10000,
+    "cluster_bootstrap_seed": 20260915,
+    "cluster": "doc_id"
+  },
+  "selection": {
+    "primary_population": "answerable847",
+    "primary_objective": "MAXIMIZE_F1",
+    "secondary_acc_band_f1_pp": 0.25,
+    "simplicity_tie_f1_pp": 0.10,
+    "requirements": [
+      "estimated_mean_reader_e2e_ms <= 3000",
+      "ACC > ALWAYS_A0_ACC",
+      "F1 > ALWAYS_A0_F1",
+      "rescues > regressions",
+      "A3_activation_rate <= aggregate_latency_feasible_bound"
+    ]
+  }
+}

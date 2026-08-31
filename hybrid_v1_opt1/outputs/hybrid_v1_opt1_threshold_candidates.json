@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "construction": "FEATURE_DISTRIBUTION_ONLY_BEFORE_QUALITY_RANKING",
+  "quantiles": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "target_a3_activation_rates": [
+    0.4,
+    0.45,
+    0.48
+  ],
+  "families": {
+    "P3": {
+      "status": "APPLICABLE",
+      "feature": "top1_bge_score",
+      "direction": ">=",
+      "available_n": 836,
+      "thresholds": [
+        {
+          "value": 0.42596420645713806,
+          "provenance": [
+            "empirical_quantile_0.1"
+          ]
+        },
+        {
+          "value": 0.4733320474624634,
+          "provenance": [
+            "empirical_quantile_0.2"
+          ]
+        },
+        {
+          "value": 0.506866455078125,
+          "provenance": [
+            "empirical_quantile_0.3"
+          ]
+        },
+        {
+          "value": 0.5345984697341919,
+          "provenance": [
+            "target_activation_0.48"
+          ]
+        },
+        {
+          "value": 0.542734682559967,
+          "provenance": [
+            "empirical_quantile_0.4"
+          ]
+        },
+        {
+          "value": 0.5465654134750366,
+          "provenance": [
+            "target_activation_0.45"
+          ]
+        },
+        {
+          "value": 0.5733949542045593,
+          "provenance": [
+            "target_activation_0.40"
+          ]
+        },
+        {
+          "value": 0.5786988735198975,
+          "provenance": [
+            "empirical_quantile_0.5"
+          ]
+        },
+        {
+          "value": 0.6046266555786133,
+          "provenance": [
+            "empirical_quantile_0.6"
+          ]
+        },
+        {
+          "value": 0.6310741305351257,
+          "provenance": [
+            "empirical_quantile_0.7"
+          ]
+        },
+        {
+          "value": 0.6645506620407104,
+          "provenance": [
+            "empirical_quantile_0.8"
+          ]
+        },
+        {
+          "value": 0.7098796367645264,
+          "provenance": [
+            "empirical_quantile_0.9"
+          ]
+        }
+      ]
+    },
+    "P4": {
+      "status": "APPLICABLE",
+      "feature": "top1_top2_bge_margin",
+      "direction": ">=",
+      "available_n": 828,
+      "thresholds": [
+        {
+          "value": 0.0024100542068481445,
+          "provenance": [
+            "empirical_quantile_0.1"
+          ]
+        },
+        {
+          "value": 0.00520247220993042,
+          "provenance": [
+            "empirical_quantile_0.2"
+          ]
+        },
+        {
+          "value": 0.009168028831481934,
+          "provenance": [
+            "empirical_quantile_0.3"
+          ]
+        },
+        {
+          "value": 0.012410283088684082,
+          "provenance": [
+            "target_activation_0.48"
+          ]
+        },
+        {
+          "value": 0.013627290725708008,
+          "provenance": [
+            "empirical_quantile_0.4"
+          ]
+        },
+        {
+          "value": 0.013978898525238037,
+          "provenance": [
+            "target_activation_0.45"
+          ]
+        },
+        {
+          "value": 0.017048239707946777,
+          "provenance": [
+            "target_activation_0.40"
+          ]
+        },
+        {
+          "value": 0.0182037353515625,
+          "provenance": [
+            "empirical_quantile_0.5"
+          ]
+        },
+        {
+          "value": 0.025533169507980347,
+          "provenance": [
+            "empirical_quantile_0.6"
+          ]
+        },
+        {
+          "value": 0.033384859561920166,
+          "provenance": [
+            "empirical_quantile_0.7"
+          ]
+        },
+        {
+          "value": 0.04536724090576172,
+          "provenance": [
+            "empirical_quantile_0.8"
+          ]
+        },
+        {
+          "value": 0.06712931394577026,
+          "provenance": [
+            "empirical_quantile_0.9"
+          ]
+        }
+      ]
+    },
+    "P5": {
+      "status": "APPLICABLE",
+      "feature": "text_content_token_count",
+      "direction": "<=",
+      "available_n": 836,
+      "thresholds": [
+        {
+          "value": 471.0,
+          "provenance": [
+            "empirical_quantile_0.1"
+          ]
+        },
+        {
+          "value": 724.0,
+          "provenance": [
+            "empirical_quantile_0.2"
+          ]
+        },
+        {
+          "value": 909.0,
+          "provenance": [
+            "empirical_quantile_0.3"
+          ]
+        },
+        {
+          "value": 1023.0,
+          "provenance": [
+            "empirical_quantile_0.4",
+            "target_activation_0.40",
+            "target_activation_0.45",
+            "target_activation_0.48"
+          ]
+        },
+        {
+          "value": 1024.0,
+          "provenance": [
+            "empirical_quantile_0.5",
+            "empirical_quantile_0.6",
+            "empirical_quantile_0.7",
+            "empirical_quantile_0.8",
+            "empirical_quantile_0.9"
+          ]
+        }
+      ]
+    },
+    "P6": {
+      "status": "APPLICABLE",
+      "feature": "accepted_text_chunk_count",
+      "direction": ">=",
+      "available_n": 836,
+      "thresholds": [
+        {
+          "value": 2.0,
+          "provenance": [
+            "empirical_quantile_0.1"
+          ]
+        },
+        {
+          "value": 3.0,
+          "provenance": [
+            "empirical_quantile_0.2",
+            "empirical_quantile_0.3",
+            "empirical_quantile_0.4",
+            "empirical_quantile_0.5",
+            "empirical_quantile_0.6",
+            "empirical_quantile_0.7",
+            "empirical_quantile_0.8",
+            "empirical_quantile_0.9",
+            "target_activation_0.40",
+            "target_activation_0.45",
+            "target_activation_0.48"
+          ]
+        }
+      ]
+    },
+    "P8": {
+      "status": "APPLICABLE",
+      "feature": "top1_bge_score",
+      "direction": ">=_OR_NEW_PAGE",
+      "available_n": 836,
+      "thresholds": [
+        {
+          "value": 0.42596420645713806,
+          "provenance": [
+            "empirical_quantile_0.1"
+          ]
+        },
+        {
+          "value": 0.4733320474624634,
+          "provenance": [
+            "empirical_quantile_0.2"
+          ]
+        },
+        {
+          "value": 0.506866455078125,
+          "provenance": [
+            "empirical_quantile_0.3"
+          ]
+        },
+        {
+          "value": 0.542734682559967,
+          "provenance": [
+            "empirical_quantile_0.4"
+          ]
+        },
+        {
+          "value": 0.5786988735198975,
+          "provenance": [
+            "empirical_quantile_0.5"
+          ]
+        },
+        {
+          "value": 0.6046266555786133,
+          "provenance": [
+            "empirical_quantile_0.6"
+          ]
+        },
+        {
+          "value": 0.6310741305351257,
+          "provenance": [
+            "empirical_quantile_0.7"
+          ]
+        },
+        {
+          "value": 0.6645506620407104,
+          "provenance": [
+            "empirical_quantile_0.8"
+          ]
+        },
+        {
+          "value": 0.7098796367645264,
+          "provenance": [
+            "empirical_quantile_0.9"
+          ]
+        },
+        {
+          "value": 0.8613592386245728,
+          "provenance": [
+            "target_activation_0.40",
+            "target_activation_0.45",
+            "target_activation_0.48"
+          ]
+        }
+      ]
+    }
+  },
+  "candidate_threshold_count": 41
+}
