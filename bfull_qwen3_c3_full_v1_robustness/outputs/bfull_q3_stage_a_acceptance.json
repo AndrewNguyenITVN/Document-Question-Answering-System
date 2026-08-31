@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "01_R5_tag_exact": {
+      "pass": true,
+      "evidence": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0"
+    },
+    "02_R5_commit_exact": {
+      "pass": true,
+      "evidence": true
+    },
+    "03_starting_head_exact": {
+      "pass": true,
+      "evidence": "f5e1ebf87e5739deef38bc6d2240a2c5e85271c0"
+    },
+    "04_R5_artifacts_unchanged": {
+      "pass": true,
+      "evidence": true
+    },
+    "05_PHASE2_unchanged": {
+      "pass": true,
+      "evidence": true
+    },
+    "06_paper_unchanged": {
+      "pass": true,
+      "evidence": true
+    },
+    "07_V1_revision": {
+      "pass": true,
+      "evidence": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86"
+    },
+    "08_QA_hash": {
+      "pass": true,
+      "evidence": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876"
+    },
+    "09_PDF_hash": {
+      "pass": true,
+      "evidence": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34"
+    },
+    "10_n_1091": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "11_docs_135": {
+      "pass": true,
+      "evidence": 135
+    },
+    "12_answerable_847": {
+      "pass": true,
+      "evidence": 847
+    },
+    "13_unanswerable_244": {
+      "pass": true,
+      "evidence": 244
+    },
+    "14_sample_order_frozen": {
+      "pass": true,
+      "evidence": true
+    },
+    "15_historical_BFULL_found": {
+      "pass": true,
+      "evidence": true
+    },
+    "16_old_model_not_rerun": {
+      "pass": true,
+      "evidence": true
+    },
+    "17_old_raw_available": {
+      "pass": true,
+      "evidence": "AVAILABLE"
+    },
+    "18_old_evaluated_available": {
+      "pass": true,
+      "evidence": "AVAILABLE"
+    },
+    "19_baseline_metrics_verified": {
+      "pass": true,
+      "evidence": true
+    },
+    "20_evaluator_compatibility": {
+      "pass": true,
+      "evidence": "BASELINE_EVALUATOR_EXACT_MATCH"
+    },
+    "21_C3_1091_matched": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "22_C1_match": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "23_C2_match": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "24_C3_match": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "25_rank_order_match": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "26_retrieval_not_rerun": {
+      "pass": true,
+      "evidence": true
+    },
+    "27_rendering_verified": {
+      "pass": true,
+      "evidence": "historical image bytes reused"
+    },
+    "28_image_hashes": {
+      "pass": true,
+      "evidence": 3273
+    },
+    "29_model_exact": {
+      "pass": true,
+      "evidence": "Qwen/Qwen3-VL-8B-Instruct"
+    },
+    "30_revision_exact": {
+      "pass": true,
+      "evidence": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+    },
+    "31_NF4": {
+      "pass": true,
+      "evidence": true
+    },
+    "32_double_quant": {
+      "pass": true,
+      "evidence": true
+    },
+    "33_BF16": {
+      "pass": true,
+      "evidence": true
+    },
+    "34_SDPA": {
+      "pass": true,
+      "evidence": true
+    },
+    "35_batch1": {
+      "pass": true,
+      "evidence": true
+    },
+    "36_min_pixels": {
+      "pass": true,
+      "evidence": 200704
+    },
+    "37_max_pixels": {
+      "pass": true,
+      "evidence": 401408
+    },
+    "38_max_tokens64": {
+      "pass": true,
+      "evidence": 64
+    },
+    "39_do_sample_false": {
+      "pass": true,
+      "evidence": false
+    },
+    "40_prompt_SHA": {
+      "pass": true,
+      "evidence": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac"
+    },
+    "41_three_images": {
+      "pass": true,
+      "evidence": 3
+    },
+    "42_no_ROI": {
+      "pass": true,
+      "evidence": true
+    },
+    "43_one_call_query": {
+      "pass": true,
+      "evidence": 1
+    },
+    "44_prereg_before_Qwen": {
+      "pass": true,
+      "evidence": "f19d527d81828da19857fcfe3470ee835201c707"
+    },
+    "45_bootstrap_seed_frozen": {
+      "pass": true,
+      "evidence": {
+        "paired_bootstrap_draws": 10000,
+        "paired_seed": 20260904,
+        "document_cluster_bootstrap_draws": 10000,
+        "document_cluster_seed": 20260905,
+        "cluster": "doc_id",
+        "mcnemar": "exact_two_sided"
+      }
+    },
+    "46_populations_frozen": {
+      "pass": true,
+      "evidence": true
+    },
+    "47_subgroups_frozen": {
+      "pass": true,
+      "evidence": true
+    },
+    "48_classification_frozen": {
+      "pass": true,
+      "evidence": true
+    },
+    "49_evaluator_decision_frozen": {
+      "pass": true,
+      "evidence": "BASELINE_EVALUATOR_EXACT_MATCH"
+    },
+    "50_raw_complete": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "51_raw_unique": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "52_raw_answerable": {
+      "pass": true,
+      "evidence": 847
+    },
+    "53_raw_unanswerable": {
+      "pass": true,
+      "evidence": 244
+    },
+    "54_calls_1091": {
+      "pass": true,
+      "evidence": 1091
+    },
+    "55_calls_per_query": {
+      "pass": true,
+      "evidence": 1.0
+    },
+    "56_telemetry_OOM": {
+      "pass": true,
+      "evidence": 0
+    },
+    "57_telemetry_CPU_offload": {
+      "pass": true,
+      "evidence": false
+    },
+    "58_telemetry_generation_latency_ms": {
+      "pass": true,
+      "evidence": {
+        "mean": 2023.605325389551,
+        "median": 1898.43,
+        "p95": 2924.7,
+        "max": 5319.72
+      }
+    },
+    "59_telemetry_peak_cuda_allocated_mb": {
+      "pass": true,
+      "evidence": 6911.63
+    },
+    "60_telemetry_peak_cpu_rss_mb": {
+      "pass": true,
+      "evidence": 1610.88
+    },
+    "61_telemetry_token_ceiling_hits": {
+      "pass": true,
+      "evidence": 7
+    },
+    "62_raw_lock_exists": {
+      "pass": true,
+      "evidence": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\bfull_qwen3_c3_full_v1_robustness\\outputs\\BFULL_Q3_RAW_LOCK.json"
+    },
+    "63_raw_SHA": {
+      "pass": true,
+      "evidence": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76"
+    },
+    "64_population_SHA": {
+      "pass": true,
+      "evidence": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409"
+    },
+    "65_config_SHA": {
+      "pass": true,
+      "evidence": "ca576c5536d8afe143c5101680800f5acf2495089527e79d583f1887cd538a31"
+    },
+    "66_prompt_SHA": {
+      "pass": true,
+      "evidence": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac"
+    },
+    "67_raw_lock_commit_exists": {
+      "pass": false,
+      "evidence": "PENDING_COMMIT"
+    },
+    "68_evaluator_calls_zero": {
+      "pass": true,
+      "evidence": 0
+    },
+    "69_raw_unchanged_after_lock": {
+      "pass": true,
+      "evidence": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76"
+    },
+    "70_no_C4_C5": {
+      "pass": true,
+      "evidence": true
+    },
+    "71_no_ROI": {
+      "pass": true,
+      "evidence": true
+    },
+    "72_no_Joint_MaxSim": {
+      "pass": true,
+      "evidence": true
+    },
+    "73_no_BM25": {
+      "pass": true,
+      "evidence": true
+    },
+    "74_no_training": {
+      "pass": true,
+      "evidence": true
+    },
+    "75_no_prompt_tuning": {
+      "pass": true,
+      "evidence": true
+    },
+    "76_no_token_tuning": {
+      "pass": true,
+      "evidence": true
+    },
+    "77_no_selector": {
+      "pass": true,
+      "evidence": true
+    },
+    "78_no_ACC_F1": {
+      "pass": true,
+      "evidence": true
+    },
+    "79_no_evaluator_before_authorization": {
+      "pass": true,
+      "evidence": true
+    },
+    "80_not_new_quality_optimization": {
+      "pass": true,
+      "evidence": true
+    }
+  },
+  "passed": 79,
+  "failed": 1,
+  "status": "PENDING_RAW_LOCK_COMMIT",
+  "raw_lock_commit": null,
+  "evaluator_calls": 0,
+  "ACC_F1_computed": false,
+  "external_evaluator_authorized": false
+}
