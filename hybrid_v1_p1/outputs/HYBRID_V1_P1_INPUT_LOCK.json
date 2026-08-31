@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V1_P1_INPUTS_LOCKED_BEFORE_QWEN_GENERATION",
+  "created_utc": "2026-08-31T03:50:51.794613+00:00",
+  "scientific_config_sha256": "3cbd737d16f6c00be728e9b35c8bfb17e0e75f1b3b06b132331bab8734a63f76",
+  "prepared_evidence_sha256": "0520083b7ff3552c3b81800b5e303e25d73be8f0df053865818df68828a0b6d9",
+  "bge_cache_aggregate_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+  "c3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+  "wrapper_sha256": {
+    "A1": "3a92ef543f3dacdf97d2e10a7647d91d676665bee4454468281150a134658da0",
+    "A2": "47c0a10775ee55d0f85aeae1fbc7d1ccd424eea838509f3f16efc67d813a4433",
+    "A3": "c73fb6e53a38ecb2c3305124a48a7a798cff5b247a82a8b6ca7b49396a0d6331"
+  },
+  "rows": 1091,
+  "token_cap_verified": true,
+  "serialization_deterministic": true,
+  "qwen_calls": 0,
+  "evaluator_calls": 0,
+  "quality_metrics_calculated": false
+}

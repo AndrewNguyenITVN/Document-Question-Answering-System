@@ -95,7 +95,8 @@ def read_json(path: Path) -> Any:
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.is_file():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -453,26 +454,147 @@ def prepare_cache() -> dict[str, Any]:
     cfg = verify_prereg(require_commit=False)
     verify_population_and_a0(check_images=False)
     sys.path.insert(0, str(ROOT / "b0_bge_m3_test" / "src"))
-    from b0_bge.bge_runtime import BGERuntime, index_documents, load_document_cache
+    from b0_bge.bge_runtime import BGERuntime
+    from b0_bge.text_index import chunk_alignment_sha256, chunk_pages
+    import fitz
 
     population, c3, _, _ = frozen_inputs()
-    samples = [SimpleNamespace(doc_id=row["doc_id"]) for row in population]
     cache_started = time.perf_counter()
-    indexing = index_documents(
-        samples=samples,
-        dataset_root=DATASET,
-        cache_root=CACHE,
-        model_name=BGE_MODEL,
-        revision=BGE_REVISION,
-        chunk_size=512,
-        chunk_overlap=64,
-        batch_size=4,
-        force=False,
-    )
+    import torch
+
+    indexing_runtime = BGERuntime(BGE_MODEL, BGE_REVISION, use_fp16=True, local_files_only=True)
+    document_results = []
+    total_chunks = 0
+    total_embedding_seconds = 0.0
+    for doc_number, doc_id in enumerate(dict.fromkeys(row["doc_id"] for row in population), start=1):
+        pdf_path = (PDFS / doc_id).resolve()
+        if pdf_path.parent != PDFS.resolve() or not pdf_path.is_file():
+            raise FileNotFoundError(pdf_path)
+        text_target = CACHE / "bge_text" / safe_doc_id(doc_id)
+        pages_path = text_target / "pages.jsonl"
+        page_metadata_path = text_target / "metadata.json"
+        expected_page_metadata = {
+            "doc_id": doc_id,
+            "pdf_path": str(pdf_path),
+            "pdf_sha256": sha256_file(pdf_path),
+            "extractor": "PyMuPDF Page.get_text('text', sort=True)",
+            "extractor_version": fitz.VersionBind,
+            "page_index_convention": "zero_based_pdf_page_index",
+        }
+        if pages_path.is_file() and page_metadata_path.is_file():
+            pages = read_jsonl(pages_path)
+            page_metadata = read_json(page_metadata_path)
+            if any(page_metadata.get(key) != value for key, value in expected_page_metadata.items()):
+                raise RuntimeError(f"Incompatible native-text cache for {doc_id}")
+            if page_metadata["num_pages"] != len(pages) or page_metadata["page_indices"] != [page["page_idx"] for page in pages]:
+                raise RuntimeError(f"Corrupt native-text cache for {doc_id}")
+        else:
+            document = fitz.open(pdf_path)
+            pages = [
+                {"doc_id": doc_id, "page_idx": page.number, "text": page.get_text("text", sort=True)}
+                for page in document
+            ]
+            document.close()
+            page_metadata = {
+                **expected_page_metadata,
+                "created_at_utc": now(),
+                "num_pages": len(pages),
+                "page_indices": [page["page_idx"] for page in pages],
+                "empty_text_pages": [page["page_idx"] for page in pages if not page["text"].strip()],
+                "content_sha256": text_sha("\n".join(f"{page['page_idx']}\0{page['text']}" for page in pages)),
+            }
+            write_jsonl(pages_path, pages)
+            write_json(page_metadata_path, page_metadata)
+        chunks = chunk_pages(pages, indexing_runtime.tokenizer, 512, 64)
+        target = CACHE / "bge" / safe_doc_id(doc_id)
+        embeddings_path = target / "embeddings.pt"
+        chunks_path = target / "chunks.jsonl"
+        metadata_path = target / "metadata.json"
+        expected_metadata = {
+            "doc_id": doc_id,
+            "model_name": BGE_MODEL,
+            "model_revision": BGE_REVISION,
+            "chunk_size": 512,
+            "chunk_overlap": 64,
+            "cross_page_chunks": False,
+            "normalized": True,
+            "similarity": "dot_product_of_l2_normalized_dense_vectors",
+            "page_aggregation": "max",
+            "chunk_alignment_sha256": chunk_alignment_sha256(chunks),
+        }
+        reused = False
+        if embeddings_path.is_file() and chunks_path.is_file() and metadata_path.is_file():
+            metadata = read_json(metadata_path)
+            if any(
+                (metadata.get(key, False) if key == "cross_page_chunks" else metadata.get(key)) != value
+                for key, value in expected_metadata.items()
+            ):
+                raise RuntimeError(f"Incompatible existing hybrid BGE cache for {doc_id}")
+            tensor = torch.load(embeddings_path, map_location="cpu", weights_only=True)
+            cached_chunks = read_jsonl(chunks_path)
+            if tuple(tensor.shape) != (len(cached_chunks), 1024) or chunk_alignment_sha256(cached_chunks) != expected_metadata["chunk_alignment_sha256"]:
+                raise RuntimeError(f"Corrupt existing hybrid BGE cache for {doc_id}")
+            reused = True
+        else:
+            encode_started = time.perf_counter()
+            if chunks:
+                dense = indexing_runtime.encode([chunk["text"] for chunk in chunks], batch_size=4, max_length=512)
+                tensor = torch.from_numpy(dense).cpu()
+            else:
+                tensor = torch.empty((0, 1024), dtype=torch.float32)
+            encode_seconds = time.perf_counter() - encode_started
+            total_embedding_seconds += encode_seconds
+            target.mkdir(parents=True, exist_ok=True)
+            torch.save(tensor, embeddings_path)
+            write_jsonl(chunks_path, chunks)
+            metadata = {
+                **expected_metadata,
+                "created_at_utc": now(),
+                "model_snapshot_path": str(Path(indexing_runtime.model_path).resolve()),
+                "library_versions": {
+                    "FlagEmbedding": version("FlagEmbedding"),
+                    "torch": torch.__version__,
+                    "transformers": version("transformers"),
+                },
+                "embedding_shape": list(tensor.shape),
+                "embedding_dtype": str(tensor.dtype),
+                "num_pages": page_metadata["num_pages"],
+                "page_indices": page_metadata["page_indices"],
+                "empty_text_pages": page_metadata["empty_text_pages"],
+                "num_chunks": len(chunks),
+                "batch_size": 4,
+                "use_fp16_inference": indexing_runtime.use_fp16,
+                "encode_seconds": encode_seconds,
+                "empty_document_channel": not chunks,
+            }
+            write_json(metadata_path, metadata)
+        total_chunks += len(chunks)
+        document_results.append(
+            {
+                "doc_id": doc_id,
+                "num_pages": len(pages),
+                "num_chunks": len(chunks),
+                "cache_reused": reused,
+                "cache_dir": str(target.resolve()),
+            }
+        )
+        if doc_number % 10 == 0 or doc_number == 135:
+            print(json.dumps({"indexed_documents": doc_number, "total": 135}), flush=True)
+    indexing = {
+        "phase": "offline_text_extract_chunk_embed",
+        "model_load_ms": indexing_runtime.load_ms,
+        "total_stage_seconds": time.perf_counter() - cache_started,
+        "total_embedding_seconds": total_embedding_seconds,
+        "documents": document_results,
+        "number_of_chunks": total_chunks,
+        "empty_documents": sum(item["num_chunks"] == 0 for item in document_results),
+        "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+        "max_cuda_memory_allocated_mb": round(torch.cuda.max_memory_allocated() / 1024**2, 2) if torch.cuda.is_available() else 0.0,
+        "max_cuda_memory_reserved_mb": round(torch.cuda.max_memory_reserved() / 1024**2, 2) if torch.cuda.is_available() else 0.0,
+    }
+    del indexing_runtime
     gc.collect()
     try:
-        import torch
-
         torch.cuda.empty_cache()
     except Exception:
         pass
@@ -497,7 +619,18 @@ def prepare_cache() -> dict[str, Any]:
     caches: dict[str, tuple[Any, list[dict[str, Any]], dict[str, Any]]] = {}
     pages_by_doc: dict[str, dict[int, str]] = {}
     for doc_id in dict.fromkeys(row["doc_id"] for row in population):
-        caches[doc_id] = load_document_cache(CACHE, doc_id, {**expected, "doc_id": doc_id})
+        target = CACHE / "bge" / safe_doc_id(doc_id)
+        metadata = read_json(target / "metadata.json")
+        for key, value in {**expected, "doc_id": doc_id}.items():
+            if metadata.get(key) != value:
+                raise RuntimeError(f"Cache metadata mismatch for {doc_id}: {key}")
+        chunks = read_jsonl(target / "chunks.jsonl")
+        embeddings = torch.load(target / "embeddings.pt", map_location="cpu", weights_only=True).float()
+        if tuple(embeddings.shape) != (len(chunks), 1024) or chunk_alignment_sha256(chunks) != metadata["chunk_alignment_sha256"]:
+            raise RuntimeError(f"Embedding/chunk alignment mismatch for {doc_id}")
+        if any(chunk["doc_id"] != doc_id for chunk in chunks):
+            raise RuntimeError(f"Closed-document isolation failed for {doc_id}")
+        caches[doc_id] = (embeddings, chunks, metadata)
         page_rows = read_jsonl(CACHE / "bge_text" / safe_doc_id(doc_id) / "pages.jsonl")
         pages_by_doc[doc_id] = {int(page["page_idx"]): str(page["text"]) for page in page_rows}
 
