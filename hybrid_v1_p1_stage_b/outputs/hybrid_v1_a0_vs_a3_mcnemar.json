@@ -1,0 +1,9 @@
+{
+  "n": 847,
+  "rescues": 49,
+  "regressions": 28,
+  "both_correct": 225,
+  "both_wrong": 545,
+  "discordant": 77,
+  "exact_two_sided_p": 0.02203345876482212
+}

@@ -1,0 +1,31 @@
+{
+  "evaluator": {
+    "unique_payloads": 1091,
+    "total_attempts": 1257,
+    "transport_retries": 166,
+    "successful": 1091,
+    "failures": 166,
+    "usage": {
+      "prompt_tokens": 849696,
+      "completion_tokens": 15523,
+      "total_tokens": 865219
+    }
+  },
+  "A0": {
+    "mean_e2e_ms": 2148.64912923923,
+    "p95_e2e_ms": 3064.2,
+    "peak_cuda_allocated_mb": 6911.63
+  },
+  "A3": {
+    "mean_e2e_ms": 3900.128139321723,
+    "p95_e2e_ms": 8560.82,
+    "peak_cuda_allocated_mb": 8395.24,
+    "oom": 0,
+    "cpu_offload": false,
+    "token_ceiling_hits": 93,
+    "incomplete_outputs": 93
+  },
+  "latency_delta_ms": 1751.479010082493,
+  "deployment_mean_e2e_gate_ms": 3000,
+  "deployment_gate": "FAIL_CURRENT_A3"
+}

@@ -1,0 +1,32 @@
+{
+  "label": "UNANSWERABLE244_DIAGNOSTIC",
+  "A0": {
+    "n": 244,
+    "acc": 0.7745901639344263,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "A3": {
+    "n": 244,
+    "acc": 0.7663934426229508,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "delta": {
+    "acc": -0.008196721311475419,
+    "f1": 0.0,
+    "acc_pp": -0.8196721311475419,
+    "f1_pp": 0.0
+  },
+  "mcnemar": {
+    "n": 244,
+    "rescues": 14,
+    "regressions": 16,
+    "both_correct": 173,
+    "both_wrong": 41,
+    "discordant": 30,
+    "exact_two_sided_p": 0.855535551905632
+  }
+}

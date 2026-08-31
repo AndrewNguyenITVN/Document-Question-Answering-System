@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "audited_answerable_n": 838,
+  "visual_C3": {
+    "n": 838,
+    "EvidenceHit": 0.7696897374701671,
+    "EvidenceRecall": 0.6610064954933691,
+    "AllEvidenceRecall": 0.5739856801909308
+  },
+  "text_A3": {
+    "n": 838,
+    "EvidenceHit": 0.4821002386634845,
+    "EvidenceRecall": 0.39734945841747754,
+    "AllEvidenceRecall": 0.32935560859188545
+  },
+  "union": {
+    "n": 838,
+    "EvidenceHit": 0.8221957040572793,
+    "EvidenceRecall": 0.7211244503308943,
+    "AllEvidenceRecall": 0.6336515513126492
+  },
+  "A3_NEW_GOLD_PAGE_SUPPORT": {
+    "label": "A3_NEW_GOLD_PAGE_SUPPORT",
+    "A0": {
+      "n": 92,
+      "acc": 0.0625,
+      "f1": 0.08518518518518518,
+      "precision": 0.13372093023255813,
+      "recall": 0.0625
+    },
+    "A3": {
+      "n": 92,
+      "acc": 0.15874505928853755,
+      "f1": 0.1987012987012987,
+      "precision": 0.26553719008264465,
+      "recall": 0.15874505928853755
+    },
+    "delta": {
+      "acc": 0.09624505928853755,
+      "f1": 0.11351611351611353,
+      "acc_pp": 9.624505928853754,
+      "f1_pp": 11.351611351611353
+    },
+    "mcnemar": {
+      "n": 92,
+      "rescues": 9,
+      "regressions": 0,
+      "both_correct": 6,
+      "both_wrong": 77,
+      "discordant": 9,
+      "exact_two_sided_p": 0.00390625
+    }
+  }
+}

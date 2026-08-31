@@ -1,0 +1,7 @@
+{
+  "status": "TRANSPORT_RETRIES_ONLY",
+  "transport_retries": 166,
+  "quality_retries": 0,
+  "manual_edits": 0,
+  "local_proxy_used": false
+}
