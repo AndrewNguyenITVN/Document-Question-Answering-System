@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-OPT-2_ROUTED_RUNTIME_VALIDATION",
+  "status": "PREREGISTERED_BEFORE_READER_CALL_1",
+  "created_utc": "2026-09-01T23:24:17.332126+00:00",
+  "branch": "hybrid-v1-opt2-routed-runtime-validation",
+  "starting_commit": "7052d6bd0fa4d31519eb8e20fb539c1221c80bfd",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_ROUTING_OPTIMIZATION",
+    "OUTCOME_GUIDED_POLICY_SELECTION",
+    "NOT_INDEPENDENT_CONFIRMATION"
+  ],
+  "policy": {
+    "id": "P3-T09",
+    "family": "TOP1_BGE_SCORE",
+    "threshold": 0.6046266555786133,
+    "threshold_provenance": "empirical_quantile_0.6",
+    "pseudocode": [
+      "if not EMPTY_TEXT_CHANNEL and top1_bge_score >= 0.6046266555786133: route A3",
+      "else: route A0"
+    ],
+    "policy_lock_sha256": "c00c2ee988ca67a772c31200428efa3fbdf1449daadd05f46d36a3f9b86da33e",
+    "route_choices_sha256": "f1181145be3ae6530af4668ae4fe41909be43ebe69e7b980f11560cda0f40454",
+    "expected_A0": 756,
+    "expected_A3": 335
+  },
+  "frozen_inputs": {
+    "policy_lock_sha256": "c00c2ee988ca67a772c31200428efa3fbdf1449daadd05f46d36a3f9b86da33e",
+    "stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e",
+    "a0_evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "a3_raw_sha256": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "a3_evaluated_sha256": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967",
+    "prepared_evidence_sha256": "0520083b7ff3552c3b81800b5e303e25d73be8f0df053865818df68828a0b6d9",
+    "c3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389"
+  },
+  "population": {
+    "full": 1091,
+    "answerable": 847,
+    "unanswerable": 244,
+    "documents": 135
+  },
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attention_backend": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "A0_wrapper_sha256": "abb51afcd6c48f0857e23e949a0ed606b174b16713a9681bcb07dd17b77429e7",
+    "A3_wrapper_sha256": "c73fb6e53a38ecb2c3305124a48a7a798cff5b247a82a8b6ca7b49396a0d6331"
+  },
+  "runtime_environment": {
+    "interpreter": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\qwen3_reader_upgrade\\.venv\\Scripts\\python.exe",
+    "python": "3.10.8",
+    "torch": "2.6.0+cu126",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "run_script_sha256": "49fc63e3fa6db2bcd72b22d54eca796c6271989a4ca0787788ba35aa740ee830"
+  },
+  "timing_contract": {
+    "status": "HISTORICAL_READER_E2E_BOUNDARIES_REUSED_WITH_MANDATED_CUDA_SYNCHRONIZATION",
+    "includes": [
+      "image open and RGB conversion",
+      "exact arm message construction",
+      "processor chat-template tokenization and image preparation",
+      "device transfer",
+      "model prefill and deterministic generation",
+      "decode",
+      "reader-path cleanup"
+    ],
+    "excludes": [
+      "model load",
+      "route decision",
+      "retrieval",
+      "quality evaluation"
+    ],
+    "clock": "time.perf_counter",
+    "cuda_sync_before_reader_e2e": true,
+    "cuda_sync_before_generation": true,
+    "cuda_sync_after_generation": true,
+    "cuda_sync_after_reader_e2e": true,
+    "quality_warmup_generations": 0
+  },
+  "sample_order": "source_index ascending 0..1090",
+  "retry_resume": {
+    "quality_retry": false,
+    "resume_only_unresolved_sample": true,
+    "successfully_completed_sample_rerun": false,
+    "slow_success_discarded": false,
+    "checkpoint": "append+flush+fsync raw row followed by atomic checkpoint manifest"
+  },
+  "gates": {
+    "primary_mean_reader_e2e_ms_lte": 3000.0,
+    "secondary_p95_reader_e2e_ms_lte": 6000.0,
+    "required_completed": 1091,
+    "required_oom": 0,
+    "required_cpu_offload": 0,
+    "required_route_drift": 0,
+    "required_reader_calls_per_query": 1
+  },
+  "cuda_metrics": [
+    "peak_allocated_mib_per_sample",
+    "peak_reserved_mib_per_sample",
+    "OOM",
+    "CPU_offload"
+  ],
+  "output_handling": {
+    "label": "ENGINEERING_RUNTIME_OUTPUT_NOT_QUALITY_AUTHORITY",
+    "new_output_evaluation": false,
+    "new_ACC_F1": false,
+    "answer_repair": false
+  },
+  "call_firewall": {
+    "OpenAI": 0,
+    "GPT_evaluator": 0,
+    "other_external": 0,
+    "local_reader_expected": 1091
+  },
+  "result_artifacts_absent_before_preregistration": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "milestone": "HYBRID-V1-OPT-2",
+  "status": "ROLLBACK_POINT_CREATED",
+  "branch": "hybrid-v1-opt2-routed-runtime-validation",
+  "starting_commit": "7052d6bd0fa4d31519eb8e20fb539c1221c80bfd",
+  "policy_lock_sha256": "c00c2ee988ca67a772c31200428efa3fbdf1449daadd05f46d36a3f9b86da33e",
+  "scope": "ROUTED_RUNTIME_ENGINEERING_VALIDATION_ONLY",
+  "preserve_unrelated_untracked_files": true
+}
