@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "created_utc": "2026-09-02T09:39:45.282084+00:00",
+  "preregistration_commit": "b9b217a7e71fe0d34b4452a93a5b4ed9b7a9b654",
+  "actions": [
+    {
+      "sequence": 1,
+      "action": "create isolated Python 3.10.8 venv",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr",
+      "network": false
+    },
+    {
+      "sequence": 2,
+      "action": "install pinned pip/setuptools/wheel",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr",
+      "network": true
+    },
+    {
+      "sequence": 3,
+      "action": "install paddlepaddle-gpu 3.3.1 from official cu126 channel",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr",
+      "network": true
+    },
+    {
+      "sequence": 4,
+      "action": "install paddleocr 3.7.0 and pytesseract 0.3.13",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr",
+      "network": true
+    },
+    {
+      "sequence": 5,
+      "action": "install pinned UB-Mannheim Tesseract through winget",
+      "target": "C:\\Program Files\\Tesseract-OCR (transient)",
+      "network": true
+    },
+    {
+      "sequence": 6,
+      "action": "copy verified Tesseract tree to D and uninstall registered transient package",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\Tesseract-OCR",
+      "network": false
+    },
+    {
+      "sequence": 7,
+      "action": "download two official PaddleOCR model repositories into D cache",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\paddlex_cache\\official_models",
+      "network": true
+    },
+    {
+      "sequence": 8,
+      "action": "run socket-blocked local verification",
+      "target": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env",
+      "network": false
+    }
+  ],
+  "pip_reports": [
+    {
+      "report": "pip_bootstrap_report.json",
+      "sha256": "7a3c06a27c09e31d328b3d1416e1facbc51a86b1a4d526946004e0ce3cdeac34",
+      "install_entry_count": 3,
+      "entries": [
+        {
+          "name": "pip",
+          "version": "26.2.1",
+          "url": "https://files.pythonhosted.org/packages/f3/6e/1736e5b4ae2b778ef2f81c47d797de9f891d4d8acb047a24ca37a60294dd/pip-26.2.1-py3-none-any.whl",
+          "archive_info": {
+            "hash": "sha256=71138adf1f4ca900cdb7d289c21b7494329f2332b6d85f0e1c42108c0384ed3e"
+          }
+        },
+        {
+          "name": "wheel",
+          "version": "0.45.1",
+          "url": "https://files.pythonhosted.org/packages/0b/2c/87f3254fd8ffd29e4c02732eee68a83a1d3c346ae39bc6822dcbcb697f2b/wheel-0.45.1-py3-none-any.whl",
+          "archive_info": {
+            "hash": "sha256=708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248"
+          }
+        },
+        {
+          "name": "setuptools",
+          "version": "80.9.0",
+          "url": "https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl",
+          "archive_info": {
+            "hash": "sha256=062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+          }
+        }
+      ]
+    },
+    {
+      "report": "paddle_gpu_install_report.json",
+      "sha256": "5671cc420d0b294dd7aba2b99c7bc68200c9d75133e89152af8b70a83d4421e4",
+      "install_entry_count": 23,
+      "entries": [
+        {
+          "name": "paddlepaddle-gpu",
+          "version": "3.3.1",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/paddlepaddle-gpu/paddlepaddle_gpu-3.3.1-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "bab719223255b0d207c1bcdc398175878b5bf5c89d03e82c1f7ca0f09ab2386c"
+            },
+            "hash": "sha256=bab719223255b0d207c1bcdc398175878b5bf5c89d03e82c1f7ca0f09ab2386c"
+          }
+        },
+        {
+          "name": "nvidia-cublas-cu12",
+          "version": "12.6.4.1",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cublas-cu12/nvidia_cublas_cu12-12.6.4.1-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "9e4fa264f4d8a4eb0cdbd34beadc029f453b3bafae02401e999cf3d5a5af75f8"
+            },
+            "hash": "sha256=9e4fa264f4d8a4eb0cdbd34beadc029f453b3bafae02401e999cf3d5a5af75f8"
+          }
+        },
+        {
+          "name": "nvidia-cuda-runtime-cu12",
+          "version": "12.6.77",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cuda-runtime-cu12/nvidia_cuda_runtime_cu12-12.6.77-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "86c58044c824bf3c173c49a2dbc7a6c8b53cb4e4dca50068be0bf64e9dab3f7f"
+            },
+            "hash": "sha256=86c58044c824bf3c173c49a2dbc7a6c8b53cb4e4dca50068be0bf64e9dab3f7f"
+          }
+        },
+        {
+          "name": "nvidia-cudnn-cu12",
+          "version": "9.5.1.17",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cudnn-cu12/nvidia_cudnn_cu12-9.5.1.17-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d7af0f8a4f3b4b9dbb3122f2ef553b45694ed9c384d5a75bab197b8eefb79ab8"
+            },
+            "hash": "sha256=d7af0f8a4f3b4b9dbb3122f2ef553b45694ed9c384d5a75bab197b8eefb79ab8"
+          }
+        },
+        {
+          "name": "nvidia-cufft-cu12",
+          "version": "11.3.0.4",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cufft-cu12/nvidia_cufft_cu12-11.3.0.4-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "6048ebddfb90d09d2707efb1fd78d4e3a77cb3ae4dc60e19aab6be0ece2ae464"
+            },
+            "hash": "sha256=6048ebddfb90d09d2707efb1fd78d4e3a77cb3ae4dc60e19aab6be0ece2ae464"
+          }
+        },
+        {
+          "name": "nvidia-curand-cu12",
+          "version": "10.3.7.77",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-curand-cu12/nvidia_curand_cu12-10.3.7.77-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "6d6d935ffba0f3d439b7cd968192ff068fafd9018dbf1b85b37261b13cfc9905"
+            },
+            "hash": "sha256=6d6d935ffba0f3d439b7cd968192ff068fafd9018dbf1b85b37261b13cfc9905"
+          }
+        },
+        {
+          "name": "nvidia-cusolver-cu12",
+          "version": "11.7.1.2",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "6813f9d8073f555444a8705f3ab0296d3e1cb37a16d694c5fc8b862a0d8706d7"
+            },
+            "hash": "sha256=6813f9d8073f555444a8705f3ab0296d3e1cb37a16d694c5fc8b862a0d8706d7"
+          }
+        },
+        {
+          "name": "nvidia-cusparse-cu12",
+          "version": "12.5.4.2",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-cusparse-cu12/nvidia_cusparse_cu12-12.5.4.2-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "4acb8c08855a26d737398cba8fb6f8f5045d93f82612b4cfd84645a2332ccf20"
+            },
+            "hash": "sha256=4acb8c08855a26d737398cba8fb6f8f5045d93f82612b4cfd84645a2332ccf20"
+          }
+        },
+        {
+          "name": "opt-einsum",
+          "version": "3.3.0",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/opt-einsum/opt_einsum-3.3.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "2455e59e3947d3c275477df7f5205b30635e266fe6dc300e3d9f9646bfcea147"
+            },
+            "hash": "sha256=2455e59e3947d3c275477df7f5205b30635e266fe6dc300e3d9f9646bfcea147"
+          }
+        },
+        {
+          "name": "numpy",
+          "version": "2.2.6",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/numpy/numpy-2.2.6-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f0fd6321b839904e15c46e0d257fdd101dd7f530fe03fd6359c1ea63738703f3"
+            },
+            "hash": "sha256=f0fd6321b839904e15c46e0d257fdd101dd7f530fe03fd6359c1ea63738703f3"
+          }
+        },
+        {
+          "name": "protobuf",
+          "version": "6.33.4",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/protobuf/protobuf-6.33.4-cp310-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "8f11ffae31ec67fc2554c2ef891dcb561dae9a2a3ed941f9e134c2db06657dbc"
+            },
+            "hash": "sha256=8f11ffae31ec67fc2554c2ef891dcb561dae9a2a3ed941f9e134c2db06657dbc"
+          }
+        },
+        {
+          "name": "safetensors",
+          "version": "0.7.0",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/safetensors/safetensors-0.7.0-cp38-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d1239932053f56f3456f32eb9625590cc7582e905021f94636202a864d470755"
+            },
+            "hash": "sha256=d1239932053f56f3456f32eb9625590cc7582e905021f94636202a864d470755"
+          }
+        },
+        {
+          "name": "httpx",
+          "version": "0.28.1",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/httpx/httpx-0.28.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+            },
+            "hash": "sha256=d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+          }
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/httpcore/httpcore-1.0.9-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+            },
+            "hash": "sha256=2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+          }
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/h11/h11-0.16.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+            },
+            "hash": "sha256=63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+          }
+        },
+        {
+          "name": "anyio",
+          "version": "4.12.1",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/anyio/anyio-4.12.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c"
+            },
+            "hash": "sha256=d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c"
+          }
+        },
+        {
+          "name": "exceptiongroup",
+          "version": "1.3.1",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/exceptiongroup/exceptiongroup-1.3.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598"
+            },
+            "hash": "sha256=a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598"
+          }
+        },
+        {
+          "name": "idna",
+          "version": "3.11",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/idna/idna-3.11-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+            },
+            "hash": "sha256=771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+          }
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.15.0",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/typing-extensions/typing_extensions-4.15.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+            },
+            "hash": "sha256=f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+          }
+        },
+        {
+          "name": "certifi",
+          "version": "2026.1.4",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/certifi/certifi-2026.1.4-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "9943707519e4add1115f44c2bc244f782c0249876bf51b6599fee1ffbedd685c"
+            },
+            "hash": "sha256=9943707519e4add1115f44c2bc244f782c0249876bf51b6599fee1ffbedd685c"
+          }
+        },
+        {
+          "name": "networkx",
+          "version": "3.4.2",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/networkx/networkx-3.4.2-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+            },
+            "hash": "sha256=df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+          }
+        },
+        {
+          "name": "nvidia-nvjitlink-cu12",
+          "version": "12.9.86",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/nvidia-nvjitlink-cu12/nvidia_nvjitlink_cu12-12.9.86-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db"
+            },
+            "hash": "sha256=cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db"
+          }
+        },
+        {
+          "name": "pillow",
+          "version": "12.1.0",
+          "url": "https://paddle-whl.cdn.bcebos.com/stable/cu126/pillow/pillow-12.1.0-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "64efdf00c09e31efd754448a383ea241f55a994fd079866b92d2bbff598aad91"
+            },
+            "hash": "sha256=64efdf00c09e31efd754448a383ea241f55a994fd079866b92d2bbff598aad91"
+          }
+        }
+      ]
+    },
+    {
+      "report": "ocr_packages_install_report.json",
+      "sha256": "bd7b9532706dcfd38b7830507a228f5082926a339f9e236aac67321871d61540",
+      "install_entry_count": 57,
+      "entries": [
+        {
+          "name": "paddleocr",
+          "version": "3.7.0",
+          "url": "https://files.pythonhosted.org/packages/d2/79/2ade66cf72074a3d2a013e2ba1f256d6116fec797b908fc1b4f9c320d8c4/paddleocr-3.7.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "c0f0a81ad4112727f30c6fcf986ac0ef6a120d31ee0991a01fae0357ee32d338"
+            },
+            "hash": "sha256=c0f0a81ad4112727f30c6fcf986ac0ef6a120d31ee0991a01fae0357ee32d338"
+          }
+        },
+        {
+          "name": "pytesseract",
+          "version": "0.3.13",
+          "url": "https://files.pythonhosted.org/packages/7a/33/8312d7ce74670c9d39a532b2c246a853861120486be9443eebf048043637/pytesseract-0.3.13-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "7a99c6c2ac598360693d83a416e36e0b33a67638bb9d77fdcac094a3589d4b34"
+            },
+            "hash": "sha256=7a99c6c2ac598360693d83a416e36e0b33a67638bb9d77fdcac094a3589d4b34"
+          }
+        },
+        {
+          "name": "paddlex",
+          "version": "3.7.2",
+          "url": "https://files.pythonhosted.org/packages/40/52/9bbb9cd5f4fbbbefc7391c7d1ee61df8d511017a31e6933f6744b063fdab/paddlex-3.7.2-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f1678bf650bbaccfd8f0d4e49d0ae631b4685c829fdae6e802ccd90d4fcb9a7f"
+            },
+            "hash": "sha256=f1678bf650bbaccfd8f0d4e49d0ae631b4685c829fdae6e802ccd90d4fcb9a7f"
+          }
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.2",
+          "url": "https://files.pythonhosted.org/packages/b5/84/0fa4b06f6d6c958d207620fc60005e241ecedceee58931bb20138e1e5776/PyYAML-6.0.2-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a4d3091415f010369ae4ed1fc6b79def9416358877534caf6a0fdd2146c87a3e"
+            },
+            "hash": "sha256=a4d3091415f010369ae4ed1fc6b79def9416358877534caf6a0fdd2146c87a3e"
+          }
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.10.0.84",
+          "url": "https://files.pythonhosted.org/packages/a7/9e/7110d2c5d543ab03b9581dbb1f8e2429863e44e0c9b4960b766f230c1279/opencv_contrib_python-4.10.0.84-cp37-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "47ec3160dae75f70e099b286d1a2e086d20dac8b06e759f60eaf867e6bdecba7"
+            },
+            "hash": "sha256=47ec3160dae75f70e099b286d1a2e086d20dac8b06e759f60eaf867e6bdecba7"
+          }
+        },
+        {
+          "name": "aiohttp",
+          "version": "3.14.3",
+          "url": "https://files.pythonhosted.org/packages/d8/15/fe5b8f6a71ae112bc677163d0b0701bda5dc15005249582258ede0eb88c7/aiohttp-3.14.3-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "bdd0e2834dce1a26c1bbe26464861e16bbe217042cbff619247c11594472518c"
+            },
+            "hash": "sha256=bdd0e2834dce1a26c1bbe26464861e16bbe217042cbff619247c11594472518c"
+          }
+        },
+        {
+          "name": "async-timeout",
+          "version": "5.0.1",
+          "url": "https://files.pythonhosted.org/packages/fe/ba/e2081de779ca30d473f21f5b30e0e737c438205440784c7dfc81efc2b029/async_timeout-5.0.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c"
+            },
+            "hash": "sha256=39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c"
+          }
+        },
+        {
+          "name": "multidict",
+          "version": "6.7.1",
+          "url": "https://files.pythonhosted.org/packages/68/00/9b38e272a770303692fc406c36e1a4c740f401522d5787691eb38a8925a8/multidict-6.7.1-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "cf37cbe5ced48d417ba045aca1b21bafca67489452debcde94778a576666a1df"
+            },
+            "hash": "sha256=cf37cbe5ced48d417ba045aca1b21bafca67489452debcde94778a576666a1df"
+          }
+        },
+        {
+          "name": "yarl",
+          "version": "1.24.5",
+          "url": "https://files.pythonhosted.org/packages/6d/03/f34271bba042d2187508bf62aea20a14129efb5a1acfc6a2efe7544630b4/yarl-1.24.5-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "240cbec09667c1fed4c6cd0060b9ec57332427d7441289a2ed8875dc9fb2b224"
+            },
+            "hash": "sha256=240cbec09667c1fed4c6cd0060b9ec57332427d7441289a2ed8875dc9fb2b224"
+          }
+        },
+        {
+          "name": "aiohappyeyeballs",
+          "version": "2.7.1",
+          "url": "https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472"
+            },
+            "hash": "sha256=9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472"
+          }
+        },
+        {
+          "name": "aiosignal",
+          "version": "1.4.0",
+          "url": "https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+            },
+            "hash": "sha256=053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+          }
+        },
+        {
+          "name": "aistudio_sdk",
+          "version": "0.3.9",
+          "url": "https://files.pythonhosted.org/packages/c2/56/ce14f76c1892f335fbcd82568d347fd1652e1a4b0b76ac4a4cd90e1ae202/aistudio_sdk-0.3.9-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "41621d052ddb7a58643438a7ca541f58ef0ab94a2acdfff0a71db81bf68dc027"
+            },
+            "hash": "sha256=41621d052ddb7a58643438a7ca541f58ef0ab94a2acdfff0a71db81bf68dc027"
+          }
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "url": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+            },
+            "hash": "sha256=c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+          }
+        },
+        {
+          "name": "frozenlist",
+          "version": "1.8.0",
+          "url": "https://files.pythonhosted.org/packages/66/aa/3f04523fb189a00e147e60c5b2205126118f216b0aa908035c45336e27e4/frozenlist-1.8.0-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "667c3777ca571e5dbeb76f331562ff98b957431df140b54c85fd4d52eea8d8f6"
+            },
+            "hash": "sha256=667c3777ca571e5dbeb76f331562ff98b957431df140b54c85fd4d52eea8d8f6"
+          }
+        },
+        {
+          "name": "modelscope",
+          "version": "1.39.1",
+          "url": "https://files.pythonhosted.org/packages/ee/c5/ff578b44a7ba5d86edfaae1ce7db9082f95477bd22ccb2514c1aee4636b7/modelscope-1.39.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "c1567b9d319b11d815832d13c11f71a6413b19cf6374cef6937c54d830552a97"
+            },
+            "hash": "sha256=c1567b9d319b11d815832d13c11f71a6413b19cf6374cef6937c54d830552a97"
+          }
+        },
+        {
+          "name": "modelscope-hub",
+          "version": "0.4.0",
+          "url": "https://files.pythonhosted.org/packages/59/6e/27dbdc0a324ee7496636c033e81753ccc97dafe7480270513cb9b86359f2/modelscope_hub-0.4.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "deab83b5cc6991fa7889e87c1f99d61f26ba57a02ec6d5b5156afa198eaa170f"
+            },
+            "hash": "sha256=deab83b5cc6991fa7889e87c1f99d61f26ba57a02ec6d5b5156afa198eaa170f"
+          }
+        },
+        {
+          "name": "cryptography",
+          "version": "50.0.1",
+          "url": "https://files.pythonhosted.org/packages/99/89/87ef49ffe383ef4e147d27b7bf2088fb0b54ea409dd87b5a89442e5828a5/cryptography-50.0.1-cp39-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "55d16b1ef3ee0958d893a977b19777887e546c9954ea81b200c3301a864013f2"
+            },
+            "hash": "sha256=55d16b1ef3ee0958d893a977b19777887e546c9954ea81b200c3301a864013f2"
+          }
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1",
+          "url": "https://files.pythonhosted.org/packages/ba/0b/644a2ec1a4eaba49c2939410bb1eb1d25b09d6d0582f5d2f95c537043725/cffi-2.1.1-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a48d62ab9d6f4f98c983223a547af44be6ca3691074c31cecced6facd3ba2dc1"
+            },
+            "hash": "sha256=a48d62ab9d6f4f98c983223a547af44be6ca3691074c31cecced6facd3ba2dc1"
+          }
+        },
+        {
+          "name": "filelock",
+          "version": "3.32.5",
+          "url": "https://files.pythonhosted.org/packages/36/d2/b70a31e13d04456d28493f31d2aa087e99eeb2767ef0293b2625727ccb8c/filelock-3.32.5-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "142cd9fa77a872c5e78c62329a0d15278fadc686eb89e760017968961a4fd6b2"
+            },
+            "hash": "sha256=142cd9fa77a872c5e78c62329a0d15278fadc686eb89e760017968961a4fd6b2"
+          }
+        },
+        {
+          "name": "packaging",
+          "version": "26.3",
+          "url": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+            },
+            "hash": "sha256=d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c"
+          }
+        },
+        {
+          "name": "pandas",
+          "version": "2.3.3",
+          "url": "https://files.pythonhosted.org/packages/85/72/530900610650f54a35a19476eca5104f38555afccda1aa11a92ee14cb21d/pandas-2.3.3-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "503cf027cf9940d2ceaa1a93cfb5f8c8c7e6e90720a2850378f0b3f3b1e06826"
+            },
+            "hash": "sha256=503cf027cf9940d2ceaa1a93cfb5f8c8c7e6e90720a2850378f0b3f3b1e06826"
+          }
+        },
+        {
+          "name": "propcache",
+          "version": "0.5.2",
+          "url": "https://files.pythonhosted.org/packages/5b/02/1dfd5607501a602d19c1c449d2d193b7d1c611f9246b4059026a1189a80e/propcache-0.5.2-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "5fcb98e7598b1ee0addab320d90f65b530297a867dbfe9de52ea838077e16e3d"
+            },
+            "hash": "sha256=5fcb98e7598b1ee0addab320d90f65b530297a867dbfe9de52ea838077e16e3d"
+          }
+        },
+        {
+          "name": "pydantic",
+          "version": "2.13.5",
+          "url": "https://files.pythonhosted.org/packages/eb/47/c95ffc2009878c7aac0c5e08528022dcb885933252a88b5f170058014464/pydantic-2.13.5-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73"
+            },
+            "hash": "sha256=346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73"
+          }
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.46.5",
+          "url": "https://files.pythonhosted.org/packages/f2/94/205ed9d7ddaf44acd489889708ea124a3f41bdb42c141c8684d528ad0e7a/pydantic_core-2.46.5-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "1e5aad1220a1192c42341c8fd4a8686657e73ab2a920c970bdc4de334fe3193d"
+            },
+            "hash": "sha256=1e5aad1220a1192c42341c8fd4a8686657e73ab2a920c970bdc4de334fe3193d"
+          }
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "url": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+            },
+            "hash": "sha256=f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+          }
+        },
+        {
+          "name": "pypdfium2",
+          "version": "5.13.0",
+          "url": "https://files.pythonhosted.org/packages/5d/99/a37b6b902457569468ed5908c94e56cb6c4032541f02cf89f723d42a9148/pypdfium2-5.13.0-py3-none-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "47dcca2a8d507b5fd24f94c3c9d48fb379430f097bc20f01beff6c963ffbcedb"
+            },
+            "hash": "sha256=47dcca2a8d507b5fd24f94c3c9d48fb379430f097bc20f01beff6c963ffbcedb"
+          }
+        },
+        {
+          "name": "python-dateutil",
+          "version": "2.9.0.post0",
+          "url": "https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427"
+            },
+            "hash": "sha256=a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427"
+          }
+        },
+        {
+          "name": "pytz",
+          "version": "2026.3.post1",
+          "url": "https://files.pythonhosted.org/packages/0f/7b/39c34ca613b0b198cb866466651b26b045e2009864c5183c979a3b83f383/pytz-2026.3.post1-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "dd95840dd199baea12d9cc096a1d452caa6596a1c1e4b5f3dbd1541855d5e815"
+            },
+            "hash": "sha256=dd95840dd199baea12d9cc096a1d452caa6596a1c1e4b5f3dbd1541855d5e815"
+          }
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+            },
+            "hash": "sha256=2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+          }
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.1",
+          "url": "https://files.pythonhosted.org/packages/d2/21/83fffb77864408b8bf0fe1ca603926401d6f8775a8e150b39aacc9958f8a/charset_normalizer-3.5.1-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "be47f99644b208bff7766314013f9acf57b056b04191d570d68ad14022cf5b1d"
+            },
+            "hash": "sha256=be47f99644b208bff7766314013f9acf57b056b04191d570d68ad14022cf5b1d"
+          }
+        },
+        {
+          "name": "urllib3",
+          "version": "2.7.0",
+          "url": "https://files.pythonhosted.org/packages/7f/3e/5db95bcf282c52709639744ca2a8b149baccf648e39c8cc87553df9eae0c/urllib3-2.7.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897"
+            },
+            "hash": "sha256=9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897"
+          }
+        },
+        {
+          "name": "six",
+          "version": "1.17.0",
+          "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+            },
+            "hash": "sha256=4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+          }
+        },
+        {
+          "name": "tqdm",
+          "version": "4.70.0",
+          "url": "https://files.pythonhosted.org/packages/f9/1c/01bfd571a64e7f270e6bab5e33777debe0edc56759233ce84f27dec92d14/tqdm-4.70.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "7f585706bfddbdebf89daac705b2dfcc16890130727d3197ca62c732b4310953"
+            },
+            "hash": "sha256=7f585706bfddbdebf89daac705b2dfcc16890130727d3197ca62c732b4310953"
+          }
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.4",
+          "url": "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+            },
+            "hash": "sha256=65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+          }
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.3",
+          "url": "https://files.pythonhosted.org/packages/e5/6d/b53b99a9f2766d095985947a5782f1702cabb129a34f7a802d7197af832f/tzdata-2026.3-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "dc096730c87af6cab1b171c9d532be840741ff5d459015e7f6947bd7d7e54931"
+            },
+            "hash": "sha256=dc096730c87af6cab1b171c9d532be840741ff5d459015e7f6947bd7d7e54931"
+          }
+        },
+        {
+          "name": "bce-python-sdk",
+          "version": "0.9.79",
+          "url": "https://files.pythonhosted.org/packages/ef/de/52b763b183e23f4dd73811a2dd2664824ae7fc6ceb1aa8dcd3f1102b1094/bce_python_sdk-0.9.79-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "71799ac8740505e0759d30873f6f1a478fa8f83aedf425d511f1419a5f30082e"
+            },
+            "hash": "sha256=71799ac8740505e0759d30873f6f1a478fa8f83aedf425d511f1419a5f30082e"
+          }
+        },
+        {
+          "name": "crc32c",
+          "version": "2.9",
+          "url": "https://files.pythonhosted.org/packages/b4/45/0ce99b74c489a7c0bbf4fec111f2135acff686914b044825732dfc4a6ffe/crc32c-2.9-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "f968ef8f35074291da94ea32f7bc9e9ce0eda4385cdd7f6191f495f0843e1f28"
+            },
+            "hash": "sha256=f968ef8f35074291da94ea32f7bc9e9ce0eda4385cdd7f6191f495f0843e1f28"
+          }
+        },
+        {
+          "name": "future",
+          "version": "1.0.0",
+          "url": "https://files.pythonhosted.org/packages/da/71/ae30dadffc90b9006d77af76b393cb9dfbfc9629f339fc1574a1c52e6806/future-1.0.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216"
+            },
+            "hash": "sha256=929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216"
+          }
+        },
+        {
+          "name": "pycryptodome",
+          "version": "3.23.0",
+          "url": "https://files.pythonhosted.org/packages/54/2f/e97a1b8294db0daaa87012c24a7bb714147c7ade7656973fd6c736b484ff/pycryptodome-3.23.0-cp37-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "c75b52aacc6c0c260f204cbdd834f76edc9fb0d8e0da9fbf8352ef58202564e2"
+            },
+            "hash": "sha256=c75b52aacc6c0c260f204cbdd834f76edc9fb0d8e0da9fbf8352ef58202564e2"
+          }
+        },
+        {
+          "name": "chardet",
+          "version": "7.6.0",
+          "url": "https://files.pythonhosted.org/packages/70/22/98d824fe8bce808168dd364e843ccee858bb709e7e72c9b8a60f8d5201e4/chardet-7.6.0-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d6030886e7da2740bf299b6a8cc75b4dcc2c90db0ca8fe0a6e4fd0bfd071dabd"
+            },
+            "hash": "sha256=d6030886e7da2740bf299b6a8cc75b4dcc2c90db0ca8fe0a6e4fd0bfd071dabd"
+          }
+        },
+        {
+          "name": "click",
+          "version": "8.5.0",
+          "url": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+            },
+            "hash": "sha256=255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+          }
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+            },
+            "hash": "sha256=4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+          }
+        },
+        {
+          "name": "colorlog",
+          "version": "6.12.0",
+          "url": "https://files.pythonhosted.org/packages/d4/19/0b6647bf5e331521e55d2b63bfbdc210bd9cd605189273f03614a05f702d/colorlog-6.12.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e"
+            },
+            "hash": "sha256=30d392604e9110045a2c2aeefc27d7a017abbab63f3a8aee594eac0801df784e"
+          }
+        },
+        {
+          "name": "huggingface_hub",
+          "version": "1.29.0",
+          "url": "https://files.pythonhosted.org/packages/4e/a5/47c2ea9b228ccbcba8467e9a64823146e8ebbad29855e591d8f5eedcc9c7/huggingface_hub-1.29.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "b00f7782afc14db4bc6572763810a635bdfbab8623d957bfb553bd18e03852cd"
+            },
+            "hash": "sha256=b00f7782afc14db4bc6572763810a635bdfbab8623d957bfb553bd18e03852cd"
+          }
+        },
+        {
+          "name": "hf-xet",
+          "version": "1.6.0",
+          "url": "https://files.pythonhosted.org/packages/98/b7/8c59a66d15205024662f1d66968136f13893f96df1ddc5087e2e281fc95f/hf_xet-1.6.0-cp38-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "fb4fadde1b2b70bf4c0c14a6dccbe7194b1c28947fefd5bbe3fed9d940676c3b"
+            },
+            "hash": "sha256=fb4fadde1b2b70bf4c0c14a6dccbe7194b1c28947fefd5bbe3fed9d940676c3b"
+          }
+        },
+        {
+          "name": "fsspec",
+          "version": "2026.7.0",
+          "url": "https://files.pythonhosted.org/packages/fd/3c/6a2bf344106328fd04963664a60b9bb6496fc25df8e962fcdc1367285fb9/fsspec-2026.7.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "b57ddbafedfaef7018c1ecab32aa200a9d7ca26b77965f64e48b70061249d279"
+            },
+            "hash": "sha256=b57ddbafedfaef7018c1ecab32aa200a9d7ca26b77965f64e48b70061249d279"
+          }
+        },
+        {
+          "name": "imagesize",
+          "version": "2.0.1",
+          "url": "https://files.pythonhosted.org/packages/01/f9/575c8d760eae1fc99651b7cc5efd96ad5379ca4d6b53750b0fb4fe983f34/imagesize-2.0.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "ea0c9a0384df69ed86a943a15cde37d0360b82491b3910dc2215e202e62b5b02"
+            },
+            "hash": "sha256=ea0c9a0384df69ed86a943a15cde37d0360b82491b3910dc2215e202e62b5b02"
+          }
+        },
+        {
+          "name": "prettytable",
+          "version": "3.18.0",
+          "url": "https://files.pythonhosted.org/packages/fe/be/2e6798ace5cc036f5d05d36b7b2fd85346f1a708c87060890b070d0ec607/prettytable-3.18.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "b3346e0e6f79180833aebaac088ae926340586cf6d7d991b9eb125b65f72313a"
+            },
+            "hash": "sha256=b3346e0e6f79180833aebaac088ae926340586cf6d7d991b9eb125b65f72313a"
+          }
+        },
+        {
+          "name": "wcwidth",
+          "version": "0.8.3",
+          "url": "https://files.pythonhosted.org/packages/c4/0e/57f6bb3024a597b2e8ec4aee710ffe62ddc95af2e2bb1ee7a7abdc22c68c/wcwidth-0.8.3-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "d5b73dba6158a595ec9370350e7f2637bcac8d6c5e4fde34f30fcffb6103a5e4"
+            },
+            "hash": "sha256=d5b73dba6158a595ec9370350e7f2637bcac8d6c5e4fde34f30fcffb6103a5e4"
+          }
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2",
+          "url": "https://files.pythonhosted.org/packages/b4/90/e2159492b5426be0c1fef7acba807a03511f97c5f86b3caeda6ad92351a7/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
+            },
+            "hash": "sha256=eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
+          }
+        },
+        {
+          "name": "py-cpuinfo",
+          "version": "9.0.0",
+          "url": "https://files.pythonhosted.org/packages/e0/a9/023730ba63db1e494a271cb018dcd361bd2c917ba7004c3e49d5daf795a2/py_cpuinfo-9.0.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "859625bc251f64e21f077d099d4162689c762b5d6a4c3c97553d56241c9674d5"
+            },
+            "hash": "sha256=859625bc251f64e21f077d099d4162689c762b5d6a4c3c97553d56241c9674d5"
+          }
+        },
+        {
+          "name": "pyclipper",
+          "version": "1.4.0",
+          "url": "https://files.pythonhosted.org/packages/53/ca/b30138427ed122ec9b47980b943164974a2ec606fa3f71597033b9a9f9a6/pyclipper-1.4.0-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "6a97b961f182b92d899ca88c1bb3632faea2e00ce18d07c5f789666ebb021ca4"
+            },
+            "hash": "sha256=6a97b961f182b92d899ca88c1bb3632faea2e00ce18d07c5f789666ebb021ca4"
+          }
+        },
+        {
+          "name": "pycparser",
+          "version": "3.0",
+          "url": "https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+            },
+            "hash": "sha256=b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+          }
+        },
+        {
+          "name": "python-bidi",
+          "version": "0.6.11",
+          "url": "https://files.pythonhosted.org/packages/98/f2/7507dc1b0e513e46de273875099bdc83a18f50f9da176d02dbc25612bc22/python_bidi-0.6.11-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "fccd1808bb427d6a6d34168461bef551faa93ce3dda489fcef9073bcd9b34a5e"
+            },
+            "hash": "sha256=fccd1808bb427d6a6d34168461bef551faa93ce3dda489fcef9073bcd9b34a5e"
+          }
+        },
+        {
+          "name": "ruamel.yaml",
+          "version": "0.19.1",
+          "url": "https://files.pythonhosted.org/packages/b8/0c/51f6841f1d84f404f92463fc2b1ba0da357ca1e3db6b7fbda26956c3b82a/ruamel_yaml-0.19.1-py3-none-any.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93"
+            },
+            "hash": "sha256=27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93"
+          }
+        },
+        {
+          "name": "shapely",
+          "version": "2.1.2",
+          "url": "https://files.pythonhosted.org/packages/e1/89/6db795b8dd3919851856bd2ddd13ce434a748072f6fdee42ff30cbd3afa3/shapely-2.1.2-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "1d0bfb4b8f661b3b4ec3565fa36c340bfb1cda82087199711f86a88647d26b2f"
+            },
+            "hash": "sha256=1d0bfb4b8f661b3b4ec3565fa36c340bfb1cda82087199711f86a88647d26b2f"
+          }
+        },
+        {
+          "name": "ujson",
+          "version": "5.13.0",
+          "url": "https://files.pythonhosted.org/packages/56/8a/da9bb80765a5ea582ff8c1bd2f3c3909c05733314c55652d1c0bd34514f8/ujson-5.13.0-cp310-cp310-win_amd64.whl",
+          "archive_info": {
+            "hashes": {
+              "sha256": "0354d6b50b0d153ed7c629845b18a953d0c727b7e768fd94a94e0602abfa1f29"
+            },
+            "hash": "sha256=0354d6b50b0d153ed7c629845b18a953d0c727b7e768fd94a94e0602abfa1f29"
+          }
+        }
+      ]
+    }
+  ],
+  "pip_install_invocations": 3,
+  "pip_install_entries_reported": 83,
+  "winget_installer_acquisitions": 1,
+  "model_repository_downloads": 2,
+  "model_files_hashed": 30,
+  "package_network_transfer_count_note": "Exact network-vs-local-cache artifact count is not derivable from pip reports; all three pip invocations and every resolved artifact are persisted above.",
+  "original_environment_targeted_by_install": false,
+  "dataset_or_user_data_uploaded": false
+}

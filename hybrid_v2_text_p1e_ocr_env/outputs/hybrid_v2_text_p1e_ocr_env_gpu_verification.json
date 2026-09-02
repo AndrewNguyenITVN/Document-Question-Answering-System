@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "ACTUAL_GPU_EXECUTION_VERIFIED",
+  "CUDA_visible": true,
+  "GPU_name": "NVIDIA GeForce RTX 3060",
+  "selected_device": "gpu:0",
+  "successful_GPU_inference": true,
+  "peak_CUDA_allocated_bytes": 618958080,
+  "peak_CUDA_reserved_bytes": 942638848,
+  "online_measurement": {
+    "peak_allocated": 618958080,
+    "peak_reserved": 942673408
+  },
+  "runtime_warning": "Paddle binary reports compiled cuDNN 9.9 while installed official dependency is cuDNN 9.5.1; both synthetic GPU runs succeeded; carry as pilot limitation."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "OpenAI_calls": 0,
+  "GPT_calls": 0,
+  "Qwen_calls": 0,
+  "Ollama_calls": 0,
+  "BGE_calls": 0,
+  "ColPali_calls": 0,
+  "MMLongBench_OCR_recognition_calls": 0,
+  "MMLongBench_OCR_text_outputs": 0,
+  "PaddleOCR_synthetic_calls": 4,
+  "Tesseract_synthetic_calls": 4,
+  "synthetic_OCR_calls_total": 8,
+  "package_install_invocations": 4,
+  "pip_install_invocations": 3,
+  "winget_install_invocations": 1,
+  "model_repository_downloads": 2,
+  "external_inference_calls": 0,
+  "dataset_uploads": 0,
+  "benchmark_page_reads_for_OCR": 0
+}

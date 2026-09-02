@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "OCR_virtual_environment_bytes": 3992626137,
+  "OCR_virtual_environment_file_count": 26974,
+  "Paddle_model_checkpoint_bytes": 96372984,
+  "Paddle_model_file_count": 30,
+  "Tesseract_tree_bytes": 249434472,
+  "Tesseract_tree_file_count": 131,
+  "Tesseract_tessdata_bytes": 15109185,
+  "total_OCR_environment_bytes": 4338433593,
+  "heavy_root": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env",
+  "drive_free_bytes_after_setup": 207160090624
+}

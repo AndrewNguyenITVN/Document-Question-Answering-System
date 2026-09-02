@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "NO_PROTOCOL_DEVIATIONS_WITH_RUNTIME_WARNING",
+  "protocol_deviation_count": 0,
+  "protocol_deviations": [],
+  "runtime_warnings": [
+    "Paddle binary reports compiled cuDNN 9.9 while installed official dependency is cuDNN 9.5.1; both synthetic GPU runs succeeded; carry as pilot limitation."
+  ],
+  "manual_parameter_tuning": 0,
+  "quality_selection": 0,
+  "benchmark_pages_OCRd": 0,
+  "note": "Winget ignored requested D location; the verified tree was copied to D and the registered transient installation was uninstalled."
+}
