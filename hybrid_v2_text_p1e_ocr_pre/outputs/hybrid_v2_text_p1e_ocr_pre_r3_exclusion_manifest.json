@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_FROZEN_P1E0_R3_EXCLUDED",
+  "n": 8,
+  "invalid_label_instance_count": 11,
+  "primary_OCR_population": false,
+  "rows": [
+    {
+      "sample_id": "mmlb-0144-e50d5ca8ea",
+      "source_index": 144,
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold_pages_display_1_based": [
+        0
+      ],
+      "invalid_out_of_range_page_labels": [
+        0
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0189-9251944170",
+      "source_index": 189,
+      "doc_id": "2303.08559v2.pdf",
+      "gold_pages_display_1_based": [
+        0
+      ],
+      "invalid_out_of_range_page_labels": [
+        0
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0573-c35945a348",
+      "source_index": 573,
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "gold_pages_display_1_based": [
+        115,
+        116
+      ],
+      "invalid_out_of_range_page_labels": [
+        115,
+        116
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0787-040fa13f29",
+      "source_index": 787,
+      "doc_id": "san-francisco-11-contents.pdf",
+      "gold_pages_display_1_based": [
+        289,
+        290
+      ],
+      "invalid_out_of_range_page_labels": [
+        289,
+        290
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0790-cd93e680ba",
+      "source_index": 790,
+      "doc_id": "san-francisco-11-contents.pdf",
+      "gold_pages_display_1_based": [
+        288
+      ],
+      "invalid_out_of_range_page_labels": [
+        288
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0791-50b4edc048",
+      "source_index": 791,
+      "doc_id": "san-francisco-11-contents.pdf",
+      "gold_pages_display_1_based": [
+        317,
+        318
+      ],
+      "invalid_out_of_range_page_labels": [
+        317,
+        318
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0793-802d85c5d9",
+      "source_index": 793,
+      "doc_id": "san-francisco-11-contents.pdf",
+      "gold_pages_display_1_based": [
+        310
+      ],
+      "invalid_out_of_range_page_labels": [
+        310
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    },
+    {
+      "sample_id": "mmlb-0941-c271338ed9",
+      "source_index": 941,
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "gold_pages_display_1_based": [
+        0
+      ],
+      "invalid_out_of_range_page_labels": [
+        0
+      ],
+      "exclusion_label": "INVALID_GOLD_PAGE_LABEL_UNRESOLVED",
+      "manual_remapping": false
+    }
+  ],
+  "R3_EXCLUSION_LIST_SHA256": "a6297e8bbe6a6d9ac692da8a2e468998a5d6afd4285ecc44452a66f4388045cc"
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "status": "INSPECTION_ONLY_NO_MODEL_LOAD",
+  "candidates": [
+    {
+      "candidate": "Tesseract",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "pytesseract": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "PaddleOCR",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "paddleocr": false,
+        "paddle": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "EasyOCR",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "easyocr": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "RapidOCR",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "rapidocr": false,
+        "rapidocr_onnxruntime": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "ONNXRuntime",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "onnxruntime": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "NOT_APPLICABLE",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "Surya OCR",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "surya": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    },
+    {
+      "candidate": "DocTR",
+      "PACKAGE_PRESENT": false,
+      "PACKAGE_VERSIONS": {},
+      "MODULE_DISCOVERY": {
+        "doctr": false
+      },
+      "EXECUTABLE_PRESENT": false,
+      "EXECUTABLE_PATH": null,
+      "EXECUTABLE_VERSION": null,
+      "LOCAL_MODEL_ASSETS_STATUS": "LOCAL_MODEL_ASSETS_NOT_FOUND",
+      "LOCAL_ASSET_PATHS": [],
+      "EXECUTABLE_ASSETS": [],
+      "GPU_CAPABLE_IN_CURRENT_ENVIRONMENT": false,
+      "readiness": "NOT_INSTALLED",
+      "model_loaded": false,
+      "recognition_run": false
+    }
+  ],
+  "OCR_environment_operational_state": "OCR_ENVIRONMENT_SETUP_REQUIRED",
+  "recommended_future_candidates_operational_only": [],
+  "candidate_count_max_two": true,
+  "package_imports_for_inventory": false,
+  "model_downloads": 0,
+  "recognition_calls": 0
+}

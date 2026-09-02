@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_ENVIRONMENT_INSPECTED",
+  "created_utc": "2026-09-02T08:32:20.228573+00:00",
+  "OS": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64"
+  },
+  "Python": {
+    "version": "3.10.8 (tags/v3.10.8:aaaf517, Oct 11 2022, 16:50:30) [MSC v.1933 64 bit (AMD64)]",
+    "executable": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\Scripts\\python.exe"
+  },
+  "PyMuPDF": {
+    "version": "1.25.3",
+    "package_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\Lib\\site-packages\\fitz\\__init__.py"
+  },
+  "GPU": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "VRAM_total_bytes": 12884377600,
+    "VRAM_total_GiB": 11.99951171875,
+    "device_count": 1
+  },
+  "CUDA_available": true,
+  "PyTorch_version": "2.6.0+cu126",
+  "torch_CUDA_version": "12.6",
+  "cuDNN_version": 90501,
+  "stress_test_run": false
+}

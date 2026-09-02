@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "CANONICAL_RENDER_CONTRACT_FROZEN",
+  "DPI": 300,
+  "matrix": [
+    4.166666666666667,
+    4.166666666666667
+  ],
+  "colorspace": "PyMuPDF fitz.csRGB",
+  "alpha": false,
+  "rotation": "honor PDF page rotation through normal PyMuPDF rendering",
+  "clip": "full page page.rect",
+  "deskew": false,
+  "denoise": false,
+  "sharpen": false,
+  "binarize": false,
+  "post_render_resize": false,
+  "OCR": false,
+  "render_hash": "SHA256 over ASCII RGB width/height/stride header concatenated with raw RGB samples",
+  "grayscale": "integer BT.601 approximation: (77R+150G+29B+128)>>8",
+  "near_white_threshold": 245,
+  "near_black_threshold": 10,
+  "entropy": "Shannon entropy over uint8 grayscale histogram base2",
+  "render_function_source_sha256": "86b505b207b5e0c319e0371344b0979691f0587fe75509f03822fdd16c49c254",
+  "analysis_script_sha256": "c2435b9b36305fae0663907b8f3d5e7815187b8346ce831cef3a29c7ca41f3b7"
+}
