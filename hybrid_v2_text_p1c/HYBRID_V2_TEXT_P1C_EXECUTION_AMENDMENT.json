@@ -3,7 +3,7 @@
   "status": "POST_ENCODE_PRE_SCORING_INFRASTRUCTURE_AMENDMENT",
   "created_utc": "2026-09-02T02:35:00+00:00",
   "parent_preregistered_script_sha256": "3137f3219b210f581d9c9e222c457aec37732e715fdefcb2085277ddf427a18c",
-  "amended_script_sha256": "109e33badd4eb6b4865476c956586c5cb6ee044636941bd3813881586c41b947",
+  "amended_script_sha256": "e529ab66e5d6b4ab0bfa34cd5bb2cba887dc29f3bb5f8990e138b3dbba33f3f4",
   "reason": "The exact pinned FlagEmbedding implementation returned canonical ColBERT representations as float32 while the execution script incorrectly asserted float16 after all encodes completed.",
   "preregistration_output_dtype_contract": "observe_and_persist; no dtype value was frozen",
   "observed_canonical_dtype": "float32",
