@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "PINNED_PYMUPDF_NATIVE_API_CONTRACT_ESTABLISHED",
+  "created_utc": "2026-09-02T07:53:03.964631+00:00",
+  "python_version": "3.10.8 (tags/v3.10.8:aaaf517, Oct 11 2022, 16:50:30) [MSC v.1933 64 bit (AMD64)]",
+  "python_implementation": "CPython",
+  "pymupdf_version": "1.25.3",
+  "package_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\Lib\\site-packages\\fitz\\__init__.py",
+  "page_get_text_signature": "(page: pymupdf.Page, option: str = 'text', clip: 'rect_like' = None, flags: Optional[int] = None, textpage: pymupdf.TextPage = None, sort: bool = False, delimiters=None, tolerance=3)",
+  "text_modes": {
+    "text": "AVAILABLE",
+    "words": "AVAILABLE",
+    "blocks": "AVAILABLE",
+    "dict": "AVAILABLE",
+    "rawdict": "AVAILABLE"
+  },
+  "page_methods": {
+    "get_images": "AVAILABLE",
+    "get_image_rects": "AVAILABLE_REQUIRES_VALID_PAGE_OBJECT",
+    "get_drawings": "AVAILABLE",
+    "find_tables": "AVAILABLE"
+  },
+  "package_install_or_upgrade": false
+}

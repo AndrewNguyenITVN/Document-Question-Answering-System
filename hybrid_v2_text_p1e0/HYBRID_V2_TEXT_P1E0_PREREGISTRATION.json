@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P1E0_PREREGISTERED_BEFORE_AGGREGATE_F0_AUDIT",
+  "created_utc": "2026-09-02T07:53:04.878632+00:00",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_EXTRACTION_AUDIT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "methodological_labels": [
+    "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+    "NO_MANUAL_DOCUMENT_CLASSIFICATION",
+    "NO_OCR",
+    "NO_RETRIEVAL_TREATMENT"
+  ],
+  "lineage": {
+    "schema_version": 1,
+    "milestone": "TEXT-A3-V2-P1E-0",
+    "V1": {
+      "status": "FROZEN",
+      "final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+      "runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09"
+    },
+    "P0": {
+      "status": "FROZEN",
+      "final_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+      "audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673"
+    },
+    "P1C": {
+      "status": "FROZEN_NEGATIVE_RESULT",
+      "final_commit": "6e605340a320f9a4a9ae9ff19f9fcbbb3fc69c2c",
+      "result_lock_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910"
+    },
+    "P1A": {
+      "status": "FROZEN_NEGATIVE_RESULT",
+      "final_commit": "6a7b0b4e31eb13005b5a00d17d9afc1a487360c2",
+      "result_lock_sha256": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966"
+    }
+  },
+  "dataset": {
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244,
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34"
+  },
+  "audited_population": {
+    "n": 838,
+    "sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199"
+  },
+  "F0": {
+    "n": 206,
+    "sample_list_sha256": "5a5c2e444174df5096f7469eb1a270630cd57e5cfc6988cf37fb88ca76b33927"
+  },
+  "gold_pages": {
+    "sample_page_instances": 452,
+    "valid_sample_page_instances": 441,
+    "invalid_sample_page_instances": 11,
+    "F0_samples_with_invalid_page_label": 8,
+    "unique_document_pages": 380,
+    "valid_unique_document_pages": 369,
+    "invalid_unique_labeled_pages": 11,
+    "rows_sha256": "ef07923ec47fc2eab0a0c1f8f9e2851512ad0a3f6171e64c93e23c8981b6971b",
+    "unique_rows_sha256": "8bc7bea28555738e7f7972445690792c8e20ad53b3b70302c3bf8eba1dcf0daa"
+  },
+  "reference632": {
+    "n": 632,
+    "sample_list_sha256": "a40abe200d62a189d0be508e08ed91907bff6ae4a61db3f15e864bfcfc25e309",
+    "role": "descriptive_control_only"
+  },
+  "pymupdf_contract_sha256": "60863ebc701c7403b15b818f0f25e5553705c6d50dcf5c6079725805200d48d0",
+  "current_extractor_contract_sha256": "25a8c8a7e5d56dcdca68ccbe38111819fbbf7f8f96722d5260d44ee78bc23370",
+  "normalization": {
+    "unicode_preserved": true,
+    "whitespace_runs": "replace with one ASCII space",
+    "strip": true,
+    "lowercase": false,
+    "remove_punctuation": false,
+    "remove_numbers": false,
+    "repair_hyphenation": false,
+    "reorder": false,
+    "insert_table_structure": false
+  },
+  "native_text_object_presence": {
+    "true_if_any": [
+      "normalized non-empty WORD text",
+      "DICT non-whitespace span text",
+      "RAWDICT non-whitespace character object"
+    ],
+    "no_native_proxy_if_all_available_are_zero": true
+  },
+  "recoverability": {
+    "sample_definition": "current usable gold-page chunk count zero AND at least one gold page has NATIVE_TEXT_OBJECT_PRESENT",
+    "guarantees_answer_recovery": false
+  },
+  "sequential_root_paths": [
+    "R0_NO_NATIVE_TEXT_OBJECTS",
+    "R1_NATIVE_OBJECTS_BUT_CURRENT_PLAIN_EMPTY",
+    "R2_CURRENT_PLAIN_TEXT_PRESENT_BUT_NO_USABLE_CHUNK",
+    "R3_UNRESOLVED_F0_PIPELINE_CONTRADICTION"
+  ],
+  "proxies": {
+    "sorted_text": "fresh page.get_text('text', sort=True) non-empty while frozen current text is empty",
+    "block_span_raw_availability": "respective native object has non-whitespace text while frozen current text is empty",
+    "multi_region": {
+      "left_center_lt": 0.45,
+      "right_center_gt": 0.55,
+      "minimum_nontrivial_blocks_each_side": 2,
+      "nontrivial_block_chars_min": 10,
+      "combined_left_right_chars_min": 100
+    },
+    "image_dominant": {
+      "image_rectangle_union_area_fraction_min": 0.7,
+      "native_word_count_lt": 20
+    },
+    "high_drawing_complexity": {
+      "drawing_count_min": 20,
+      "decision_control": false
+    },
+    "table_detector_positive": "page.find_tables reports at least one table"
+  },
+  "text_thresholds": {
+    "nonwhitespace_native_characters": [
+      1,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500
+    ],
+    "native_word_count": [
+      1,
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "capture_ratio": {
+    "numerator": "frozen current plain normalized character count",
+    "denominator": "RAWDICT character-object count, falling back to DICT span chars then WORD chars",
+    "percentiles": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "buckets": [
+      "ratio=0",
+      "0<ratio<0.25",
+      "0.25<=ratio<0.50",
+      "0.50<=ratio<0.75",
+      "ratio>=0.75"
+    ],
+    "computation_not_capped": true
+  },
+  "comparison": {
+    "unit": "sample-page instance",
+    "same_probe_code_for_F0_and_reference632": true,
+    "hypothesis_tests": false
+  },
+  "frozen_invalid_gold_page_policy": {
+    "detected_before_preregistration": true,
+    "manual_remapping": false,
+    "invalid_labels_preserved_in_manifests": true,
+    "invalid_pages_not_probed": true,
+    "F0_sample_with_any_invalid_label_root_path": "R3_UNRESOLVED_F0_PIPELINE_CONTRADICTION",
+    "invalid_samples_not_counted_recoverable": true,
+    "headroom_denominator_remains_206": true,
+    "interpretation": "conservative frozen-data limitation; no page content inference"
+  },
+  "headroom_gate": {
+    "confirmed_if_recoverable_native_sample_count_gte": 42,
+    "denominator": 206,
+    "threshold_not_tunable": true
+  },
+  "decision_values": [
+    "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_CONFIRMED",
+    "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_LIMITED"
+  ],
+  "next_milestone": {
+    "confirmed": "TEXT-A3-V2-P1E-1 — E0 VS LAYOUT-AWARE E1 VS TABLE-AWARE E2 EXTRACTION SHOOTOUT",
+    "limited": "TEXT-A3-V2-P1E-OCR-PRE — SELECTIVE NO-NATIVE-TEXT PAGE AUDIT",
+    "auto_launch": false
+  },
+  "firewall": {
+    "OpenAI": 0,
+    "GPT": 0,
+    "Qwen": 0,
+    "Ollama": 0,
+    "BGE_dense": 0,
+    "BGE_sparse": 0,
+    "BGE_scoring": 0,
+    "multi_vector": 0,
+    "ColPali": 0,
+    "OCR": 0,
+    "external_payloads": 0,
+    "new_corpus": false,
+    "new_chunks": false,
+    "manual_classification": false,
+    "answer_string_analysis": false,
+    "QA_outcomes": false,
+    "package_changes": false,
+    "E1_or_E2_built": false
+  },
+  "engineering": {
+    "model_load": false,
+    "total_page_instances_requested": true,
+    "unique_pages_probed": true,
+    "wall_time": true,
+    "per_unique_page_mean_median_P95": true,
+    "find_tables_latency": true
+  },
+  "analysis_script_sha256": "66b941899515f889b0a2fb7f1d2ad3b530744edf13722848300f7953ab74fc4c",
+  "preregistration_content_sha256": "b3017a8a587418d750a20de08994ff752c0727ca9ab7a37ecc73d25313386c7e"
+}

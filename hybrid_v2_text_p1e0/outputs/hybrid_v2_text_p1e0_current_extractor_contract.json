@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "EXACT_CURRENT_EXTRACTOR_CONTRACT_ESTABLISHED",
+  "extractor": "PyMuPDF Page.get_text('text', sort=True)",
+  "mode": "text",
+  "sort": true,
+  "flags": "PyMuPDF default for text mode",
+  "clip": null,
+  "page_mapping": "PDF page index zero-based; display page = page_idx + 1",
+  "normalization_before_chunking": "page text .strip() only",
+  "empty_text_rejection": "skip page when stripped text is empty",
+  "chunk_builder_filtering": "decoded chunk retained iff stripped chunk text is non-empty; token_count must be >0 for P0 usable definition",
+  "chunking": {
+    "page_local": true,
+    "max_tokens": 512,
+    "overlap": 64,
+    "cross_page": false
+  },
+  "frozen_extraction_pymupdf_version": "1.25.3",
+  "current_audit_pymupdf_version": "1.25.3",
+  "runner_source": "hybrid_v1_p1\\run_hybrid_v1_p1.py",
+  "runner_source_sha256": "637c304fe397ae6c2c2fc603f1ca9a76767b79097b253b1cbd496a72f351e947",
+  "chunk_source": "b0_bge_m3_test\\src\\b0_bge\\text_index.py",
+  "chunk_source_sha256": "21b99dc0ed68e26ec2569853d8124c96090a47f142d968c84113c3cdbf23a2f0",
+  "frozen_page_cache_documents": 135,
+  "current_plain_equals_sorted_text_probe_by_contract": true
+}
