@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "F1_n": 57,
+  "rows": [
+    {
+      "K": 3,
+      "SPARSE_HIT": 10,
+      "rescue_rate": 0.17543859649122806
+    },
+    {
+      "K": 5,
+      "SPARSE_HIT": 12,
+      "rescue_rate": 0.21052631578947367
+    },
+    {
+      "K": 10,
+      "SPARSE_HIT": 16,
+      "rescue_rate": 0.2807017543859649
+    },
+    {
+      "K": 20,
+      "SPARSE_HIT": 24,
+      "rescue_rate": 0.42105263157894735
+    },
+    {
+      "K": 50,
+      "SPARSE_HIT": 41,
+      "rescue_rate": 0.7192982456140351
+    }
+  ],
+  "F1_RESCUED_BY_SPARSE_AT20": 24,
+  "F1_sparse_at20_rescue_rate": 0.42105263157894735
+}

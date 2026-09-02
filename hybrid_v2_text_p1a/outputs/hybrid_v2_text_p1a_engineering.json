@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "one_time_passage_sparse_encoding_seconds": 279.2070442000004,
+  "query_sparse_encode_ms": {
+    "n": 838,
+    "mean": 19.013689618146937,
+    "median": 18.02365000185091,
+    "P95_nearest_rank": 23.19060000081663,
+    "max": 31.96369999932358
+  },
+  "document_local_sparse_scoring_ms": {
+    "n": 838,
+    "mean": 0.08540811455501705,
+    "median": 0.049000000217347406,
+    "P95_nearest_rank": 0.3007000013894867,
+    "max": 2.3332999990088865
+  },
+  "RRF_family_H1_H2_H3_fusion_ms": {
+    "n": 838,
+    "mean": 0.10836885445826962,
+    "median": 0.05855000017618295,
+    "P95_nearest_rank": 0.37739999970654026,
+    "max": 1.8119000014849007
+  },
+  "RRF_per_policy_ms": {
+    "H1": {
+      "n": 838,
+      "mean": 0.03638699284049256,
+      "median": 0.019499999325489625,
+      "P95_nearest_rank": 0.1260999997612089,
+      "max": 0.6439999997382984
+    },
+    "H2": {
+      "n": 838,
+      "mean": 0.03632303099110467,
+      "median": 0.01889999839477241,
+      "P95_nearest_rank": 0.12479999713832512,
+      "max": 0.8190999978978653
+    },
+    "H3": {
+      "n": 838,
+      "mean": 0.035078520251907296,
+      "median": 0.018849999833037145,
+      "P95_nearest_rank": 0.11979999908362515,
+      "max": 0.6241999981284607
+    }
+  },
+  "total_new_query_side_sparse_plus_fusion_overhead_ms": {
+    "n": 838,
+    "mean": 19.207466587160226,
+    "median": 18.213950001154444,
+    "P95_nearest_rank": 23.40330000515678,
+    "max": 32.623299997794675
+  },
+  "model_load_excluded": true,
+  "CUDA_peak_allocated_mb": 1139.19677734375,
+  "CUDA_peak_reserved_mb": 1170.0,
+  "OOM": 0,
+  "CPU_offload": false,
+  "deployment_PASS_claimed": false
+}

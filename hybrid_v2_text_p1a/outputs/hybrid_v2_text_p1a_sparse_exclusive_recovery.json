@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "K": 20,
+  "sparse_exclusive_sample_hit_count": 65,
+  "sparse_exclusive_gold_page_instance_count": 85,
+  "SPARSE_EXCLUSIVE_NEW_GOLD_BEYOND_C3": 71
+}

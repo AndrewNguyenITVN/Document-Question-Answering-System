@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "OpenAI_calls": 0,
+  "GPT_evaluator_calls": 0,
+  "Qwen_reader_calls": 0,
+  "ColPali_reruns": 0,
+  "multi_vector_calls": 0,
+  "dense_document_embedding_rebuilds": 0,
+  "sparse_passage_encodes": 8214,
+  "sparse_query_encodes": 838,
+  "sparse_scoring_pair_operations": 52063,
+  "RRF_chunk_policy_score_operations": 156189,
+  "failed_encodes": 0,
+  "retry_count": 0,
+  "re_encodes": 0,
+  "external_payloads": 0
+}

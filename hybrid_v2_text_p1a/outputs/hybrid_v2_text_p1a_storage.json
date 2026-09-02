@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "all_corpus_chunks": 8214,
+  "passage_sparse_cache_bytes": 27726137,
+  "query_sparse_cache_bytes": 567908,
+  "total_sparse_cache_bytes": 28294045,
+  "passage_sparse_cache_sha256": "63246dae6f450da74802088142fedbdc8c93e32d17910889aa02cb6e95cbbb49",
+  "query_sparse_cache_sha256": "81463aeb2b7132f6e6d3aef197ffddc48dbbd401ab139be637d6858d975c5589",
+  "aggregate_sparse_cache_sha256": "0744d4003492a3d6fdb92e4fa12f92b83074f4bb4e839c36c80e0e7e8ad6662c",
+  "passage_nonzero_lexical_entries": {
+    "mean": 142.6417092768444,
+    "median": 139.0,
+    "P95_nearest_rank": 259,
+    "max": 376
+  },
+  "P1C_projected_multivector_storage_GiB_comparator": 11.15,
+  "quality_result_unchanged_by_storage": true
+}

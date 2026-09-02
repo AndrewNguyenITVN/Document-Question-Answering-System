@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "RRF_K": 60,
+  "curves": {
+    "D0": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.34009546539379476,
+          "EvidenceRecall": 0.2580074658833609,
+          "AllEvidenceRecall": 0.19212410501193317
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.7911694510739857,
+          "EvidenceRecall": 0.6836718770489653,
+          "AllEvidenceRecall": 0.5954653937947494
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.4880668257756563,
+          "EvidenceRecall": 0.4029182730555046,
+          "AllEvidenceRecall": 0.3353221957040573
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8245823389021479,
+          "EvidenceRecall": 0.7237099714128352,
+          "AllEvidenceRecall": 0.636038186157518
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5441527446300716,
+          "EvidenceRecall": 0.4648787668179076,
+          "AllEvidenceRecall": 0.4021479713603819
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.847255369928401,
+          "EvidenceRecall": 0.7525843190222666,
+          "AllEvidenceRecall": 0.6670644391408115
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6145584725536993,
+          "EvidenceRecall": 0.5473770329378922,
+          "AllEvidenceRecall": 0.48448687350835323
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.869928400954654,
+          "EvidenceRecall": 0.7887099641276253,
+          "AllEvidenceRecall": 0.7088305489260143
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6861575178997613,
+          "EvidenceRecall": 0.645009376065462,
+          "AllEvidenceRecall": 0.5966587112171837
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8997613365155132,
+          "EvidenceRecall": 0.8386320123790294,
+          "AllEvidenceRecall": 0.7744630071599046
+        }
+      }
+    ],
+    "S0": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.14558472553699284,
+          "EvidenceRecall": 0.10268867965765341,
+          "AllEvidenceRecall": 0.07279236276849642
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.7899761336515513,
+          "EvidenceRecall": 0.6755573185764118,
+          "AllEvidenceRecall": 0.5847255369928401
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.2911694510739857,
+          "EvidenceRecall": 0.22729746387264288,
+          "AllEvidenceRecall": 0.17780429594272076
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8102625298329356,
+          "EvidenceRecall": 0.7044407362724787,
+          "AllEvidenceRecall": 0.6145584725536993
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.373508353221957,
+          "EvidenceRecall": 0.2986254994011557,
+          "AllEvidenceRecall": 0.2386634844868735
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8281622911694511,
+          "EvidenceRecall": 0.7255178691634538,
+          "AllEvidenceRecall": 0.6324582338902148
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.4809069212410501,
+          "EvidenceRecall": 0.40154235184068104,
+          "AllEvidenceRecall": 0.32935560859188545
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8532219570405728,
+          "EvidenceRecall": 0.761557803771408,
+          "AllEvidenceRecall": 0.6706443914081146
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.594272076372315,
+          "EvidenceRecall": 0.5428823132582082,
+          "AllEvidenceRecall": 0.48448687350835323
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.883054892601432,
+          "EvidenceRecall": 0.813891584416644,
+          "AllEvidenceRecall": 0.7398568019093079
+        }
+      }
+    ],
+    "H1": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.3138424821002387,
+          "EvidenceRecall": 0.237502294841197,
+          "AllEvidenceRecall": 0.17780429594272076
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.7971360381861575,
+          "EvidenceRecall": 0.6894992437951865,
+          "AllEvidenceRecall": 0.6014319809069213
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.47494033412887826,
+          "EvidenceRecall": 0.3923091129236714,
+          "AllEvidenceRecall": 0.3305489260143198
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8269689737470167,
+          "EvidenceRecall": 0.7283837979840365,
+          "AllEvidenceRecall": 0.6431980906921241
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5441527446300716,
+          "EvidenceRecall": 0.46319959873062494,
+          "AllEvidenceRecall": 0.39618138424821003
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8460620525059666,
+          "EvidenceRecall": 0.7536100037591684,
+          "AllEvidenceRecall": 0.6670644391408115
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6193317422434368,
+          "EvidenceRecall": 0.5601043314945464,
+          "AllEvidenceRecall": 0.5035799522673031
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8723150357995226,
+          "EvidenceRecall": 0.7966441043708349,
+          "AllEvidenceRecall": 0.7195704057279236
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6909307875894988,
+          "EvidenceRecall": 0.6531424025457438,
+          "AllEvidenceRecall": 0.6097852028639618
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.905727923627685,
+          "EvidenceRecall": 0.8462280460192153,
+          "AllEvidenceRecall": 0.7840095465393795
+        }
+      }
+    ],
+    "H2": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.2637231503579952,
+          "EvidenceRecall": 0.19769663510713628,
+          "AllEvidenceRecall": 0.14797136038186157
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.7923627684964201,
+          "EvidenceRecall": 0.6850243034610575,
+          "AllEvidenceRecall": 0.5966587112171837
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.4236276849642005,
+          "EvidenceRecall": 0.3439939634748704,
+          "AllEvidenceRecall": 0.27923627684964203
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8221957040572793,
+          "EvidenceRecall": 0.7214369858462937,
+          "AllEvidenceRecall": 0.6336515513126492
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.49522673031026254,
+          "EvidenceRecall": 0.41190115572573804,
+          "AllEvidenceRecall": 0.34009546539379476
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8448687350835322,
+          "EvidenceRecall": 0.7473081512759316,
+          "AllEvidenceRecall": 0.6563245823389021
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5918854415274463,
+          "EvidenceRecall": 0.5231924665098887,
+          "AllEvidenceRecall": 0.4594272076372315
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8735083532219571,
+          "EvidenceRecall": 0.7890588892677202,
+          "AllEvidenceRecall": 0.7064439140811456
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6778042959427207,
+          "EvidenceRecall": 0.6360789833343533,
+          "AllEvidenceRecall": 0.5871121718377088
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.9021479713603818,
+          "EvidenceRecall": 0.8412094833037556,
+          "AllEvidenceRecall": 0.7768496420047732
+        }
+      }
+    ],
+    "H3": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.21241050119331742,
+          "EvidenceRecall": 0.15510514743808299,
+          "AllEvidenceRecall": 0.11336515513126491
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.7923627684964201,
+          "EvidenceRecall": 0.6805791960624895,
+          "AllEvidenceRecall": 0.5906921241050119
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.3723150357995227,
+          "EvidenceRecall": 0.29647239196761865,
+          "AllEvidenceRecall": 0.23747016706443913
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8221957040572793,
+          "EvidenceRecall": 0.7155309388304617,
+          "AllEvidenceRecall": 0.6229116945107399
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.431980906921241,
+          "EvidenceRecall": 0.34995716296432283,
+          "AllEvidenceRecall": 0.28162291169451076
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8317422434367542,
+          "EvidenceRecall": 0.7336835698112549,
+          "AllEvidenceRecall": 0.6420047732696897
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5286396181384249,
+          "EvidenceRecall": 0.4511843566139508,
+          "AllEvidenceRecall": 0.3818615751789976
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8687350835322196,
+          "EvidenceRecall": 0.7752013996345741,
+          "AllEvidenceRecall": 0.6813842482100239
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.616945107398568,
+          "EvidenceRecall": 0.5700686412500254,
+          "AllEvidenceRecall": 0.5167064439140812
+        },
+        "C3Union": {
+          "n": 838,
+          "EvidenceHit": 0.8878281622911695,
+          "EvidenceRecall": 0.8222135528221448,
+          "AllEvidenceRecall": 0.7505966587112172
+        }
+      }
+    ]
+  },
+  "raw_top3": {
+    "D0": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.4880668257756563,
+        "EvidenceRecall": 0.4029182730555046,
+        "AllEvidenceRecall": 0.3353221957040573
+      },
+      "C3Union": {
+        "n": 838,
+        "EvidenceHit": 0.8245823389021479,
+        "EvidenceRecall": 0.7237099714128352,
+        "AllEvidenceRecall": 0.636038186157518
+      },
+      "Complementarity": {
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 102,
+        "ComplementaryHit_count": 96,
+        "ComplementaryHitRate": 0.11455847255369929,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 96,
+        "ConditionalComplementaryHitRate": 0.2689075630252101
+      }
+    },
+    "S0": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.2911694510739857,
+        "EvidenceRecall": 0.22729746387264288,
+        "AllEvidenceRecall": 0.17780429594272076
+      },
+      "C3Union": {
+        "n": 838,
+        "EvidenceHit": 0.8102625298329356,
+        "EvidenceRecall": 0.7044407362724787,
+        "AllEvidenceRecall": 0.6145584725536993
+      },
+      "Complementarity": {
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 76,
+        "ComplementaryHit_count": 63,
+        "ComplementaryHitRate": 0.07517899761336516,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 63,
+        "ConditionalComplementaryHitRate": 0.17647058823529413
+      }
+    },
+    "H1": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.47494033412887826,
+        "EvidenceRecall": 0.3923091129236714,
+        "AllEvidenceRecall": 0.3305489260143198
+      },
+      "C3Union": {
+        "n": 838,
+        "EvidenceHit": 0.8269689737470167,
+        "EvidenceRecall": 0.7283837979840365,
+        "AllEvidenceRecall": 0.6431980906921241
+      },
+      "Complementarity": {
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 109,
+        "ComplementaryHit_count": 97,
+        "ComplementaryHitRate": 0.11575178997613365,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 97,
+        "ConditionalComplementaryHitRate": 0.27170868347338933
+      }
+    },
+    "H2": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.4236276849642005,
+        "EvidenceRecall": 0.3439939634748704,
+        "AllEvidenceRecall": 0.27923627684964203
+      },
+      "C3Union": {
+        "n": 838,
+        "EvidenceHit": 0.8221957040572793,
+        "EvidenceRecall": 0.7214369858462937,
+        "AllEvidenceRecall": 0.6336515513126492
+      },
+      "Complementarity": {
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 98,
+        "ComplementaryHit_count": 86,
+        "ComplementaryHitRate": 0.1026252983293556,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 86,
+        "ConditionalComplementaryHitRate": 0.24089635854341737
+      }
+    },
+    "H3": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.3723150357995227,
+        "EvidenceRecall": 0.29647239196761865,
+        "AllEvidenceRecall": 0.23747016706443913
+      },
+      "C3Union": {
+        "n": 838,
+        "EvidenceHit": 0.8221957040572793,
+        "EvidenceRecall": 0.7155309388304617,
+        "AllEvidenceRecall": 0.6229116945107399
+      },
+      "Complementarity": {
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 91,
+        "ComplementaryHit_count": 78,
+        "ComplementaryHitRate": 0.09307875894988067,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 78,
+        "ConditionalComplementaryHitRate": 0.2184873949579832
+      }
+    }
+  }
+}

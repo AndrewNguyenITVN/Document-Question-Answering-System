@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "eligibility": {
+    "S0": {
+      "eligible": false,
+      "checks": {
+        "A_union_hit_delta_ge_2pp": false,
+        "B_union_recall_delta_ge_2pp": false,
+        "C_union_all_recall_delta_ge_2pp": false,
+        "D_complementary_hit_delta_ge_2pp": false,
+        "E_text_hit_not_below_minus_1pp": false,
+        "F_no_unsupported_mutation": true
+      }
+    },
+    "H1": {
+      "eligible": false,
+      "checks": {
+        "A_union_hit_delta_ge_2pp": false,
+        "B_union_recall_delta_ge_2pp": false,
+        "C_union_all_recall_delta_ge_2pp": false,
+        "D_complementary_hit_delta_ge_2pp": false,
+        "E_text_hit_not_below_minus_1pp": false,
+        "F_no_unsupported_mutation": true
+      }
+    },
+    "H2": {
+      "eligible": false,
+      "checks": {
+        "A_union_hit_delta_ge_2pp": false,
+        "B_union_recall_delta_ge_2pp": false,
+        "C_union_all_recall_delta_ge_2pp": false,
+        "D_complementary_hit_delta_ge_2pp": false,
+        "E_text_hit_not_below_minus_1pp": false,
+        "F_no_unsupported_mutation": true
+      }
+    },
+    "H3": {
+      "eligible": false,
+      "checks": {
+        "A_union_hit_delta_ge_2pp": false,
+        "B_union_recall_delta_ge_2pp": false,
+        "C_union_all_recall_delta_ge_2pp": false,
+        "D_complementary_hit_delta_ge_2pp": false,
+        "E_text_hit_not_below_minus_1pp": false,
+        "F_no_unsupported_mutation": true
+      }
+    }
+  },
+  "eligible_policies": [],
+  "winner": null,
+  "winner_weights": null,
+  "descriptive_leader_not_selected_if_ineligible": "H1",
+  "exact_final_decision": "TEXT_A3_V2_P1A_DENSE_SPARSE_NO_MEANINGFUL_GAIN",
+  "interpretation": "SPARSE_SIGNAL_EXISTS_BUT_TOP3_FUSION_INSUFFICIENT",
+  "recommended_next_milestone": "TEXT-A3-V2-P1E — NATIVE-TEXT / LAYOUT EXTRACTION HEADROOM STUDY",
+  "auto_launched": false
+}

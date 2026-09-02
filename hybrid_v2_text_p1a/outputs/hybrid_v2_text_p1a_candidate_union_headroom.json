@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_ORACLE_ONLY_NOT_READER_INPUT",
+  "audited_n": 838,
+  "input_candidate_rows": 25590,
+  "sample_aggregated_unique_chunk_count": 18979,
+  "sample_aggregated_unique_page_count": 14369,
+  "global_unique_chunk_id_count": 5409,
+  "Dense20": {
+    "n": 838,
+    "EvidenceHit": 0.6861575178997613,
+    "EvidenceRecall": 0.645009376065462,
+    "AllEvidenceRecall": 0.5966587112171837
+  },
+  "Dense20UnionSparse20": {
+    "n": 838,
+    "EvidenceHit": 0.7147971360381862,
+    "EvidenceRecall": 0.686987157631549,
+    "AllEvidenceRecall": 0.6515513126491647
+  },
+  "delta_vs_Dense20": {
+    "EvidenceHit": 0.02863961813842486,
+    "EvidenceRecall": 0.041977781566087,
+    "AllEvidenceRecall": 0.054892601431980936
+  },
+  "C3UnionDense20UnionSparse20": {
+    "n": 838,
+    "EvidenceHit": 0.9200477326968973,
+    "EvidenceRecall": 0.8713019180501281,
+    "AllEvidenceRecall": 0.8210023866348448
+  },
+  "reader_receives_candidates": false
+}

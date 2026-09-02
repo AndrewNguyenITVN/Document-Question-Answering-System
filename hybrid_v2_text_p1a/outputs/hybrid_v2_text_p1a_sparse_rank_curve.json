@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "audited_n": 838,
+  "rows": [
+    {
+      "K": 1,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.14558472553699284,
+        "EvidenceRecall": 0.10268867965765341,
+        "AllEvidenceRecall": 0.07279236276849642
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.7899761336515513,
+        "EvidenceRecall": 0.6755573185764118,
+        "AllEvidenceRecall": 0.5847255369928401
+      }
+    },
+    {
+      "K": 3,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.2911694510739857,
+        "EvidenceRecall": 0.22729746387264288,
+        "AllEvidenceRecall": 0.17780429594272076
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.8102625298329356,
+        "EvidenceRecall": 0.7044407362724787,
+        "AllEvidenceRecall": 0.6145584725536993
+      }
+    },
+    {
+      "K": 5,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.373508353221957,
+        "EvidenceRecall": 0.2986254994011557,
+        "AllEvidenceRecall": 0.2386634844868735
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.8281622911694511,
+        "EvidenceRecall": 0.7255178691634538,
+        "AllEvidenceRecall": 0.6324582338902148
+      }
+    },
+    {
+      "K": 10,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.4809069212410501,
+        "EvidenceRecall": 0.40154235184068104,
+        "AllEvidenceRecall": 0.32935560859188545
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.8532219570405728,
+        "EvidenceRecall": 0.761557803771408,
+        "AllEvidenceRecall": 0.6706443914081146
+      }
+    },
+    {
+      "K": 20,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.594272076372315,
+        "EvidenceRecall": 0.5428823132582082,
+        "AllEvidenceRecall": 0.48448687350835323
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.883054892601432,
+        "EvidenceRecall": 0.813891584416644,
+        "AllEvidenceRecall": 0.7398568019093079
+      }
+    },
+    {
+      "K": 50,
+      "SparseOnly": {
+        "n": 838,
+        "EvidenceHit": 0.6873508353221957,
+        "EvidenceRecall": 0.6696537485320303,
+        "AllEvidenceRecall": 0.6479713603818615
+      },
+      "C3UnionSparse": {
+        "n": 838,
+        "EvidenceHit": 0.9081145584725537,
+        "EvidenceRecall": 0.8668364484891932,
+        "AllEvidenceRecall": 0.8257756563245824
+      }
+    }
+  ]
+}
