@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P1C_INPUT_VERIFICATION_PASS",
+  "created_utc": "2026-09-02T02:23:31.781556+00:00",
+  "branch": "hybrid-v2-text-p1c-multivector-rerank",
+  "starting_P0_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+  "P0_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+  "V1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "dataset_revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+  "audited_n": 838,
+  "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199",
+  "C3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "BGE": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "dense_cache_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+    "full_corpus_chunks": 8214
+  },
+  "baseline_semantic_reproduction": {
+    "raw_dense_top3": {
+      "n": 838,
+      "EvidenceHit": 0.4880668257756563,
+      "EvidenceRecall": 0.4029182730555046,
+      "AllEvidenceRecall": 0.3353221957040573
+    },
+    "raw_dense_top20": {
+      "n": 838,
+      "EvidenceHit": 0.6861575178997613,
+      "EvidenceRecall": 0.645009376065462,
+      "AllEvidenceRecall": 0.5966587112171837
+    },
+    "final_text": {
+      "n": 838,
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "final_union": {
+      "n": 838,
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    },
+    "failure_counts": {
+      "F0_NO_USABLE_GOLD_TEXT": 206,
+      "F1_DENSE_CANDIDATE_MISS_AT20": 57,
+      "F2_TOP20_TO_TOP3_RANKING_LOSS": 166,
+      "F3_SELECTION_DEDUP_PACKING_LOSS": 5,
+      "CURRENT_TEXT_HIT": 404
+    }
+  },
+  "previous_artifacts_mutated": false
+}

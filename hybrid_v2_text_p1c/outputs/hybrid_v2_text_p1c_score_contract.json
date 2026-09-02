@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "CANONICAL_BGE_M3_COLBERT_SCORE_CONTRACT_ESTABLISHED",
+  "inspection_only_before_preregistration": true,
+  "library": "FlagEmbedding",
+  "version": "1.4.2",
+  "source_module": "FlagEmbedding.inference.embedder.encoder_only.m3",
+  "class_name": "M3Embedder",
+  "function_method": "colbert_score",
+  "source_file": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\lib\\site-packages\\FlagEmbedding\\inference\\embedder\\encoder_only\\m3.py",
+  "source_file_sha256": "e795219b34d96340c7adaf4902f771aaca9246448f9d1dd334b1757cb0c1f978",
+  "function_source_sha256": "e1c3d7d5bd42e4518a4839d3811efdd7e2046b72dc1bd28fd430ad20cf48e204",
+  "encode_signature": "(self, sentences: Union[List[str], str], batch_size: Optional[int] = None, max_length: Optional[int] = None, return_dense: Optional[bool] = None, return_sparse: Optional[bool] = None, return_colbert_vecs: Optional[bool] = None, **kwargs: Any) -> Dict[Literal['dense_vecs', 'lexical_weights', 'colbert_vecs'], Union[numpy.ndarray, List[Dict[str, float]], List[numpy.ndarray]]]",
+  "canonical_formula": "mean over query token vectors of max passage-token inner product (MaxSim)",
+  "canonical_einsum": "torch.einsum('in,jn->ij', q_reps, p_reps); max(-1); sum / q_reps.size(0)",
+  "score_direction": "higher_is_better",
+  "expected_vector_dimension": 1024,
+  "dimension_basis": "pinned model config hidden_size=1024 and default colbert_dim=-1",
+  "observed_input_output_metadata": "TO_BE_FILLED_AFTER_AUTHORIZED_ENCODING",
+  "alternative_formula_invented": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "track": "TEXT-A3-V2-P1C",
+  "purpose": "BGE-M3 MULTI-VECTOR TOP20 TO TOP3 RERANK STUDY",
+  "parent_system": "HYBRID-V2-TEXT-P0",
+  "parent_final_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+  "parent_tag": "hybrid-v2-text-p0-retrieval-headroom-audit-v1",
+  "parent_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+  "v1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "parent_p0_status": "FROZEN_DO_NOT_MUTATE",
+  "v1_status": "FROZEN_DO_NOT_MUTATE",
+  "branch": "hybrid-v2-text-p1c-multivector-rerank",
+  "isolation_directory": "hybrid_v2_text_p1c",
+  "previous_artifacts_modified": false
+}
