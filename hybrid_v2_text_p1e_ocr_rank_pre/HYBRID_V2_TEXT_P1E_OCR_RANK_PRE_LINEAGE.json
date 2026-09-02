@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "milestone": "TEXT-A3-V2-P1E-OCR-RANK-PRE",
+  "branch": "hybrid-v2-text-p1e-ocr-rank-pre-headroom-audit",
+  "starting_commit": "2355e71a15fe506ec953d729edd56ac3f5ca8b90",
+  "starting_tag": "hybrid-v2-text-p1e-ocr1-selective-shootout-v1",
+  "parent_locks": {
+    "V1": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+    "P0": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+    "P1C": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+    "P1A": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966",
+    "P1E_0": "8bcbaa55f579c85bdd15a91dd6a4b8246c767baaf51441d04d79992e70af0171",
+    "OCR_PRE": "6fda3cdd7452aa17c989004e40a567999eff6b54ff43a304b63c3555908cd185",
+    "OCR_ENV": "5a28286e519f1c92ad0583d1c3344e34a4e4f9577c877b0f6c15b8c50c28dee8",
+    "OCR_1": "13816973b89705f80199d83ff5a2f4cec8576490639d72e20456f163fdd31801"
+  },
+  "OCR_1_state": "LOCKED_NEGATIVE_DEPLOYMENT_DECISION",
+  "OCR_1_winner": null,
+  "historical_artifact_mutation_allowed": false
+}

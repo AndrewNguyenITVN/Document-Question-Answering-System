@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "starting_commit": "2355e71a15fe506ec953d729edd56ac3f5ca8b90",
+  "OCR_1_result_lock_sha256": "13816973b89705f80199d83ff5a2f4cec8576490639d72e20456f163fdd31801",
+  "OCR_raw_lock_commit": "78665f2f568e0538c102dbc7c02bf81982123c7e",
+  "artifact_hashes": [
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\HYBRID_V2_TEXT_P1E_OCR1_RESULT_LOCK.json",
+      "expected": "13816973b89705f80199d83ff5a2f4cec8576490639d72e20456f163fdd31801",
+      "actual": "13816973b89705f80199d83ff5a2f4cec8576490639d72e20456f163fdd31801",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\paddle_ocr_raw.jsonl",
+      "expected": "42dde298ec15d921484f38c1004d0d72e46f033255a492e77959d8f45f75a0ea",
+      "actual": "42dde298ec15d921484f38c1004d0d72e46f033255a492e77959d8f45f75a0ea",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+      "expected": "e7199374ddb64a348520a10769b1ab6d88b3f19e20d92ade5f89acd842bc6cb9",
+      "actual": "e7199374ddb64a348520a10769b1ab6d88b3f19e20d92ade5f89acd842bc6cb9",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\tesseract_ocr_raw.jsonl",
+      "expected": "90a85928a3906f3bc7ac80a8db7c7a6d9bfb867be341b337ae90bf82b2722527",
+      "actual": "90a85928a3906f3bc7ac80a8db7c7a6d9bfb867be341b337ae90bf82b2722527",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+      "expected": "fb8e4090d0eeb4117c10e2d90ca98c64cd11539f81dc2ff3284e00b46309ac86",
+      "actual": "fb8e4090d0eeb4117c10e2d90ca98c64cd11539f81dc2ff3284e00b46309ac86",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+      "expected": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf",
+      "actual": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf",
+      "pass": true
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\hybrid_v2_text_p1e_ocr1\\outputs\\hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+      "expected": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954",
+      "actual": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954",
+      "pass": true
+    },
+    {
+      "path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\paddle_ocr_embeddings.npy",
+      "expected": "fac1b5c7abc618e2ce694b58a3de8a436e2c37b1f69c16eb9773428c6511893b",
+      "actual": "fac1b5c7abc618e2ce694b58a3de8a436e2c37b1f69c16eb9773428c6511893b",
+      "pass": true
+    },
+    {
+      "path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\tesseract_ocr_embeddings.npy",
+      "expected": "dc238ea5ab00a5034f6cc768b6b12eb9b8e81a9230e042eeb8d2629294c91892",
+      "actual": "dc238ea5ab00a5034f6cc768b6b12eb9b8e81a9230e042eeb8d2629294c91892",
+      "pass": true
+    }
+  ],
+  "embedding_shapes": {
+    "PA": [
+      394,
+      1024
+    ],
+    "TB": [
+      390,
+      1024
+    ]
+  },
+  "C3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "persisted_query_embeddings_found": false,
+  "persisted_per_query_rank_lists_found": false,
+  "query_state": "QUERY_EMBEDDING_RECOMPUTE_REQUIRED",
+  "previous_artifacts_mutated": false
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "PREREGISTERED_BEFORE_ORACLE_AGGREGATE_COMPUTATION",
+  "milestone": "TEXT-A3-V2-P1E-OCR-RANK-PRE — OCR CANDIDATE COMPRESSION HEADROOM AUDIT",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_OCR_DEVELOPMENT",
+    "POST_SELECTION_OCR_COMPRESSION_AUDIT",
+    "OUTCOME_GUIDED_POLICY_DIAGNOSTIC",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM",
+    "OBJECTIVE_ORACLE_ANALYSIS_ONLY",
+    "NO_NEW_OCR_TREATMENT",
+    "NO_READER_CALL",
+    "NOT_DEPLOYABLE_GOLD_ORACLE"
+  ],
+  "lineage": {
+    "starting_OCR_1_commit": "2355e71a15fe506ec953d729edd56ac3f5ca8b90",
+    "OCR_1_result_lock_sha256": "13816973b89705f80199d83ff5a2f4cec8576490639d72e20456f163fdd31801",
+    "OCR_1_raw_lock_commit": "78665f2f568e0538c102dbc7c02bf81982123c7e"
+  },
+  "frozen_artifacts": {
+    "Paddle_raw_sha256": "42dde298ec15d921484f38c1004d0d72e46f033255a492e77959d8f45f75a0ea",
+    "Paddle_page_text_sha256": "e7199374ddb64a348520a10769b1ab6d88b3f19e20d92ade5f89acd842bc6cb9",
+    "Tesseract_raw_sha256": "90a85928a3906f3bc7ac80a8db7c7a6d9bfb867be341b337ae90bf82b2722527",
+    "Tesseract_page_text_sha256": "fb8e4090d0eeb4117c10e2d90ca98c64cd11539f81dc2ff3284e00b46309ac86",
+    "Paddle_chunk_manifest_sha256": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf",
+    "Tesseract_chunk_manifest_sha256": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954",
+    "Paddle_embedding_sha256": "fac1b5c7abc618e2ce694b58a3de8a436e2c37b1f69c16eb9773428c6511893b",
+    "Paddle_embedding_shape": [394, 1024],
+    "Tesseract_embedding_sha256": "dc238ea5ab00a5034f6cc768b6b12eb9b8e81a9230e042eeb8d2629294c91892",
+    "Tesseract_embedding_shape": [390, 1024],
+    "C3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389"
+  },
+  "population": {
+    "audited_n": 838,
+    "R0_n": 198,
+    "R0_sha256": "cc793b75b6a465b029aeab9a758f4f57a1ecbae27306bfe8906e5cd9c822810f",
+    "non_R0_n": 640,
+    "R3_status": "UNRESOLVED_EXCLUDED"
+  },
+  "query_embedding_state": {
+    "persisted_exact_query_embeddings_found": false,
+    "persisted_exact_per_query_rank_lists_found": false,
+    "status": "QUERY_EMBEDDING_RECOMPUTE_REQUIRED",
+    "authorized_recompute_texts": 838,
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "document_embedding_rebuilds": 0
+  },
+  "candidate_pool": {
+    "arms": ["PA", "TB"],
+    "depth": 20,
+    "document_local": true,
+    "ranking_mutation": false,
+    "candidate_fields": ["doc_id", "chunk_id", "page_idx", "score", "rank", "token_count", "source", "engine"]
+  },
+  "packing": {
+    "implementation_semantics": "frozen_A3_rank_and_pack",
+    "maximum_text_chunks": 3,
+    "Qwen_content_token_cap": 1024,
+    "dedup": ["chunk_id", "normalized_text_sha256"],
+    "ordering": ["score_desc", "page_idx_asc", "chunk_idx_asc", "chunk_id_lexicographic_asc"],
+    "truncation": "only_final_accepted_chunk_prefix",
+    "K_change": false,
+    "token_cap_change": false
+  },
+  "rank_diagnostics": {
+    "missing_gold": "M = G minus C",
+    "rank_buckets": ["1-3", "4-5", "6-10", "11-20", "MISS_AT20"],
+    "C3_exclusion": "diagnostic removal of candidates whose page is already in frozen C3 while preserving relative dense order",
+    "avoidable_loss_definition": ["M_nonempty", "M_page_in_dense_top20", "current_packed_top3_has_zero_M_pages"]
+  },
+  "oracle": {
+    "candidate_depth": 20,
+    "enumerate_subset_sizes": [0, 1, 2, 3],
+    "C3_aware_primary_objective": "maximize |G intersection (C union pages(S))|",
+    "text_only_objective": "maximize |G intersection pages(S)|",
+    "tie_breaks": ["maximize_missing_gold_pages", "maximize_dense_score_sum", "prefer_fewer_accepted_chunks", "lexicographically_smallest_frozen_chunk_identity_tuple"],
+    "gold_use": "UPPER_BOUND_ONLY_NOT_RUNTIME_FEATURE",
+    "deployable": false
+  },
+  "original_system_gates": {
+    "Union_Hit_delta_vs_D0_pp_min": 2.0,
+    "Union_Recall_delta_vs_D0_pp_min": 2.0,
+    "Union_AllRecall_delta_vs_D0_pp_min": 2.0
+  },
+  "selector_headroom_gate": {
+    "oracle_original_system_gates_pass": true,
+    "avoidable_loss_count_min": 20,
+    "oracle_minus_current_Union_Hit_pp_min": 1.0,
+    "oracle_minus_current_Union_Recall_or_AllRecall_pp_min": 1.0,
+    "C3_exclusion_promotable_fraction_min": 0.50,
+    "integrity_firewall_required": true
+  },
+  "engine_nomination": {
+    "maximum": 1,
+    "not_OCR_deployment_winner": true,
+    "tie_breaks": ["larger_C3_exclusion_promotable_count", "if_difference_le_2_higher_oracle_union_AllRecall", "if_difference_lt_0.10pp_higher_oracle_union_Hit", "Tesseract"]
+  },
+  "firewall": {
+    "OCR_calls": 0,
+    "OCR_reruns": 0,
+    "OCR_text_modifications": 0,
+    "Qwen": 0,
+    "OpenAI": 0,
+    "ColPali": 0,
+    "sparse": 0,
+    "RRF": 0,
+    "reranker": 0,
+    "selector_implementation": 0,
+    "manual_review": 0,
+    "answer_string_analysis": 0,
+    "ACC_F1": 0
+  },
+  "decision_routing": {
+    "CASE_A": "FIXED_TOP3_ORACLE_CANNOT_MEET_SYSTEM_GATE",
+    "CASE_B": "THEORETICAL_ORACLE_HEADROOM_EXISTS_BUT_NOT_PRACTICALLY_JUSTIFIED",
+    "CASE_C": "C3_REDUNDANCY_COMPRESSION_HEADROOM_CONFIRMED",
+    "CASE_D": "NONREDUNDANT_SEMANTIC_RANKING_HEADROOM_ONLY",
+    "CASE_C_decision": "TEXT_A3_V2_P1E_OCR_RANK_PRE_SELECTOR_STUDY_JUSTIFIED",
+    "otherwise_decision": "TEXT_A3_V2_P1E_OCR_RANK_PRE_STOP_OCR_BRANCH",
+    "CASE_C_next": "TEXT-A3-V2-P1E-OCR-RANK-1 — FIXED-BUDGET C3-AWARE OCR COMPLEMENTARY SELECTOR",
+    "otherwise_next": "CLOSE OCR BRANCH — RETAIN CURRENT FROZEN TEXT PIPELINE",
+    "auto_launch": false
+  }
+}
