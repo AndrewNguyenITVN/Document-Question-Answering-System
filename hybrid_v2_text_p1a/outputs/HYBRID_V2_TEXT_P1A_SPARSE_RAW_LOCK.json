@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "P1A_SPARSE_CACHE_AND_FULL_DOCUMENT_RANKINGS_LOCKED_BEFORE_EVIDENCE_ANALYSIS",
+  "created_utc": "2026-09-02T06:30:36.095306+00:00",
+  "preregistration_commit": "f5ec6850c875de423a3f99b027f2c7939e57492f",
+  "preregistration_sha256": "c9d25831c9f4aaa5c1639e160069ac81e43f827d542c5b9bbbee9c83c60fd327",
+  "score_contract_sha256": "13c8481d9e44b082a4bf90d2e54093faf4c41711bf1305cef704cda504d7ed31",
+  "sparse_cache_manifest_sha256": "00cab658f4efd8addd1347ded346135401722e7be9b94a293a2d015c268786d4",
+  "sparse_rankings_sha256": "5661ccbbadb3280851542bec7292742a902fd614d7a15ba4ce1938500b4e7e45",
+  "passage_sparse_cache_sha256": "63246dae6f450da74802088142fedbdc8c93e32d17910889aa02cb6e95cbbb49",
+  "query_sparse_cache_sha256": "81463aeb2b7132f6e6d3aef197ffddc48dbbd401ab139be637d6858d975c5589",
+  "aggregate_sparse_cache_sha256": "0744d4003492a3d6fdb92e4fa12f92b83074f4bb4e839c36c80e0e7e8ad6662c",
+  "passage_encodes": 8214,
+  "query_encodes": 838,
+  "scoring_pairs": 52063,
+  "evidence_metrics_calculated_before_lock": false,
+  "quality_outcomes_accessed": false
+}

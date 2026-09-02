@@ -13,9 +13,13 @@
   "formula": "sum(query_weight[token_id] * passage_weight[token_id]) over token IDs present in both sparse dictionaries",
   "score_direction": "higher_is_better",
   "token_id_representation": "stringified tokenizer integer token IDs",
-  "weight_dtype": "TO_BE_OBSERVED_AND_PERSISTED_AFTER_ENCODING",
+  "weight_dtype": "Python float serialized from canonical NumPy model outputs",
   "query_max_length": 512,
   "passage_max_length": 512,
   "native_method_required_for_scoring": true,
-  "undocumented_formula_invented": false
+  "undocumented_formula_invented": false,
+  "observed_serialized_weight_types": [
+    "float"
+  ],
+  "canonical_native_method_used_for_all_document_local_scores": true
 }
