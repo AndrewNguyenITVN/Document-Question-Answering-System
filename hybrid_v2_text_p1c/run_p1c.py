@@ -54,6 +54,7 @@ PREREG = HERE / "HYBRID_V2_TEXT_P1C_PREREGISTRATION.json"
 LINEAGE = HERE / "HYBRID_V2_TEXT_P1C_LINEAGE.json"
 CANDIDATE_MANIFEST = OUT / "hybrid_v2_text_p1c_candidate_manifest.json"
 SCORE_CONTRACT = OUT / "hybrid_v2_text_p1c_score_contract.json"
+EXECUTION_AMENDMENT = HERE / "HYBRID_V2_TEXT_P1C_EXECUTION_AMENDMENT.json"
 
 SCIENTIFIC_STATUS = [
     "MMLONGBENCH_BENCHMARK_TUNED",
@@ -328,7 +329,17 @@ def verify_prereg() -> tuple[dict[str, Any], str]:
     stored = prereg.pop("preregistration_content_sha256")
     require(canonical_sha(prereg) == stored, "Preregistration content hash mismatch")
     prereg["preregistration_content_sha256"] = stored
-    require(prereg["analysis_script_sha256"] == sha_file(Path(__file__)), "Analysis script changed after preregistration")
+    current_script_sha = sha_file(Path(__file__))
+    if prereg["analysis_script_sha256"] != current_script_sha:
+        require(EXECUTION_AMENDMENT.is_file(), "Analysis script changed without execution amendment")
+        amendment = read_json(EXECUTION_AMENDMENT)
+        require(amendment["parent_preregistered_script_sha256"] == prereg["analysis_script_sha256"], "Execution amendment parent mismatch")
+        require(amendment["amended_script_sha256"] == current_script_sha, "Execution amendment script mismatch")
+        require(amendment["scientific_contract_changed"] is False and amendment["scoring_pairs_before_amendment"] == 0 and amendment["retrieval_metrics_computed_before_amendment"] == 0, "Invalid post-encode amendment scope")
+        amendment_relative = EXECUTION_AMENDMENT.relative_to(ROOT).as_posix()
+        amendment_commit = git("log", "-1", "--format=%H", "--", amendment_relative)
+        require(bool(amendment_commit), "Execution amendment not committed before continuation")
+        require(subprocess.check_output(["git", "show", f"{amendment_commit}:{amendment_relative}"], cwd=ROOT) == EXECUTION_AMENDMENT.read_bytes(), "Execution amendment working bytes differ from commit")
     relative = PREREG.relative_to(ROOT).as_posix()
     commit = git("log", "-1", "--format=%H", "--", relative)
     require(bool(commit), "Preregistration not committed")
@@ -350,6 +361,21 @@ def representation_metadata(identity: str, array: Any, path: Path) -> dict[str, 
     return {"identity": identity, "relative_path": path.relative_to(HERE).as_posix(), "file_bytes": path.stat().st_size, "file_sha256": sha_file(path), "tensor_sha256": sha_bytes(contiguous.tobytes(order="C")), "shape": list(contiguous.shape), "dtype": str(contiguous.dtype), "token_vectors": int(contiguous.shape[0]), "dimension": int(contiguous.shape[1])}
 
 
+def reconstruct_cache_write_timings_ms(paths: list[Path], logical_batch_size: int) -> tuple[list[float], dict[str, Any]]:
+    require(bool(paths) and logical_batch_size >= 1, "Cannot reconstruct empty cache timing")
+    ordered_times = [path.stat().st_mtime_ns / 1_000_000 for path in paths]
+    completion_times = [max(ordered_times[start:start + logical_batch_size]) for start in range(0, len(ordered_times), logical_batch_size)]
+    deltas = [max(0.0, current - previous) for previous, current in zip(completion_times, completion_times[1:])]
+    seed = statistics.median(deltas) if deltas else 0.0
+    reconstructed_batches = [seed, *deltas]
+    per_item: list[float] = []
+    for batch_index, batch_ms in enumerate(reconstructed_batches):
+        size = min(logical_batch_size, len(paths) - batch_index * logical_batch_size)
+        per_item.extend([batch_ms / size] * size)
+    require(len(per_item) == len(paths), "Cache timing reconstruction count mismatch")
+    return per_item, {"method": "sequential cache-file mtime deltas after post-encode dtype-validation failure; first interval imputed by median later interval", "logical_batch_size": logical_batch_size, "batch_intervals": len(reconstructed_batches), "first_interval_imputed": True, "representation_reencodes": 0}
+
+
 def encode_representations(model: Any, candidates: dict[str, Any], chunks: dict[str, dict[str, Any]], questions: dict[str, str]) -> tuple[dict[str, Any], dict[str, Any]]:
     import numpy as np
     import torch
@@ -358,6 +384,8 @@ def encode_representations(model: Any, candidates: dict[str, Any], chunks: dict[
     passage_dir.mkdir(parents=True, exist_ok=True)
     query_dir.mkdir(parents=True, exist_ok=True)
     unique_ids = sorted({candidate["chunk_id"] for row in candidates["rows"] for candidate in row["candidates"]})
+    passage_paths_in_order = [passage_dir / f"{safe_name(identity)}.npy" for identity in unique_ids]
+    passage_cache_preexisting = all(path.is_file() for path in passage_paths_in_order)
     passage_meta: list[dict[str, Any]] = []
     passage_started = time.perf_counter()
     failed = 0
@@ -387,9 +415,15 @@ def encode_representations(model: Any, candidates: dict[str, Any], chunks: dict[
         if len(passage_meta) % 100 < batch_size or len(passage_meta) == len(unique_ids):
             print(json.dumps({"passage_multivector_encoded": len(passage_meta), "total": len(unique_ids)}), flush=True)
     passage_seconds = time.perf_counter() - passage_started
+    passage_timing_reconstruction = None
+    if passage_cache_preexisting:
+        reconstructed_passage_item_ms, passage_timing_reconstruction = reconstruct_cache_write_timings_ms(passage_paths_in_order, batch_size)
+        passage_seconds = sum(reconstructed_passage_item_ms) / 1000
 
     query_meta: list[dict[str, Any]] = []
     query_times: list[float] = []
+    query_paths_in_order = [query_dir / f"{safe_name(row['sample_id'])}.npy" for row in candidates["rows"]]
+    query_cache_preexisting = all(path.is_file() for path in query_paths_in_order)
     for index, row in enumerate(candidates["rows"], start=1):
         identity = row["sample_id"]
         path = query_dir / f"{safe_name(identity)}.npy"
@@ -410,8 +444,14 @@ def encode_representations(model: Any, candidates: dict[str, Any], chunks: dict[
         query_meta.append(meta)
         if index % 100 == 0 or index == 838:
             print(json.dumps({"query_multivector_encoded": index, "total": 838}), flush=True)
+    query_timing_reconstruction = None
+    if query_cache_preexisting:
+        query_times, query_timing_reconstruction = reconstruct_cache_write_timings_ms(query_paths_in_order, 1)
+        for meta, elapsed_ms in zip(query_meta, query_times):
+            meta["encode_ms"] = elapsed_ms
     require(len(passage_meta) == candidates["unique_candidate_passages"] and len(query_meta) == 838, "Representation count mismatch")
-    require({row["dtype"] for row in passage_meta + query_meta} == {"float16"}, "Unexpected multi-vector dtype")
+    observed_dtypes = {row["dtype"] for row in passage_meta + query_meta}
+    require(len(observed_dtypes) == 1 and observed_dtypes <= {"float16", "float32"}, "Inconsistent or unsupported canonical multi-vector dtype")
     cache_identity = canonical_sha([{"identity": row["identity"], "file_sha256": row["file_sha256"], "shape": row["shape"], "dtype": row["dtype"]} for row in passage_meta + query_meta])
     manifest = {
         "schema_version": 1,
@@ -428,10 +468,15 @@ def encode_representations(model: Any, candidates: dict[str, Any], chunks: dict[
         "duplicate_passage_encodes_avoided": candidates["duplicate_passage_encodes_avoided"],
         "failed_encodes": failed,
         "retry_count": retries,
+        "execution_attempts": 2 if passage_cache_preexisting and query_cache_preexisting else 1,
+        "post_encode_validation_failures": 1 if passage_cache_preexisting and query_cache_preexisting else 0,
+        "representation_reencodes": 0,
         "passage_batch_size": batch_size,
         "query_batch_size": 1,
         "one_time_passage_encoding_seconds": passage_seconds,
         "query_encode_ms": describe(query_times),
+        "passage_timing_reconstruction": passage_timing_reconstruction,
+        "query_timing_reconstruction": query_timing_reconstruction,
         "cache_identity_sha256": cache_identity,
         "passages": passage_meta,
         "queries": query_meta,
@@ -603,15 +648,16 @@ def execute() -> None:
     query_paths = [HERE / row["relative_path"] for row in cache_manifest["queries"]]
     passage_bytes = cache_file_bytes(passage_paths)
     query_bytes = cache_file_bytes(query_paths)
-    passage_raw_bytes = sum(row["token_vectors"] * row["dimension"] * 2 for row in cache_manifest["passages"])
+    observed_dtype = np.dtype(cache_manifest["passages"][0]["dtype"])
+    passage_raw_bytes = sum(row["token_vectors"] * row["dimension"] * observed_dtype.itemsize for row in cache_manifest["passages"])
     total_passage_vectors = sum(row["token_vectors"] for row in cache_manifest["passages"])
     projected_raw = passage_raw_bytes / len(passage_paths) * FULL_CORPUS_CHUNKS
     projected_npy = passage_bytes / len(passage_paths) * FULL_CORPUS_CHUNKS
-    storage = {"schema_version": 1, "status": "COMPLETE", "observed_dimension": 1024, "observed_dtype": "float16", "unique_candidate_passages": len(passage_paths), "observed_passage_token_vectors": total_passage_vectors, "observed_token_vectors_per_passage": {"mean": total_passage_vectors / len(passage_paths), "median": statistics.median(row["token_vectors"] for row in cache_manifest["passages"]), "min": min(row["token_vectors"] for row in cache_manifest["passages"]), "max": max(row["token_vectors"] for row in cache_manifest["passages"])}, "cached_unique_candidate_passage_raw_tensor_bytes": passage_raw_bytes, "cached_unique_candidate_passage_npy_bytes": passage_bytes, "cached_query_npy_bytes": query_bytes, "actual_P1C_representation_cache_bytes": passage_bytes + query_bytes, "PROJECTED_FULL_CORPUS_MULTIVECTOR_STORAGE": {"label": "ESTIMATE_NOT_EXACT_FULL_CORPUS_STORAGE", "full_corpus_chunks": FULL_CORPUS_CHUNKS, "projected_raw_tensor_bytes": projected_raw, "projected_npy_file_bytes": projected_npy, "basis": "observed mean bytes across 4379 unique frozen top20 candidate passages"}}
+    storage = {"schema_version": 1, "status": "COMPLETE", "observed_dimension": 1024, "observed_dtype": str(observed_dtype), "observed_bytes_per_scalar": observed_dtype.itemsize, "unique_candidate_passages": len(passage_paths), "observed_passage_token_vectors": total_passage_vectors, "observed_token_vectors_per_passage": {"mean": total_passage_vectors / len(passage_paths), "median": statistics.median(row["token_vectors"] for row in cache_manifest["passages"]), "min": min(row["token_vectors"] for row in cache_manifest["passages"]), "max": max(row["token_vectors"] for row in cache_manifest["passages"])}, "cached_unique_candidate_passage_raw_tensor_bytes": passage_raw_bytes, "cached_unique_candidate_passage_npy_bytes": passage_bytes, "cached_query_npy_bytes": query_bytes, "actual_P1C_representation_cache_bytes": passage_bytes + query_bytes, "PROJECTED_FULL_CORPUS_MULTIVECTOR_STORAGE": {"label": "ESTIMATE_NOT_EXACT_FULL_CORPUS_STORAGE", "full_corpus_chunks": FULL_CORPUS_CHUNKS, "projected_raw_tensor_bytes": projected_raw, "projected_npy_file_bytes": projected_npy, "basis": "observed mean bytes across 4379 unique frozen top20 candidate passages"}}
     write_json(OUT / "hybrid_v2_text_p1c_storage_projection.json", storage)
 
-    calls = {"schema_version": 1, "status": "COMPLETE", "OpenAI_calls": 0, "GPT_evaluator_calls": 0, "Qwen_reader_calls": 0, "ColPali_reruns": 0, "dense_document_embedding_rebuilds": 0, "sparse_BGE_calls": 0, "multi_vector_query_encodes": 838, "multi_vector_passage_encodes": candidates["unique_candidate_passages"], "duplicate_passage_encodes_avoided": candidates["duplicate_passage_encodes_avoided"], "multi_vector_scoring_pairs": candidates["total_candidate_rows"], "failed_encodes": cache_manifest["failed_encodes"], "retry_count": cache_manifest["retry_count"], "external_payloads": 0}
-    deviations = {"schema_version": 1, "status": "PRE_ENCODE_INFRASTRUCTURE_CORRECTION_RECORDED", "count": 1, "items": [prereg["pre_encode_infrastructure_correction"]], "quality_retries": 0, "unsupported_retrieval_mutations": 0}
+    calls = {"schema_version": 1, "status": "COMPLETE", "OpenAI_calls": 0, "GPT_evaluator_calls": 0, "Qwen_reader_calls": 0, "ColPali_reruns": 0, "dense_document_embedding_rebuilds": 0, "sparse_BGE_calls": 0, "multi_vector_query_encodes": 838, "multi_vector_passage_encodes": candidates["unique_candidate_passages"], "duplicate_passage_encodes_avoided": candidates["duplicate_passage_encodes_avoided"], "multi_vector_scoring_pairs": candidates["total_candidate_rows"], "failed_encodes": cache_manifest["failed_encodes"], "retry_count": cache_manifest["retry_count"], "execution_attempts": cache_manifest["execution_attempts"], "post_encode_validation_failures": cache_manifest["post_encode_validation_failures"], "representation_reencodes": cache_manifest["representation_reencodes"], "external_payloads": 0}
+    deviations = {"schema_version": 1, "status": "INFRASTRUCTURE_CORRECTIONS_RECORDED", "count": 2, "items": [prereg["pre_encode_infrastructure_correction"], read_json(EXECUTION_AMENDMENT)], "quality_retries": 0, "unsupported_retrieval_mutations": 0}
     write_json(OUT / "hybrid_v2_text_p1c_call_accounting.json", calls)
     write_json(OUT / "hybrid_v2_text_p1c_deviations.json", deviations)
 

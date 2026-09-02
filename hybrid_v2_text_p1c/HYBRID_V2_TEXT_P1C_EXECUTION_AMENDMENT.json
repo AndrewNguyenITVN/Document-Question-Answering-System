@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "POST_ENCODE_PRE_SCORING_INFRASTRUCTURE_AMENDMENT",
+  "created_utc": "2026-09-02T02:35:00+00:00",
+  "parent_preregistered_script_sha256": "3137f3219b210f581d9c9e222c457aec37732e715fdefcb2085277ddf427a18c",
+  "amended_script_sha256": "5ca11550b6aaa2993f6320382d727c1a47946b4783679a28f4a5e19a2ca1909a",
+  "reason": "The exact pinned FlagEmbedding implementation returned canonical ColBERT representations as float32 while the execution script incorrectly asserted float16 after all encodes completed.",
+  "preregistration_output_dtype_contract": "observe_and_persist; no dtype value was frozen",
+  "observed_canonical_dtype": "float32",
+  "representation_files_already_completed": {
+    "passages": 4379,
+    "queries": 838
+  },
+  "representation_reencodes_authorized": 0,
+  "representation_bytes_changed": false,
+  "scoring_pairs_before_amendment": 0,
+  "retrieval_metrics_computed_before_amendment": 0,
+  "gold_labels_accessed_for_correction": false,
+  "scientific_contract_changed": false,
+  "candidate_pool_changed": false,
+  "score_formula_changed": false,
+  "precision_changed": false,
+  "batch_size_changed": false,
+  "candidate_K_changed": false,
+  "final_K_changed": false,
+  "token_budget_changed": false,
+  "timing_policy": "Do not re-encode. Reconstruct sequential encode timing from existing cache-file modification timestamps; label the reconstruction explicitly.",
+  "quality_retry": false
+}
