@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE",
+  "delta": {
+    "PA": {
+      "vs_D0_union_pp": {
+        "EvidenceHit": 11.575178997613367,
+        "EvidenceRecall": 16.46287384055879,
+        "AllEvidenceRecall": 18.735083532219566
+      },
+      "vs_current_OCR_union_pp": {
+        "EvidenceHit": 9.785202863961818,
+        "EvidenceRecall": 14.602070893837006,
+        "AllEvidenceRecall": 17.064439140811448
+      },
+      "ComplementaryHitRate_vs_D0_pp": 23.269689737470166,
+      "ComplementaryHitRate_vs_current_pp": 18.973747016706444
+    },
+    "TB": {
+      "vs_D0_union_pp": {
+        "EvidenceHit": 11.575178997613367,
+        "EvidenceRecall": 16.305469590075806,
+        "AllEvidenceRecall": 18.61575178997613
+      },
+      "vs_current_OCR_union_pp": {
+        "EvidenceHit": 10.023866348448696,
+        "EvidenceRecall": 14.498879534679087,
+        "AllEvidenceRecall": 16.82577565632458
+      },
+      "ComplementaryHitRate_vs_D0_pp": 23.269689737470166,
+      "ComplementaryHitRate_vs_current_pp": 19.212410501193318
+    }
+  },
+  "CURRENT_CAPTURE_RATIO": {
+    "PA": {
+      "EvidenceHit": 0.1546391752577318,
+      "EvidenceRecall": 0.11303026219744296,
+      "AllEvidenceRecall": 0.08917197452229308,
+      "ComplementaryHitRate": 0.18461538461538463
+    },
+    "TB": {
+      "EvidenceHit": 0.13402061855670044,
+      "EvidenceRecall": 0.11079656709159018,
+      "AllEvidenceRecall": 0.09615384615384608,
+      "ComplementaryHitRate": 0.1743589743589744
+    }
+  }
+}

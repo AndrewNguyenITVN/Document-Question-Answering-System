@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "artifact_loading_seconds": 2.2478439999977127,
+  "query_embedding_recompute_seconds": 22.428966200001014,
+  "rank_reconstruction_seconds": 6.43837910000002,
+  "oracle_enumeration_seconds": 251.33700859999954,
+  "total_wall_seconds": 283.1834011000028,
+  "peak_RSS_bytes": 2841493504,
+  "peak_RSS_MiB": 2709.859375,
+  "subsets_evaluated_total": 1883663,
+  "feasible_subsets_total": 1679206,
+  "per_sample_engine_subset_enumeration": {
+    "n": 1676,
+    "mean": 1123.9039379474941,
+    "median": 1351.0,
+    "P95": 1351.0
+  },
+  "deployment_latency_claim": false
+}

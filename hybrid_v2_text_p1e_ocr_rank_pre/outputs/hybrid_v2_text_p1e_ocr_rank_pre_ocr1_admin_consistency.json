@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "classification": "ADMINISTRATIVE_LABEL_ROUTING_DEVIATION",
+  "OCR_1_preregistration_commit": "0a4e8559d751a5375804a58449d542123da0cd2b",
+  "preregistered_routing_fields_present": false,
+  "final_result_labels": {
+    "interpretation": "OCR_RECOVERS_TEXT_BUT_NOT_ENOUGH_SYSTEM_GAIN",
+    "decision": "TEXT_A3_V2_P1E_OCR_NO_MEANINGFUL_SYSTEM_GAIN",
+    "next_milestone": "RETAIN_CURRENT_FROZEN_TEXT_PIPELINE_AND_STOP_OCR_QUALITY_RESEARCH"
+  },
+  "scientific_thresholds_changed": false,
+  "metric_outcomes_changed": false,
+  "OCR_rerun": false,
+  "historical_artifact_mutated": false,
+  "scientific_effect": false
+}

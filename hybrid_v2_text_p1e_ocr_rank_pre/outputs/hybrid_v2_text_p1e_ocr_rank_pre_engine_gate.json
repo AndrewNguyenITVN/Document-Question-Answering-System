@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_ORIGINAL_THRESHOLDS_UNCHANGED",
+  "arms": {
+    "PA": {
+      "ORIGINAL_SYSTEM_GATES_ORACLE_PASS": true,
+      "selector_gate_components": {
+        "A_ORIGINAL_SYSTEM_GATES_ORACLE_PASS": true,
+        "B_AVOIDABLE_count_ge_20": true,
+        "C_oracle_current_Union_Hit_ge_1pp": true,
+        "D_oracle_current_Recall_or_AllRecall_ge_1pp": true,
+        "E_C3_promotable_fraction_ge_0_50": false,
+        "F_integrity_firewall": true
+      },
+      "SELECTOR_HEADROOM_SUPPORTED": false
+    },
+    "TB": {
+      "ORIGINAL_SYSTEM_GATES_ORACLE_PASS": true,
+      "selector_gate_components": {
+        "A_ORIGINAL_SYSTEM_GATES_ORACLE_PASS": true,
+        "B_AVOIDABLE_count_ge_20": true,
+        "C_oracle_current_Union_Hit_ge_1pp": true,
+        "D_oracle_current_Recall_or_AllRecall_ge_1pp": true,
+        "E_C3_promotable_fraction_ge_0_50": false,
+        "F_integrity_firewall": true
+      },
+      "SELECTOR_HEADROOM_SUPPORTED": false
+    }
+  }
+}

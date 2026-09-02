@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "NO_RANK1_CANDIDATE",
+  "OCR_1_deployment_winner": null,
+  "RANK1_CANDIDATE_ENGINE": null,
+  "candidate_is_OCR_deployment_winner": false,
+  "supported_engines": [],
+  "case": "CASE_D",
+  "exact_interpretation": "NONREDUNDANT_SEMANTIC_RANKING_HEADROOM_ONLY",
+  "exact_decision": "TEXT_A3_V2_P1E_OCR_RANK_PRE_STOP_OCR_BRANCH",
+  "exact_next_milestone": "CLOSE OCR BRANCH — RETAIN CURRENT FROZEN TEXT PIPELINE",
+  "auto_launched": false
+}

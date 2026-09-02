@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "required_check_count": 93,
+  "passed": 93,
+  "failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_LINEAGE.json",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_PREREGISTRATION.json",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_input_verification.json",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_baseline_replay.json",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_population_manifest.json",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_candidate_identity.json",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_current_top3_replay.json",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_missing_gold_rank.json",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_c3_exclusion_rank.json",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_top3_c3_redundancy.json",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_avoidable_loss.json",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_score_margin.json",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle3_per_sample.jsonl",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle3_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle_delta.json",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle_rescues.json",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_top20_ceiling_capture.json",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_failure_decomposition.json",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engine_gate.json",
+      "pass": true
+    },
+    {
+      "id": 20,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engine_nomination.json",
+      "pass": true
+    },
+    {
+      "id": 21,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_ocr1_admin_consistency.json",
+      "pass": true
+    },
+    {
+      "id": 22,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engineering.json",
+      "pass": true
+    },
+    {
+      "id": 23,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_call_accounting.json",
+      "pass": true
+    },
+    {
+      "id": 24,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_deviations.json",
+      "pass": true
+    },
+    {
+      "id": 25,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_acceptance.json",
+      "pass": true
+    },
+    {
+      "id": 26,
+      "name": "required artifact exists: outputs\\HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_LOCK.json",
+      "pass": true
+    },
+    {
+      "id": 27,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_REPORT.md",
+      "pass": true
+    },
+    {
+      "id": 28,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_LINEAGE.json",
+      "pass": true
+    },
+    {
+      "id": 29,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_PREREGISTRATION.json",
+      "pass": true
+    },
+    {
+      "id": 30,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_input_verification.json",
+      "pass": true
+    },
+    {
+      "id": 31,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_baseline_replay.json",
+      "pass": true
+    },
+    {
+      "id": 32,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_population_manifest.json",
+      "pass": true
+    },
+    {
+      "id": 33,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_candidate_identity.json",
+      "pass": true
+    },
+    {
+      "id": 34,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_current_top3_replay.json",
+      "pass": true
+    },
+    {
+      "id": 35,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_missing_gold_rank.json",
+      "pass": true
+    },
+    {
+      "id": 36,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_c3_exclusion_rank.json",
+      "pass": true
+    },
+    {
+      "id": 37,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_top3_c3_redundancy.json",
+      "pass": true
+    },
+    {
+      "id": 38,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_avoidable_loss.json",
+      "pass": true
+    },
+    {
+      "id": 39,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_score_margin.json",
+      "pass": true
+    },
+    {
+      "id": 40,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle3_per_sample.jsonl",
+      "pass": true
+    },
+    {
+      "id": 41,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle3_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 42,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle_delta.json",
+      "pass": true
+    },
+    {
+      "id": 43,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_oracle_rescues.json",
+      "pass": true
+    },
+    {
+      "id": 44,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_top20_ceiling_capture.json",
+      "pass": true
+    },
+    {
+      "id": 45,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_failure_decomposition.json",
+      "pass": true
+    },
+    {
+      "id": 46,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engine_gate.json",
+      "pass": true
+    },
+    {
+      "id": 47,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engine_nomination.json",
+      "pass": true
+    },
+    {
+      "id": 48,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_ocr1_admin_consistency.json",
+      "pass": true
+    },
+    {
+      "id": 49,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_engineering.json",
+      "pass": true
+    },
+    {
+      "id": 50,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_call_accounting.json",
+      "pass": true
+    },
+    {
+      "id": 51,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_deviations.json",
+      "pass": true
+    },
+    {
+      "id": 52,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr_rank_pre_acceptance.json",
+      "pass": true
+    },
+    {
+      "id": 53,
+      "name": "required artifact nonempty: outputs\\HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_LOCK.json",
+      "pass": true
+    },
+    {
+      "id": 54,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR_RANK_PRE_REPORT.md",
+      "pass": true
+    },
+    {
+      "id": 55,
+      "name": "OCR-1 final commit exact",
+      "pass": true
+    },
+    {
+      "id": 56,
+      "name": "OCR-1 result-lock exact",
+      "pass": true
+    },
+    {
+      "id": 57,
+      "name": "OCR raw-lock commit exact",
+      "pass": true
+    },
+    {
+      "id": 58,
+      "name": "all frozen artifact hashes exact",
+      "pass": true
+    },
+    {
+      "id": 59,
+      "name": "C3 SHA exact",
+      "pass": true
+    },
+    {
+      "id": 60,
+      "name": "audited n=838",
+      "pass": true
+    },
+    {
+      "id": 61,
+      "name": "R0 n=198",
+      "pass": true
+    },
+    {
+      "id": 62,
+      "name": "non-R0 n=640",
+      "pass": true
+    },
+    {
+      "id": 63,
+      "name": "P_C3_ZERO_HIT n=193 literal",
+      "pass": true
+    },
+    {
+      "id": 64,
+      "name": "P_C3_INCOMPLETE n=357",
+      "pass": true
+    },
+    {
+      "id": 65,
+      "name": "P_C3_COMPLETE n=481",
+      "pass": true
+    },
+    {
+      "id": 66,
+      "name": "previous artifacts unchanged",
+      "pass": true
+    },
+    {
+      "id": 67,
+      "name": "all prohibited calls zero",
+      "pass": true
+    },
+    {
+      "id": 68,
+      "name": "exactly 838 query encodes",
+      "pass": true
+    },
+    {
+      "id": 69,
+      "name": "authorized query state",
+      "pass": true
+    },
+    {
+      "id": 70,
+      "name": "query embedding persisted",
+      "pass": true
+    },
+    {
+      "id": 71,
+      "name": "query embedding SHA exact",
+      "pass": true
+    },
+    {
+      "id": 72,
+      "name": "candidate depth exactly 20",
+      "pass": true
+    },
+    {
+      "id": 73,
+      "name": "candidate ranking unmodified",
+      "pass": true
+    },
+    {
+      "id": 74,
+      "name": "all baseline metrics exact",
+      "pass": true
+    },
+    {
+      "id": 75,
+      "name": "current top3 replay exact",
+      "pass": true
+    },
+    {
+      "id": 76,
+      "name": "PA avoidable count >=20",
+      "pass": true
+    },
+    {
+      "id": 77,
+      "name": "TB avoidable count >=20",
+      "pass": true
+    },
+    {
+      "id": 78,
+      "name": "PA D1+D2 exact",
+      "pass": true
+    },
+    {
+      "id": 79,
+      "name": "TB D1+D2 exact",
+      "pass": true
+    },
+    {
+      "id": 80,
+      "name": "PA original oracle gates pass",
+      "pass": true
+    },
+    {
+      "id": 81,
+      "name": "TB original oracle gates pass",
+      "pass": true
+    },
+    {
+      "id": 82,
+      "name": "PA selector headroom fails",
+      "pass": true
+    },
+    {
+      "id": 83,
+      "name": "TB selector headroom fails",
+      "pass": true
+    },
+    {
+      "id": 84,
+      "name": "PA promotable fraction fails 0.50 gate",
+      "pass": true
+    },
+    {
+      "id": 85,
+      "name": "TB promotable fraction fails 0.50 gate",
+      "pass": true
+    },
+    {
+      "id": 86,
+      "name": "no Rank1 candidate",
+      "pass": true
+    },
+    {
+      "id": 87,
+      "name": "no retroactive OCR winner",
+      "pass": true
+    },
+    {
+      "id": 88,
+      "name": "exact Case D interpretation",
+      "pass": true
+    },
+    {
+      "id": 89,
+      "name": "exact stop decision",
+      "pass": true
+    },
+    {
+      "id": 90,
+      "name": "next milestone not auto-launched",
+      "pass": true
+    },
+    {
+      "id": 91,
+      "name": "admin deviation has no scientific effect",
+      "pass": true
+    },
+    {
+      "id": 92,
+      "name": "no forbidden analysis or implementation",
+      "pass": true
+    },
+    {
+      "id": 93,
+      "name": "engineering and subset counts recorded",
+      "pass": true
+    }
+  ]
+}

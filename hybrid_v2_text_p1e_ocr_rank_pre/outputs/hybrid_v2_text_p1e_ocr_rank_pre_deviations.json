@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "NO_SCIENTIFIC_DEVIATION",
+  "items": [
+    {
+      "type": "AUTHORIZED_QUERY_RECOMPUTE",
+      "description": "No exact persisted OCR-1 query embeddings or per-query rank lists existed; exactly 838 frozen query embeddings were recomputed once.",
+      "scientific_effect": false
+    },
+    {
+      "type": "POPULATION_LABEL_SEMANTICS",
+      "description": "Literal P_C3_ZERO_HIT is 193; expected n=357 is exactly P_C3_INCOMPLETE under frozen metrics.",
+      "scientific_effect": false
+    },
+    {
+      "type": "OCR1_ADMINISTRATIVE_LABEL_ROUTING_DEVIATION",
+      "description": "OCR-1 committed preregistration omitted explicit final interpretation/decision/next routing fields; history and scientific outcomes remain unchanged.",
+      "scientific_effect": false
+    }
+  ],
+  "OCR_rerun": false,
+  "selector_implemented": false,
+  "manual_review": false,
+  "ACC_F1": false
+}

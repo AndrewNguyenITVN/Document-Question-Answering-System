@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "metrics": {
+    "D0": {
+      "n": 838,
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    },
+    "PA": {
+      "n": 838,
+      "EvidenceHit": 0.8400954653937948,
+      "EvidenceRecall": 0.7397324797981122,
+      "AllEvidenceRecall": 0.6503579952267303
+    },
+    "TB": {
+      "n": 838,
+      "EvidenceHit": 0.837708830548926,
+      "EvidenceRecall": 0.7391903508848615,
+      "AllEvidenceRecall": 0.6515513126491647
+    },
+    "PA20": {
+      "n": 838,
+      "EvidenceHit": 0.9379474940334129,
+      "EvidenceRecall": 0.8979742016138198,
+      "AllEvidenceRecall": 0.8436754176610979
+    },
+    "TB20": {
+      "n": 838,
+      "EvidenceHit": 0.9379474940334129,
+      "EvidenceRecall": 0.8966811132383926,
+      "AllEvidenceRecall": 0.8436754176610979
+    }
+  },
+  "exact": {
+    "D0": true,
+    "PA": true,
+    "TB": true,
+    "PA20": true,
+    "TB20": true
+  }
+}

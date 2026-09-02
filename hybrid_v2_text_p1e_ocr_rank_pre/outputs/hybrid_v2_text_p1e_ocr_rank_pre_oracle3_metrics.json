@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "status": "GOLD_ORACLE_UPPER_BOUND_NOT_DEPLOYABLE",
+  "arms": {
+    "PA": {
+      "audited838": {
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.801909307875895,
+          "EvidenceRecall": 0.6919105755024614,
+          "AllEvidenceRecall": 0.581145584725537
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8857531887364822,
+          "AllEvidenceRecall": 0.8210023866348448
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.3424821002386635,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 439
+      },
+      "R0": {
+        "Text": {
+          "n": 198,
+          "EvidenceHit": 0.9191919191919192,
+          "EvidenceRecall": 0.824608262108262,
+          "AllEvidenceRecall": 0.7222222222222222
+        },
+        "C3_union": {
+          "n": 198,
+          "EvidenceHit": 0.9797979797979798,
+          "EvidenceRecall": 0.9321289821289823,
+          "AllEvidenceRecall": 0.8737373737373737
+        },
+        "ComplementaryHit_count": 69,
+        "ComplementaryHitRate": 0.3484848484848485,
+        "conditional_population_n": 73,
+        "ConditionalComplementaryHit_count": 69,
+        "ConditionalComplementaryHitRate": 0.9452054794520548,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 120
+      },
+      "non_R0": {
+        "Text": {
+          "n": 640,
+          "EvidenceHit": 0.765625,
+          "EvidenceRecall": 0.6508572287087911,
+          "AllEvidenceRecall": 0.5375
+        },
+        "C3_union": {
+          "n": 640,
+          "EvidenceHit": 0.925,
+          "EvidenceRecall": 0.8714056776556779,
+          "AllEvidenceRecall": 0.8046875
+        },
+        "ComplementaryHit_count": 218,
+        "ComplementaryHitRate": 0.340625,
+        "conditional_population_n": 284,
+        "ConditionalComplementaryHit_count": 218,
+        "ConditionalComplementaryHitRate": 0.7676056338028169,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 319
+      },
+      "P_C3_ZERO_HIT": {
+        "Text": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.623260547742413,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "C3_union": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.623260547742413,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "ComplementaryHit_count": 141,
+        "ComplementaryHitRate": 0.7305699481865285,
+        "conditional_population_n": 193,
+        "ConditionalComplementaryHit_count": 141,
+        "ConditionalComplementaryHitRate": 0.7305699481865285,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 204
+      },
+      "P_C3_INCOMPLETE": {
+        "Text": {
+          "n": 357,
+          "EvidenceHit": 0.8375350140056023,
+          "EvidenceRecall": 0.6297508747088578,
+          "AllEvidenceRecall": 0.4257703081232493
+        },
+        "C3_union": {
+          "n": 357,
+          "EvidenceHit": 0.8543417366946778,
+          "EvidenceRecall": 0.7318240116559446,
+          "AllEvidenceRecall": 0.5798319327731093
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.803921568627451,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 439
+      }
+    },
+    "TB": {
+      "audited838": {
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.8054892601431981,
+          "EvidenceRecall": 0.6907456703996088,
+          "AllEvidenceRecall": 0.5787589498806682
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8841791462316524,
+          "AllEvidenceRecall": 0.8198090692124105
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.3424821002386635,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 434
+      },
+      "R0": {
+        "Text": {
+          "n": 198,
+          "EvidenceHit": 0.9343434343434344,
+          "EvidenceRecall": 0.8222032597032596,
+          "AllEvidenceRecall": 0.7121212121212122
+        },
+        "C3_union": {
+          "n": 198,
+          "EvidenceHit": 0.9797979797979798,
+          "EvidenceRecall": 0.9279923779923782,
+          "AllEvidenceRecall": 0.8686868686868687
+        },
+        "ComplementaryHit_count": 69,
+        "ComplementaryHitRate": 0.3484848484848485,
+        "conditional_population_n": 73,
+        "ConditionalComplementaryHit_count": 69,
+        "ConditionalComplementaryHitRate": 0.9452054794520548,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 117
+      },
+      "non_R0": {
+        "Text": {
+          "n": 640,
+          "EvidenceHit": 0.765625,
+          "EvidenceRecall": 0.6500759787087912,
+          "AllEvidenceRecall": 0.5375
+        },
+        "C3_union": {
+          "n": 640,
+          "EvidenceHit": 0.925,
+          "EvidenceRecall": 0.8706244276556779,
+          "AllEvidenceRecall": 0.8046875
+        },
+        "ComplementaryHit_count": 218,
+        "ComplementaryHitRate": 0.340625,
+        "conditional_population_n": 284,
+        "ConditionalComplementaryHit_count": 218,
+        "ConditionalComplementaryHitRate": 0.7676056338028169,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 317
+      },
+      "P_C3_ZERO_HIT": {
+        "Text": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.6198063163089069,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "C3_union": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.6198063163089069,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "ComplementaryHit_count": 141,
+        "ComplementaryHitRate": 0.7305699481865285,
+        "conditional_population_n": 193,
+        "ConditionalComplementaryHit_count": 141,
+        "ConditionalComplementaryHitRate": 0.7305699481865285,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 203
+      },
+      "P_C3_INCOMPLETE": {
+        "Text": {
+          "n": 357,
+          "EvidenceHit": 0.8375350140056023,
+          "EvidenceRecall": 0.6246821805645334,
+          "AllEvidenceRecall": 0.42296918767507
+        },
+        "C3_union": {
+          "n": 357,
+          "EvidenceHit": 0.8543417366946778,
+          "EvidenceRecall": 0.7281292003981081,
+          "AllEvidenceRecall": 0.5770308123249299
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.803921568627451,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 434
+      }
+    }
+  },
+  "text_only_oracle": {
+    "PA": {
+      "audited838": {
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9164677804295943,
+          "EvidenceRecall": 0.8450927552956196,
+          "AllEvidenceRecall": 0.7732696897374701
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8857531887364822,
+          "AllEvidenceRecall": 0.8210023866348448
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.3424821002386635,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 439
+      },
+      "R0": {
+        "Text": {
+          "n": 198,
+          "EvidenceHit": 0.9747474747474747,
+          "EvidenceRecall": 0.9045745920745919,
+          "AllEvidenceRecall": 0.8383838383838383
+        },
+        "C3_union": {
+          "n": 198,
+          "EvidenceHit": 0.9797979797979798,
+          "EvidenceRecall": 0.9321289821289823,
+          "AllEvidenceRecall": 0.8737373737373737
+        },
+        "ComplementaryHit_count": 69,
+        "ComplementaryHitRate": 0.3484848484848485,
+        "conditional_population_n": 73,
+        "ConditionalComplementaryHit_count": 69,
+        "ConditionalComplementaryHitRate": 0.9452054794520548,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 120
+      },
+      "non_R0": {
+        "Text": {
+          "n": 640,
+          "EvidenceHit": 0.8984375,
+          "EvidenceRecall": 0.8266905620421248,
+          "AllEvidenceRecall": 0.753125
+        },
+        "C3_union": {
+          "n": 640,
+          "EvidenceHit": 0.925,
+          "EvidenceRecall": 0.8714056776556779,
+          "AllEvidenceRecall": 0.8046875
+        },
+        "ComplementaryHit_count": 218,
+        "ComplementaryHitRate": 0.340625,
+        "conditional_population_n": 284,
+        "ConditionalComplementaryHit_count": 218,
+        "ConditionalComplementaryHitRate": 0.7676056338028169,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 319
+      },
+      "P_C3_ZERO_HIT": {
+        "Text": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.623260547742413,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "C3_union": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.623260547742413,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "ComplementaryHit_count": 141,
+        "ComplementaryHitRate": 0.7305699481865285,
+        "conditional_population_n": 193,
+        "ConditionalComplementaryHit_count": 141,
+        "ConditionalComplementaryHitRate": 0.7305699481865285,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 204
+      },
+      "P_C3_INCOMPLETE": {
+        "Text": {
+          "n": 357,
+          "EvidenceHit": 0.8487394957983193,
+          "EvidenceRecall": 0.6868003611701088,
+          "AllEvidenceRecall": 0.5238095238095238
+        },
+        "C3_union": {
+          "n": 357,
+          "EvidenceHit": 0.8543417366946778,
+          "EvidenceRecall": 0.7318240116559446,
+          "AllEvidenceRecall": 0.5798319327731093
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.803921568627451,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 439
+      }
+    },
+    "TB": {
+      "audited838": {
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9152744630071599,
+          "EvidenceRecall": 0.8425356465332602,
+          "AllEvidenceRecall": 0.7720763723150358
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8841791462316524,
+          "AllEvidenceRecall": 0.8198090692124105
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.3424821002386635,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 434
+      },
+      "R0": {
+        "Text": {
+          "n": 198,
+          "EvidenceHit": 0.9696969696969697,
+          "EvidenceRecall": 0.8962773337773337,
+          "AllEvidenceRecall": 0.8333333333333334
+        },
+        "C3_union": {
+          "n": 198,
+          "EvidenceHit": 0.9797979797979798,
+          "EvidenceRecall": 0.9279923779923782,
+          "AllEvidenceRecall": 0.8686868686868687
+        },
+        "ComplementaryHit_count": 69,
+        "ComplementaryHitRate": 0.3484848484848485,
+        "conditional_population_n": 73,
+        "ConditionalComplementaryHit_count": 69,
+        "ConditionalComplementaryHitRate": 0.9452054794520548,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 117
+      },
+      "non_R0": {
+        "Text": {
+          "n": 640,
+          "EvidenceHit": 0.8984375,
+          "EvidenceRecall": 0.8259093120421248,
+          "AllEvidenceRecall": 0.753125
+        },
+        "C3_union": {
+          "n": 640,
+          "EvidenceHit": 0.925,
+          "EvidenceRecall": 0.8706244276556779,
+          "AllEvidenceRecall": 0.8046875
+        },
+        "ComplementaryHit_count": 218,
+        "ComplementaryHitRate": 0.340625,
+        "conditional_population_n": 284,
+        "ConditionalComplementaryHit_count": 218,
+        "ConditionalComplementaryHitRate": 0.7676056338028169,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 317
+      },
+      "P_C3_ZERO_HIT": {
+        "Text": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.6198063163089069,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "C3_union": {
+          "n": 193,
+          "EvidenceHit": 0.7305699481865285,
+          "EvidenceRecall": 0.6198063163089069,
+          "AllEvidenceRecall": 0.5129533678756477
+        },
+        "ComplementaryHit_count": 141,
+        "ComplementaryHitRate": 0.7305699481865285,
+        "conditional_population_n": 193,
+        "ConditionalComplementaryHit_count": 141,
+        "ConditionalComplementaryHitRate": 0.7305699481865285,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 203
+      },
+      "P_C3_INCOMPLETE": {
+        "Text": {
+          "n": 357,
+          "EvidenceHit": 0.8487394957983193,
+          "EvidenceRecall": 0.6835990806579039,
+          "AllEvidenceRecall": 0.5238095238095238
+        },
+        "C3_union": {
+          "n": 357,
+          "EvidenceHit": 0.8543417366946778,
+          "EvidenceRecall": 0.7281292003981081,
+          "AllEvidenceRecall": 0.5770308123249299
+        },
+        "ComplementaryHit_count": 287,
+        "ComplementaryHitRate": 0.803921568627451,
+        "conditional_population_n": 357,
+        "ConditionalComplementaryHit_count": 287,
+        "ConditionalComplementaryHitRate": 0.803921568627451,
+        "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 434
+      }
+    }
+  }
+}

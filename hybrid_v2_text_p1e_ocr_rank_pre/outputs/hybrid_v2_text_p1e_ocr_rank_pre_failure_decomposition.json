@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "arms": {
+    "PA": {
+      "AVOIDABLE_count": 159,
+      "D1_C3_REDUNDANCY_PROMOTABLE": 39,
+      "D2_NONREDUNDANT_RANKING_LOSS": 120,
+      "sum_exact": true
+    },
+    "TB": {
+      "AVOIDABLE_count": 161,
+      "D1_C3_REDUNDANCY_PROMOTABLE": 37,
+      "D2_NONREDUNDANT_RANKING_LOSS": 124,
+      "sum_exact": true
+    }
+  }
+}

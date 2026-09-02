@@ -1,0 +1,2996 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_NO_THRESHOLD_TUNING",
+  "arms": {
+    "PA": {
+      "n": 159,
+      "score_gap": {
+        "n": 159,
+        "median": 0.028761237859725952,
+        "P25": 0.014026641845703125,
+        "P75": 0.04521751403808594,
+        "P90": 0.08003389835357666,
+        "P95": 0.09735125303268433,
+        "min": 0.0,
+        "max": 0.23239576816558838
+      },
+      "best_missing_gold_score": {
+        "n": 159,
+        "median": 0.4696885347366333,
+        "P25": 0.387044221162796,
+        "P75": 0.557595431804657,
+        "P90": 0.6042991876602173,
+        "P95": 0.6417762637138367,
+        "min": 0.25679028034210205,
+        "max": 0.7821934223175049
+      },
+      "raw_rank": {
+        "n": 159,
+        "median": 7,
+        "P25": 5.0,
+        "P75": 12.0,
+        "P90": 17.0,
+        "P95": 20.0,
+        "min": 3,
+        "max": 20
+      },
+      "candidates_above": {
+        "n": 159,
+        "median": 6,
+        "P25": 4.0,
+        "P75": 11.0,
+        "P90": 16.0,
+        "P95": 19.0,
+        "min": 2,
+        "max": 19
+      },
+      "above_gold_candidates_on_C3_pages": {
+        "n": 159,
+        "median": 2,
+        "P25": 1.0,
+        "P75": 3.0,
+        "P90": 4.0,
+        "P95": 5.0,
+        "min": 0,
+        "max": 8
+      },
+      "rows": [
+        {
+          "sample_id": "mmlb-0004-b7ef2aa43d",
+          "best_missing_gold_score": 0.58663010597229,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5881044864654541,
+          "score_gap": 0.0014743804931640625,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0010-1ebf48a284",
+          "best_missing_gold_score": 0.4914974570274353,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5313341021537781,
+          "score_gap": 0.03983664512634277,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0012-f36a050b69",
+          "best_missing_gold_score": 0.5292907953262329,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5556210279464722,
+          "score_gap": 0.026330232620239258,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0022-6625bf3fc0",
+          "best_missing_gold_score": 0.5359903573989868,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.553013801574707,
+          "score_gap": 0.017023444175720215,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0027-5a35d9def9",
+          "best_missing_gold_score": 0.4498627185821533,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.45325416326522827,
+          "score_gap": 0.003391444683074951,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0036-b5c22ad487",
+          "best_missing_gold_score": 0.3657523989677429,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.4034916162490845,
+          "score_gap": 0.03773921728134155,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0045-41ffd38061",
+          "best_missing_gold_score": 0.583859920501709,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6136330366134644,
+          "score_gap": 0.02977311611175537,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0063-1a6e0169db",
+          "best_missing_gold_score": 0.34520483016967773,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3744749426841736,
+          "score_gap": 0.02927011251449585,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0064-aaddde6b23",
+          "best_missing_gold_score": 0.41520577669143677,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4357702434062958,
+          "score_gap": 0.02056446671485901,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0066-170bd4c1ec",
+          "best_missing_gold_score": 0.5030959844589233,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5053795576095581,
+          "score_gap": 0.0022835731506347656,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0081-c63f84f822",
+          "best_missing_gold_score": 0.5421053767204285,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5804201364517212,
+          "score_gap": 0.038314759731292725,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0087-95f032b355",
+          "best_missing_gold_score": 0.5010293126106262,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5974133014678955,
+          "score_gap": 0.09638398885726929,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0088-26320f1987",
+          "best_missing_gold_score": 0.4540395736694336,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5347063541412354,
+          "score_gap": 0.08066678047180176,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0090-f06abeb030",
+          "best_missing_gold_score": 0.547988772392273,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5968140959739685,
+          "score_gap": 0.04882532358169556,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0103-d14209fde7",
+          "best_missing_gold_score": 0.4934808313846588,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5165708065032959,
+          "score_gap": 0.023089975118637085,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0105-76a3b58443",
+          "best_missing_gold_score": 0.6417762637138367,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6477605104446411,
+          "score_gap": 0.005984246730804443,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0113-bbeeb959ee",
+          "best_missing_gold_score": 0.4696885347366333,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5000749826431274,
+          "score_gap": 0.03038644790649414,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0114-341212326a",
+          "best_missing_gold_score": 0.4395272731781006,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5081151723861694,
+          "score_gap": 0.06858789920806885,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0119-caee88e5b7",
+          "best_missing_gold_score": 0.547697126865387,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5681225061416626,
+          "score_gap": 0.020425379276275635,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0135-b043be48be",
+          "best_missing_gold_score": 0.34478288888931274,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.4059886038303375,
+          "score_gap": 0.06120571494102478,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0136-6108600c0d",
+          "best_missing_gold_score": 0.4747112989425659,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.4807773232460022,
+          "score_gap": 0.006066024303436279,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0142-d789f33979",
+          "best_missing_gold_score": 0.4208168685436249,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.46292227506637573,
+          "score_gap": 0.042105406522750854,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0147-4bb0ec5e83",
+          "best_missing_gold_score": 0.37163615226745605,
+          "raw_rank": 15,
+          "rank3_cutoff_score": 0.472560316324234,
+          "score_gap": 0.10092416405677795,
+          "candidates_above": 14,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0167-9be0514fb6",
+          "best_missing_gold_score": 0.54688960313797,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.6326950192451477,
+          "score_gap": 0.08580541610717773,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0169-f53b8a85cb",
+          "best_missing_gold_score": 0.4060623049736023,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.42931532859802246,
+          "score_gap": 0.023253023624420166,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0175-e2759bd0b9",
+          "best_missing_gold_score": 0.30869144201278687,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.35016098618507385,
+          "score_gap": 0.04146954417228699,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0180-631d7a9db7",
+          "best_missing_gold_score": 0.5441728830337524,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.5683258771896362,
+          "score_gap": 0.02415299415588379,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0183-709b60a4af",
+          "best_missing_gold_score": 0.5897135734558105,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5926393270492554,
+          "score_gap": 0.0029257535934448242,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0197-8a00f0c4c8",
+          "best_missing_gold_score": 0.484491765499115,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.5178472995758057,
+          "score_gap": 0.033355534076690674,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0198-1e0615a29e",
+          "best_missing_gold_score": 0.5273406505584717,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.557075560092926,
+          "score_gap": 0.029734909534454346,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0199-0d04b9f4c0",
+          "best_missing_gold_score": 0.5603487491607666,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6052190065383911,
+          "score_gap": 0.04487025737762451,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0216-e26c03cf2d",
+          "best_missing_gold_score": 0.5031388998031616,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.6802122592926025,
+          "score_gap": 0.17707335948944092,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0218-32c43a21e2",
+          "best_missing_gold_score": 0.5470879077911377,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.6271218061447144,
+          "score_gap": 0.08003389835357666,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0221-efe551b780",
+          "best_missing_gold_score": 0.7601318359375,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.7865835428237915,
+          "score_gap": 0.026451706886291504,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0223-61541211e0",
+          "best_missing_gold_score": 0.7280957698822021,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.7607530355453491,
+          "score_gap": 0.03265726566314697,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0236-968aa6ea0b",
+          "best_missing_gold_score": 0.34985896944999695,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.3786202073097229,
+          "score_gap": 0.028761237859725952,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0240-9da68e2817",
+          "best_missing_gold_score": 0.37019258737564087,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.4501693844795227,
+          "score_gap": 0.07997679710388184,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0241-1b2f081b45",
+          "best_missing_gold_score": 0.38106638193130493,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.3815978467464447,
+          "score_gap": 0.0005314648151397705,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0249-3ba7ad5ef9",
+          "best_missing_gold_score": 0.39302995800971985,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4330311715602875,
+          "score_gap": 0.04000121355056763,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0262-9d853afe1c",
+          "best_missing_gold_score": 0.2992023825645447,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.32894283533096313,
+          "score_gap": 0.029740452766418457,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0269-b59218e9b1",
+          "best_missing_gold_score": 0.2752232253551483,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.2848794460296631,
+          "score_gap": 0.00965622067451477,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0275-da31714393",
+          "best_missing_gold_score": 0.3008134961128235,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.31896623969078064,
+          "score_gap": 0.018152743577957153,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0286-2bb64efd36",
+          "best_missing_gold_score": 0.4592974781990051,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.46497252583503723,
+          "score_gap": 0.0056750476360321045,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0304-a26fb710ed",
+          "best_missing_gold_score": 0.44927889108657837,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.47352278232574463,
+          "score_gap": 0.02424389123916626,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0309-74145208dc",
+          "best_missing_gold_score": 0.5202516317367554,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5397354960441589,
+          "score_gap": 0.019483864307403564,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0315-7582dc05fc",
+          "best_missing_gold_score": 0.3119027018547058,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.32690876722335815,
+          "score_gap": 0.015006065368652344,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0327-4201c6d38d",
+          "best_missing_gold_score": 0.5454117059707642,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.6204956769943237,
+          "score_gap": 0.07508397102355957,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0336-896138e1af",
+          "best_missing_gold_score": 0.30827945470809937,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.3675011992454529,
+          "score_gap": 0.059221744537353516,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0340-85adde78e9",
+          "best_missing_gold_score": 0.3813439905643463,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.3976678252220154,
+          "score_gap": 0.016323834657669067,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0341-fa191b19d3",
+          "best_missing_gold_score": 0.534753680229187,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.6067938804626465,
+          "score_gap": 0.07204020023345947,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0342-7736e222d4",
+          "best_missing_gold_score": 0.537258505821228,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5683698058128357,
+          "score_gap": 0.031111299991607666,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0371-7ca1088202",
+          "best_missing_gold_score": 0.4642864465713501,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6082381010055542,
+          "score_gap": 0.1439516544342041,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0378-593e38ba91",
+          "best_missing_gold_score": 0.417140394449234,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.4393990635871887,
+          "score_gap": 0.022258669137954712,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0382-55d883d6a5",
+          "best_missing_gold_score": 0.45283886790275574,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.4994547367095947,
+          "score_gap": 0.04661586880683899,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0390-462168a678",
+          "best_missing_gold_score": 0.2994946837425232,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.39882975816726685,
+          "score_gap": 0.09933507442474365,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0396-6b23c66824",
+          "best_missing_gold_score": 0.35417482256889343,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.4811154901981354,
+          "score_gap": 0.12694066762924194,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0407-2203a3e529",
+          "best_missing_gold_score": 0.28009265661239624,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.3494289219379425,
+          "score_gap": 0.06933626532554626,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0441-c124fac59b",
+          "best_missing_gold_score": 0.41448867321014404,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.45225989818573,
+          "score_gap": 0.03777122497558594,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0448-c4efe88841",
+          "best_missing_gold_score": 0.5700297355651855,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5720915794372559,
+          "score_gap": 0.0020618438720703125,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0456-a01ccef7c4",
+          "best_missing_gold_score": 0.5159392952919006,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5543078184127808,
+          "score_gap": 0.03836852312088013,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0457-46283460fe",
+          "best_missing_gold_score": 0.47298985719680786,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4733637869358063,
+          "score_gap": 0.0003739297389984131,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0462-7b9c4149d9",
+          "best_missing_gold_score": 0.5662614703178406,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6261013150215149,
+          "score_gap": 0.059839844703674316,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0482-dc5525a498",
+          "best_missing_gold_score": 0.40467244386672974,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.43604031205177307,
+          "score_gap": 0.031367868185043335,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0485-96f473a5c4",
+          "best_missing_gold_score": 0.42072349786758423,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.42124488949775696,
+          "score_gap": 0.0005213916301727295,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0503-a8752f3948",
+          "best_missing_gold_score": 0.6320143938064575,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6518272757530212,
+          "score_gap": 0.01981288194656372,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0511-56861e4a71",
+          "best_missing_gold_score": 0.32114213705062866,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.32304027676582336,
+          "score_gap": 0.0018981397151947021,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0519-3a7f27e391",
+          "best_missing_gold_score": 0.5540261268615723,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6239887475967407,
+          "score_gap": 0.06996262073516846,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0566-9222ec1b03",
+          "best_missing_gold_score": 0.32913994789123535,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.40960028767585754,
+          "score_gap": 0.08046033978462219,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0570-f81956b965",
+          "best_missing_gold_score": 0.7401925921440125,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.7747806906700134,
+          "score_gap": 0.03458809852600098,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0571-43d5275b54",
+          "best_missing_gold_score": 0.7821934223175049,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.8058985471725464,
+          "score_gap": 0.023705124855041504,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0575-f14ffa24e2",
+          "best_missing_gold_score": 0.6740659475326538,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6892762184143066,
+          "score_gap": 0.015210270881652832,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0592-6b712fa375",
+          "best_missing_gold_score": 0.40064358711242676,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.4979948401451111,
+          "score_gap": 0.09735125303268433,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0603-c211b0d98e",
+          "best_missing_gold_score": 0.39423274993896484,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.44858723878860474,
+          "score_gap": 0.05435448884963989,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0605-b4e6330fa2",
+          "best_missing_gold_score": 0.40367257595062256,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4261353313922882,
+          "score_gap": 0.02246275544166565,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0609-176a238dbf",
+          "best_missing_gold_score": 0.387044221162796,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3887026011943817,
+          "score_gap": 0.0016583800315856934,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0611-fda9bc22ca",
+          "best_missing_gold_score": 0.461731880903244,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5575889945030212,
+          "score_gap": 0.09585711359977722,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0614-ba7c3a74f2",
+          "best_missing_gold_score": 0.3174481987953186,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.353351891040802,
+          "score_gap": 0.0359036922454834,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0618-65fc03a092",
+          "best_missing_gold_score": 0.33332836627960205,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3539663553237915,
+          "score_gap": 0.020637989044189453,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0641-40b67366dc",
+          "best_missing_gold_score": 0.557595431804657,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5628729462623596,
+          "score_gap": 0.005277514457702637,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0650-ff581409f0",
+          "best_missing_gold_score": 0.4642964005470276,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.4642964005470276,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0653-ea3ac8fc43",
+          "best_missing_gold_score": 0.4645729660987854,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.49231866002082825,
+          "score_gap": 0.027745693922042847,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0705-4b0d814f7b",
+          "best_missing_gold_score": 0.3812626898288727,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.40478789806365967,
+          "score_gap": 0.023525208234786987,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0711-27358e69b1",
+          "best_missing_gold_score": 0.49106937646865845,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5081093311309814,
+          "score_gap": 0.017039954662322998,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0718-2bc58c429d",
+          "best_missing_gold_score": 0.6182645559310913,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6322959661483765,
+          "score_gap": 0.014031410217285156,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0725-b04393a6b6",
+          "best_missing_gold_score": 0.41877883672714233,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.488519549369812,
+          "score_gap": 0.06974071264266968,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0740-d62cec21b6",
+          "best_missing_gold_score": 0.40788766741752625,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.42535921931266785,
+          "score_gap": 0.0174715518951416,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0748-6087659ca5",
+          "best_missing_gold_score": 0.4475327432155609,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5006153583526611,
+          "score_gap": 0.05308261513710022,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0755-717c077b26",
+          "best_missing_gold_score": 0.42763543128967285,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.4641006588935852,
+          "score_gap": 0.036465227603912354,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 8
+        },
+        {
+          "sample_id": "mmlb-0757-62f65c14d5",
+          "best_missing_gold_score": 0.5547832250595093,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.6062507629394531,
+          "score_gap": 0.05146753787994385,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0762-4957ac8c10",
+          "best_missing_gold_score": 0.4206959009170532,
+          "raw_rank": 15,
+          "rank3_cutoff_score": 0.4605928659439087,
+          "score_gap": 0.03989696502685547,
+          "candidates_above": 14,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0763-68c615d891",
+          "best_missing_gold_score": 0.5347338318824768,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5799513459205627,
+          "score_gap": 0.04521751403808594,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0765-29e441c9f3",
+          "best_missing_gold_score": 0.6042991876602173,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6056294441223145,
+          "score_gap": 0.001330256462097168,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0766-012db4d16f",
+          "best_missing_gold_score": 0.45997869968414307,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.47185227274894714,
+          "score_gap": 0.011873573064804077,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0767-a1176a785f",
+          "best_missing_gold_score": 0.5682673454284668,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.57869553565979,
+          "score_gap": 0.010428190231323242,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0774-3589ed0605",
+          "best_missing_gold_score": 0.5133013129234314,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5181804895401001,
+          "score_gap": 0.004879176616668701,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0775-2eadfd6058",
+          "best_missing_gold_score": 0.4426470994949341,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4554339647293091,
+          "score_gap": 0.012786865234375,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0784-fbf41d5b89",
+          "best_missing_gold_score": 0.45011070370674133,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.4822426438331604,
+          "score_gap": 0.03213194012641907,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 7
+        },
+        {
+          "sample_id": "mmlb-0785-4f55e41464",
+          "best_missing_gold_score": 0.5097454190254211,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5653679966926575,
+          "score_gap": 0.05562257766723633,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0786-5daf1bc126",
+          "best_missing_gold_score": 0.4155087471008301,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.44509613513946533,
+          "score_gap": 0.029587388038635254,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0805-5790c05f1d",
+          "best_missing_gold_score": 0.38549673557281494,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.39378976821899414,
+          "score_gap": 0.0082930326461792,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0812-9147378e87",
+          "best_missing_gold_score": 0.3758745789527893,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.3941747546195984,
+          "score_gap": 0.018300175666809082,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0816-305d2570de",
+          "best_missing_gold_score": 0.36133259534835815,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.3839007318019867,
+          "score_gap": 0.02256813645362854,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0822-82465beb5e",
+          "best_missing_gold_score": 0.467414915561676,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.4973148703575134,
+          "score_gap": 0.029899954795837402,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0824-fc2cc605cb",
+          "best_missing_gold_score": 0.32597827911376953,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.4117678701877594,
+          "score_gap": 0.08578959107398987,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0826-614dab0cb5",
+          "best_missing_gold_score": 0.29249098896980286,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.44631022214889526,
+          "score_gap": 0.1538192331790924,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0827-f998c6a769",
+          "best_missing_gold_score": 0.25679028034210205,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.48918604850769043,
+          "score_gap": 0.23239576816558838,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0832-63039d365e",
+          "best_missing_gold_score": 0.43703895807266235,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.4695791006088257,
+          "score_gap": 0.03254014253616333,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0843-30bb0c733f",
+          "best_missing_gold_score": 0.36554858088493347,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.36567381024360657,
+          "score_gap": 0.0001252293586730957,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0846-d862c06dbe",
+          "best_missing_gold_score": 0.3780631422996521,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.38947805762290955,
+          "score_gap": 0.011414915323257446,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0848-bf2dcc22af",
+          "best_missing_gold_score": 0.32383912801742554,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.36372750997543335,
+          "score_gap": 0.03988838195800781,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0850-547aa6a932",
+          "best_missing_gold_score": 0.27650895714759827,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.3185121417045593,
+          "score_gap": 0.04200318455696106,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0851-cf5bedfa48",
+          "best_missing_gold_score": 0.332441121339798,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.3505769371986389,
+          "score_gap": 0.018135815858840942,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0852-975a04ad78",
+          "best_missing_gold_score": 0.3351360857486725,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.3747042119503021,
+          "score_gap": 0.03956812620162964,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0853-e59558c7cf",
+          "best_missing_gold_score": 0.3550456166267395,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.37972092628479004,
+          "score_gap": 0.024675309658050537,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0860-a7ce7f86ff",
+          "best_missing_gold_score": 0.5016387701034546,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5168260335922241,
+          "score_gap": 0.015187263488769531,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "best_missing_gold_score": 0.320669025182724,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.37127456068992615,
+          "score_gap": 0.05060553550720215,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0864-9dee4575b4",
+          "best_missing_gold_score": 0.42756497859954834,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4291456937789917,
+          "score_gap": 0.0015807151794433594,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0867-3e1f40ba98",
+          "best_missing_gold_score": 0.4574279189109802,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.46974247694015503,
+          "score_gap": 0.012314558029174805,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0869-d8239c24ef",
+          "best_missing_gold_score": 0.4744122624397278,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.48588523268699646,
+          "score_gap": 0.011472970247268677,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0880-c09499b320",
+          "best_missing_gold_score": 0.4217468500137329,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.4588233530521393,
+          "score_gap": 0.03707650303840637,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0890-025345ec13",
+          "best_missing_gold_score": 0.4314717650413513,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4449923038482666,
+          "score_gap": 0.013520538806915283,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0892-0db04749fb",
+          "best_missing_gold_score": 0.5811967849731445,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6081840395927429,
+          "score_gap": 0.02698725461959839,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0900-156fb58a65",
+          "best_missing_gold_score": 0.4120768904685974,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.4590878486633301,
+          "score_gap": 0.047010958194732666,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0910-a606f0d842",
+          "best_missing_gold_score": 0.3130258023738861,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.3162425458431244,
+          "score_gap": 0.0032167434692382812,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0913-4cf42b8822",
+          "best_missing_gold_score": 0.3847944736480713,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.38727012276649475,
+          "score_gap": 0.002475649118423462,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0914-e8da19174d",
+          "best_missing_gold_score": 0.5340238809585571,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5575809478759766,
+          "score_gap": 0.023557066917419434,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0924-656d8781b0",
+          "best_missing_gold_score": 0.5905362367630005,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6807205677032471,
+          "score_gap": 0.09018433094024658,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0930-764034c98e",
+          "best_missing_gold_score": 0.6709249019622803,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6947411894798279,
+          "score_gap": 0.023816287517547607,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0960-d6c6c8a968",
+          "best_missing_gold_score": 0.36151766777038574,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3705817461013794,
+          "score_gap": 0.009064078330993652,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0970-02af75ff3c",
+          "best_missing_gold_score": 0.532985508441925,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5874837636947632,
+          "score_gap": 0.054498255252838135,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0974-c7ae94911b",
+          "best_missing_gold_score": 0.557041585445404,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6087433099746704,
+          "score_gap": 0.05170172452926636,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0979-a30e045ea2",
+          "best_missing_gold_score": 0.4798879623413086,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.5539255142211914,
+          "score_gap": 0.07403755187988281,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0981-79285d61b7",
+          "best_missing_gold_score": 0.5682162046432495,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5879369974136353,
+          "score_gap": 0.019720792770385742,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1000-a1d2bd1cbb",
+          "best_missing_gold_score": 0.43953996896743774,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4753373861312866,
+          "score_gap": 0.03579741716384888,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1007-ba9150b20d",
+          "best_missing_gold_score": 0.4996212124824524,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.5631579160690308,
+          "score_gap": 0.06353670358657837,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1010-20dc6cae27",
+          "best_missing_gold_score": 0.6312083005905151,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6312083005905151,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1015-912a920d96",
+          "best_missing_gold_score": 0.597398042678833,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.6196697950363159,
+          "score_gap": 0.02227175235748291,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1022-689a98096d",
+          "best_missing_gold_score": 0.6247971057891846,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6247971057891846,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1025-58d3eac9dd",
+          "best_missing_gold_score": 0.5756286382675171,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.5917394757270813,
+          "score_gap": 0.01611083745956421,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1026-c0b28f00f2",
+          "best_missing_gold_score": 0.6170125007629395,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6170125007629395,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1029-ca2331ad77",
+          "best_missing_gold_score": 0.6113637685775757,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6226358413696289,
+          "score_gap": 0.011272072792053223,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1031-09889bb47e",
+          "best_missing_gold_score": 0.5788893699645996,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5795674324035645,
+          "score_gap": 0.0006780624389648438,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1033-460a2da851",
+          "best_missing_gold_score": 0.5252701044082642,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.5954910516738892,
+          "score_gap": 0.070220947265625,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1034-e8579a9e5d",
+          "best_missing_gold_score": 0.5528044104576111,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5582272410392761,
+          "score_gap": 0.005422830581665039,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1035-1a4dd8875b",
+          "best_missing_gold_score": 0.5729422569274902,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.592618465423584,
+          "score_gap": 0.01967620849609375,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1041-e9f4f22330",
+          "best_missing_gold_score": 0.5610015988349915,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.5940923690795898,
+          "score_gap": 0.03309077024459839,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1042-b3e7fba486",
+          "best_missing_gold_score": 0.5859782099723816,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6133601665496826,
+          "score_gap": 0.027381956577301025,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1043-40401fbdc6",
+          "best_missing_gold_score": 0.5842600464820862,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.6191341876983643,
+          "score_gap": 0.034874141216278076,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1045-196b0da873",
+          "best_missing_gold_score": 0.5612624883651733,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5969056487083435,
+          "score_gap": 0.035643160343170166,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1046-0094bfb80c",
+          "best_missing_gold_score": 0.5677494406700134,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.6023029088973999,
+          "score_gap": 0.034553468227386475,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1047-009dbba50a",
+          "best_missing_gold_score": 0.5788347721099854,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.6127930879592896,
+          "score_gap": 0.0339583158493042,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1049-903f5a5d35",
+          "best_missing_gold_score": 0.5813397169113159,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.6237246990203857,
+          "score_gap": 0.042384982109069824,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1056-c5a71e8025",
+          "best_missing_gold_score": 0.5624851584434509,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5734469890594482,
+          "score_gap": 0.010961830615997314,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1058-4101aa3cd9",
+          "best_missing_gold_score": 0.5793513059616089,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.593377947807312,
+          "score_gap": 0.014026641845703125,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1066-796a863da4",
+          "best_missing_gold_score": 0.6423097252845764,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6587151885032654,
+          "score_gap": 0.016405463218688965,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1069-c6ed3485a9",
+          "best_missing_gold_score": 0.44169992208480835,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.46281319856643677,
+          "score_gap": 0.021113276481628418,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1073-83149c21e6",
+          "best_missing_gold_score": 0.5443533658981323,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5814846158027649,
+          "score_gap": 0.03713124990463257,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-1077-bee6115c0a",
+          "best_missing_gold_score": 0.5515567660331726,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5858686566352844,
+          "score_gap": 0.034311890602111816,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1079-012229f15f",
+          "best_missing_gold_score": 0.6080411076545715,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6199817657470703,
+          "score_gap": 0.01194065809249878,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        }
+      ]
+    },
+    "TB": {
+      "n": 161,
+      "score_gap": {
+        "n": 161,
+        "median": 0.029899954795837402,
+        "P25": 0.014031410217285156,
+        "P75": 0.04882532358169556,
+        "P90": 0.08578959107398987,
+        "P95": 0.1016916036605835,
+        "min": 0.0,
+        "max": 0.23239576816558838
+      },
+      "best_missing_gold_score": {
+        "n": 161,
+        "median": 0.4696885347366333,
+        "P25": 0.3847944736480713,
+        "P75": 0.557041585445404,
+        "P90": 0.6042991876602173,
+        "P95": 0.6320143938064575,
+        "min": 0.24686367809772491,
+        "max": 0.7821934223175049
+      },
+      "raw_rank": {
+        "n": 161,
+        "median": 7,
+        "P25": 5.0,
+        "P75": 12.0,
+        "P90": 17.0,
+        "P95": 19.0,
+        "min": 3,
+        "max": 20
+      },
+      "candidates_above": {
+        "n": 161,
+        "median": 6,
+        "P25": 4.0,
+        "P75": 11.0,
+        "P90": 16.0,
+        "P95": 18.0,
+        "min": 2,
+        "max": 19
+      },
+      "above_gold_candidates_on_C3_pages": {
+        "n": 161,
+        "median": 2,
+        "P25": 1.0,
+        "P75": 3.0,
+        "P90": 4.0,
+        "P95": 5.0,
+        "min": 0,
+        "max": 8
+      },
+      "rows": [
+        {
+          "sample_id": "mmlb-0004-b7ef2aa43d",
+          "best_missing_gold_score": 0.58663010597229,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5881044864654541,
+          "score_gap": 0.0014743804931640625,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0010-1ebf48a284",
+          "best_missing_gold_score": 0.4914974570274353,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5313341021537781,
+          "score_gap": 0.03983664512634277,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0012-f36a050b69",
+          "best_missing_gold_score": 0.5292907953262329,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5556210279464722,
+          "score_gap": 0.026330232620239258,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0022-6625bf3fc0",
+          "best_missing_gold_score": 0.5359903573989868,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.553013801574707,
+          "score_gap": 0.017023444175720215,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0027-5a35d9def9",
+          "best_missing_gold_score": 0.4498627185821533,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.45325416326522827,
+          "score_gap": 0.003391444683074951,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0036-b5c22ad487",
+          "best_missing_gold_score": 0.3864697813987732,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.4067201018333435,
+          "score_gap": 0.020250320434570312,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0045-41ffd38061",
+          "best_missing_gold_score": 0.6289666891098022,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6369761228561401,
+          "score_gap": 0.00800943374633789,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0063-1a6e0169db",
+          "best_missing_gold_score": 0.34520483016967773,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3744749426841736,
+          "score_gap": 0.02927011251449585,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0064-aaddde6b23",
+          "best_missing_gold_score": 0.41520577669143677,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4357702434062958,
+          "score_gap": 0.02056446671485901,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0066-170bd4c1ec",
+          "best_missing_gold_score": 0.5030959844589233,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5053795576095581,
+          "score_gap": 0.0022835731506347656,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0081-c63f84f822",
+          "best_missing_gold_score": 0.5421053767204285,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5804201364517212,
+          "score_gap": 0.038314759731292725,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0087-95f032b355",
+          "best_missing_gold_score": 0.5010293126106262,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5974133014678955,
+          "score_gap": 0.09638398885726929,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0088-26320f1987",
+          "best_missing_gold_score": 0.4540395736694336,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5347063541412354,
+          "score_gap": 0.08066678047180176,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0090-f06abeb030",
+          "best_missing_gold_score": 0.547988772392273,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5968140959739685,
+          "score_gap": 0.04882532358169556,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0103-d14209fde7",
+          "best_missing_gold_score": 0.4934808313846588,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5165708065032959,
+          "score_gap": 0.023089975118637085,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0105-76a3b58443",
+          "best_missing_gold_score": 0.6417762637138367,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6477605104446411,
+          "score_gap": 0.005984246730804443,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0113-bbeeb959ee",
+          "best_missing_gold_score": 0.4696885347366333,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5000749826431274,
+          "score_gap": 0.03038644790649414,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0114-341212326a",
+          "best_missing_gold_score": 0.4395272731781006,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5081151723861694,
+          "score_gap": 0.06858789920806885,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0119-caee88e5b7",
+          "best_missing_gold_score": 0.547697126865387,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5681225061416626,
+          "score_gap": 0.020425379276275635,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0135-b043be48be",
+          "best_missing_gold_score": 0.34478288888931274,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.4059886038303375,
+          "score_gap": 0.06120571494102478,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0136-6108600c0d",
+          "best_missing_gold_score": 0.4747112989425659,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.4807773232460022,
+          "score_gap": 0.006066024303436279,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0142-d789f33979",
+          "best_missing_gold_score": 0.4208168685436249,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.46292227506637573,
+          "score_gap": 0.042105406522750854,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0147-4bb0ec5e83",
+          "best_missing_gold_score": 0.3398423492908478,
+          "raw_rank": 15,
+          "rank3_cutoff_score": 0.472560316324234,
+          "score_gap": 0.13271796703338623,
+          "candidates_above": 14,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0167-9be0514fb6",
+          "best_missing_gold_score": 0.4490916430950165,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.535442590713501,
+          "score_gap": 0.0863509476184845,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0169-f53b8a85cb",
+          "best_missing_gold_score": 0.41448092460632324,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.4371998906135559,
+          "score_gap": 0.022718966007232666,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0173-9664695161",
+          "best_missing_gold_score": 0.5289093255996704,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5399186611175537,
+          "score_gap": 0.0110093355178833,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0175-e2759bd0b9",
+          "best_missing_gold_score": 0.31410133838653564,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.33767592906951904,
+          "score_gap": 0.0235745906829834,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0180-631d7a9db7",
+          "best_missing_gold_score": 0.5441728830337524,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.5683258771896362,
+          "score_gap": 0.02415299415588379,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0183-709b60a4af",
+          "best_missing_gold_score": 0.5897135734558105,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5926393270492554,
+          "score_gap": 0.0029257535934448242,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0197-8a00f0c4c8",
+          "best_missing_gold_score": 0.484491765499115,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.5178472995758057,
+          "score_gap": 0.033355534076690674,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0198-1e0615a29e",
+          "best_missing_gold_score": 0.5273406505584717,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.557075560092926,
+          "score_gap": 0.029734909534454346,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0199-0d04b9f4c0",
+          "best_missing_gold_score": 0.5603487491607666,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6052190065383911,
+          "score_gap": 0.04487025737762451,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0216-e26c03cf2d",
+          "best_missing_gold_score": 0.5031388998031616,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.6802122592926025,
+          "score_gap": 0.17707335948944092,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0218-32c43a21e2",
+          "best_missing_gold_score": 0.5470879077911377,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.6271218061447144,
+          "score_gap": 0.08003389835357666,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0221-efe551b780",
+          "best_missing_gold_score": 0.7601318359375,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.7865835428237915,
+          "score_gap": 0.026451706886291504,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0223-61541211e0",
+          "best_missing_gold_score": 0.7280957698822021,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.7607530355453491,
+          "score_gap": 0.03265726566314697,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0236-968aa6ea0b",
+          "best_missing_gold_score": 0.34985896944999695,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.3786202073097229,
+          "score_gap": 0.028761237859725952,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0240-9da68e2817",
+          "best_missing_gold_score": 0.37019258737564087,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.4501693844795227,
+          "score_gap": 0.07997679710388184,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0241-1b2f081b45",
+          "best_missing_gold_score": 0.38106638193130493,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.3815978467464447,
+          "score_gap": 0.0005314648151397705,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0249-3ba7ad5ef9",
+          "best_missing_gold_score": 0.39302995800971985,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4330311715602875,
+          "score_gap": 0.04000121355056763,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0262-9d853afe1c",
+          "best_missing_gold_score": 0.326515793800354,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.33702361583709717,
+          "score_gap": 0.010507822036743164,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0269-b59218e9b1",
+          "best_missing_gold_score": 0.24686367809772491,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.2716984450817108,
+          "score_gap": 0.0248347669839859,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0275-da31714393",
+          "best_missing_gold_score": 0.29779887199401855,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.3353508710861206,
+          "score_gap": 0.03755199909210205,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0286-2bb64efd36",
+          "best_missing_gold_score": 0.4592974781990051,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.46497252583503723,
+          "score_gap": 0.0056750476360321045,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0304-a26fb710ed",
+          "best_missing_gold_score": 0.44927889108657837,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.47352278232574463,
+          "score_gap": 0.02424389123916626,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0309-74145208dc",
+          "best_missing_gold_score": 0.5202516317367554,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5397354960441589,
+          "score_gap": 0.019483864307403564,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0315-7582dc05fc",
+          "best_missing_gold_score": 0.3087981343269348,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.33101826906204224,
+          "score_gap": 0.022220134735107422,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0327-4201c6d38d",
+          "best_missing_gold_score": 0.5454117059707642,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.6204956769943237,
+          "score_gap": 0.07508397102355957,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0336-896138e1af",
+          "best_missing_gold_score": 0.30827945470809937,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.3675011992454529,
+          "score_gap": 0.059221744537353516,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0340-85adde78e9",
+          "best_missing_gold_score": 0.3813439905643463,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.3976678252220154,
+          "score_gap": 0.016323834657669067,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0341-fa191b19d3",
+          "best_missing_gold_score": 0.534753680229187,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.6067938804626465,
+          "score_gap": 0.07204020023345947,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0342-7736e222d4",
+          "best_missing_gold_score": 0.537258505821228,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5683698058128357,
+          "score_gap": 0.031111299991607666,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0371-7ca1088202",
+          "best_missing_gold_score": 0.4642864465713501,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6082381010055542,
+          "score_gap": 0.1439516544342041,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0378-593e38ba91",
+          "best_missing_gold_score": 0.417140394449234,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.4393990635871887,
+          "score_gap": 0.022258669137954712,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0382-55d883d6a5",
+          "best_missing_gold_score": 0.45283886790275574,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.4994547367095947,
+          "score_gap": 0.04661586880683899,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0390-462168a678",
+          "best_missing_gold_score": 0.2994946837425232,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.39882975816726685,
+          "score_gap": 0.09933507442474365,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0396-6b23c66824",
+          "best_missing_gold_score": 0.35417482256889343,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.4811154901981354,
+          "score_gap": 0.12694066762924194,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0426-4ed11d75ac",
+          "best_missing_gold_score": 0.33594954013824463,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.45344316959381104,
+          "score_gap": 0.1174936294555664,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0441-c124fac59b",
+          "best_missing_gold_score": 0.41448867321014404,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.45225989818573,
+          "score_gap": 0.03777122497558594,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0448-c4efe88841",
+          "best_missing_gold_score": 0.5700297355651855,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5720915794372559,
+          "score_gap": 0.0020618438720703125,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0456-a01ccef7c4",
+          "best_missing_gold_score": 0.5159392952919006,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5543078184127808,
+          "score_gap": 0.03836852312088013,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0457-46283460fe",
+          "best_missing_gold_score": 0.47298985719680786,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4733637869358063,
+          "score_gap": 0.0003739297389984131,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0462-7b9c4149d9",
+          "best_missing_gold_score": 0.5662614703178406,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6261013150215149,
+          "score_gap": 0.059839844703674316,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0482-dc5525a498",
+          "best_missing_gold_score": 0.40467244386672974,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.43604031205177307,
+          "score_gap": 0.031367868185043335,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0485-96f473a5c4",
+          "best_missing_gold_score": 0.42072349786758423,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.42124488949775696,
+          "score_gap": 0.0005213916301727295,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0503-a8752f3948",
+          "best_missing_gold_score": 0.6320143938064575,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6518272757530212,
+          "score_gap": 0.01981288194656372,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0511-56861e4a71",
+          "best_missing_gold_score": 0.32114213705062866,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.32304027676582336,
+          "score_gap": 0.0018981397151947021,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0519-3a7f27e391",
+          "best_missing_gold_score": 0.5479413270950317,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6172189116477966,
+          "score_gap": 0.06927758455276489,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0566-9222ec1b03",
+          "best_missing_gold_score": 0.32913994789123535,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.40960028767585754,
+          "score_gap": 0.08046033978462219,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0570-f81956b965",
+          "best_missing_gold_score": 0.7401925921440125,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.7747806906700134,
+          "score_gap": 0.03458809852600098,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0571-43d5275b54",
+          "best_missing_gold_score": 0.7821934223175049,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.8058985471725464,
+          "score_gap": 0.023705124855041504,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0575-f14ffa24e2",
+          "best_missing_gold_score": 0.6740659475326538,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.6892762184143066,
+          "score_gap": 0.015210270881652832,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0592-6b712fa375",
+          "best_missing_gold_score": 0.40064358711242676,
+          "raw_rank": 13,
+          "rank3_cutoff_score": 0.4979948401451111,
+          "score_gap": 0.09735125303268433,
+          "candidates_above": 12,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0603-c211b0d98e",
+          "best_missing_gold_score": 0.3122113049030304,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.4482154846191406,
+          "score_gap": 0.13600417971611023,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0605-b4e6330fa2",
+          "best_missing_gold_score": 0.3787967562675476,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.4182777404785156,
+          "score_gap": 0.03948098421096802,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0609-176a238dbf",
+          "best_missing_gold_score": 0.36798959970474243,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3924825191497803,
+          "score_gap": 0.024492919445037842,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0611-fda9bc22ca",
+          "best_missing_gold_score": 0.47300195693969727,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.566167950630188,
+          "score_gap": 0.09316599369049072,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0614-ba7c3a74f2",
+          "best_missing_gold_score": 0.3344119191169739,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.3807569146156311,
+          "score_gap": 0.04634499549865723,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0618-65fc03a092",
+          "best_missing_gold_score": 0.32817572355270386,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.35838717222213745,
+          "score_gap": 0.030211448669433594,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0641-40b67366dc",
+          "best_missing_gold_score": 0.557595431804657,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5628729462623596,
+          "score_gap": 0.005277514457702637,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0650-ff581409f0",
+          "best_missing_gold_score": 0.4642964005470276,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.4642964005470276,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0655-f238342957",
+          "best_missing_gold_score": 0.426688015460968,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.43123114109039307,
+          "score_gap": 0.004543125629425049,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0705-4b0d814f7b",
+          "best_missing_gold_score": 0.3812626898288727,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.40478789806365967,
+          "score_gap": 0.023525208234786987,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0711-27358e69b1",
+          "best_missing_gold_score": 0.49106937646865845,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5081093311309814,
+          "score_gap": 0.017039954662322998,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0718-2bc58c429d",
+          "best_missing_gold_score": 0.6182645559310913,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6322959661483765,
+          "score_gap": 0.014031410217285156,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0725-b04393a6b6",
+          "best_missing_gold_score": 0.4069852828979492,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.4925890266895294,
+          "score_gap": 0.0856037437915802,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0748-6087659ca5",
+          "best_missing_gold_score": 0.43495437502861023,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.48841404914855957,
+          "score_gap": 0.05345967411994934,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0751-168cafa5d7",
+          "best_missing_gold_score": 0.43921175599098206,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.4859621524810791,
+          "score_gap": 0.046750396490097046,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0755-717c077b26",
+          "best_missing_gold_score": 0.42763543128967285,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.4641006588935852,
+          "score_gap": 0.036465227603912354,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 8
+        },
+        {
+          "sample_id": "mmlb-0757-62f65c14d5",
+          "best_missing_gold_score": 0.5547832250595093,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.6062507629394531,
+          "score_gap": 0.05146753787994385,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 6
+        },
+        {
+          "sample_id": "mmlb-0762-4957ac8c10",
+          "best_missing_gold_score": 0.4206959009170532,
+          "raw_rank": 15,
+          "rank3_cutoff_score": 0.4605928659439087,
+          "score_gap": 0.03989696502685547,
+          "candidates_above": 14,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0763-68c615d891",
+          "best_missing_gold_score": 0.5347338318824768,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.5799513459205627,
+          "score_gap": 0.04521751403808594,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0765-29e441c9f3",
+          "best_missing_gold_score": 0.6042991876602173,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.6056294441223145,
+          "score_gap": 0.001330256462097168,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0766-012db4d16f",
+          "best_missing_gold_score": 0.45997869968414307,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.47185227274894714,
+          "score_gap": 0.011873573064804077,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0767-a1176a785f",
+          "best_missing_gold_score": 0.5682673454284668,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.57869553565979,
+          "score_gap": 0.010428190231323242,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0774-3589ed0605",
+          "best_missing_gold_score": 0.5133013129234314,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5181804895401001,
+          "score_gap": 0.004879176616668701,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0775-2eadfd6058",
+          "best_missing_gold_score": 0.4426470994949341,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4554339647293091,
+          "score_gap": 0.012786865234375,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0784-fbf41d5b89",
+          "best_missing_gold_score": 0.45011070370674133,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.4822426438331604,
+          "score_gap": 0.03213194012641907,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 7
+        },
+        {
+          "sample_id": "mmlb-0785-4f55e41464",
+          "best_missing_gold_score": 0.5097454190254211,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.5653679966926575,
+          "score_gap": 0.05562257766723633,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0786-5daf1bc126",
+          "best_missing_gold_score": 0.4155087471008301,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.44509613513946533,
+          "score_gap": 0.029587388038635254,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0805-5790c05f1d",
+          "best_missing_gold_score": 0.38549673557281494,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.39378976821899414,
+          "score_gap": 0.0082930326461792,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0812-9147378e87",
+          "best_missing_gold_score": 0.3758745789527893,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.3941747546195984,
+          "score_gap": 0.018300175666809082,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0816-305d2570de",
+          "best_missing_gold_score": 0.36133259534835815,
+          "raw_rank": 10,
+          "rank3_cutoff_score": 0.3839007318019867,
+          "score_gap": 0.02256813645362854,
+          "candidates_above": 9,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0822-82465beb5e",
+          "best_missing_gold_score": 0.467414915561676,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.4973148703575134,
+          "score_gap": 0.029899954795837402,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0824-fc2cc605cb",
+          "best_missing_gold_score": 0.32597827911376953,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.4117678701877594,
+          "score_gap": 0.08578959107398987,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0826-614dab0cb5",
+          "best_missing_gold_score": 0.29249098896980286,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.44631022214889526,
+          "score_gap": 0.1538192331790924,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0827-f998c6a769",
+          "best_missing_gold_score": 0.25679028034210205,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.48918604850769043,
+          "score_gap": 0.23239576816558838,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0832-63039d365e",
+          "best_missing_gold_score": 0.43703895807266235,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.4695791006088257,
+          "score_gap": 0.03254014253616333,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0843-30bb0c733f",
+          "best_missing_gold_score": 0.3015901446342468,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.4032817482948303,
+          "score_gap": 0.1016916036605835,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0844-bc6606ae14",
+          "best_missing_gold_score": 0.28113341331481934,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.32204508781433105,
+          "score_gap": 0.04091167449951172,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0846-d862c06dbe",
+          "best_missing_gold_score": 0.3836543560028076,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.42402076721191406,
+          "score_gap": 0.040366411209106445,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0848-bf2dcc22af",
+          "best_missing_gold_score": 0.3476749658584595,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.35940617322921753,
+          "score_gap": 0.011731207370758057,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0851-cf5bedfa48",
+          "best_missing_gold_score": 0.33113396167755127,
+          "raw_rank": 7,
+          "rank3_cutoff_score": 0.3606089949607849,
+          "score_gap": 0.029475033283233643,
+          "candidates_above": 6,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0852-975a04ad78",
+          "best_missing_gold_score": 0.3066452741622925,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.36100417375564575,
+          "score_gap": 0.05435889959335327,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0853-e59558c7cf",
+          "best_missing_gold_score": 0.34137868881225586,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.39510053396224976,
+          "score_gap": 0.053721845149993896,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0854-24c477300c",
+          "best_missing_gold_score": 0.288908451795578,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.32118940353393555,
+          "score_gap": 0.032280951738357544,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0860-a7ce7f86ff",
+          "best_missing_gold_score": 0.5177481174468994,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5309104323387146,
+          "score_gap": 0.013162314891815186,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "best_missing_gold_score": 0.2879992127418518,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.3882664144039154,
+          "score_gap": 0.1002672016620636,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0864-9dee4575b4",
+          "best_missing_gold_score": 0.42697668075561523,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4313163459300995,
+          "score_gap": 0.004339665174484253,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0867-3e1f40ba98",
+          "best_missing_gold_score": 0.4574279189109802,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.46974247694015503,
+          "score_gap": 0.012314558029174805,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0869-d8239c24ef",
+          "best_missing_gold_score": 0.4744122624397278,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.48588523268699646,
+          "score_gap": 0.011472970247268677,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-0880-c09499b320",
+          "best_missing_gold_score": 0.4217468500137329,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.4588233530521393,
+          "score_gap": 0.03707650303840637,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0890-025345ec13",
+          "best_missing_gold_score": 0.4314717650413513,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.4449923038482666,
+          "score_gap": 0.013520538806915283,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0892-0db04749fb",
+          "best_missing_gold_score": 0.5811967849731445,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6081840395927429,
+          "score_gap": 0.02698725461959839,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0900-156fb58a65",
+          "best_missing_gold_score": 0.4120768904685974,
+          "raw_rank": 19,
+          "rank3_cutoff_score": 0.4590878486633301,
+          "score_gap": 0.047010958194732666,
+          "candidates_above": 18,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0910-a606f0d842",
+          "best_missing_gold_score": 0.2723848223686218,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.3162425458431244,
+          "score_gap": 0.043857723474502563,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0913-4cf42b8822",
+          "best_missing_gold_score": 0.3847944736480713,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.38727012276649475,
+          "score_gap": 0.002475649118423462,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0914-e8da19174d",
+          "best_missing_gold_score": 0.5340238809585571,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5575809478759766,
+          "score_gap": 0.023557066917419434,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-0924-656d8781b0",
+          "best_missing_gold_score": 0.5905362367630005,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6807205677032471,
+          "score_gap": 0.09018433094024658,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0930-764034c98e",
+          "best_missing_gold_score": 0.6709249019622803,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6947411894798279,
+          "score_gap": 0.023816287517547607,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0960-d6c6c8a968",
+          "best_missing_gold_score": 0.3685847520828247,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.44140854477882385,
+          "score_gap": 0.07282379269599915,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-0970-02af75ff3c",
+          "best_missing_gold_score": 0.532985508441925,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5874837636947632,
+          "score_gap": 0.054498255252838135,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 5
+        },
+        {
+          "sample_id": "mmlb-0974-c7ae94911b",
+          "best_missing_gold_score": 0.557041585445404,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6087433099746704,
+          "score_gap": 0.05170172452926636,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-0979-a30e045ea2",
+          "best_missing_gold_score": 0.4798879623413086,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.5539255142211914,
+          "score_gap": 0.07403755187988281,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-0981-79285d61b7",
+          "best_missing_gold_score": 0.5682162046432495,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.5879369974136353,
+          "score_gap": 0.019720792770385742,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1000-a1d2bd1cbb",
+          "best_missing_gold_score": 0.43953996896743774,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.4753373861312866,
+          "score_gap": 0.03579741716384888,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1007-ba9150b20d",
+          "best_missing_gold_score": 0.4996212124824524,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.5631579160690308,
+          "score_gap": 0.06353670358657837,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1010-20dc6cae27",
+          "best_missing_gold_score": 0.6312083005905151,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6312083005905151,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1015-912a920d96",
+          "best_missing_gold_score": 0.597398042678833,
+          "raw_rank": 12,
+          "rank3_cutoff_score": 0.6196697950363159,
+          "score_gap": 0.02227175235748291,
+          "candidates_above": 11,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1022-689a98096d",
+          "best_missing_gold_score": 0.6247971057891846,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6247971057891846,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1025-58d3eac9dd",
+          "best_missing_gold_score": 0.5756286382675171,
+          "raw_rank": 9,
+          "rank3_cutoff_score": 0.5917394757270813,
+          "score_gap": 0.01611083745956421,
+          "candidates_above": 8,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1026-c0b28f00f2",
+          "best_missing_gold_score": 0.6170125007629395,
+          "raw_rank": 3,
+          "rank3_cutoff_score": 0.6170125007629395,
+          "score_gap": 0.0,
+          "candidates_above": 2,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1029-ca2331ad77",
+          "best_missing_gold_score": 0.6113637685775757,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.6226358413696289,
+          "score_gap": 0.011272072792053223,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1031-09889bb47e",
+          "best_missing_gold_score": 0.5788893699645996,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5795674324035645,
+          "score_gap": 0.0006780624389648438,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1033-460a2da851",
+          "best_missing_gold_score": 0.5252701044082642,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.5954910516738892,
+          "score_gap": 0.070220947265625,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1034-e8579a9e5d",
+          "best_missing_gold_score": 0.5528044104576111,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.5582272410392761,
+          "score_gap": 0.005422830581665039,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1035-1a4dd8875b",
+          "best_missing_gold_score": 0.5729422569274902,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.592618465423584,
+          "score_gap": 0.01967620849609375,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1041-e9f4f22330",
+          "best_missing_gold_score": 0.5610015988349915,
+          "raw_rank": 18,
+          "rank3_cutoff_score": 0.5940923690795898,
+          "score_gap": 0.03309077024459839,
+          "candidates_above": 17,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1042-b3e7fba486",
+          "best_missing_gold_score": 0.5859782099723816,
+          "raw_rank": 8,
+          "rank3_cutoff_score": 0.6133601665496826,
+          "score_gap": 0.027381956577301025,
+          "candidates_above": 7,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1043-40401fbdc6",
+          "best_missing_gold_score": 0.5842600464820862,
+          "raw_rank": 14,
+          "rank3_cutoff_score": 0.6191341876983643,
+          "score_gap": 0.034874141216278076,
+          "candidates_above": 13,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1045-196b0da873",
+          "best_missing_gold_score": 0.5612624883651733,
+          "raw_rank": 11,
+          "rank3_cutoff_score": 0.5969056487083435,
+          "score_gap": 0.035643160343170166,
+          "candidates_above": 10,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1046-0094bfb80c",
+          "best_missing_gold_score": 0.5677494406700134,
+          "raw_rank": 17,
+          "rank3_cutoff_score": 0.6023029088973999,
+          "score_gap": 0.034553468227386475,
+          "candidates_above": 16,
+          "above_gold_candidates_on_C3_pages": 2
+        },
+        {
+          "sample_id": "mmlb-1047-009dbba50a",
+          "best_missing_gold_score": 0.5788347721099854,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.6127930879592896,
+          "score_gap": 0.0339583158493042,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 0
+        },
+        {
+          "sample_id": "mmlb-1049-903f5a5d35",
+          "best_missing_gold_score": 0.5813397169113159,
+          "raw_rank": 16,
+          "rank3_cutoff_score": 0.6237246990203857,
+          "score_gap": 0.042384982109069824,
+          "candidates_above": 15,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1056-c5a71e8025",
+          "best_missing_gold_score": 0.5624851584434509,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.5734469890594482,
+          "score_gap": 0.010961830615997314,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1058-4101aa3cd9",
+          "best_missing_gold_score": 0.5793513059616089,
+          "raw_rank": 4,
+          "rank3_cutoff_score": 0.593377947807312,
+          "score_gap": 0.014026641845703125,
+          "candidates_above": 3,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1066-796a863da4",
+          "best_missing_gold_score": 0.6423097252845764,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6587151885032654,
+          "score_gap": 0.016405463218688965,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1069-c6ed3485a9",
+          "best_missing_gold_score": 0.44169992208480835,
+          "raw_rank": 6,
+          "rank3_cutoff_score": 0.46281319856643677,
+          "score_gap": 0.021113276481628418,
+          "candidates_above": 5,
+          "above_gold_candidates_on_C3_pages": 1
+        },
+        {
+          "sample_id": "mmlb-1073-83149c21e6",
+          "best_missing_gold_score": 0.5443533658981323,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5814846158027649,
+          "score_gap": 0.03713124990463257,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 4
+        },
+        {
+          "sample_id": "mmlb-1077-bee6115c0a",
+          "best_missing_gold_score": 0.5515567660331726,
+          "raw_rank": 20,
+          "rank3_cutoff_score": 0.5858686566352844,
+          "score_gap": 0.034311890602111816,
+          "candidates_above": 19,
+          "above_gold_candidates_on_C3_pages": 3
+        },
+        {
+          "sample_id": "mmlb-1079-012229f15f",
+          "best_missing_gold_score": 0.6080411076545715,
+          "raw_rank": 5,
+          "rank3_cutoff_score": 0.6199817657470703,
+          "score_gap": 0.01194065809249878,
+          "candidates_above": 4,
+          "above_gold_candidates_on_C3_pages": 2
+        }
+      ]
+    }
+  }
+}
