@@ -156,6 +156,12 @@
     "token_budget_increase": false,
     "fine_tuning": false
   },
-  "analysis_script_sha256": "0ea996d49e9ea55c96a0a75feac1024cf9346e9f330c3cdfb34fa5287b8a278b",
-  "preregistration_content_sha256": "cd7d40e9296feab8543abb340b56e912f494744f320cdb884d3734dc4377140b"
+  "analysis_script_sha256": "3137f3219b210f581d9c9e222c457aec37732e715fdefcb2085277ddf427a18c",
+  "pre_encode_infrastructure_correction": {
+    "count": 1,
+    "reason": "FlagEmbedding moves model to target CUDA device inside encode_single_device, so CPU-offload engineering inspection is performed after encoding rather than immediately after constructor",
+    "scientific_contract_changed": false,
+    "multivector_encode_calls_before_correction": 0
+  },
+  "preregistration_content_sha256": "1e1ef569948dd1632f94ec6a5e8756c4b3452c0c1cedeb210cbcc588d890a065"
 }

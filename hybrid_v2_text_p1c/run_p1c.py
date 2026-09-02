@@ -475,11 +475,12 @@ def execute() -> None:
     load_started = time.perf_counter()
     model = BGEM3FlagModel(str(snapshot), use_fp16=True, devices=["cuda:0"], batch_size=4, query_max_length=512, passage_max_length=512, return_dense=False, return_sparse=False, return_colbert_vecs=True)
     model_load_ms = (time.perf_counter() - load_started) * 1000
-    parameter_devices = sorted({str(parameter.device) for parameter in model.model.parameters()})
-    cpu_offload = any(device == "cpu" or device.startswith("disk") for device in parameter_devices)
-    require(not cpu_offload, "Unexpected BGE CPU offload")
+    initial_parameter_devices_before_first_encode = sorted({str(parameter.device) for parameter in model.model.parameters()})
 
     cache_manifest, timing = encode_representations(model, candidates, chunks, questions)
+    parameter_devices = sorted({str(parameter.device) for parameter in model.model.parameters()})
+    cpu_offload = any(device == "cpu" or device.startswith("disk") for device in parameter_devices)
+    require(not cpu_offload, "Unexpected BGE CPU offload after encoding")
     write_json(OUT / "hybrid_v2_text_p1c_multivector_cache_manifest.json", cache_manifest)
     contract = read_json(SCORE_CONTRACT)
     contract["observed_input_output_metadata"] = {
@@ -595,7 +596,7 @@ def execute() -> None:
     total_query_ms = [encode + score for encode, score in zip(timing["query_times_ms"], scoring_ms)]
     peak_allocated = torch.cuda.max_memory_allocated() / 1024**2
     peak_reserved = torch.cuda.max_memory_reserved() / 1024**2
-    engineering = {"schema_version": 1, "status": "COMPLETE", "model_load_ms": model_load_ms, "one_time_unique_passage_multivector_encoding_seconds": timing["passage_seconds"], "passage_cache_construction_excluded_from_per_query_latency": True, "query_multivector_encoding_ms": describe(timing["query_times_ms"]), "top20_scoring_and_sorting_ms": describe(scoring_ms), "total_query_side_reranking_ms_after_passage_cache_exists": describe(total_query_ms), "GPU": torch.cuda.get_device_name(0), "CUDA_peak_allocated_mb": peak_allocated, "CUDA_peak_reserved_mb": peak_reserved, "OOM": 0, "CPU_offload": cpu_offload, "parameter_devices": parameter_devices, "deployment_PASS_claimed": False}
+    engineering = {"schema_version": 1, "status": "COMPLETE", "model_load_ms": model_load_ms, "initial_parameter_devices_before_first_encode": initial_parameter_devices_before_first_encode, "one_time_unique_passage_multivector_encoding_seconds": timing["passage_seconds"], "passage_cache_construction_excluded_from_per_query_latency": True, "query_multivector_encoding_ms": describe(timing["query_times_ms"]), "top20_scoring_and_sorting_ms": describe(scoring_ms), "total_query_side_reranking_ms_after_passage_cache_exists": describe(total_query_ms), "GPU": torch.cuda.get_device_name(0), "CUDA_peak_allocated_mb": peak_allocated, "CUDA_peak_reserved_mb": peak_reserved, "OOM": 0, "CPU_offload": cpu_offload, "parameter_devices_after_encoding": parameter_devices, "deployment_PASS_claimed": False}
     write_json(OUT / "hybrid_v2_text_p1c_engineering.json", engineering)
 
     passage_paths = [HERE / row["relative_path"] for row in cache_manifest["passages"]]
@@ -610,7 +611,7 @@ def execute() -> None:
     write_json(OUT / "hybrid_v2_text_p1c_storage_projection.json", storage)
 
     calls = {"schema_version": 1, "status": "COMPLETE", "OpenAI_calls": 0, "GPT_evaluator_calls": 0, "Qwen_reader_calls": 0, "ColPali_reruns": 0, "dense_document_embedding_rebuilds": 0, "sparse_BGE_calls": 0, "multi_vector_query_encodes": 838, "multi_vector_passage_encodes": candidates["unique_candidate_passages"], "duplicate_passage_encodes_avoided": candidates["duplicate_passage_encodes_avoided"], "multi_vector_scoring_pairs": candidates["total_candidate_rows"], "failed_encodes": cache_manifest["failed_encodes"], "retry_count": cache_manifest["retry_count"], "external_payloads": 0}
-    deviations = {"schema_version": 1, "status": "NO_DEVIATIONS", "count": 0, "items": [], "quality_retries": 0, "unsupported_retrieval_mutations": 0}
+    deviations = {"schema_version": 1, "status": "PRE_ENCODE_INFRASTRUCTURE_CORRECTION_RECORDED", "count": 1, "items": [prereg["pre_encode_infrastructure_correction"]], "quality_retries": 0, "unsupported_retrieval_mutations": 0}
     write_json(OUT / "hybrid_v2_text_p1c_call_accounting.json", calls)
     write_json(OUT / "hybrid_v2_text_p1c_deviations.json", deviations)
 
