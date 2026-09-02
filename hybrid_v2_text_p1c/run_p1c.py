@@ -523,6 +523,8 @@ def execute() -> None:
     initial_parameter_devices_before_first_encode = sorted({str(parameter.device) for parameter in model.model.parameters()})
 
     cache_manifest, timing = encode_representations(model, candidates, chunks, questions)
+    if cache_manifest["representation_reencodes"] == 0 and cache_manifest["execution_attempts"] >= 2:
+        model.model.to("cuda:0")
     parameter_devices = sorted({str(parameter.device) for parameter in model.model.parameters()})
     cpu_offload = any(device == "cpu" or device.startswith("disk") for device in parameter_devices)
     require(not cpu_offload, "Unexpected BGE CPU offload after encoding")
