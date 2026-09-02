@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "population_dense_top20_contains_gold": 575,
+  "before": {
+    "n": 575,
+    "median": 2,
+    "P75_nearest_rank": 4,
+    "P90_nearest_rank": 11,
+    "P95_nearest_rank": 15,
+    "cumulative": {
+      "rank_le_1": {
+        "n": 285,
+        "fraction": 0.4956521739130435
+      },
+      "rank_le_3": {
+        "n": 409,
+        "fraction": 0.711304347826087
+      },
+      "rank_le_5": {
+        "n": 456,
+        "fraction": 0.7930434782608695
+      },
+      "rank_le_10": {
+        "n": 515,
+        "fraction": 0.8956521739130435
+      },
+      "rank_le_20": {
+        "n": 575,
+        "fraction": 1.0
+      }
+    }
+  },
+  "after": {
+    "n": 575,
+    "median": 2,
+    "P75_nearest_rank": 4,
+    "P90_nearest_rank": 10,
+    "P95_nearest_rank": 14,
+    "cumulative": {
+      "rank_le_1": {
+        "n": 280,
+        "fraction": 0.48695652173913045
+      },
+      "rank_le_3": {
+        "n": 414,
+        "fraction": 0.72
+      },
+      "rank_le_5": {
+        "n": 463,
+        "fraction": 0.8052173913043478
+      },
+      "rank_le_10": {
+        "n": 528,
+        "fraction": 0.9182608695652174
+      },
+      "rank_le_20": {
+        "n": 575,
+        "fraction": 1.0
+      }
+    }
+  },
+  "rank_change_after_minus_before": {
+    "mean": -0.20347826086956522,
+    "median": 0
+  },
+  "gold_rank_improved": 138,
+  "gold_rank_unchanged": 297,
+  "gold_rank_worsened": 140
+}

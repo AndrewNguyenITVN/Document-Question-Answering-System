@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "audited_n": 838,
+  "frozen_raw_dense_top3": {
+    "n": 838,
+    "EvidenceHit": 0.4880668257756563,
+    "EvidenceRecall": 0.4029182730555046,
+    "AllEvidenceRecall": 0.3353221957040573
+  },
+  "MultiVectorTop3": {
+    "n": 838,
+    "EvidenceHit": 0.49403341288782815,
+    "EvidenceRecall": 0.41325514845801237,
+    "AllEvidenceRecall": 0.3496420047732697
+  },
+  "delta_vs_raw_dense_top3": {
+    "EvidenceHit": 0.0059665871121718506,
+    "EvidenceRecall": 0.010336875402507772,
+    "AllEvidenceRecall": 0.014319809069212375
+  },
+  "final_K": 3
+}

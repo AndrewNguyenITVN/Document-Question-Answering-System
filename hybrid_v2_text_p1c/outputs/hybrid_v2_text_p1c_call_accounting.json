@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "OpenAI_calls": 0,
+  "GPT_evaluator_calls": 0,
+  "Qwen_reader_calls": 0,
+  "ColPali_reruns": 0,
+  "dense_document_embedding_rebuilds": 0,
+  "sparse_BGE_calls": 0,
+  "multi_vector_query_encodes": 838,
+  "multi_vector_passage_encodes": 4379,
+  "duplicate_passage_encodes_avoided": 8416,
+  "multi_vector_scoring_pairs": 12795,
+  "failed_encodes": 0,
+  "retry_count": 0,
+  "execution_attempts": 3,
+  "post_encode_validation_failures": 2,
+  "representation_reencodes": 0,
+  "external_payloads": 0
+}

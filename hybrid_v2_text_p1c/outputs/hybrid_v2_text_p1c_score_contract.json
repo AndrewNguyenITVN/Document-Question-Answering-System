@@ -16,6 +16,21 @@
   "score_direction": "higher_is_better",
   "expected_vector_dimension": 1024,
   "dimension_basis": "pinned model config hidden_size=1024 and default colbert_dim=-1",
-  "observed_input_output_metadata": "TO_BE_FILLED_AFTER_AUTHORIZED_ENCODING",
-  "alternative_formula_invented": false
+  "observed_input_output_metadata": {
+    "query_dimensions": [
+      1024
+    ],
+    "passage_dimensions": [
+      1024
+    ],
+    "query_dtypes": [
+      "float32"
+    ],
+    "passage_dtypes": [
+      "float32"
+    ],
+    "score_output": "scalar torch.Tensor per query-passage pair"
+  },
+  "alternative_formula_invented": false,
+  "canonical_native_method_used_for_every_pair": true
 }

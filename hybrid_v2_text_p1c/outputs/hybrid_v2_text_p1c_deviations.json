@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "INFRASTRUCTURE_CORRECTIONS_RECORDED",
+  "count": 2,
+  "items": [
+    {
+      "count": 1,
+      "reason": "FlagEmbedding moves model to target CUDA device inside encode_single_device, so CPU-offload engineering inspection is performed after encoding rather than immediately after constructor",
+      "scientific_contract_changed": false,
+      "multivector_encode_calls_before_correction": 0
+    },
+    {
+      "schema_version": 1,
+      "status": "POST_ENCODE_PRE_SCORING_INFRASTRUCTURE_AMENDMENT",
+      "created_utc": "2026-09-02T02:35:00+00:00",
+      "parent_preregistered_script_sha256": "3137f3219b210f581d9c9e222c457aec37732e715fdefcb2085277ddf427a18c",
+      "amended_script_sha256": "e529ab66e5d6b4ab0bfa34cd5bb2cba887dc29f3bb5f8990e138b3dbba33f3f4",
+      "reason": "The exact pinned FlagEmbedding implementation returned canonical ColBERT representations as float32 while the execution script incorrectly asserted float16 after all encodes completed.",
+      "preregistration_output_dtype_contract": "observe_and_persist; no dtype value was frozen",
+      "observed_canonical_dtype": "float32",
+      "representation_files_already_completed": {
+        "passages": 4379,
+        "queries": 838
+      },
+      "representation_reencodes_authorized": 0,
+      "representation_bytes_changed": false,
+      "scoring_pairs_before_amendment": 0,
+      "retrieval_metrics_computed_before_amendment": 0,
+      "execution_attempts_before_scoring": 3,
+      "post_encode_continuation_failures": 1,
+      "continuation_device_placement_correction": "When every representation is reused, encode_single_device is not called in the continuation process; move the already loaded model to the preregistered cuda:0 target solely before device telemetry inspection.",
+      "additional_encode_calls_for_device_placement": 0,
+      "representation_or_score_changed_by_device_placement": false,
+      "gold_labels_accessed_for_correction": false,
+      "scientific_contract_changed": false,
+      "candidate_pool_changed": false,
+      "score_formula_changed": false,
+      "precision_changed": false,
+      "batch_size_changed": false,
+      "candidate_K_changed": false,
+      "final_K_changed": false,
+      "token_budget_changed": false,
+      "timing_policy": "Do not re-encode. Reconstruct sequential encode timing from existing cache-file modification timestamps; label the reconstruction explicitly.",
+      "quality_retry": false
+    }
+  ],
+  "quality_retries": 0,
+  "unsupported_retrieval_mutations": 0
+}

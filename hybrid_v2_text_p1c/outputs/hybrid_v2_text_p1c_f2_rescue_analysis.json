@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "F2_n": 166,
+  "F2_RESCUED_BY_MULTIVECTOR": 46,
+  "F2_rescue_rate": 0.27710843373493976,
+  "CURRENT_RAW_TOP3_HIT_LOST_BY_MULTIVECTOR": 41,
+  "rerank_evidence_rescues": 46,
+  "rerank_evidence_regressions": 41,
+  "net_hit_change": 5,
+  "HEADROOM_CAPTURE_RATE": 0.030120481927710843,
+  "retrieval_only_not_QA_rescues": true
+}

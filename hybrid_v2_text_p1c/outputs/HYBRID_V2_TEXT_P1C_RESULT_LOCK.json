@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "status": "TEXT_A3_V2_P1C_MULTIVECTOR_NO_MEANINGFUL_GAIN",
+  "created_utc": "2026-09-02T02:35:09.548655+00:00",
+  "scientific_status": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_RETRIEVAL_DEVELOPMENT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "branch": "hybrid-v2-text-p1c-multivector-rerank",
+  "starting_P0_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+  "P0_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+  "V1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "preregistration_commit": "b11ef02336f1309e5325b0990edceed79aa42a80",
+  "preregistration_sha256": "7cb00f6378a33ce86fd9e448688c276a14feca9576bd21447c90230f7d587856",
+  "dataset": {
+    "name": "MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "audited_n": 838,
+    "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199"
+  },
+  "BGE": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "model_snapshot_local_only": true,
+    "use_fp16_on_CUDA": true,
+    "return_dense": false,
+    "return_sparse": false,
+    "return_colbert_vecs": true,
+    "query_max_length": 512,
+    "passage_max_length": 512,
+    "query_batch_size": 1,
+    "passage_batch_size": 4,
+    "package_changes": false
+  },
+  "candidate_pool": {
+    "definition": "exact frozen P0 dense raw top20 chunks per audited query; use all if document has fewer than 20",
+    "candidate_K": 20,
+    "manifest_sha256": "62fd53ca302fbaf77260e0bee1dda8fef887b31f6db57b31830efc1cd4bdea33",
+    "candidate_identity_sha256": "19a109d3bda36e44e7f6fac5cbb197ca19fe00594da7179fe56366356a1f3cb8",
+    "total_candidate_rows": 12795,
+    "unique_candidate_passages": 4379,
+    "gold_guided_membership": false
+  },
+  "score_contract": {
+    "schema_version": 1,
+    "status": "CANONICAL_BGE_M3_COLBERT_SCORE_CONTRACT_ESTABLISHED",
+    "inspection_only_before_preregistration": true,
+    "library": "FlagEmbedding",
+    "version": "1.4.2",
+    "source_module": "FlagEmbedding.inference.embedder.encoder_only.m3",
+    "class_name": "M3Embedder",
+    "function_method": "colbert_score",
+    "source_file": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\lib\\site-packages\\FlagEmbedding\\inference\\embedder\\encoder_only\\m3.py",
+    "source_file_sha256": "e795219b34d96340c7adaf4902f771aaca9246448f9d1dd334b1757cb0c1f978",
+    "function_source_sha256": "e1c3d7d5bd42e4518a4839d3811efdd7e2046b72dc1bd28fd430ad20cf48e204",
+    "encode_signature": "(self, sentences: Union[List[str], str], batch_size: Optional[int] = None, max_length: Optional[int] = None, return_dense: Optional[bool] = None, return_sparse: Optional[bool] = None, return_colbert_vecs: Optional[bool] = None, **kwargs: Any) -> Dict[Literal['dense_vecs', 'lexical_weights', 'colbert_vecs'], Union[numpy.ndarray, List[Dict[str, float]], List[numpy.ndarray]]]",
+    "canonical_formula": "mean over query token vectors of max passage-token inner product (MaxSim)",
+    "canonical_einsum": "torch.einsum('in,jn->ij', q_reps, p_reps); max(-1); sum / q_reps.size(0)",
+    "score_direction": "higher_is_better",
+    "expected_vector_dimension": 1024,
+    "dimension_basis": "pinned model config hidden_size=1024 and default colbert_dim=-1",
+    "observed_input_output_metadata": {
+      "query_dimensions": [
+        1024
+      ],
+      "passage_dimensions": [
+        1024
+      ],
+      "query_dtypes": [
+        "float32"
+      ],
+      "passage_dtypes": [
+        "float32"
+      ],
+      "score_output": "scalar torch.Tensor per query-passage pair"
+    },
+    "alternative_formula_invented": false,
+    "canonical_native_method_used_for_every_pair": true
+  },
+  "baseline": {
+    "raw_dense_top3": {
+      "EvidenceHit": 0.4880668257756563,
+      "EvidenceRecall": 0.4029182730555046,
+      "AllEvidenceRecall": 0.3353221957040573
+    },
+    "raw_dense_top20_hit": 0.6861575178997613,
+    "current_final_text": {
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "current_final_union": {
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    },
+    "failure_counts": {
+      "F0_NO_USABLE_GOLD_TEXT": 206,
+      "F1_DENSE_CANDIDATE_MISS_AT20": 57,
+      "F2_TOP20_TO_TOP3_RANKING_LOSS": 166,
+      "F3_SELECTION_DEDUP_PACKING_LOSS": 5,
+      "CURRENT_TEXT_HIT": 404
+    }
+  },
+  "raw_multivector_top3": {
+    "n": 838,
+    "EvidenceHit": 0.49403341288782815,
+    "EvidenceRecall": 0.41325514845801237,
+    "AllEvidenceRecall": 0.3496420047732697
+  },
+  "F2_analysis": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "F2_n": 166,
+    "F2_RESCUED_BY_MULTIVECTOR": 46,
+    "F2_rescue_rate": 0.27710843373493976,
+    "CURRENT_RAW_TOP3_HIT_LOST_BY_MULTIVECTOR": 41,
+    "rerank_evidence_rescues": 46,
+    "rerank_evidence_regressions": 41,
+    "net_hit_change": 5,
+    "HEADROOM_CAPTURE_RATE": 0.030120481927710843,
+    "retrieval_only_not_QA_rescues": true
+  },
+  "rank_movement": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "population_dense_top20_contains_gold": 575,
+    "before": {
+      "n": 575,
+      "median": 2,
+      "P75_nearest_rank": 4,
+      "P90_nearest_rank": 11,
+      "P95_nearest_rank": 15,
+      "cumulative": {
+        "rank_le_1": {
+          "n": 285,
+          "fraction": 0.4956521739130435
+        },
+        "rank_le_3": {
+          "n": 409,
+          "fraction": 0.711304347826087
+        },
+        "rank_le_5": {
+          "n": 456,
+          "fraction": 0.7930434782608695
+        },
+        "rank_le_10": {
+          "n": 515,
+          "fraction": 0.8956521739130435
+        },
+        "rank_le_20": {
+          "n": 575,
+          "fraction": 1.0
+        }
+      }
+    },
+    "after": {
+      "n": 575,
+      "median": 2,
+      "P75_nearest_rank": 4,
+      "P90_nearest_rank": 10,
+      "P95_nearest_rank": 14,
+      "cumulative": {
+        "rank_le_1": {
+          "n": 280,
+          "fraction": 0.48695652173913045
+        },
+        "rank_le_3": {
+          "n": 414,
+          "fraction": 0.72
+        },
+        "rank_le_5": {
+          "n": 463,
+          "fraction": 0.8052173913043478
+        },
+        "rank_le_10": {
+          "n": 528,
+          "fraction": 0.9182608695652174
+        },
+        "rank_le_20": {
+          "n": 575,
+          "fraction": 1.0
+        }
+      }
+    },
+    "rank_change_after_minus_before": {
+      "mean": -0.20347826086956522,
+      "median": 0
+    },
+    "gold_rank_improved": 138,
+    "gold_rank_unchanged": 297,
+    "gold_rank_worsened": 140
+  },
+  "final_packed_text": {
+    "n": 838,
+    "EvidenceHit": 0.4916467780429594,
+    "EvidenceRecall": 0.41027185490192647,
+    "AllEvidenceRecall": 0.3460620525059666
+  },
+  "final_packed_union": {
+    "n": 838,
+    "EvidenceHit": 0.8221957040572793,
+    "EvidenceRecall": 0.7232075468948975,
+    "AllEvidenceRecall": 0.6336515513126492
+  },
+  "complementarity": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "current_final_A3": {
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 98,
+      "ComplementaryHit_count": 92,
+      "ComplementaryHitRate": 0.10978520286396182,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 92,
+      "ConditionalComplementaryHitRate": 0.25770308123249297
+    },
+    "MultiVector_raw_top3": {
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 111,
+      "ComplementaryHit_count": 100,
+      "ComplementaryHitRate": 0.11933174224343675,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 100,
+      "ConditionalComplementaryHitRate": 0.2801120448179272
+    },
+    "MultiVector_final_packed": {
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 107,
+      "ComplementaryHit_count": 96,
+      "ComplementaryHitRate": 0.11455847255369929,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 96,
+      "ConditionalComplementaryHitRate": 0.2689075630252101
+    },
+    "packed_delta_vs_current_final": {
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 9,
+      "ComplementaryHit_count": 4,
+      "ComplementaryHitRate": 0.004773269689737472,
+      "ConditionalComplementaryHitRate": 0.011204481792717103
+    },
+    "frozen_Visual_C3": {
+      "n": 838,
+      "EvidenceHit": 0.7696897374701671,
+      "EvidenceRecall": 0.6610064954933691,
+      "AllEvidenceRecall": 0.5739856801909308
+    },
+    "C3_union_MultiVector_raw_top3": {
+      "n": 838,
+      "EvidenceHit": 0.8233890214797136,
+      "EvidenceRecall": 0.7261908404509835,
+      "AllEvidenceRecall": 0.6384248210023866
+    },
+    "raw_union_delta_vs_C3": {
+      "EvidenceHit": 0.05369928400954649,
+      "EvidenceRecall": 0.06518434495761438,
+      "AllEvidenceRecall": 0.06443914081145585
+    },
+    "raw_union_delta_vs_current_final_union": {
+      "EvidenceHit": 0.0011933174224343368,
+      "EvidenceRecall": 0.005066390120089137,
+      "AllEvidenceRecall": 0.004773269689737458
+    }
+  },
+  "packing_loss": {
+    "delta": {
+      "EvidenceHit": -0.002386634844868729,
+      "EvidenceRecall": -0.0029832935560858975,
+      "AllEvidenceRecall": -0.003579952267303066
+    },
+    "hit_miss_count": 2
+  },
+  "descriptive_targets": {
+    "Text_Hit_ge_55": false,
+    "Text_Hit_ge_60": false,
+    "Union_Hit_ge_85": false,
+    "Union_Recall_ge_76": false,
+    "Union_AllRecall_ge_68": false
+  },
+  "engineering": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "model_load_ms": 1554.901899999095,
+    "initial_parameter_devices_before_first_encode": [
+      "cpu"
+    ],
+    "one_time_unique_passage_multivector_encoding_seconds": 185.0738572998047,
+    "passage_cache_construction_excluded_from_per_query_latency": true,
+    "query_multivector_encoding_ms": {
+      "n": 838,
+      "mean": 28.380197165404983,
+      "median": 26.500732421875,
+      "P95_nearest_rank": 36.499267578125,
+      "max": 126.000244140625
+    },
+    "top20_scoring_and_sorting_ms": {
+      "n": 838,
+      "mean": 3.114137350778975,
+      "median": 3.7442499997268897,
+      "P95_nearest_rank": 4.924400000163587,
+      "max": 31.08999999858497
+    },
+    "total_query_side_reranking_ms_after_passage_cache_exists": {
+      "n": 838,
+      "mean": 31.494334516183958,
+      "median": 29.99871308640286,
+      "P95_nearest_rank": 40.087233203521464,
+      "max": 129.63674414207344
+    },
+    "GPU": "NVIDIA GeForce RTX 3060",
+    "CUDA_peak_allocated_mb": 1085.03662109375,
+    "CUDA_peak_reserved_mb": 1090.0,
+    "OOM": 0,
+    "CPU_offload": false,
+    "parameter_devices_after_encoding": [
+      "cuda:0"
+    ],
+    "deployment_PASS_claimed": false
+  },
+  "storage": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "observed_dimension": 1024,
+    "observed_dtype": "float32",
+    "observed_bytes_per_scalar": 4,
+    "unique_candidate_passages": 4379,
+    "observed_passage_token_vectors": 1558158,
+    "observed_token_vectors_per_passage": {
+      "mean": 355.82507421785795,
+      "median": 409,
+      "min": 2,
+      "max": 511
+    },
+    "cached_unique_candidate_passage_raw_tensor_bytes": 6382215168,
+    "cached_unique_candidate_passage_npy_bytes": 6382775680,
+    "cached_query_npy_bytes": 80888576,
+    "actual_P1C_representation_cache_bytes": 6463664256,
+    "PROJECTED_FULL_CORPUS_MULTIVECTOR_STORAGE": {
+      "label": "ESTIMATE_NOT_EXACT_FULL_CORPUS_STORAGE",
+      "full_corpus_chunks": 8214,
+      "projected_raw_tensor_bytes": 11971572365.825987,
+      "projected_npy_file_bytes": 11972623757.825987,
+      "basis": "observed mean bytes across 4379 unique frozen top20 candidate passages"
+    }
+  },
+  "call_accounting": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "OpenAI_calls": 0,
+    "GPT_evaluator_calls": 0,
+    "Qwen_reader_calls": 0,
+    "ColPali_reruns": 0,
+    "dense_document_embedding_rebuilds": 0,
+    "sparse_BGE_calls": 0,
+    "multi_vector_query_encodes": 838,
+    "multi_vector_passage_encodes": 4379,
+    "duplicate_passage_encodes_avoided": 8416,
+    "multi_vector_scoring_pairs": 12795,
+    "failed_encodes": 0,
+    "retry_count": 0,
+    "execution_attempts": 3,
+    "post_encode_validation_failures": 2,
+    "representation_reencodes": 0,
+    "external_payloads": 0
+  },
+  "success_gate": {
+    "checks": {
+      "A_final_text_hit_delta_ge_3pp": false,
+      "B_final_union_hit_delta_ge_2pp": false,
+      "C_final_union_all_recall_delta_ge_2pp": false,
+      "D_final_complementary_hit_delta_ge_2pp": false,
+      "E_F2_rescues_gt_evidence_regressions": true,
+      "F_no_unsupported_mutation": true
+    },
+    "all_pass": false
+  },
+  "recommended_next_milestone": "TEXT-A3-V2-P1A — BGE-M3 DENSE+SPARSE CANDIDATE RETRIEVAL STUDY",
+  "recommended_milestone_auto_launched": false,
+  "artifact_sha256": {
+    "hybrid_v2_text_p1c_input_verification.json": "2b3b1977e97df7334c9e626bce76f6aec222fa7459c1090a3734b25426eb4576",
+    "hybrid_v2_text_p1c_candidate_manifest.json": "62fd53ca302fbaf77260e0bee1dda8fef887b31f6db57b31830efc1cd4bdea33",
+    "hybrid_v2_text_p1c_score_contract.json": "f46023f0076632110d615d4dabda59f77df281fc65b9dfa8ce2aba4e423eddd0",
+    "hybrid_v2_text_p1c_multivector_cache_manifest.json": "cb014cd6e5929dd494540dd15d360f8e5b446280f144858b28076419925e2048",
+    "hybrid_v2_text_p1c_raw_reranked_top20.jsonl": "1e525d5f64ab97710dada6f1057e140d61cd7c900d1cc22d6c3e291561c13d96",
+    "hybrid_v2_text_p1c_raw_top3_metrics.json": "a22a2ac47d5e15577749e14488d6cb8d6f43414bcef31dc9738294eafb02c461",
+    "hybrid_v2_text_p1c_f2_rescue_analysis.json": "8b274dacd7dc90b365b32a5e29d10ff046d5acbd8c583d2fe0f8bb839244b288",
+    "hybrid_v2_text_p1c_rank_movement.json": "052fe182c4bc4609797f742ee653ab6532cb97c06865431ce940bd06d4c844f5",
+    "hybrid_v2_text_p1c_complementarity.json": "c29bbc8de6ad650815b8bcfeb1558743ece8a6044c24c6882aba4a5d4d722789",
+    "hybrid_v2_text_p1c_packed_metrics.json": "1f39ffae4b3e0dfa0d259c8e0e9cb2eaae2305a512607ec43b95215edacc8203",
+    "hybrid_v2_text_p1c_engineering.json": "56934224ca27f3adb1a0120cfa59af3770830995cd36f245418520d2443fefc4",
+    "hybrid_v2_text_p1c_storage_projection.json": "27dfd836ea163369243681681522eaca6a2ce5686bd7125b19eb8aa26ff301d5",
+    "hybrid_v2_text_p1c_call_accounting.json": "8278950dfc45cfec6691dbcd5e293c0429d3b9734efa3ddc7c59548c487383e0",
+    "hybrid_v2_text_p1c_deviations.json": "b40d92a1a66a968efacc814c6d045df77342dad22ab69c583a31396906b47ed9"
+  },
+  "acceptance": {
+    "passed": 60,
+    "failed": 0
+  },
+  "stop": true
+}

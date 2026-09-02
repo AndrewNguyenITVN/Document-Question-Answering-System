@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "observed_dimension": 1024,
+  "observed_dtype": "float32",
+  "observed_bytes_per_scalar": 4,
+  "unique_candidate_passages": 4379,
+  "observed_passage_token_vectors": 1558158,
+  "observed_token_vectors_per_passage": {
+    "mean": 355.82507421785795,
+    "median": 409,
+    "min": 2,
+    "max": 511
+  },
+  "cached_unique_candidate_passage_raw_tensor_bytes": 6382215168,
+  "cached_unique_candidate_passage_npy_bytes": 6382775680,
+  "cached_query_npy_bytes": 80888576,
+  "actual_P1C_representation_cache_bytes": 6463664256,
+  "PROJECTED_FULL_CORPUS_MULTIVECTOR_STORAGE": {
+    "label": "ESTIMATE_NOT_EXACT_FULL_CORPUS_STORAGE",
+    "full_corpus_chunks": 8214,
+    "projected_raw_tensor_bytes": 11971572365.825987,
+    "projected_npy_file_bytes": 11972623757.825987,
+    "basis": "observed mean bytes across 4379 unique frozen top20 candidate passages"
+  }
+}

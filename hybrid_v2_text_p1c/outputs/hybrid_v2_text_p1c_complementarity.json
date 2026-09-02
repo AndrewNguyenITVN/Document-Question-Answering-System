@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "current_final_A3": {
+    "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 98,
+    "ComplementaryHit_count": 92,
+    "ComplementaryHitRate": 0.10978520286396182,
+    "conditional_population_n": 357,
+    "ConditionalComplementaryHit_count": 92,
+    "ConditionalComplementaryHitRate": 0.25770308123249297
+  },
+  "MultiVector_raw_top3": {
+    "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 111,
+    "ComplementaryHit_count": 100,
+    "ComplementaryHitRate": 0.11933174224343675,
+    "conditional_population_n": 357,
+    "ConditionalComplementaryHit_count": 100,
+    "ConditionalComplementaryHitRate": 0.2801120448179272
+  },
+  "MultiVector_final_packed": {
+    "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 107,
+    "ComplementaryHit_count": 96,
+    "ComplementaryHitRate": 0.11455847255369929,
+    "conditional_population_n": 357,
+    "ConditionalComplementaryHit_count": 96,
+    "ConditionalComplementaryHitRate": 0.2689075630252101
+  },
+  "packed_delta_vs_current_final": {
+    "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 9,
+    "ComplementaryHit_count": 4,
+    "ComplementaryHitRate": 0.004773269689737472,
+    "ConditionalComplementaryHitRate": 0.011204481792717103
+  },
+  "frozen_Visual_C3": {
+    "n": 838,
+    "EvidenceHit": 0.7696897374701671,
+    "EvidenceRecall": 0.6610064954933691,
+    "AllEvidenceRecall": 0.5739856801909308
+  },
+  "C3_union_MultiVector_raw_top3": {
+    "n": 838,
+    "EvidenceHit": 0.8233890214797136,
+    "EvidenceRecall": 0.7261908404509835,
+    "AllEvidenceRecall": 0.6384248210023866
+  },
+  "raw_union_delta_vs_C3": {
+    "EvidenceHit": 0.05369928400954649,
+    "EvidenceRecall": 0.06518434495761438,
+    "AllEvidenceRecall": 0.06443914081145585
+  },
+  "raw_union_delta_vs_current_final_union": {
+    "EvidenceHit": 0.0011933174224343368,
+    "EvidenceRecall": 0.005066390120089137,
+    "AllEvidenceRecall": 0.004773269689737458
+  }
+}
