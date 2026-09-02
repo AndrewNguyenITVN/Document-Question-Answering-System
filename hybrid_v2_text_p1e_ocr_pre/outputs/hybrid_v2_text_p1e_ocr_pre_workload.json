@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "SAMPLE_PAGE_INSTANCE_WORKLOAD": 441,
+  "UNIQUE_DOCUMENT_PAGE_WORKLOAD": 369,
+  "EXACT_RENDER_DEDUP_WORKLOAD": 366,
+  "render_failures_not_silently_removed": 0,
+  "future_policy": "selective R0 pages only; gold labels are benchmark-development population and forbidden as deployment trigger"
+}

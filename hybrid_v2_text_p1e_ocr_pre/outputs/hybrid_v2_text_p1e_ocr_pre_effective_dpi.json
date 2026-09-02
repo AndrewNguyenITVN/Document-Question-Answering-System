@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_PROXY_ONLY",
+  "n": 334,
+  "distribution": {
+    "n": 334,
+    "mean": 96.181460824542,
+    "median": 96.0,
+    "P25_nearest_rank": 96.0,
+    "P75_nearest_rank": 96.0,
+    "P90_nearest_rank": 96.0,
+    "P95_nearest_rank": 96.0,
+    "min": 72.0,
+    "max": 150.42173690124832
+  },
+  "threshold_counts": {
+    "lt_100": 332,
+    "100_149": 0,
+    "150_199": 2,
+    "200_299": 0,
+    "gte_300": 0
+  },
+  "render_DPI_not_used_to_upscale_source_metric": true
+}

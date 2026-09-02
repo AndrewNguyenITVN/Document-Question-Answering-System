@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "OpenAI_calls": 0,
+  "GPT_calls": 0,
+  "Qwen_calls": 0,
+  "Ollama_calls": 0,
+  "BGE_dense_encodes": 0,
+  "BGE_sparse_encodes": 0,
+  "BGE_scoring_calls": 0,
+  "ColPali_calls": 0,
+  "multi_vector_calls": 0,
+  "OCR_recognition_calls": 0,
+  "OCR_text_outputs_generated": 0,
+  "external_payloads": 0,
+  "PyMuPDF_page_renders": 369,
+  "PyMuPDF_image_metadata_probes": 369,
+  "package_installs": 0,
+  "package_upgrades": 0,
+  "model_downloads": 0
+}

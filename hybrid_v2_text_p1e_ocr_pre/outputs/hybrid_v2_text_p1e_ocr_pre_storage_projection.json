@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "UNCOMPRESSED_RGB_PROJECTION",
+  "bytes_per_successful_page": {
+    "n": 369,
+    "mean": 22169212.284552846,
+    "median": 23040000.0,
+    "P25_nearest_rank": 21753600.0,
+    "P75_nearest_rank": 23040000.0,
+    "P90_nearest_rank": 23760000.0,
+    "P95_nearest_rank": 26093847.0,
+    "min": 12983250.0,
+    "max": 67355388.0
+  },
+  "projected_uncompressed_bytes_unique_document_pages": 8180439333,
+  "projected_uncompressed_bytes_exact_render_dedup": 8111319333,
+  "all_renders_retained_on_disk": false,
+  "stream_page_by_page_supported": true,
+  "PNG_statistics": "NOT_COMPUTED_OPTIONAL"
+}

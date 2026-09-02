@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "primary_unique_pages_attempted": 369,
+  "total_render_wall_seconds": 53.16165709999768,
+  "render_latency_ms": {
+    "n": 369,
+    "mean": 142.71868428179576,
+    "median": 140.86020000104327,
+    "P25_nearest_rank": 136.9635000010021,
+    "P75_nearest_rank": 142.83330000034766,
+    "P90_nearest_rank": 154.93699999933597,
+    "P95_nearest_rank": 241.0500999976648,
+    "min": 101.68880000128411,
+    "max": 385.35740000224905
+  },
+  "temporary_render_files_written": 0,
+  "model_load": false,
+  "deployment_reader_latency_claim": false
+}

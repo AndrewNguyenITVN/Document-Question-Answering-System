@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "primary_unique_document_pages": 369,
+  "successful_render_pages": 369,
+  "unique_canonical_render_hashes": 366,
+  "duplicate_render_excess": 3,
+  "duplicate_hash_groups_gt1": 3,
+  "largest_duplicate_group": 2,
+  "duplicate_groups": [
+    {
+      "canonical_render_sha256": "5fa0f6840a76f6f648f5cd1fd993a5f9fe1594dafa16d03da0d8cbf71b4dc13d",
+      "page_count": 2,
+      "page_identities": [
+        "80bcbb5f45fd901aa8e9ff0939f32efb7464ee5f04a7f4cbf51813d47af5bbb6",
+        "c3defc0696ce56cf080d143d0c1beb3f6662247ea6dd74d91637dcf07014075e"
+      ]
+    },
+    {
+      "canonical_render_sha256": "76771b1410c71d89430a90f2b78f27b43d230f1f69e55802ade923c2f0b262a4",
+      "page_count": 2,
+      "page_identities": [
+        "bb7752c33e5abd6188ff0a23022a31b9975ee572431b848bac0a6f35b88c70cd",
+        "ef726871380e119433af8842bb49908192cc4e41a40b0bf143a9844d8543eb02"
+      ]
+    },
+    {
+      "canonical_render_sha256": "d1620fbd7f991a4ea0b906cb69e150c60bfe369aacadcb906f226e75a1ffe31b",
+      "page_count": 2,
+      "page_identities": [
+        "5e789e7fdf66a851b6b9259f47ee01920faebb6ec1d462347febbad2dfbfe768",
+        "bc47eabc3f4301a088ada4b2a49787f3c724a1f3a3290dc1cd313d2cc7ba0cfd"
+      ]
+    }
+  ],
+  "exact_hash_only": true,
+  "perceptual_similarity_used": false,
+  "near_duplicates_merged": false
+}
