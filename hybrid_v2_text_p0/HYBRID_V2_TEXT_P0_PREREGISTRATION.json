@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P0_PREREGISTERED_BEFORE_AUDIT_RESULTS",
+  "created_utc": "2026-09-02T01:11:24.673349+00:00",
+  "scientific_status": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_RETRIEVAL_AUDIT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "lineage": {
+    "parent_system": "HYBRID-V1",
+    "parent_final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+    "parent_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+    "v1_status": "FROZEN_DO_NOT_MUTATE"
+  },
+  "dataset": {
+    "name": "MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "audited_population": {
+    "audited_n": 838,
+    "excluded_n": 9,
+    "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199",
+    "construction": "exact Stage-B: answerable=true, ast.literal_eval(frozen evidence_pages), exclude empty/invalid labels without manual resolution"
+  },
+  "visual_C3": {
+    "manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "rerun": false,
+    "page_convention": "stored page_idx is zero-based; metrics use display_page=page_idx+1"
+  },
+  "BGE": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "mode": "DENSE_ONLY",
+    "dimensions": 1024,
+    "normalized": true,
+    "similarity": "dot_product",
+    "cache_aggregate_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+    "new_dense_query_encodes": 0,
+    "document_embedding_rebuilds": 0
+  },
+  "chunking": {
+    "source": "native PyMuPDF Page.get_text('text', sort=True)",
+    "page_local": true,
+    "max_tokens": 512,
+    "overlap": 64,
+    "changed": false
+  },
+  "usable_native_text_page": "at least one frozen chunk on the exact page with text.strip() non-empty and token_count > 0",
+  "dense_scoring_contract": {
+    "source": "persisted full-document frozen BGE dense rankings",
+    "ordering": [
+      "score_desc",
+      "page_idx_asc",
+      "chunk_idx_asc",
+      "chunk_id_lexicographic_asc"
+    ],
+    "raw_K": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "raw_definition": "first K chunk records by frozen bge_rank before deduplication/selection/packing",
+    "unique_page_definition": "collapse each display page to its highest-ranked chunk, preserving first-rank order"
+  },
+  "metric_definitions": {
+    "EvidenceHit": "mean[bool(gold_pages intersection predicted_pages)]",
+    "EvidenceRecall": "mean[|gold intersection predicted| / |gold|]",
+    "AllEvidenceRecall": "mean[gold_pages subset_of predicted_pages]",
+    "gold_page_instance": "each distinct frozen evidence_pages item within each audited sample"
+  },
+  "corpus_coverage_definitions": {
+    "SampleAnyGoldPageTextCoverage": "any gold page is USABLE_NATIVE_TEXT_PAGE",
+    "SampleAllGoldPagesTextCoverage": "all gold pages are USABLE_NATIVE_TEXT_PAGE",
+    "GoldPageInstanceTextCoverage": "usable gold-page instances / all gold-page instances",
+    "C3_union_text_corpus_oracle": "frozen C3 union all usable gold pages for that sample"
+  },
+  "complementarity_definitions": {
+    "new_gold_page_beyond_C3_count": "sum over samples of |(text_K intersection gold) minus C3|",
+    "ComplementaryHit": "text_K retrieves at least one gold page absent from C3",
+    "conditional_denominator": "samples where C3 does not contain every gold page",
+    "marginal_union_gain": "metric(C3 union text_K) minus metric(C3)"
+  },
+  "failure_decomposition": [
+    "F0_NO_USABLE_GOLD_TEXT: no gold page has usable native text",
+    "F1_DENSE_CANDIDATE_MISS_AT20: usable gold text exists but raw dense top20 has no gold page",
+    "F2_TOP20_TO_TOP3_RANKING_LOSS: raw top20 hits but raw top3 misses",
+    "F3_SELECTION_DEDUP_PACKING_LOSS: raw top3 hits but exact accepted/packed A3 text misses",
+    "CURRENT_TEXT_HIT: exact accepted/packed A3 text hits"
+  ],
+  "selection_packing": {
+    "current_selector_replayed_from": "frozen prepared records and accepted text provenance",
+    "dedup": [
+      "exact chunk ID",
+      "whitespace-normalized text SHA256"
+    ],
+    "K_text": 3,
+    "content_token_cap": 1024,
+    "final_chunk_prefix_truncation_only": true,
+    "changed": false,
+    "F3_causes": [
+      "EXACT_ID_DEDUP",
+      "WHITESPACE_NORMALIZED_TEXT_DEDUP",
+      "K3_SELECTION",
+      "TOKEN_BUDGET_EXCLUSION",
+      "OTHER_FROZEN_SELECTION_RULE",
+      "UNRESOLVED_SELECTION_CAUSE"
+    ]
+  },
+  "first_gold_rank": {
+    "population": "samples with usable gold-page text",
+    "percentiles": "nearest-rank",
+    "thresholds": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      50
+    ]
+  },
+  "page_duplication": {
+    "K": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "unique_page": "display page IDs after first-occurrence collapse"
+  },
+  "decision_rule": {
+    "largest_F1": "TEXT-A3-V2-P1A — BGE-M3 DENSE+SPARSE CANDIDATE RETRIEVAL",
+    "largest_F2": "TEXT-A3-V2-P1C — BGE-M3 DENSE+SPARSE CANDIDATES + MULTI-VECTOR RERANK PRE",
+    "largest_F3": "TEXT-A3-V2-P1B — PAGE-BALANCED / PACKING SELECTION STUDY",
+    "largest_F0": "TEXT-A3-V2-P1E — NATIVE-TEXT / LAYOUT EXTRACTION HEADROOM STUDY",
+    "exact_tie_priority": [
+      "F1",
+      "F3",
+      "F2",
+      "F0"
+    ],
+    "quality_outcomes_used": false,
+    "auto_launch": false
+  },
+  "development_priority": [
+    "Union EvidenceHit improvement over frozen C3",
+    "Union EvidenceRecall improvement",
+    "Union AllEvidenceRecall improvement",
+    "ComplementaryHit / marginal gold-page recovery beyond C3",
+    "standalone Text EvidenceHit"
+  ],
+  "firewall": {
+    "OpenAI_API": false,
+    "GPT_evaluator": false,
+    "Qwen_reader": false,
+    "ColPali_rerun": false,
+    "sparse_retrieval_experiment": false,
+    "dense_sparse_fusion": false,
+    "multi_vector_experiment": false,
+    "reranker": false,
+    "OCR": false,
+    "new_chunking": false,
+    "query_rewrite": false,
+    "new_embedding_model": false,
+    "manual_annotation": false,
+    "quality_outcome_guidance": false
+  },
+  "analysis_script_sha256": "874a7c7b4a2e6b744e6dab7a08032ac5bea00455aa10f0109ec3b869551fe45d",
+  "preregistration_content_sha256": "d1ecfcf035aeb4ced46458fff87b49d6503b26bd9c26defc2798aca02cbb3451"
+}

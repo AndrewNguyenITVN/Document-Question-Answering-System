@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "track": "HYBRID-V2-TEXT-P0",
+  "purpose": "TEXT_RETRIEVAL_CEILING_AND_FAILURE_AUDIT",
+  "parent_system": "HYBRID-V1",
+  "parent_final_branch": "hybrid-v1-opt2-routed-runtime-validation",
+  "parent_final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+  "parent_final_tag": "hybrid-v1-routed-runtime-validation-v1",
+  "parent_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "parent_stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e",
+  "v1_status": "FROZEN_DO_NOT_MUTATE",
+  "new_branch": "hybrid-v2-text-p0-retrieval-headroom-audit",
+  "isolation_directory": "hybrid_v2_text_p0",
+  "scientific_status": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_RETRIEVAL_AUDIT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "v1_results_rewritten": false
+}
