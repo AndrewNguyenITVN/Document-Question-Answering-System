@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "status": "TEXT_A3_V2_P0_AUDIT_COMPLETE",
+  "created_utc": "2026-09-02T01:11:58.516106+00:00",
+  "scientific_status": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_RETRIEVAL_AUDIT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "branch": "hybrid-v2-text-p0-retrieval-headroom-audit",
+  "parent": {
+    "system": "HYBRID-V1",
+    "final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+    "runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+    "stage_b_main_lock_sha256": "59a5e6ba1835fc8b92e1319da3d1f9aa568f8258c1dec49d692ace43a0c3921e",
+    "status": "FROZEN_DO_NOT_MUTATE"
+  },
+  "preregistration_commit": "8cdf03d296a30eea4b3b8d93a667131d4a46d70b",
+  "preregistration_sha256": "e33cde4457a40cf44a3443946e081fea1b20a22c092cff91d81c3fff25ca2bf0",
+  "dataset": {
+    "name": "MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "audited_population": {
+    "audited_n": 838,
+    "excluded_n": 9,
+    "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199",
+    "construction": "exact Stage-B: answerable=true, ast.literal_eval(frozen evidence_pages), exclude empty/invalid labels without manual resolution"
+  },
+  "C3_identity": {
+    "manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "rerun": false,
+    "page_convention": "stored page_idx is zero-based; metrics use display_page=page_idx+1"
+  },
+  "BGE_identity": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "mode": "DENSE_ONLY",
+    "dimensions": 1024,
+    "normalized": true,
+    "similarity": "dot_product",
+    "cache_aggregate_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+    "new_dense_query_encodes": 0,
+    "document_embedding_rebuilds": 0
+  },
+  "baseline_reproduction": {
+    "visual_C3": {
+      "n": 838,
+      "EvidenceHit": 0.7696897374701671,
+      "EvidenceRecall": 0.6610064954933691,
+      "AllEvidenceRecall": 0.5739856801909308
+    },
+    "text_A3": {
+      "n": 838,
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "union": {
+      "n": 838,
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    }
+  },
+  "corpus_ceiling": {
+    "SampleAnyGoldPageTextCoverage": 0.7541766109785203,
+    "SampleAllGoldPagesTextCoverage": 0.7517899761336515,
+    "GoldPageInstanceTextCoverage": 0.7118429385687144,
+    "C3_UNION_TEXT_CORPUS_ORACLE": {
+      "n": 838,
+      "EvidenceHit": 0.9474940334128878,
+      "EvidenceRecall": 0.9218048161067255,
+      "AllEvidenceRecall": 0.9009546539379475
+    }
+  },
+  "dense_rank_curve": [
+    {
+      "K": 1,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.34009546539379476,
+        "EvidenceRecall": 0.2580074658833609,
+        "AllEvidenceRecall": 0.19212410501193317
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.7911694510739857,
+        "EvidenceRecall": 0.6836718770489653,
+        "AllEvidenceRecall": 0.5954653937947494
+      }
+    },
+    {
+      "K": 3,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.4880668257756563,
+        "EvidenceRecall": 0.4029182730555046,
+        "AllEvidenceRecall": 0.3353221957040573
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8245823389021479,
+        "EvidenceRecall": 0.7237099714128352,
+        "AllEvidenceRecall": 0.636038186157518
+      }
+    },
+    {
+      "K": 5,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.5441527446300716,
+        "EvidenceRecall": 0.4648787668179076,
+        "AllEvidenceRecall": 0.4021479713603819
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.847255369928401,
+        "EvidenceRecall": 0.7525843190222666,
+        "AllEvidenceRecall": 0.6670644391408115
+      }
+    },
+    {
+      "K": 10,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.6145584725536993,
+        "EvidenceRecall": 0.5473770329378922,
+        "AllEvidenceRecall": 0.48448687350835323
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.869928400954654,
+        "EvidenceRecall": 0.7887099641276253,
+        "AllEvidenceRecall": 0.7088305489260143
+      }
+    },
+    {
+      "K": 20,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.6861575178997613,
+        "EvidenceRecall": 0.645009376065462,
+        "AllEvidenceRecall": 0.5966587112171837
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8997613365155132,
+        "EvidenceRecall": 0.8386320123790294,
+        "AllEvidenceRecall": 0.7744630071599046
+      }
+    },
+    {
+      "K": 50,
+      "DenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.7386634844868735,
+        "EvidenceRecall": 0.7278478614994127,
+        "AllEvidenceRecall": 0.7124105011933174
+      },
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.9367541766109785,
+        "EvidenceRecall": 0.900965326770816,
+        "AllEvidenceRecall": 0.8663484486873508
+      }
+    }
+  ],
+  "unique_page_rank_curve": [
+    {
+      "K": 1,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.34009546539379476,
+        "EvidenceRecall": 0.2580074658833609,
+        "AllEvidenceRecall": 0.19212410501193317
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.7911694510739857,
+        "EvidenceRecall": 0.6836718770489653,
+        "AllEvidenceRecall": 0.5954653937947494
+      }
+    },
+    {
+      "K": 3,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.4964200477326969,
+        "EvidenceRecall": 0.410674836301328,
+        "AllEvidenceRecall": 0.3436754176610978
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.8269689737470167,
+        "EvidenceRecall": 0.726176160752533,
+        "AllEvidenceRecall": 0.6384248210023866
+      }
+    },
+    {
+      "K": 5,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.5536992840095465,
+        "EvidenceRecall": 0.47870136029443894,
+        "AllEvidenceRecall": 0.418854415274463
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.847255369928401,
+        "EvidenceRecall": 0.7551499514805005,
+        "AllEvidenceRecall": 0.6718377088305489
+      }
+    },
+    {
+      "K": 10,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.630071599045346,
+        "EvidenceRecall": 0.5730360530479864,
+        "AllEvidenceRecall": 0.5107398568019093
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.8747016706443914,
+        "EvidenceRecall": 0.8011308103193546,
+        "AllEvidenceRecall": 0.7231503579952268
+      }
+    },
+    {
+      "K": 20,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.7040572792362768,
+        "EvidenceRecall": 0.6770579990150397,
+        "AllEvidenceRecall": 0.6443914081145584
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.9105011933174224,
+        "EvidenceRecall": 0.8603584396245495,
+        "AllEvidenceRecall": 0.8102625298329356
+      }
+    },
+    {
+      "K": 50,
+      "DenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.7458233890214797,
+        "EvidenceRecall": 0.741527446300716,
+        "AllEvidenceRecall": 0.7350835322195705
+      },
+      "C3UnionDenseUniquePage": {
+        "n": 838,
+        "EvidenceHit": 0.9427207637231504,
+        "EvidenceRecall": 0.913451594149685,
+        "AllEvidenceRecall": 0.8878281622911695
+      }
+    }
+  ],
+  "complementarity": [
+    {
+      "K": 1,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 37,
+      "ComplementaryHit_count": 37,
+      "ComplementaryHitRate": 0.0441527446300716,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 37,
+      "ConditionalComplementaryHitRate": 0.10364145658263306,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.7911694510739857,
+        "EvidenceRecall": 0.6836718770489653,
+        "AllEvidenceRecall": 0.5954653937947494
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.021479713603818618,
+        "EvidenceRecall": 0.022665381555596165,
+        "AllEvidenceRecall": 0.021479713603818618
+      }
+    },
+    {
+      "K": 3,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 102,
+      "ComplementaryHit_count": 96,
+      "ComplementaryHitRate": 0.11455847255369929,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 96,
+      "ConditionalComplementaryHitRate": 0.2689075630252101,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8245823389021479,
+        "EvidenceRecall": 0.7237099714128352,
+        "AllEvidenceRecall": 0.636038186157518
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.054892601431980825,
+        "EvidenceRecall": 0.06270347591946612,
+        "AllEvidenceRecall": 0.06205250596658718
+      }
+    },
+    {
+      "K": 5,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 157,
+      "ComplementaryHit_count": 129,
+      "ComplementaryHitRate": 0.15393794749403342,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 129,
+      "ConditionalComplementaryHitRate": 0.36134453781512604,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.847255369928401,
+        "EvidenceRecall": 0.7525843190222666,
+        "AllEvidenceRecall": 0.6670644391408115
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.07756563245823389,
+        "EvidenceRecall": 0.09157782352889754,
+        "AllEvidenceRecall": 0.09307875894988071
+      }
+    },
+    {
+      "K": 10,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 241,
+      "ComplementaryHit_count": 172,
+      "ComplementaryHitRate": 0.2052505966587112,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 172,
+      "ConditionalComplementaryHitRate": 0.48179271708683474,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.869928400954654,
+        "EvidenceRecall": 0.7887099641276253,
+        "AllEvidenceRecall": 0.7088305489260143
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.10023866348448685,
+        "EvidenceRecall": 0.1277034686342562,
+        "AllEvidenceRecall": 0.1348448687350835
+      }
+    },
+    {
+      "K": 20,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 357,
+      "ComplementaryHit_count": 218,
+      "ComplementaryHitRate": 0.26014319809069214,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 218,
+      "ConditionalComplementaryHitRate": 0.6106442577030813,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8997613365155132,
+        "EvidenceRecall": 0.8386320123790294,
+        "AllEvidenceRecall": 0.7744630071599046
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.13007159904534604,
+        "EvidenceRecall": 0.1776255168856603,
+        "AllEvidenceRecall": 0.2004773269689738
+      }
+    },
+    {
+      "K": 50,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 481,
+      "ComplementaryHit_count": 264,
+      "ComplementaryHitRate": 0.315035799522673,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 264,
+      "ConditionalComplementaryHitRate": 0.7394957983193278,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.9367541766109785,
+        "EvidenceRecall": 0.900965326770816,
+        "AllEvidenceRecall": 0.8663484486873508
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.16706443914081137,
+        "EvidenceRecall": 0.23995883127744688,
+        "AllEvidenceRecall": 0.29236276849642007
+      }
+    }
+  ],
+  "failure_decomposition": {
+    "F0_NO_USABLE_GOLD_TEXT": {
+      "n": 206,
+      "percentage": 0.2458233890214797
+    },
+    "F1_DENSE_CANDIDATE_MISS_AT20": {
+      "n": 57,
+      "percentage": 0.06801909307875895
+    },
+    "F2_TOP20_TO_TOP3_RANKING_LOSS": {
+      "n": 166,
+      "percentage": 0.19809069212410502
+    },
+    "F3_SELECTION_DEDUP_PACKING_LOSS": {
+      "n": 5,
+      "percentage": 0.0059665871121718375
+    },
+    "CURRENT_TEXT_HIT": {
+      "n": 404,
+      "percentage": 0.4821002386634845
+    }
+  },
+  "F3_causes": {
+    "TOKEN_BUDGET_EXCLUSION": {
+      "n": 5,
+      "percentage_of_F3": 1.0
+    }
+  },
+  "packing_analysis": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "frozen_rule_changed": false,
+    "accepted_chunks_per_query_distribution": {
+      "0": 183,
+      "1": 6,
+      "2": 118,
+      "3": 531
+    },
+    "accepted_chunks_descriptive": {
+      "n": 838,
+      "mean": 2.1897374701670644,
+      "median": 3.0,
+      "p95_nearest_rank": 3,
+      "max": 3
+    },
+    "accepted_text_tokens_descriptive": {
+      "n": 838,
+      "mean": 684.6527446300717,
+      "median": 990.5,
+      "p95_nearest_rank": 1024,
+      "max": 1024
+    },
+    "accepted_truncated_item_count": 404,
+    "queries_with_accepted_truncation": 401,
+    "raw_top3_gold_hit_final_packed_miss_count": 5,
+    "gold_page_hit_before_packing": {
+      "n": 838,
+      "EvidenceHit": 0.4880668257756563,
+      "EvidenceRecall": 0.4029182730555046,
+      "AllEvidenceRecall": 0.3353221957040573
+    },
+    "gold_page_hit_after_packing": {
+      "n": 838,
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "after_minus_before": {
+      "EvidenceHit": -0.005966587112171795,
+      "EvidenceRecall": -0.005568814638027053,
+      "AllEvidenceRecall": -0.0059665871121718506
+    },
+    "F3_deterministic_causes": {
+      "TOKEN_BUDGET_EXCLUSION": {
+        "n": 5,
+        "percentage_of_F3": 1.0
+      }
+    },
+    "unsupported_answer_span_loss_claims": 0
+  },
+  "capability_preflight": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "inspection_only": true,
+    "interpreter": "b0_bge_m3_test/.venv/Scripts/python.exe",
+    "FlagEmbedding": "1.4.2",
+    "encode_signature": "(self, sentences: Union[List[str], str], batch_size: Optional[int] = None, max_length: Optional[int] = None, return_dense: Optional[bool] = None, return_sparse: Optional[bool] = None, return_colbert_vecs: Optional[bool] = None, **kwargs: Any) -> Dict[Literal['dense_vecs', 'lexical_weights', 'colbert_vecs'], Union[numpy.ndarray, List[Dict[str, float]], List[numpy.ndarray]]]",
+    "init_signature": "(self, model_name_or_path: str, normalize_embeddings: bool = True, use_fp16: bool = True, use_bf16: bool = False, query_instruction_for_retrieval: Optional[str] = None, query_instruction_format: str = '{}{}', devices: Union[str, List[str], NoneType] = None, pooling_method: str = 'cls', trust_remote_code: bool = False, cache_dir: Optional[str] = None, colbert_dim: int = -1, batch_size: int = 256, query_max_length: int = 512, passage_max_length: int = 512, return_dense: bool = True, return_sparse: bool = False, return_colbert_vecs: bool = False, truncate_dim: Optional[int] = None, **kwargs: Any)",
+    "sparse_lexical_weights": "SUPPORTED_IN_CURRENT_PINNED_ENVIRONMENT",
+    "multi_vector_colbert": "SUPPORTED_IN_CURRENT_PINNED_ENVIRONMENT",
+    "model_loaded": false,
+    "embeddings_generated": 0,
+    "packages_installed_or_upgraded": 0,
+    "sparse_calls": 0,
+    "multi_vector_calls": 0
+  },
+  "call_accounting": {
+    "schema_version": 1,
+    "status": "ZERO_GENERATION_AND_EXTERNAL_CALLS_VERIFIED",
+    "OpenAI_calls": 0,
+    "GPT_evaluator_calls": 0,
+    "Qwen_reader_calls": 0,
+    "ColPali_reruns": 0,
+    "dense_BGE_query_encodes": 0,
+    "document_BGE_embedding_rebuilds": 0,
+    "sparse_BGE_calls": 0,
+    "multi_vector_BGE_calls": 0,
+    "external_payloads": 0,
+    "ranking_source": "sufficient frozen persisted full-document rankings"
+  },
+  "dominant_failure_source": "F0_NO_USABLE_GOLD_TEXT",
+  "recommended_next_milestone": "TEXT-A3-V2-P1E — NATIVE-TEXT / LAYOUT EXTRACTION HEADROOM STUDY",
+  "recommended_milestone_auto_launched": false,
+  "artifact_sha256": {
+    "hybrid_v2_text_p0_baseline_reproduction.json": "f6ec9d1c106500bc3fa96e6aed3357d223a44a240a36e034e8e74dcff050cb28",
+    "hybrid_v2_text_p0_corpus_gold_page_coverage.json": "5af20f8276200ebd2c8abf2c65dab8c24b05d1c4262f0f81e386f7923be4ae71",
+    "hybrid_v2_text_p0_dense_rank_curve.json": "5e72601f4ff6c63e56658032c67c53b49aba10cc391aa772747aa07f3a849af9",
+    "hybrid_v2_text_p0_unique_page_rank_curve.json": "a39fe69e9f16d65446f8eb7506e2e687b0938980b85042099df69384cbeccde2",
+    "hybrid_v2_text_p0_complementary_recovery.json": "0940389fd6bbc67bd8e7470ed48c588d65cd64a2e651e581aa66c1f4b6083b96",
+    "hybrid_v2_text_p0_failure_decomposition.json": "e6f0f06b5ba232995e1aefd758f07326c6ead80041270905985c084dba430ce5",
+    "hybrid_v2_text_p0_selection_packing_audit.json": "8161497cbaee10cf2b0ea4b1c51e8ef831ee2d14bb8d1fb8ae9df722f1faad3c",
+    "hybrid_v2_text_p0_first_gold_rank_distribution.json": "05ba9984c1731fab7406f751c842636454aacb450cb46f700ae2316813b490ef",
+    "hybrid_v2_text_p0_page_duplication_diagnostic.json": "65872d8279166ae6a950c641a1e526ab1cddff86068d32f21e40cd04bc61c5ef",
+    "hybrid_v2_text_p0_bge_capability_preflight.json": "ebfe93c4783646a5d8da1803989d5a29e828a047d2a34024ef87197aa4497a43",
+    "hybrid_v2_text_p0_call_accounting.json": "1b573cfa62b037817099f99c114820f9fe553dfec5fdb34db9a569c8b82f5630",
+    "hybrid_v2_text_p0_deviations.json": "b10a839601f2dcfeaf19895e7314c657a018f70bd25e1b3c34849031f552e16b"
+  },
+  "acceptance_checks": {
+    "passed": 59,
+    "failed": 0,
+    "all_pass": true
+  },
+  "stop": true
+}

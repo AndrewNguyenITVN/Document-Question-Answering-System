@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "frozen_rule_changed": false,
+  "accepted_chunks_per_query_distribution": {
+    "0": 183,
+    "1": 6,
+    "2": 118,
+    "3": 531
+  },
+  "accepted_chunks_descriptive": {
+    "n": 838,
+    "mean": 2.1897374701670644,
+    "median": 3.0,
+    "p95_nearest_rank": 3,
+    "max": 3
+  },
+  "accepted_text_tokens_descriptive": {
+    "n": 838,
+    "mean": 684.6527446300717,
+    "median": 990.5,
+    "p95_nearest_rank": 1024,
+    "max": 1024
+  },
+  "accepted_truncated_item_count": 404,
+  "queries_with_accepted_truncation": 401,
+  "raw_top3_gold_hit_final_packed_miss_count": 5,
+  "gold_page_hit_before_packing": {
+    "n": 838,
+    "EvidenceHit": 0.4880668257756563,
+    "EvidenceRecall": 0.4029182730555046,
+    "AllEvidenceRecall": 0.3353221957040573
+  },
+  "gold_page_hit_after_packing": {
+    "n": 838,
+    "EvidenceHit": 0.4821002386634845,
+    "EvidenceRecall": 0.39734945841747754,
+    "AllEvidenceRecall": 0.32935560859188545
+  },
+  "after_minus_before": {
+    "EvidenceHit": -0.005966587112171795,
+    "EvidenceRecall": -0.005568814638027053,
+    "AllEvidenceRecall": -0.0059665871121718506
+  },
+  "F3_deterministic_causes": {
+    "TOKEN_BUDGET_EXCLUSION": {
+      "n": 5,
+      "percentage_of_F3": 1.0
+    }
+  },
+  "unsupported_answer_span_loss_claims": 0
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "ZERO_GENERATION_AND_EXTERNAL_CALLS_VERIFIED",
+  "OpenAI_calls": 0,
+  "GPT_evaluator_calls": 0,
+  "Qwen_reader_calls": 0,
+  "ColPali_reruns": 0,
+  "dense_BGE_query_encodes": 0,
+  "document_BGE_embedding_rebuilds": 0,
+  "sparse_BGE_calls": 0,
+  "multi_vector_BGE_calls": 0,
+  "external_payloads": 0,
+  "ranking_source": "sufficient frozen persisted full-document rankings"
+}

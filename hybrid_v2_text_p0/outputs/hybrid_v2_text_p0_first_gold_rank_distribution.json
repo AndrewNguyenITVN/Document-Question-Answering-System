@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "population": "samples with at least one usable gold page",
+  "n": 632,
+  "median": 2.0,
+  "P75_nearest_rank": 6,
+  "P90_nearest_rank": 19,
+  "P95_nearest_rank": 31,
+  "max": 130,
+  "cumulative": {
+    "rank_le_1": {
+      "n": 285,
+      "fraction": 0.4509493670886076
+    },
+    "rank_le_3": {
+      "n": 409,
+      "fraction": 0.6471518987341772
+    },
+    "rank_le_5": {
+      "n": 456,
+      "fraction": 0.7215189873417721
+    },
+    "rank_le_10": {
+      "n": 515,
+      "fraction": 0.814873417721519
+    },
+    "rank_le_20": {
+      "n": 575,
+      "fraction": 0.9098101265822784
+    },
+    "rank_le_50": {
+      "n": 619,
+      "fraction": 0.9794303797468354
+    }
+  },
+  "rank_gt_50": {
+    "n": 13,
+    "fraction": 0.020569620253164556
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "audited_n": 838,
+  "rows": [
+    {
+      "K": 3,
+      "mean_unique_pages": 2.178997613365155,
+      "median_unique_pages": 3.0,
+      "top3_unique_page_distribution": {
+        "0": {
+          "n": 183,
+          "fraction": 0.21837708830548927
+        },
+        "1": {
+          "n": 12,
+          "fraction": 0.014319809069212411
+        },
+        "2": {
+          "n": 115,
+          "fraction": 0.13723150357995226
+        },
+        "3": {
+          "n": 528,
+          "fraction": 0.630071599045346
+        }
+      }
+    },
+    {
+      "K": 5,
+      "mean_unique_pages": 3.5262529832935563,
+      "median_unique_pages": 4.0
+    },
+    {
+      "K": 10,
+      "mean_unique_pages": 6.658711217183771,
+      "median_unique_pages": 8.0
+    },
+    {
+      "K": 20,
+      "mean_unique_pages": 12.27326968973747,
+      "median_unique_pages": 15.0
+    }
+  ],
+  "samples_unique_page_top3_hits_but_raw_chunk_top3_misses": 7,
+  "page_balancing_applied": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "inspection_only": true,
+  "interpreter": "b0_bge_m3_test/.venv/Scripts/python.exe",
+  "FlagEmbedding": "1.4.2",
+  "encode_signature": "(self, sentences: Union[List[str], str], batch_size: Optional[int] = None, max_length: Optional[int] = None, return_dense: Optional[bool] = None, return_sparse: Optional[bool] = None, return_colbert_vecs: Optional[bool] = None, **kwargs: Any) -> Dict[Literal['dense_vecs', 'lexical_weights', 'colbert_vecs'], Union[numpy.ndarray, List[Dict[str, float]], List[numpy.ndarray]]]",
+  "init_signature": "(self, model_name_or_path: str, normalize_embeddings: bool = True, use_fp16: bool = True, use_bf16: bool = False, query_instruction_for_retrieval: Optional[str] = None, query_instruction_format: str = '{}{}', devices: Union[str, List[str], NoneType] = None, pooling_method: str = 'cls', trust_remote_code: bool = False, cache_dir: Optional[str] = None, colbert_dim: int = -1, batch_size: int = 256, query_max_length: int = 512, passage_max_length: int = 512, return_dense: bool = True, return_sparse: bool = False, return_colbert_vecs: bool = False, truncate_dim: Optional[int] = None, **kwargs: Any)",
+  "sparse_lexical_weights": "SUPPORTED_IN_CURRENT_PINNED_ENVIRONMENT",
+  "multi_vector_colbert": "SUPPORTED_IN_CURRENT_PINNED_ENVIRONMENT",
+  "model_loaded": false,
+  "embeddings_generated": 0,
+  "packages_installed_or_upgraded": 0,
+  "sparse_calls": 0,
+  "multi_vector_calls": 0
+}

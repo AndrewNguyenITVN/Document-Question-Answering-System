@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "audited_answerable_n": 838,
+  "visual_C3": {
+    "n": 838,
+    "EvidenceHit": 0.7696897374701671,
+    "EvidenceRecall": 0.6610064954933691,
+    "AllEvidenceRecall": 0.5739856801909308
+  },
+  "text_A3": {
+    "n": 838,
+    "EvidenceHit": 0.4821002386634845,
+    "EvidenceRecall": 0.39734945841747754,
+    "AllEvidenceRecall": 0.32935560859188545
+  },
+  "union": {
+    "n": 838,
+    "EvidenceHit": 0.8221957040572793,
+    "EvidenceRecall": 0.7211244503308943,
+    "AllEvidenceRecall": 0.6336515513126492
+  },
+  "expected": {
+    "visual_C3": {
+      "n": 838,
+      "EvidenceHit": 0.7696897374701671,
+      "EvidenceRecall": 0.6610064954933691,
+      "AllEvidenceRecall": 0.5739856801909308
+    },
+    "text_A3": {
+      "n": 838,
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "union": {
+      "n": 838,
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    }
+  },
+  "semantic_and_count_identity": true
+}

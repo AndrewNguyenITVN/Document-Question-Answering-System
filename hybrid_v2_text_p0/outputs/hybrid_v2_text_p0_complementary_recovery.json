@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "audited_n": 838,
+  "primary_V2_retrieval_development_metrics": true,
+  "frozen_C3_baseline": {
+    "n": 838,
+    "EvidenceHit": 0.7696897374701671,
+    "EvidenceRecall": 0.6610064954933691,
+    "AllEvidenceRecall": 0.5739856801909308
+  },
+  "rows": [
+    {
+      "K": 1,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 37,
+      "ComplementaryHit_count": 37,
+      "ComplementaryHitRate": 0.0441527446300716,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 37,
+      "ConditionalComplementaryHitRate": 0.10364145658263306,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.7911694510739857,
+        "EvidenceRecall": 0.6836718770489653,
+        "AllEvidenceRecall": 0.5954653937947494
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.021479713603818618,
+        "EvidenceRecall": 0.022665381555596165,
+        "AllEvidenceRecall": 0.021479713603818618
+      }
+    },
+    {
+      "K": 3,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 102,
+      "ComplementaryHit_count": 96,
+      "ComplementaryHitRate": 0.11455847255369929,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 96,
+      "ConditionalComplementaryHitRate": 0.2689075630252101,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8245823389021479,
+        "EvidenceRecall": 0.7237099714128352,
+        "AllEvidenceRecall": 0.636038186157518
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.054892601431980825,
+        "EvidenceRecall": 0.06270347591946612,
+        "AllEvidenceRecall": 0.06205250596658718
+      }
+    },
+    {
+      "K": 5,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 157,
+      "ComplementaryHit_count": 129,
+      "ComplementaryHitRate": 0.15393794749403342,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 129,
+      "ConditionalComplementaryHitRate": 0.36134453781512604,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.847255369928401,
+        "EvidenceRecall": 0.7525843190222666,
+        "AllEvidenceRecall": 0.6670644391408115
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.07756563245823389,
+        "EvidenceRecall": 0.09157782352889754,
+        "AllEvidenceRecall": 0.09307875894988071
+      }
+    },
+    {
+      "K": 10,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 241,
+      "ComplementaryHit_count": 172,
+      "ComplementaryHitRate": 0.2052505966587112,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 172,
+      "ConditionalComplementaryHitRate": 0.48179271708683474,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.869928400954654,
+        "EvidenceRecall": 0.7887099641276253,
+        "AllEvidenceRecall": 0.7088305489260143
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.10023866348448685,
+        "EvidenceRecall": 0.1277034686342562,
+        "AllEvidenceRecall": 0.1348448687350835
+      }
+    },
+    {
+      "K": 20,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 357,
+      "ComplementaryHit_count": 218,
+      "ComplementaryHitRate": 0.26014319809069214,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 218,
+      "ConditionalComplementaryHitRate": 0.6106442577030813,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.8997613365155132,
+        "EvidenceRecall": 0.8386320123790294,
+        "AllEvidenceRecall": 0.7744630071599046
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.13007159904534604,
+        "EvidenceRecall": 0.1776255168856603,
+        "AllEvidenceRecall": 0.2004773269689738
+      }
+    },
+    {
+      "K": 50,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 481,
+      "ComplementaryHit_count": 264,
+      "ComplementaryHitRate": 0.315035799522673,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 264,
+      "ConditionalComplementaryHitRate": 0.7394957983193278,
+      "C3UnionDenseRaw": {
+        "n": 838,
+        "EvidenceHit": 0.9367541766109785,
+        "EvidenceRecall": 0.900965326770816,
+        "AllEvidenceRecall": 0.8663484486873508
+      },
+      "MARGINAL_UNION_GAIN_OVER_C3": {
+        "EvidenceHit": 0.16706443914081137,
+        "EvidenceRecall": 0.23995883127744688,
+        "AllEvidenceRecall": 0.29236276849642007
+      }
+    }
+  ]
+}
