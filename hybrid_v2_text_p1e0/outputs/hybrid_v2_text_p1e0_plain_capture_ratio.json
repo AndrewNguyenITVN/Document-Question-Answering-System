@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "denominator_nonzero_n": 1,
+  "distribution": {
+    "n": 1,
+    "mean": 0.0,
+    "median": 0.0,
+    "P25_nearest_rank": 0.0,
+    "P75_nearest_rank": 0.0,
+    "P90_nearest_rank": 0.0,
+    "P95_nearest_rank": 0.0,
+    "max": 0.0
+  },
+  "bucket_counts": {
+    "ratio_eq_0": 1,
+    "ratio_gt_0_lt_0.25": 0,
+    "ratio_gte_0.25_lt_0.50": 0,
+    "ratio_gte_0.50_lt_0.75": 0,
+    "ratio_gte_0.75": 0
+  },
+  "bucket_rates_over_nonzero_denominator": {
+    "ratio_eq_0": 1.0,
+    "ratio_gt_0_lt_0.25": 0.0,
+    "ratio_gte_0.25_lt_0.50": 0.0,
+    "ratio_gte_0.50_lt_0.75": 0.0,
+    "ratio_gte_0.75": 0.0
+  },
+  "computation_capped": false
+}

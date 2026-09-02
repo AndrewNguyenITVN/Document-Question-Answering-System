@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "mutually_exclusive": true,
+  "sums_to_206": true,
+  "categories": {
+    "R0_NO_NATIVE_TEXT_OBJECTS": {
+      "n": 198,
+      "rate": 0.9611650485436893
+    },
+    "R1_NATIVE_OBJECTS_BUT_CURRENT_PLAIN_EMPTY": {
+      "n": 0,
+      "rate": 0.0
+    },
+    "R2_CURRENT_PLAIN_TEXT_PRESENT_BUT_NO_USABLE_CHUNK": {
+      "n": 0,
+      "rate": 0.0
+    },
+    "R3_UNRESOLVED_F0_PIPELINE_CONTRADICTION": {
+      "n": 8,
+      "rate": 0.038834951456310676
+    }
+  }
+}

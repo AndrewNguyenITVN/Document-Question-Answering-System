@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "status": "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_LIMITED",
+  "created_utc": "2026-09-02T08:06:56.383784+00:00",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_EXTRACTION_AUDIT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "methodological_labels": [
+    "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+    "NO_MANUAL_DOCUMENT_CLASSIFICATION",
+    "NO_OCR",
+    "NO_RETRIEVAL_TREATMENT"
+  ],
+  "lineage": {
+    "schema_version": 1,
+    "milestone": "TEXT-A3-V2-P1E-0",
+    "V1": {
+      "status": "FROZEN",
+      "final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+      "runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09"
+    },
+    "P0": {
+      "status": "FROZEN",
+      "final_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+      "audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673"
+    },
+    "P1C": {
+      "status": "FROZEN_NEGATIVE_RESULT",
+      "final_commit": "6e605340a320f9a4a9ae9ff19f9fcbbb3fc69c2c",
+      "result_lock_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910"
+    },
+    "P1A": {
+      "status": "FROZEN_NEGATIVE_RESULT",
+      "final_commit": "6a7b0b4e31eb13005b5a00d17d9afc1a487360c2",
+      "result_lock_sha256": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966"
+    }
+  },
+  "preregistration_commit": "6e2a81f6a6c2b177a49bf0b44fc3f396d0c133c6",
+  "dataset": {
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244,
+    "qa_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34"
+  },
+  "audited_population": {
+    "n": 838,
+    "sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199"
+  },
+  "F0_identity": {
+    "n": 206,
+    "sample_list_sha256": "5a5c2e444174df5096f7469eb1a270630cd57e5cfc6988cf37fb88ca76b33927"
+  },
+  "reference632_identity": {
+    "n": 632,
+    "sample_list_sha256": "a40abe200d62a189d0be508e08ed91907bff6ae4a61db3f15e864bfcfc25e309",
+    "role": "descriptive_control_only"
+  },
+  "gold_page_manifest_identity": {
+    "sample_page_instances": 452,
+    "valid_sample_page_instances": 441,
+    "invalid_sample_page_instances": 11,
+    "F0_samples_with_invalid_page_label": 8,
+    "unique_document_pages": 380,
+    "valid_unique_document_pages": 369,
+    "invalid_unique_labeled_pages": 11,
+    "rows_sha256": "ef07923ec47fc2eab0a0c1f8f9e2851512ad0a3f6171e64c93e23c8981b6971b",
+    "unique_rows_sha256": "8bc7bea28555738e7f7972445690792c8e20ad53b3b70302c3bf8eba1dcf0daa"
+  },
+  "pymupdf_environment": {
+    "schema_version": 1,
+    "status": "PINNED_PYMUPDF_NATIVE_API_CONTRACT_ESTABLISHED",
+    "created_utc": "2026-09-02T07:53:03.964631+00:00",
+    "python_version": "3.10.8 (tags/v3.10.8:aaaf517, Oct 11 2022, 16:50:30) [MSC v.1933 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "pymupdf_version": "1.25.3",
+    "package_path": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\Lib\\site-packages\\fitz\\__init__.py",
+    "page_get_text_signature": "(page: pymupdf.Page, option: str = 'text', clip: 'rect_like' = None, flags: Optional[int] = None, textpage: pymupdf.TextPage = None, sort: bool = False, delimiters=None, tolerance=3)",
+    "text_modes": {
+      "text": "AVAILABLE",
+      "words": "AVAILABLE",
+      "blocks": "AVAILABLE",
+      "dict": "AVAILABLE",
+      "rawdict": "AVAILABLE"
+    },
+    "page_methods": {
+      "get_images": "AVAILABLE",
+      "get_image_rects": "AVAILABLE_REQUIRES_VALID_PAGE_OBJECT",
+      "get_drawings": "AVAILABLE",
+      "find_tables": "AVAILABLE"
+    },
+    "package_install_or_upgrade": false
+  },
+  "current_extractor_contract": {
+    "schema_version": 1,
+    "status": "EXACT_CURRENT_EXTRACTOR_CONTRACT_ESTABLISHED",
+    "extractor": "PyMuPDF Page.get_text('text', sort=True)",
+    "mode": "text",
+    "sort": true,
+    "flags": "PyMuPDF default for text mode",
+    "clip": null,
+    "page_mapping": "PDF page index zero-based; display page = page_idx + 1",
+    "normalization_before_chunking": "page text .strip() only",
+    "empty_text_rejection": "skip page when stripped text is empty",
+    "chunk_builder_filtering": "decoded chunk retained iff stripped chunk text is non-empty; token_count must be >0 for P0 usable definition",
+    "chunking": {
+      "page_local": true,
+      "max_tokens": 512,
+      "overlap": 64,
+      "cross_page": false
+    },
+    "frozen_extraction_pymupdf_version": "1.25.3",
+    "current_audit_pymupdf_version": "1.25.3",
+    "runner_source": "hybrid_v1_p1\\run_hybrid_v1_p1.py",
+    "runner_source_sha256": "637c304fe397ae6c2c2fc603f1ca9a76767b79097b253b1cbd496a72f351e947",
+    "chunk_source": "b0_bge_m3_test\\src\\b0_bge\\text_index.py",
+    "chunk_source_sha256": "21b99dc0ed68e26ec2569853d8124c96090a47f142d968c84113c3cdbf23a2f0",
+    "frozen_page_cache_documents": 135,
+    "current_plain_equals_sorted_text_probe_by_contract": true
+  },
+  "root_path_classification": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "mutually_exclusive": true,
+    "sums_to_206": true,
+    "categories": {
+      "R0_NO_NATIVE_TEXT_OBJECTS": {
+        "n": 198,
+        "rate": 0.9611650485436893
+      },
+      "R1_NATIVE_OBJECTS_BUT_CURRENT_PLAIN_EMPTY": {
+        "n": 0,
+        "rate": 0.0
+      },
+      "R2_CURRENT_PLAIN_TEXT_PRESENT_BUT_NO_USABLE_CHUNK": {
+        "n": 0,
+        "rate": 0.0
+      },
+      "R3_UNRESOLVED_F0_PIPELINE_CONTRADICTION": {
+        "n": 8,
+        "rate": 0.038834951456310676
+      }
+    }
+  },
+  "native_recoverability": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "F0_n": 206,
+    "F0_RECOVERABLE_NATIVE_SAMPLE_COUNT": 0,
+    "F0_RECOVERABLE_NATIVE_SAMPLE_RATE": 0.0,
+    "F0_labeled_gold_page_instance_count": 452,
+    "F0_valid_gold_page_instance_count": 441,
+    "F0_invalid_gold_page_instance_count": 11,
+    "F0_native_page_instance_count": 0,
+    "F0_native_page_instance_rate_over_all_labeled_instances": 0.0,
+    "F0_native_page_instance_rate_over_valid_instances": 0.0,
+    "F0_labeled_unique_document_page_count": 380,
+    "F0_valid_unique_document_page_count": 369,
+    "F0_invalid_unique_labeled_page_count": 11,
+    "F0_native_unique_document_page_count": 0,
+    "F0_native_unique_document_page_rate_over_all_labeled_unique": 0.0,
+    "F0_native_unique_document_page_rate_over_valid_unique": 0.0,
+    "NATIVE_OBJECT_SAMPLE_COVERAGE_PROXY": 0.7541766109785203,
+    "NATIVE_OBJECT_PAGE_INSTANCE_COVERAGE_PROXY": 0.7118429385687144,
+    "not_retrieval_score": true,
+    "not_deployable_corpus_score": true
+  },
+  "availability_proxies": {
+    "SORTED_TEXT_AVAILABILITY_PROXY": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0,
+      "F0_sample_positive_n": 0
+    },
+    "BLOCK_TEXT_PRESENT_CURRENT_PLAIN_EMPTY": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0,
+      "F0_sample_positive_n": 0
+    },
+    "SPAN_TEXT_PRESENT_CURRENT_PLAIN_EMPTY": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0,
+      "F0_sample_positive_n": 0
+    },
+    "RAW_CHAR_PRESENT_CURRENT_PLAIN_EMPTY": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0,
+      "F0_sample_positive_n": 0
+    }
+  },
+  "layout_proxies": {
+    "schema_version": 1,
+    "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+    "definition": {
+      "left_center_lt": 0.45,
+      "right_center_gt": 0.55,
+      "minimum_nontrivial_blocks_each_side": 2,
+      "nontrivial_block_chars_min": 10,
+      "combined_left_right_chars_min": 100
+    },
+    "F0": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0
+    },
+    "F0_sample_positive_n": 0,
+    "reference632": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 573,
+      "sample_page_instance_rate": 0.5088809946714032,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 446,
+      "unique_page_rate": 0.5198135198135199
+    }
+  },
+  "table_proxy": {
+    "schema_version": 1,
+    "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+    "API": "AVAILABLE",
+    "F0": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0
+    },
+    "F0_sample_positive_n": 0,
+    "reference632": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 476,
+      "sample_page_instance_rate": 0.4227353463587922,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 331,
+      "unique_page_rate": 0.38578088578088576
+    },
+    "table_contents_used": false
+  },
+  "image_drawing_proxies": {
+    "schema_version": 1,
+    "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+    "image_dominance_definition": {
+      "image_rectangle_union_area_fraction_min": 0.7,
+      "native_word_count_lt": 20
+    },
+    "drawing_definition": {
+      "drawing_count_min": 20,
+      "decision_control": false
+    },
+    "image_F0": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 423,
+      "sample_page_instance_rate": 0.9591836734693877,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 355,
+      "unique_page_rate": 0.962059620596206
+    },
+    "image_F0_sample_positive_n": 188,
+    "drawing_F0": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 13,
+      "sample_page_instance_rate": 0.02947845804988662,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 10,
+      "unique_page_rate": 0.02710027100271003
+    },
+    "drawing_F0_sample_positive_n": 7,
+    "image_reference632": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 32,
+      "sample_page_instance_rate": 0.028419182948490232,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 26,
+      "unique_page_rate": 0.030303030303030304
+    },
+    "drawing_reference632": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 517,
+      "sample_page_instance_rate": 0.4591474245115453,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 366,
+      "unique_page_rate": 0.42657342657342656
+    },
+    "unsupported_scan_claim": false,
+    "unsupported_chart_claim": false
+  },
+  "text_availability_curves": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "F0_labeled_sample_page_instances": 452,
+    "F0_invalid_sample_page_instances_not_probed": 11,
+    "F0_valid_sample_page_instances": {
+      "n": 441,
+      "native_nonwhitespace_characters": [
+        {
+          "threshold_gte": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 25,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 50,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 100,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 250,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 500,
+          "n": 0,
+          "rate": 0.0
+        }
+      ],
+      "native_word_count": [
+        {
+          "threshold_gte": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 50,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 100,
+          "n": 0,
+          "rate": 0.0
+        }
+      ]
+    },
+    "F0_valid_unique_pages": {
+      "n": 369,
+      "native_nonwhitespace_characters": [
+        {
+          "threshold_gte": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 25,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 50,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 100,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 250,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 500,
+          "n": 0,
+          "rate": 0.0
+        }
+      ],
+      "native_word_count": [
+        {
+          "threshold_gte": 1,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 5,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 10,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 20,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 50,
+          "n": 0,
+          "rate": 0.0
+        },
+        {
+          "threshold_gte": 100,
+          "n": 0,
+          "rate": 0.0
+        }
+      ]
+    },
+    "reference632_labeled_sample_page_instances": 1127,
+    "reference632_invalid_sample_page_instances_not_probed": 1,
+    "reference632_valid_sample_page_instances": {
+      "n": 1126,
+      "native_nonwhitespace_characters": [
+        {
+          "threshold_gte": 1,
+          "n": 1124,
+          "rate": 0.9982238010657194
+        },
+        {
+          "threshold_gte": 10,
+          "n": 1121,
+          "rate": 0.9955595026642984
+        },
+        {
+          "threshold_gte": 25,
+          "n": 1118,
+          "rate": 0.9928952042628775
+        },
+        {
+          "threshold_gte": 50,
+          "n": 1109,
+          "rate": 0.9849023090586145
+        },
+        {
+          "threshold_gte": 100,
+          "n": 1088,
+          "rate": 0.9662522202486679
+        },
+        {
+          "threshold_gte": 250,
+          "n": 1046,
+          "rate": 0.9289520426287744
+        },
+        {
+          "threshold_gte": 500,
+          "n": 992,
+          "rate": 0.8809946714031972
+        }
+      ],
+      "native_word_count": [
+        {
+          "threshold_gte": 1,
+          "n": 1124,
+          "rate": 0.9982238010657194
+        },
+        {
+          "threshold_gte": 5,
+          "n": 1115,
+          "rate": 0.9902309058614565
+        },
+        {
+          "threshold_gte": 10,
+          "n": 1106,
+          "rate": 0.9822380106571936
+        },
+        {
+          "threshold_gte": 20,
+          "n": 1077,
+          "rate": 0.9564831261101243
+        },
+        {
+          "threshold_gte": 50,
+          "n": 1043,
+          "rate": 0.9262877442273535
+        },
+        {
+          "threshold_gte": 100,
+          "n": 997,
+          "rate": 0.8854351687388987
+        }
+      ]
+    }
+  },
+  "plain_capture_ratio": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "denominator_nonzero_n": 1,
+    "distribution": {
+      "n": 1,
+      "mean": 0.0,
+      "median": 0.0,
+      "P25_nearest_rank": 0.0,
+      "P75_nearest_rank": 0.0,
+      "P90_nearest_rank": 0.0,
+      "P95_nearest_rank": 0.0,
+      "max": 0.0
+    },
+    "bucket_counts": {
+      "ratio_eq_0": 1,
+      "ratio_gt_0_lt_0.25": 0,
+      "ratio_gte_0.25_lt_0.50": 0,
+      "ratio_gte_0.50_lt_0.75": 0,
+      "ratio_gte_0.75": 0
+    },
+    "bucket_rates_over_nonzero_denominator": {
+      "ratio_eq_0": 1.0,
+      "ratio_gt_0_lt_0.25": 0.0,
+      "ratio_gte_0.25_lt_0.50": 0.0,
+      "ratio_gte_0.50_lt_0.75": 0.0,
+      "ratio_gte_0.75": 0.0
+    },
+    "computation_capped": false
+  },
+  "reference632_comparison": {
+    "schema_version": 1,
+    "status": "DESCRIPTIVE_CONTROL_COMPARISON_ONLY",
+    "measurement_unit": "sample-page instance",
+    "F0": {
+      "sample_page_instances": 441,
+      "descriptive": {
+        "native_word_count": {
+          "n": 441,
+          "mean": 0.0,
+          "median": 0.0,
+          "P25_nearest_rank": 0.0,
+          "P75_nearest_rank": 0.0,
+          "P90_nearest_rank": 0.0,
+          "P95_nearest_rank": 0.0,
+          "max": 0.0
+        },
+        "native_object_chars": {
+          "n": 441,
+          "mean": 0.009070294784580499,
+          "median": 0.0,
+          "P25_nearest_rank": 0.0,
+          "P75_nearest_rank": 0.0,
+          "P90_nearest_rank": 0.0,
+          "P95_nearest_rank": 0.0,
+          "max": 4.0
+        },
+        "text_block_count": {
+          "n": 441,
+          "mean": 0.0,
+          "median": 0.0,
+          "P25_nearest_rank": 0.0,
+          "P75_nearest_rank": 0.0,
+          "P90_nearest_rank": 0.0,
+          "P95_nearest_rank": 0.0,
+          "max": 0.0
+        },
+        "span_count": {
+          "n": 441,
+          "mean": 0.009070294784580499,
+          "median": 0.0,
+          "P25_nearest_rank": 0.0,
+          "P75_nearest_rank": 0.0,
+          "P90_nearest_rank": 0.0,
+          "P95_nearest_rank": 0.0,
+          "max": 4.0
+        }
+      },
+      "current_plain_capture_ratio": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "P25_nearest_rank": 0.0,
+        "P75_nearest_rank": 0.0,
+        "P90_nearest_rank": 0.0,
+        "P95_nearest_rank": 0.0,
+        "max": 0.0
+      },
+      "image_dominant": {
+        "sample_page_instance_n": 441,
+        "sample_page_instance_positive_n": 423,
+        "sample_page_instance_rate": 0.9591836734693877,
+        "unique_page_n": 369,
+        "unique_page_positive_n": 355,
+        "unique_page_rate": 0.962059620596206
+      },
+      "multi_region": {
+        "sample_page_instance_n": 441,
+        "sample_page_instance_positive_n": 0,
+        "sample_page_instance_rate": 0.0,
+        "unique_page_n": 369,
+        "unique_page_positive_n": 0,
+        "unique_page_rate": 0.0
+      },
+      "table_detector": {
+        "sample_page_instance_n": 441,
+        "sample_page_instance_positive_n": 0,
+        "sample_page_instance_rate": 0.0,
+        "unique_page_n": 369,
+        "unique_page_positive_n": 0,
+        "unique_page_rate": 0.0
+      }
+    },
+    "reference632": {
+      "sample_page_instances": 1126,
+      "descriptive": {
+        "native_word_count": {
+          "n": 1126,
+          "mean": 362.8827708703375,
+          "median": 330.0,
+          "P25_nearest_rank": 196.0,
+          "P75_nearest_rank": 521.0,
+          "P90_nearest_rank": 678.0,
+          "P95_nearest_rank": 759.0,
+          "max": 1903.0
+        },
+        "native_object_chars": {
+          "n": 1126,
+          "mean": 2225.791296625222,
+          "median": 1986.0,
+          "P25_nearest_rank": 1156.0,
+          "P75_nearest_rank": 3216.0,
+          "P90_nearest_rank": 4338.0,
+          "P95_nearest_rank": 4801.0,
+          "max": 8348.0
+        },
+        "text_block_count": {
+          "n": 1126,
+          "mean": 23.02220248667851,
+          "median": 15.0,
+          "P25_nearest_rank": 9.0,
+          "P75_nearest_rank": 29.0,
+          "P90_nearest_rank": 43.0,
+          "P95_nearest_rank": 59.0,
+          "max": 1551.0
+        },
+        "span_count": {
+          "n": 1126,
+          "mean": 103.57726465364121,
+          "median": 83.0,
+          "P25_nearest_rank": 42.0,
+          "P75_nearest_rank": 134.0,
+          "P90_nearest_rank": 212.0,
+          "P95_nearest_rank": 271.0,
+          "max": 2957.0
+        }
+      },
+      "current_plain_capture_ratio": {
+        "n": 1124,
+        "mean": 1.0989826907584899,
+        "median": 1.0116667701413464,
+        "P25_nearest_rank": 0.9978021978021978,
+        "P75_nearest_rank": 1.0296875,
+        "P90_nearest_rank": 1.0630291627469426,
+        "P95_nearest_rank": 1.1389645776566757,
+        "max": 8.554621848739496
+      },
+      "image_dominant": {
+        "sample_page_instance_n": 1126,
+        "sample_page_instance_positive_n": 32,
+        "sample_page_instance_rate": 0.028419182948490232,
+        "unique_page_n": 858,
+        "unique_page_positive_n": 26,
+        "unique_page_rate": 0.030303030303030304
+      },
+      "multi_region": {
+        "sample_page_instance_n": 1126,
+        "sample_page_instance_positive_n": 573,
+        "sample_page_instance_rate": 0.5088809946714032,
+        "unique_page_n": 858,
+        "unique_page_positive_n": 446,
+        "unique_page_rate": 0.5198135198135199
+      },
+      "table_detector": {
+        "sample_page_instance_n": 1126,
+        "sample_page_instance_positive_n": 476,
+        "sample_page_instance_rate": 0.4227353463587922,
+        "unique_page_n": 858,
+        "unique_page_positive_n": 331,
+        "unique_page_rate": 0.38578088578088576
+      }
+    },
+    "hypothesis_tests": false
+  },
+  "document_concentration": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "documents_with_F0": 39,
+    "top_document_counts": [
+      {
+        "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+        "F0_samples": 11
+      },
+      {
+        "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+        "F0_samples": 9
+      },
+      {
+        "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+        "F0_samples": 8
+      },
+      {
+        "doc_id": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "efis-140411041451-phpapp01_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+        "F0_samples": 7
+      },
+      {
+        "doc_id": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+        "F0_samples": 6
+      },
+      {
+        "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+        "F0_samples": 6
+      },
+      {
+        "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+        "F0_samples": 6
+      },
+      {
+        "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+        "F0_samples": 6
+      },
+      {
+        "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+        "F0_samples": 6
+      }
+    ],
+    "F0_samples_per_document": {
+      "median": 6,
+      "P75_nearest_rank": 7,
+      "P90_nearest_rank": 8,
+      "max": 11
+    },
+    "top5_fraction_of_206": 0.21359223300970873,
+    "top10_fraction_of_206": 0.39805825242718446,
+    "top20_fraction_of_206": 0.7135922330097088
+  },
+  "duplicate_page_effect": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "F0_samples": 206,
+    "sample_page_instances": 441,
+    "unique_document_pages": 369,
+    "duplicate_instance_excess": 72,
+    "unique_pages_repeated_across_samples": 67,
+    "F0_samples_with_at_least_one_repeated_gold_page": 89,
+    "later_extraction_work_unique_pages": 369
+  },
+  "engineering": {
+    "schema_version": 1,
+    "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY",
+    "total_labeled_sample_page_instances_requested": 1579,
+    "valid_sample_page_instances": 1567,
+    "invalid_out_of_range_sample_page_instances_not_probed": 12,
+    "F0_labeled_sample_page_instances": 452,
+    "F0_valid_sample_page_instances": 441,
+    "reference632_labeled_sample_page_instances": 1127,
+    "reference632_valid_sample_page_instances": 1126,
+    "unique_valid_PDF_pages": 1225,
+    "completed_probe_passes": 2,
+    "total_PyMuPDF_page_probes_all_passes": 2450,
+    "successful_pass_wall_clock_seconds": 232.58755350000138,
+    "prior_pass_measured_page_probe_seconds": 231.17863639999996,
+    "total_measured_page_probe_seconds_all_passes": 462.52244660001816,
+    "per_unique_page_probe_ms_successful_pass": {
+      "n": 1225,
+      "mean": 188.85208995919854,
+      "median": 85.55039999919245,
+      "P25_nearest_rank": 14.99840000178665,
+      "P75_nearest_rank": 164.36049999902025,
+      "P90_nearest_rank": 293.63630000079866,
+      "P95_nearest_rank": 433.15760000041337,
+      "max": 57814.2912000003
+    },
+    "find_tables_ms_successful_pass": {
+      "n": 1225,
+      "mean": 89.40957412239204,
+      "median": 36.42450000188546,
+      "P25_nearest_rank": 0.20900000163237564,
+      "P75_nearest_rank": 97.51659999892581,
+      "P90_nearest_rank": 190.99650000134716,
+      "P95_nearest_rank": 314.88589999935357,
+      "max": 7730.5103999970015
+    },
+    "model_or_reader_latency_claim": false
+  },
+  "call_accounting": {
+    "schema_version": 1,
+    "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY",
+    "OpenAI_calls": 0,
+    "GPT_evaluator_calls": 0,
+    "Qwen_reader_calls": 0,
+    "Ollama_calls": 0,
+    "BGE_dense_encodes": 0,
+    "BGE_sparse_encodes": 0,
+    "BGE_scoring_calls": 0,
+    "multi_vector_calls": 0,
+    "ColPali_calls": 0,
+    "OCR_calls": 0,
+    "external_payloads": 0,
+    "PyMuPDF_unique_physical_pages": 1225,
+    "PyMuPDF_page_probes_all_passes": 2450,
+    "completed_probe_passes": 2,
+    "operational_retry_count": 1,
+    "get_text_mode_calls": 12250,
+    "get_images_calls": 2450,
+    "get_drawings_calls": 2450,
+    "find_tables_calls": 2450
+  },
+  "deviations": {
+    "schema_version": 1,
+    "status": "DOCUMENTED_OPERATIONAL_RETRY_WITH_NO_SCIENTIFIC_CHANGE",
+    "count": 1,
+    "items": [
+      {
+        "type": "POST_PROBE_AGGREGATION_KEYERROR",
+        "cause": "sample-level proxy attempted to dereference preregistered out-of-range page label",
+        "fix": "skip invalid labels already frozen in current_gold_pages; no proxy definition or gate change",
+        "deterministic_full_probe_retry": true,
+        "quality_outcomes_used": false
+      }
+    ],
+    "frozen_data_limitations": [
+      {
+        "type": "OUT_OF_RANGE_GOLD_PAGE_LABEL",
+        "F0_samples": 8,
+        "F0_page_instances": 11,
+        "treatment": "preserved; not manually remapped; not probed; sample assigned R3; not counted recoverable"
+      },
+      {
+        "type": "OUT_OF_RANGE_GOLD_PAGE_LABEL",
+        "reference632_page_instances": 1,
+        "treatment": "preserved and excluded only from page-probe comparison denominator"
+      }
+    ],
+    "manual_page_classifications": 0,
+    "answer_string_analyses": 0,
+    "QA_outcomes_used": 0,
+    "package_changes": 0,
+    "unsupported_modality_claims": 0
+  },
+  "preregistration_amendment": {
+    "schema_version": 1,
+    "status": "TRANSPARENT_OPERATIONAL_AMENDMENT_BEFORE_RETRY",
+    "original_preregistration_commit": "6e2a81f6a6c2b177a49bf0b44fc3f396d0c133c6",
+    "original_preregistration_sha256": "1c2d0416cf3b68f57d7c9046ffb0118075f26cc013ae25b9839bea91d2eed980",
+    "original_analysis_script_sha256": "66b941899515f889b0a2fb7f1d2ad3b530744edf13722848300f7953ab74fc4c",
+    "amended_analysis_script_sha256": "7e743e746c586c351a056f21f58a7648e250ea87efa707be69eb8a5691ca6177",
+    "failure": {
+      "stage": "post-probe sample-level proxy aggregation",
+      "type": "KeyError",
+      "cause": "sample_proxy_count dereferenced a frozen out-of-range gold-page label that the preregistration had already marked invalid and unprobeable",
+      "all_unique_physical_pages_completed_before_failure": true
+    },
+    "authorized_fix": "sample-level proxy aggregation skips page labels whose preregistered page_exists_in_pdf flag is false",
+    "scientific_config_changed": false,
+    "proxy_definitions_changed": false,
+    "headroom_gate_changed": false,
+    "manual_page_mapping_added": false,
+    "quality_outcomes_used": false,
+    "completed_probe_passes_before_amendment": 1,
+    "prior_complete_probe_rows": 1225,
+    "prior_complete_probe_artifact_sha256": "65c571c3a90c39eb6b58fe261d02df432c4449964f032bf6d56f2393ac7e3bee",
+    "prior_probe_elapsed_sum_seconds": 231.17863639999996,
+    "retry_policy": {
+      "deterministic_full_probe_retry": 1,
+      "same_PyMuPDF_version": "1.25.3",
+      "same_pages": true,
+      "same_probe_configuration": true,
+      "all_attempts_counted": true
+    }
+  },
+  "headroom_threshold": 42,
+  "exact_final_decision": "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_LIMITED",
+  "exact_recommended_next_milestone": "TEXT-A3-V2-P1E-OCR-PRE — SELECTIVE NO-NATIVE-TEXT PAGE AUDIT",
+  "auto_launched": false,
+  "artifact_sha256": {
+    "hybrid_v2_text_p1e0_input_verification.json": "668180826f1eaaaf63d0837ed4670651154b0f03f9612641a082e3381dfbd7a1",
+    "hybrid_v2_text_p1e0_pymupdf_contract.json": "60863ebc701c7403b15b818f0f25e5553705c6d50dcf5c6079725805200d48d0",
+    "hybrid_v2_text_p1e0_f0_sample_manifest.json": "6e921b9c3bcce2b269906145e5e6e3ee1564e6df5985c6d0e7874ddda3f34a27",
+    "hybrid_v2_text_p1e0_f0_gold_page_manifest.json": "121ece11e28c374a139f665321d9b8850700b9264d6d4ad12f1331964d31d1c8",
+    "hybrid_v2_text_p1e0_reference632_manifest.json": "9e44ec086874e396452a254e35b7d936bd82fd4c3d1245b3fe7ed6829ebfc064",
+    "hybrid_v2_text_p1e0_current_extractor_contract.json": "25a8c8a7e5d56dcdca68ccbe38111819fbbf7f8f96722d5260d44ee78bc23370",
+    "hybrid_v2_text_p1e0_per_page_native_probe.jsonl": "cb53a2fd1c73caaff6f97840db4118f3e69f814e7ea3496aa2990cc4b3a930c9",
+    "hybrid_v2_text_p1e0_per_sample_classification.jsonl": "b5d4ecaceef20d1ce4b8c50f52c6bc482cb772c23b91f07ddb6255360bff63f0",
+    "hybrid_v2_text_p1e0_root_path_summary.json": "065b11628f58a69e4a21e7b7ef017504f67907b816364267af7593cde4fafaed",
+    "hybrid_v2_text_p1e0_native_headroom.json": "8bdbd458e56799353ca6f1c964c2966cb97de13c6f5381b5013d2c2830f82c7c",
+    "hybrid_v2_text_p1e0_layout_proxies.json": "fd5b0e05d9544ec1379f1499fc5284a8f23c18f42a66211321ce5a6affa05736",
+    "hybrid_v2_text_p1e0_table_proxy.json": "18ac9884e88d662758dc7b7028fe81ac8a6b54e8af5cb6633e063c90166c29be",
+    "hybrid_v2_text_p1e0_image_drawing_proxies.json": "cdfa4414c9fb4ec5c9715c42fae1e4f56d357f955a51d181b3844d23b8bbabae",
+    "hybrid_v2_text_p1e0_text_availability_curves.json": "3a153fd73bffda37163d87415f5b9d518a3ff5918e806ea3e68cfe83476b2c66",
+    "hybrid_v2_text_p1e0_plain_capture_ratio.json": "d6b3e6e7d60302d7e828a3dbbb85b253a2663af199ca5a0dff535bbaf176af86",
+    "hybrid_v2_text_p1e0_reference632_comparison.json": "574581e5968545ec214ed0a0aa41af79c6be9cbe8d54871a831cb0879a72675d",
+    "hybrid_v2_text_p1e0_document_concentration.json": "959c6371a49fa25527af80f5598ff00a6d736921783a80960f1de7dc91318aad",
+    "hybrid_v2_text_p1e0_duplicate_page_analysis.json": "a3eca36605562b7d8ba12ef4b81ff3ad2651d80ead8eb6e9fddf1dfcfb3ff6c5",
+    "hybrid_v2_text_p1e0_sorted_block_span_availability.json": "556e856584c6d74d3f549e3f4d31c096b5ffbc18c405d14657c82c94779deafd",
+    "hybrid_v2_text_p1e0_engineering.json": "00fb2800cde3bfe5eb33f66dbe960ace235aa6d1b7b85047ad8e25c85df66e60",
+    "hybrid_v2_text_p1e0_call_accounting.json": "4f12c0f5a2f8d19f5aa20aef663dda6494a828f2dfa8582463bbba00e8f5aa10",
+    "hybrid_v2_text_p1e0_deviations.json": "2024299e8a7cab0df095fc5d67403735b760f8c52d0db39697bbc63ead84d0e8"
+  },
+  "acceptance": {
+    "passed": 84,
+    "failed": 0
+  },
+  "stop": true
+}

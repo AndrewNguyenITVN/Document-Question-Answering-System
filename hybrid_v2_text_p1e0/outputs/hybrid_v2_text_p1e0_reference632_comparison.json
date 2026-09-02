@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_CONTROL_COMPARISON_ONLY",
+  "measurement_unit": "sample-page instance",
+  "F0": {
+    "sample_page_instances": 441,
+    "descriptive": {
+      "native_word_count": {
+        "n": 441,
+        "mean": 0.0,
+        "median": 0.0,
+        "P25_nearest_rank": 0.0,
+        "P75_nearest_rank": 0.0,
+        "P90_nearest_rank": 0.0,
+        "P95_nearest_rank": 0.0,
+        "max": 0.0
+      },
+      "native_object_chars": {
+        "n": 441,
+        "mean": 0.009070294784580499,
+        "median": 0.0,
+        "P25_nearest_rank": 0.0,
+        "P75_nearest_rank": 0.0,
+        "P90_nearest_rank": 0.0,
+        "P95_nearest_rank": 0.0,
+        "max": 4.0
+      },
+      "text_block_count": {
+        "n": 441,
+        "mean": 0.0,
+        "median": 0.0,
+        "P25_nearest_rank": 0.0,
+        "P75_nearest_rank": 0.0,
+        "P90_nearest_rank": 0.0,
+        "P95_nearest_rank": 0.0,
+        "max": 0.0
+      },
+      "span_count": {
+        "n": 441,
+        "mean": 0.009070294784580499,
+        "median": 0.0,
+        "P25_nearest_rank": 0.0,
+        "P75_nearest_rank": 0.0,
+        "P90_nearest_rank": 0.0,
+        "P95_nearest_rank": 0.0,
+        "max": 4.0
+      }
+    },
+    "current_plain_capture_ratio": {
+      "n": 1,
+      "mean": 0.0,
+      "median": 0.0,
+      "P25_nearest_rank": 0.0,
+      "P75_nearest_rank": 0.0,
+      "P90_nearest_rank": 0.0,
+      "P95_nearest_rank": 0.0,
+      "max": 0.0
+    },
+    "image_dominant": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 423,
+      "sample_page_instance_rate": 0.9591836734693877,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 355,
+      "unique_page_rate": 0.962059620596206
+    },
+    "multi_region": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0
+    },
+    "table_detector": {
+      "sample_page_instance_n": 441,
+      "sample_page_instance_positive_n": 0,
+      "sample_page_instance_rate": 0.0,
+      "unique_page_n": 369,
+      "unique_page_positive_n": 0,
+      "unique_page_rate": 0.0
+    }
+  },
+  "reference632": {
+    "sample_page_instances": 1126,
+    "descriptive": {
+      "native_word_count": {
+        "n": 1126,
+        "mean": 362.8827708703375,
+        "median": 330.0,
+        "P25_nearest_rank": 196.0,
+        "P75_nearest_rank": 521.0,
+        "P90_nearest_rank": 678.0,
+        "P95_nearest_rank": 759.0,
+        "max": 1903.0
+      },
+      "native_object_chars": {
+        "n": 1126,
+        "mean": 2225.791296625222,
+        "median": 1986.0,
+        "P25_nearest_rank": 1156.0,
+        "P75_nearest_rank": 3216.0,
+        "P90_nearest_rank": 4338.0,
+        "P95_nearest_rank": 4801.0,
+        "max": 8348.0
+      },
+      "text_block_count": {
+        "n": 1126,
+        "mean": 23.02220248667851,
+        "median": 15.0,
+        "P25_nearest_rank": 9.0,
+        "P75_nearest_rank": 29.0,
+        "P90_nearest_rank": 43.0,
+        "P95_nearest_rank": 59.0,
+        "max": 1551.0
+      },
+      "span_count": {
+        "n": 1126,
+        "mean": 103.57726465364121,
+        "median": 83.0,
+        "P25_nearest_rank": 42.0,
+        "P75_nearest_rank": 134.0,
+        "P90_nearest_rank": 212.0,
+        "P95_nearest_rank": 271.0,
+        "max": 2957.0
+      }
+    },
+    "current_plain_capture_ratio": {
+      "n": 1124,
+      "mean": 1.0989826907584899,
+      "median": 1.0116667701413464,
+      "P25_nearest_rank": 0.9978021978021978,
+      "P75_nearest_rank": 1.0296875,
+      "P90_nearest_rank": 1.0630291627469426,
+      "P95_nearest_rank": 1.1389645776566757,
+      "max": 8.554621848739496
+    },
+    "image_dominant": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 32,
+      "sample_page_instance_rate": 0.028419182948490232,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 26,
+      "unique_page_rate": 0.030303030303030304
+    },
+    "multi_region": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 573,
+      "sample_page_instance_rate": 0.5088809946714032,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 446,
+      "unique_page_rate": 0.5198135198135199
+    },
+    "table_detector": {
+      "sample_page_instance_n": 1126,
+      "sample_page_instance_positive_n": 476,
+      "sample_page_instance_rate": 0.4227353463587922,
+      "unique_page_n": 858,
+      "unique_page_positive_n": 331,
+      "unique_page_rate": 0.38578088578088576
+    }
+  },
+  "hypothesis_tests": false
+}

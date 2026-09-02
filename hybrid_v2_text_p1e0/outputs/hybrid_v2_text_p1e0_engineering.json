@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY",
+  "total_labeled_sample_page_instances_requested": 1579,
+  "valid_sample_page_instances": 1567,
+  "invalid_out_of_range_sample_page_instances_not_probed": 12,
+  "F0_labeled_sample_page_instances": 452,
+  "F0_valid_sample_page_instances": 441,
+  "reference632_labeled_sample_page_instances": 1127,
+  "reference632_valid_sample_page_instances": 1126,
+  "unique_valid_PDF_pages": 1225,
+  "completed_probe_passes": 2,
+  "total_PyMuPDF_page_probes_all_passes": 2450,
+  "successful_pass_wall_clock_seconds": 232.58755350000138,
+  "prior_pass_measured_page_probe_seconds": 231.17863639999996,
+  "total_measured_page_probe_seconds_all_passes": 462.52244660001816,
+  "per_unique_page_probe_ms_successful_pass": {
+    "n": 1225,
+    "mean": 188.85208995919854,
+    "median": 85.55039999919245,
+    "P25_nearest_rank": 14.99840000178665,
+    "P75_nearest_rank": 164.36049999902025,
+    "P90_nearest_rank": 293.63630000079866,
+    "P95_nearest_rank": 433.15760000041337,
+    "max": 57814.2912000003
+  },
+  "find_tables_ms_successful_pass": {
+    "n": 1225,
+    "mean": 89.40957412239204,
+    "median": 36.42450000188546,
+    "P25_nearest_rank": 0.20900000163237564,
+    "P75_nearest_rank": 97.51659999892581,
+    "P90_nearest_rank": 190.99650000134716,
+    "P95_nearest_rank": 314.88589999935357,
+    "max": 7730.5103999970015
+  },
+  "model_or_reader_latency_claim": false
+}

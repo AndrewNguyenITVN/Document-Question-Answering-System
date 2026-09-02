@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "F0_samples": 206,
+  "sample_page_instances": 441,
+  "unique_document_pages": 369,
+  "duplicate_instance_excess": 72,
+  "unique_pages_repeated_across_samples": 67,
+  "F0_samples_with_at_least_one_repeated_gold_page": 89,
+  "later_extraction_work_unique_pages": 369
+}

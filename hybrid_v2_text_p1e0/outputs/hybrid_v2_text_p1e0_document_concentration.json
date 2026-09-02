@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "documents_with_F0": 39,
+  "top_document_counts": [
+    {
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "F0_samples": 11
+    },
+    {
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "F0_samples": 9
+    },
+    {
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "F0_samples": 8
+    },
+    {
+      "doc_id": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "efis-140411041451-phpapp01_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "F0_samples": 7
+    },
+    {
+      "doc_id": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "F0_samples": 6
+    },
+    {
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "F0_samples": 6
+    },
+    {
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "F0_samples": 6
+    },
+    {
+      "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "F0_samples": 6
+    },
+    {
+      "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+      "F0_samples": 6
+    }
+  ],
+  "F0_samples_per_document": {
+    "median": 6,
+    "P75_nearest_rank": 7,
+    "P90_nearest_rank": 8,
+    "max": 11
+  },
+  "top5_fraction_of_206": 0.21359223300970873,
+  "top10_fraction_of_206": 0.39805825242718446,
+  "top20_fraction_of_206": 0.7135922330097088
+}

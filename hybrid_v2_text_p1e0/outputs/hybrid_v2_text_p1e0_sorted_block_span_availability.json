@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+  "SORTED_TEXT_AVAILABILITY_PROXY": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0,
+    "F0_sample_positive_n": 0
+  },
+  "BLOCK_TEXT_PRESENT_CURRENT_PLAIN_EMPTY": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0,
+    "F0_sample_positive_n": 0
+  },
+  "SPAN_TEXT_PRESENT_CURRENT_PLAIN_EMPTY": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0,
+    "F0_sample_positive_n": 0
+  },
+  "RAW_CHAR_PRESENT_CURRENT_PLAIN_EMPTY": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0,
+    "F0_sample_positive_n": 0
+  }
+}

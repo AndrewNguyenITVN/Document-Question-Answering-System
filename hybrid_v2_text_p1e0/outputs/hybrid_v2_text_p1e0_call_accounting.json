@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY",
+  "OpenAI_calls": 0,
+  "GPT_evaluator_calls": 0,
+  "Qwen_reader_calls": 0,
+  "Ollama_calls": 0,
+  "BGE_dense_encodes": 0,
+  "BGE_sparse_encodes": 0,
+  "BGE_scoring_calls": 0,
+  "multi_vector_calls": 0,
+  "ColPali_calls": 0,
+  "OCR_calls": 0,
+  "external_payloads": 0,
+  "PyMuPDF_unique_physical_pages": 1225,
+  "PyMuPDF_page_probes_all_passes": 2450,
+  "completed_probe_passes": 2,
+  "operational_retry_count": 1,
+  "get_text_mode_calls": 12250,
+  "get_images_calls": 2450,
+  "get_drawings_calls": 2450,
+  "find_tables_calls": 2450
+}

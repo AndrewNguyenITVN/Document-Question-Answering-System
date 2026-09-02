@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "F0_n": 206,
+  "F0_RECOVERABLE_NATIVE_SAMPLE_COUNT": 0,
+  "F0_RECOVERABLE_NATIVE_SAMPLE_RATE": 0.0,
+  "F0_labeled_gold_page_instance_count": 452,
+  "F0_valid_gold_page_instance_count": 441,
+  "F0_invalid_gold_page_instance_count": 11,
+  "F0_native_page_instance_count": 0,
+  "F0_native_page_instance_rate_over_all_labeled_instances": 0.0,
+  "F0_native_page_instance_rate_over_valid_instances": 0.0,
+  "F0_labeled_unique_document_page_count": 380,
+  "F0_valid_unique_document_page_count": 369,
+  "F0_invalid_unique_labeled_page_count": 11,
+  "F0_native_unique_document_page_count": 0,
+  "F0_native_unique_document_page_rate_over_all_labeled_unique": 0.0,
+  "F0_native_unique_document_page_rate_over_valid_unique": 0.0,
+  "NATIVE_OBJECT_SAMPLE_COVERAGE_PROXY": 0.7541766109785203,
+  "NATIVE_OBJECT_PAGE_INSTANCE_COVERAGE_PROXY": 0.7118429385687144,
+  "not_retrieval_score": true,
+  "not_deployable_corpus_score": true
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+  "API": "AVAILABLE",
+  "F0": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0
+  },
+  "F0_sample_positive_n": 0,
+  "reference632": {
+    "sample_page_instance_n": 1126,
+    "sample_page_instance_positive_n": 476,
+    "sample_page_instance_rate": 0.4227353463587922,
+    "unique_page_n": 858,
+    "unique_page_positive_n": 331,
+    "unique_page_rate": 0.38578088578088576
+  },
+  "table_contents_used": false
+}

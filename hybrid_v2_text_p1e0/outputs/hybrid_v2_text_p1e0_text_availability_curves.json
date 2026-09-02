@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "F0_labeled_sample_page_instances": 452,
+  "F0_invalid_sample_page_instances_not_probed": 11,
+  "F0_valid_sample_page_instances": {
+    "n": 441,
+    "native_nonwhitespace_characters": [
+      {
+        "threshold_gte": 1,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 25,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 50,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 100,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 250,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 500,
+        "n": 0,
+        "rate": 0.0
+      }
+    ],
+    "native_word_count": [
+      {
+        "threshold_gte": 1,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 20,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 50,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 100,
+        "n": 0,
+        "rate": 0.0
+      }
+    ]
+  },
+  "F0_valid_unique_pages": {
+    "n": 369,
+    "native_nonwhitespace_characters": [
+      {
+        "threshold_gte": 1,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 25,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 50,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 100,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 250,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 500,
+        "n": 0,
+        "rate": 0.0
+      }
+    ],
+    "native_word_count": [
+      {
+        "threshold_gte": 1,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 5,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 10,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 20,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 50,
+        "n": 0,
+        "rate": 0.0
+      },
+      {
+        "threshold_gte": 100,
+        "n": 0,
+        "rate": 0.0
+      }
+    ]
+  },
+  "reference632_labeled_sample_page_instances": 1127,
+  "reference632_invalid_sample_page_instances_not_probed": 1,
+  "reference632_valid_sample_page_instances": {
+    "n": 1126,
+    "native_nonwhitespace_characters": [
+      {
+        "threshold_gte": 1,
+        "n": 1124,
+        "rate": 0.9982238010657194
+      },
+      {
+        "threshold_gte": 10,
+        "n": 1121,
+        "rate": 0.9955595026642984
+      },
+      {
+        "threshold_gte": 25,
+        "n": 1118,
+        "rate": 0.9928952042628775
+      },
+      {
+        "threshold_gte": 50,
+        "n": 1109,
+        "rate": 0.9849023090586145
+      },
+      {
+        "threshold_gte": 100,
+        "n": 1088,
+        "rate": 0.9662522202486679
+      },
+      {
+        "threshold_gte": 250,
+        "n": 1046,
+        "rate": 0.9289520426287744
+      },
+      {
+        "threshold_gte": 500,
+        "n": 992,
+        "rate": 0.8809946714031972
+      }
+    ],
+    "native_word_count": [
+      {
+        "threshold_gte": 1,
+        "n": 1124,
+        "rate": 0.9982238010657194
+      },
+      {
+        "threshold_gte": 5,
+        "n": 1115,
+        "rate": 0.9902309058614565
+      },
+      {
+        "threshold_gte": 10,
+        "n": 1106,
+        "rate": 0.9822380106571936
+      },
+      {
+        "threshold_gte": 20,
+        "n": 1077,
+        "rate": 0.9564831261101243
+      },
+      {
+        "threshold_gte": 50,
+        "n": 1043,
+        "rate": 0.9262877442273535
+      },
+      {
+        "threshold_gte": 100,
+        "n": 997,
+        "rate": 0.8854351687388987
+      }
+    ]
+  }
+}

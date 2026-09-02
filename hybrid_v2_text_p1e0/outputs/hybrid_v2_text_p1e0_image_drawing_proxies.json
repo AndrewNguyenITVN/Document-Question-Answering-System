@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+  "image_dominance_definition": {
+    "image_rectangle_union_area_fraction_min": 0.7,
+    "native_word_count_lt": 20
+  },
+  "drawing_definition": {
+    "drawing_count_min": 20,
+    "decision_control": false
+  },
+  "image_F0": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 423,
+    "sample_page_instance_rate": 0.9591836734693877,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 355,
+    "unique_page_rate": 0.962059620596206
+  },
+  "image_F0_sample_positive_n": 188,
+  "drawing_F0": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 13,
+    "sample_page_instance_rate": 0.02947845804988662,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 10,
+    "unique_page_rate": 0.02710027100271003
+  },
+  "drawing_F0_sample_positive_n": 7,
+  "image_reference632": {
+    "sample_page_instance_n": 1126,
+    "sample_page_instance_positive_n": 32,
+    "sample_page_instance_rate": 0.028419182948490232,
+    "unique_page_n": 858,
+    "unique_page_positive_n": 26,
+    "unique_page_rate": 0.030303030303030304
+  },
+  "drawing_reference632": {
+    "sample_page_instance_n": 1126,
+    "sample_page_instance_positive_n": 517,
+    "sample_page_instance_rate": 0.4591474245115453,
+    "unique_page_n": 858,
+    "unique_page_positive_n": 366,
+    "unique_page_rate": 0.42657342657342656
+  },
+  "unsupported_scan_claim": false,
+  "unsupported_chart_claim": false
+}

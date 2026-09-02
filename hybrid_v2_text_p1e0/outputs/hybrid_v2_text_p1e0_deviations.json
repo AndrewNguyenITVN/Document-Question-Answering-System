@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "DOCUMENTED_OPERATIONAL_RETRY_WITH_NO_SCIENTIFIC_CHANGE",
+  "count": 1,
+  "items": [
+    {
+      "type": "POST_PROBE_AGGREGATION_KEYERROR",
+      "cause": "sample-level proxy attempted to dereference preregistered out-of-range page label",
+      "fix": "skip invalid labels already frozen in current_gold_pages; no proxy definition or gate change",
+      "deterministic_full_probe_retry": true,
+      "quality_outcomes_used": false
+    }
+  ],
+  "frozen_data_limitations": [
+    {
+      "type": "OUT_OF_RANGE_GOLD_PAGE_LABEL",
+      "F0_samples": 8,
+      "F0_page_instances": 11,
+      "treatment": "preserved; not manually remapped; not probed; sample assigned R3; not counted recoverable"
+    },
+    {
+      "type": "OUT_OF_RANGE_GOLD_PAGE_LABEL",
+      "reference632_page_instances": 1,
+      "treatment": "preserved and excluded only from page-probe comparison denominator"
+    }
+  ],
+  "manual_page_classifications": 0,
+  "answer_string_analyses": 0,
+  "QA_outcomes_used": 0,
+  "package_changes": 0,
+  "unsupported_modality_claims": 0
+}

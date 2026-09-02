@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY",
+  "definition": {
+    "left_center_lt": 0.45,
+    "right_center_gt": 0.55,
+    "minimum_nontrivial_blocks_each_side": 2,
+    "nontrivial_block_chars_min": 10,
+    "combined_left_right_chars_min": 100
+  },
+  "F0": {
+    "sample_page_instance_n": 441,
+    "sample_page_instance_positive_n": 0,
+    "sample_page_instance_rate": 0.0,
+    "unique_page_n": 369,
+    "unique_page_positive_n": 0,
+    "unique_page_rate": 0.0
+  },
+  "F0_sample_positive_n": 0,
+  "reference632": {
+    "sample_page_instance_n": 1126,
+    "sample_page_instance_positive_n": 573,
+    "sample_page_instance_rate": 0.5088809946714032,
+    "unique_page_n": 858,
+    "unique_page_positive_n": 446,
+    "unique_page_rate": 0.5198135198135199
+  }
+}
