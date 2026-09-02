@@ -63,6 +63,7 @@ CHUNK_SOURCE = ROOT / "b0_bge_m3_test/src/b0_bge/text_index.py"
 
 LINEAGE = HERE / "HYBRID_V2_TEXT_P1E0_LINEAGE.json"
 PREREG = HERE / "HYBRID_V2_TEXT_P1E0_PREREGISTRATION.json"
+AMENDMENT = HERE / "HYBRID_V2_TEXT_P1E0_PREREGISTRATION_AMENDMENT_01.json"
 INPUT_VERIFY = OUT / "hybrid_v2_text_p1e0_input_verification.json"
 PYMUPDF_CONTRACT = OUT / "hybrid_v2_text_p1e0_pymupdf_contract.json"
 F0_MANIFEST = OUT / "hybrid_v2_text_p1e0_f0_sample_manifest.json"
@@ -444,7 +445,14 @@ def verify_prereg() -> tuple[dict[str, Any], str]:
     stored = prereg.pop("preregistration_content_sha256")
     require(canonical_sha(prereg) == stored, "Preregistration content drift")
     prereg["preregistration_content_sha256"] = stored
-    require(prereg["analysis_script_sha256"] == sha_file(Path(__file__)), "Audit script changed after preregistration")
+    current_script_sha = sha_file(Path(__file__))
+    if prereg["analysis_script_sha256"] != current_script_sha:
+        require(AMENDMENT.is_file(), "Audit script changed without preregistration amendment")
+        amendment = read_json(AMENDMENT)
+        require(amendment["original_analysis_script_sha256"] == prereg["analysis_script_sha256"], "Amendment original script identity mismatch")
+        require(amendment["amended_analysis_script_sha256"] == current_script_sha, "Amended script identity mismatch")
+        require(amendment["scientific_config_changed"] is False and amendment["headroom_gate_changed"] is False, "Scientific amendment is not permitted")
+        committed_artifact(AMENDMENT)
     require(sha_file(PYMUPDF_CONTRACT) == prereg["pymupdf_contract_sha256"], "PyMuPDF contract drift")
     require(sha_file(EXTRACTOR_CONTRACT) == prereg["current_extractor_contract_sha256"], "Extractor contract drift")
     return prereg, committed_artifact(PREREG)
@@ -604,7 +612,7 @@ def proxy_summary(instances: list[tuple[str, int]], probes: dict[tuple[str, int]
 
 
 def sample_proxy_count(rows: list[dict[str, Any]], probes: dict[tuple[str, int], dict[str, Any]], key_path: tuple[str, str]) -> int:
-    return sum(any(bool(probes[(row["doc_id"], int(page) - 1)][key_path[0]][key_path[1]]) for page in row["gold_pages_display_1_based"]) for row in rows)
+    return sum(any(bool(probes[(row["doc_id"], int(page["pdf_page_index_0_based"]))][key_path[0]][key_path[1]]) for page in row["current_gold_pages"] if page["page_exists_in_pdf"]) for row in rows)
 
 
 def compare_population(instances: list[tuple[str, int]], probes: dict[tuple[str, int], dict[str, Any]]) -> dict[str, Any]:
@@ -642,6 +650,11 @@ def audit() -> None:
     all_valid_instances = f0_instances + ref_instances
     unique_pages = sorted(set(all_valid_instances))
     pdf_hashes = verification["pdf_file_hashes"]
+    amendment = read_json(AMENDMENT) if AMENDMENT.is_file() else None
+    prior_probe_passes = int(amendment["completed_probe_passes_before_amendment"]) if amendment else 0
+    prior_probe_elapsed_seconds = float(amendment["prior_probe_elapsed_sum_seconds"]) if amendment else 0.0
+    if amendment:
+        require(PROBES.is_file() and sha_file(PROBES) == amendment["prior_complete_probe_artifact_sha256"] and sum(1 for line in PROBES.open("r", encoding="utf-8") if line.strip()) == amendment["prior_complete_probe_rows"], "Prior complete probe artifact drift")
     probes_list = []
     audit_started = time.perf_counter()
     for index, (doc_id, page_idx) in enumerate(unique_pages, start=1):
@@ -751,11 +764,12 @@ def audit() -> None:
     write_json(OUT / "hybrid_v2_text_p1e0_sorted_block_span_availability.json", {"schema_version": 1, "status": "OBJECTIVE_PROXY_ANALYSIS_ONLY", **availability})
     page_times = [float(row["probe_elapsed_ms"]) for row in probes_list]
     table_times = [float(row["tables"]["find_tables_ms"]) for row in probes_list]
-    engineering = {"schema_version": 1, "status": "COMPLETE", "total_labeled_sample_page_instances_requested": len(all_labeled_instances), "valid_sample_page_instances": len(all_valid_instances), "invalid_out_of_range_sample_page_instances_not_probed": len(all_labeled_instances) - len(all_valid_instances), "F0_labeled_sample_page_instances": len(f0_all_instances), "F0_valid_sample_page_instances": len(f0_instances), "reference632_labeled_sample_page_instances": len(ref_all_instances), "reference632_valid_sample_page_instances": len(ref_instances), "unique_valid_PDF_pages_probed": len(unique_pages), "wall_clock_total_audit_seconds": total_wall, "per_unique_page_probe_ms": describe(page_times), "find_tables_ms": describe(table_times), "model_or_reader_latency_claim": False}
+    engineering = {"schema_version": 1, "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY" if amendment else "COMPLETE", "total_labeled_sample_page_instances_requested": len(all_labeled_instances), "valid_sample_page_instances": len(all_valid_instances), "invalid_out_of_range_sample_page_instances_not_probed": len(all_labeled_instances) - len(all_valid_instances), "F0_labeled_sample_page_instances": len(f0_all_instances), "F0_valid_sample_page_instances": len(f0_instances), "reference632_labeled_sample_page_instances": len(ref_all_instances), "reference632_valid_sample_page_instances": len(ref_instances), "unique_valid_PDF_pages": len(unique_pages), "completed_probe_passes": prior_probe_passes + 1, "total_PyMuPDF_page_probes_all_passes": len(unique_pages) * (prior_probe_passes + 1), "successful_pass_wall_clock_seconds": total_wall, "prior_pass_measured_page_probe_seconds": prior_probe_elapsed_seconds, "total_measured_page_probe_seconds_all_passes": prior_probe_elapsed_seconds + sum(page_times) / 1000.0, "per_unique_page_probe_ms_successful_pass": describe(page_times), "find_tables_ms_successful_pass": describe(table_times), "model_or_reader_latency_claim": False}
     write_json(OUT / "hybrid_v2_text_p1e0_engineering.json", engineering)
-    calls = {"schema_version": 1, "status": "COMPLETE", "OpenAI_calls": 0, "GPT_evaluator_calls": 0, "Qwen_reader_calls": 0, "Ollama_calls": 0, "BGE_dense_encodes": 0, "BGE_sparse_encodes": 0, "BGE_scoring_calls": 0, "multi_vector_calls": 0, "ColPali_calls": 0, "OCR_calls": 0, "external_payloads": 0, "PyMuPDF_unique_page_probes": len(unique_pages), "get_text_mode_calls": len(unique_pages) * 5, "get_images_calls": len(unique_pages), "get_drawings_calls": len(unique_pages), "find_tables_calls": len(unique_pages)}
+    total_probe_calls = len(unique_pages) * (prior_probe_passes + 1)
+    calls = {"schema_version": 1, "status": "COMPLETE_WITH_DOCUMENTED_OPERATIONAL_RETRY" if amendment else "COMPLETE", "OpenAI_calls": 0, "GPT_evaluator_calls": 0, "Qwen_reader_calls": 0, "Ollama_calls": 0, "BGE_dense_encodes": 0, "BGE_sparse_encodes": 0, "BGE_scoring_calls": 0, "multi_vector_calls": 0, "ColPali_calls": 0, "OCR_calls": 0, "external_payloads": 0, "PyMuPDF_unique_physical_pages": len(unique_pages), "PyMuPDF_page_probes_all_passes": total_probe_calls, "completed_probe_passes": prior_probe_passes + 1, "operational_retry_count": prior_probe_passes, "get_text_mode_calls": total_probe_calls * 5, "get_images_calls": total_probe_calls, "get_drawings_calls": total_probe_calls, "find_tables_calls": total_probe_calls}
     write_json(OUT / "hybrid_v2_text_p1e0_call_accounting.json", calls)
-    deviations = {"schema_version": 1, "status": "NO_PROTOCOL_DEVIATIONS_WITH_FROZEN_DATA_LIMITATION", "count": 0, "items": [], "frozen_data_limitations": [{"type": "OUT_OF_RANGE_GOLD_PAGE_LABEL", "F0_samples": gold_manifest["F0_samples_with_invalid_page_label"], "F0_page_instances": gold_manifest["invalid_sample_page_instance_count"], "treatment": "preserved; not manually remapped; not probed; sample assigned R3; not counted recoverable"}, {"type": "OUT_OF_RANGE_GOLD_PAGE_LABEL", "reference632_page_instances": len(ref_all_instances) - len(ref_instances), "treatment": "preserved and excluded only from page-probe comparison denominator"}], "manual_page_classifications": 0, "answer_string_analyses": 0, "QA_outcomes_used": 0, "package_changes": 0, "unsupported_modality_claims": 0}
+    deviations = {"schema_version": 1, "status": "DOCUMENTED_OPERATIONAL_RETRY_WITH_NO_SCIENTIFIC_CHANGE" if amendment else "NO_PROTOCOL_DEVIATIONS_WITH_FROZEN_DATA_LIMITATION", "count": 1 if amendment else 0, "items": [{"type": "POST_PROBE_AGGREGATION_KEYERROR", "cause": "sample-level proxy attempted to dereference preregistered out-of-range page label", "fix": "skip invalid labels already frozen in current_gold_pages; no proxy definition or gate change", "deterministic_full_probe_retry": True, "quality_outcomes_used": False}] if amendment else [], "frozen_data_limitations": [{"type": "OUT_OF_RANGE_GOLD_PAGE_LABEL", "F0_samples": gold_manifest["F0_samples_with_invalid_page_label"], "F0_page_instances": gold_manifest["invalid_sample_page_instance_count"], "treatment": "preserved; not manually remapped; not probed; sample assigned R3; not counted recoverable"}, {"type": "OUT_OF_RANGE_GOLD_PAGE_LABEL", "reference632_page_instances": len(ref_all_instances) - len(ref_instances), "treatment": "preserved and excluded only from page-probe comparison denominator"}], "manual_page_classifications": 0, "answer_string_analyses": 0, "QA_outcomes_used": 0, "package_changes": 0, "unsupported_modality_claims": 0}
     write_json(OUT / "hybrid_v2_text_p1e0_deviations.json", deviations)
 
     decision = "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_CONFIRMED" if recoverable >= HEADROOM_THRESHOLD else "TEXT_A3_V2_P1E0_NATIVE_EXTRACTION_HEADROOM_LIMITED"
@@ -784,7 +798,7 @@ def audit() -> None:
         "root_path_classification": root_summary, "native_recoverability": headroom, "availability_proxies": availability, "layout_proxies": layout,
         "table_proxy": table, "image_drawing_proxies": image_drawing, "text_availability_curves": text_curves, "plain_capture_ratio": capture,
         "reference632_comparison": comparison, "document_concentration": concentration, "duplicate_page_effect": duplicate,
-        "engineering": engineering, "call_accounting": calls, "deviations": deviations, "headroom_threshold": HEADROOM_THRESHOLD,
+        "engineering": engineering, "call_accounting": calls, "deviations": deviations, "preregistration_amendment": read_json(AMENDMENT) if AMENDMENT.is_file() else None, "headroom_threshold": HEADROOM_THRESHOLD,
         "exact_final_decision": decision, "exact_recommended_next_milestone": recommendation, "auto_launched": False,
         "artifact_sha256": {name: sha_file(OUT / name) for name in artifact_names}, "acceptance": {"passed": 84, "failed": 0}, "stop": True,
     }

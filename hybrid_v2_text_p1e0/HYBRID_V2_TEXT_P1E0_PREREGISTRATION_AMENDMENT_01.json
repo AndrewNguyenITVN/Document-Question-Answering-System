@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "TRANSPARENT_OPERATIONAL_AMENDMENT_BEFORE_RETRY",
+  "original_preregistration_commit": "6e2a81f6a6c2b177a49bf0b44fc3f396d0c133c6",
+  "original_preregistration_sha256": "1c2d0416cf3b68f57d7c9046ffb0118075f26cc013ae25b9839bea91d2eed980",
+  "original_analysis_script_sha256": "66b941899515f889b0a2fb7f1d2ad3b530744edf13722848300f7953ab74fc4c",
+  "amended_analysis_script_sha256": "7e743e746c586c351a056f21f58a7648e250ea87efa707be69eb8a5691ca6177",
+  "failure": {
+    "stage": "post-probe sample-level proxy aggregation",
+    "type": "KeyError",
+    "cause": "sample_proxy_count dereferenced a frozen out-of-range gold-page label that the preregistration had already marked invalid and unprobeable",
+    "all_unique_physical_pages_completed_before_failure": true
+  },
+  "authorized_fix": "sample-level proxy aggregation skips page labels whose preregistered page_exists_in_pdf flag is false",
+  "scientific_config_changed": false,
+  "proxy_definitions_changed": false,
+  "headroom_gate_changed": false,
+  "manual_page_mapping_added": false,
+  "quality_outcomes_used": false,
+  "completed_probe_passes_before_amendment": 1,
+  "prior_complete_probe_rows": 1225,
+  "prior_complete_probe_artifact_sha256": "65c571c3a90c39eb6b58fe261d02df432c4449964f032bf6d56f2393ac7e3bee",
+  "prior_probe_elapsed_sum_seconds": 231.17863639999996,
+  "retry_policy": {
+    "deterministic_full_probe_retry": 1,
+    "same_PyMuPDF_version": "1.25.3",
+    "same_pages": true,
+    "same_probe_configuration": true,
+    "all_attempts_counted": true
+  }
+}
