@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "milestone": "TEXT-A3-V2-P1E-OCR-1",
+  "branch": "hybrid-v2-text-p1e-ocr1-selective-shootout",
+  "starting_commit": "fe9b3baf56514fcf75ff64b89b4bd7000f9b9c49",
+  "starting_tag": "hybrid-v2-text-p1e-ocr-env-pinned-local-v1",
+  "ocr_env_lock_sha256": "5a28286e519f1c92ad0583d1c3344e34a4e4f9577c877b0f6c15b8c50c28dee8",
+  "parent_states": {
+    "BFULL_Q3": "LOCKED_TAGGED_STOP",
+    "HYBRID_V1_P1": "LOCKED_TAGGED_STOP",
+    "TEXT_A3_V2_P0": "LOCKED_TAGGED_STOP",
+    "TEXT_A3_V2_P1E0": "LOCKED_NATIVE_HEADROOM_LIMITED",
+    "TEXT_A3_V2_P1E_OCR_PRE": "LOCKED_READY",
+    "TEXT_A3_V2_P1E_OCR_ENV": "LOCKED_TWO_ENGINE_READY"
+  },
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_OCR_DEVELOPMENT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM",
+    "SELECTIVE_OFFLINE_INGESTION_STUDY"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "created_utc": "2026-09-02T10:10:45.431000+00:00",
+  "checks": {
+    "starting_commit_expected": "fe9b3baf56514fcf75ff64b89b4bd7000f9b9c49",
+    "R0_n": true,
+    "R0_sha": true,
+    "primary_instances": true,
+    "primary_pages": true,
+    "primary_sha": true,
+    "render_rows": true,
+    "render_unique": true,
+    "R3_n": true,
+    "R3_invalid": true,
+    "R3_sha": true,
+    "pdfs_present": true,
+    "ocr_env_lock_present": true,
+    "paddle_assets_present": true,
+    "tesseract_present": true
+  },
+  "source_file_sha256": {
+    "hybrid_v2_text_p1e_ocr_pre\\outputs\\hybrid_v2_text_p1e_ocr_pre_primary_page_manifest.json": "75bcda5f43055d3dde6777b16c90dbd1318c170eae1b0fff8035df8100178cdc",
+    "hybrid_v2_text_p1e_ocr_pre\\outputs\\hybrid_v2_text_p1e_ocr_pre_render_manifest.jsonl": "090d6b0753b299eb8503fc375f80fe059ac22e3ddaa630484180f08f5e04fc20",
+    "hybrid_v2_text_p1e_ocr_pre\\outputs\\hybrid_v2_text_p1e_ocr_pre_r0_sample_manifest.json": "8213db95c446daa0afc2be68a0c5eab02a05eaaeb3b38b560d8d0dde737c7568",
+    "hybrid_v2_text_p1e_ocr_pre\\outputs\\hybrid_v2_text_p1e_ocr_pre_r3_exclusion_manifest.json": "944379744cfbe12680f26ba475b9d13e7c856ea3f9d904506bb83840c41768ec",
+    "hybrid_v2_text_p1e_ocr_env\\outputs\\HYBRID_V2_TEXT_P1E_OCR_ENV_LOCK.json": "5a28286e519f1c92ad0583d1c3344e34a4e4f9577c877b0f6c15b8c50c28dee8"
+  }
+}

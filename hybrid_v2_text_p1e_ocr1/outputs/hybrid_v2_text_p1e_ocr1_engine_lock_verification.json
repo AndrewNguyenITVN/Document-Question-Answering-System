@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "status": "PASS_FROZEN_LOCAL_ENVIRONMENT",
+  "ocr_env_lock_sha256": "5a28286e519f1c92ad0583d1c3344e34a4e4f9577c877b0f6c15b8c50c28dee8",
+  "python": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr\\Scripts\\python.exe",
+  "paddle_cache": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\paddlex_cache",
+  "tesseract_root": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\Tesseract-OCR",
+  "network_recognition": false,
+  "environment_mutation": false
+}
