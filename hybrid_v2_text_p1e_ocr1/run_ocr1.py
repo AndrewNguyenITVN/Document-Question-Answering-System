@@ -21,6 +21,7 @@ ENV = ROOT / "hybrid_v2_text_p1e_ocr_env" / "outputs"
 DOCS = ROOT / "b1_m3docrag_test" / "data" / "MMLongBench-Doc" / "documents"
 HEAVY = Path(r"D:\LuanVan_OCR\hybrid_v2_text_p1e_ocr1")
 CHECKPOINT = HEAVY / "ocr_checkpoints"
+RENDER_IMAGES = HEAVY / "canonical_renders_png"
 PADDLE_CACHE = Path(r"D:\LuanVan_OCR\hybrid_v2_text_p1e_ocr_env\paddlex_cache")
 TESS_ROOT = Path(r"D:\LuanVan_OCR\hybrid_v2_text_p1e_ocr_env\Tesseract-OCR")
 PRIMARY = PRE / "hybrid_v2_text_p1e_ocr_pre_primary_page_manifest.json"
@@ -151,6 +152,33 @@ def render_rgb(row: dict[str, Any]):
     return array
 
 
+def render_images() -> None:
+    import fitz
+    if fitz.VersionBind != "1.25.3": raise RuntimeError(f"PyMuPDF drift: {fitz.VersionBind}")
+    render_rows = load_jsonl(RENDER)
+    representatives: dict[str, dict[str, Any]] = {}
+    for row in sorted(render_rows, key=lambda r: r["page_identity"]):
+        representatives.setdefault(row["canonical_render_sha256"], row)
+    RENDER_IMAGES.mkdir(parents=True, exist_ok=True)
+    created = 0
+    for index, (render_sha, row) in enumerate(sorted(representatives.items()), 1):
+        path = RENDER_IMAGES / f"{render_sha}.png"
+        if not path.is_file():
+            with fitz.open(DOCS / row["doc_id"]) as document:
+                page = document[int(row["pdf_page_index_0_based"])]
+                pix = page.get_pixmap(matrix=fitz.Matrix(300 / 72.0, 300 / 72.0), colorspace=fitz.csRGB, alpha=False, clip=page.rect)
+                header = f"RGB|{pix.width}|{pix.height}|{pix.stride}|".encode("ascii")
+                actual = sha_bytes(header + pix.samples)
+                if actual != render_sha: raise RuntimeError(f"CANONICAL_RENDER_HASH_MISMATCH {actual} {render_sha}")
+                pix.save(path)
+            created += 1
+        if index % 20 == 0:
+            print(json.dumps({"render_progress": f"{index}/{len(representatives)}", "created": created}), flush=True)
+    manifest = {"schema_version": 1, "status": "LOSSLESS_TRANSIENT_CANONICAL_RENDER_CACHE", "created_utc": now(), "render_count": len(representatives), "newly_created": created, "path": str(RENDER_IMAGES), "format": "PNG_RGB_LOSSLESS", "scientific_transform": False, "source_hash_verified_before_serialization": True, "files": [{"canonical_render_sha256": h, "png_sha256": sha_file(RENDER_IMAGES / f"{h}.png"), "bytes": (RENDER_IMAGES / f"{h}.png").stat().st_size} for h in sorted(representatives)]}
+    write_json(OUT / "hybrid_v2_text_p1e_ocr1_transient_render_cache.json", manifest)
+    print(json.dumps({"status": manifest["status"], "render_count": manifest["render_count"], "bytes": sum(x["bytes"] for x in manifest["files"])}, indent=2))
+
+
 def paddle_payload(result: Any) -> dict[str, Any]:
     value = getattr(result, "json", None)
     if callable(value): value = value()
@@ -209,8 +237,8 @@ def serialize(engine: str, units: list[dict[str, Any]]) -> tuple[str, int]:
 
 
 def ocr(engine_name: str, retry_only: bool) -> None:
-    import fitz
-    if fitz.VersionBind != "1.25.3": raise RuntimeError(f"PyMuPDF drift: {fitz.VersionBind}")
+    import numpy as np
+    from PIL import Image
     blocker = NetworkBlock(); blocker.install()
     os.environ["PADDLE_PDX_CACHE_HOME"] = str(PADDLE_CACHE)
     os.environ["PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK"] = "True"
@@ -240,7 +268,9 @@ def ocr(engine_name: str, retry_only: bool) -> None:
         representative = sorted(by_hash[render_sha], key=lambda r: r["page_identity"])[0]
         started = time.perf_counter(); error = None; units = []
         try:
-            image = render_rgb(representative)
+            image_path = RENDER_IMAGES / f"{render_sha}.png"
+            if not image_path.is_file(): raise FileNotFoundError(f"Missing canonical render cache {image_path}")
+            image = np.asarray(Image.open(image_path).convert("RGB"))
             if engine_name == "paddle":
                 results = list(engine.predict(image))
                 if len(results) != 1: raise RuntimeError(f"Paddle result count {len(results)}")
@@ -290,10 +320,12 @@ def materialize() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(); sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare")
+    sub.add_parser("render-images")
     p = sub.add_parser("ocr"); p.add_argument("--engine", choices=["paddle", "tesseract"], required=True); p.add_argument("--retry-only", action="store_true")
     sub.add_parser("materialize")
     args = parser.parse_args()
     if args.cmd == "prepare": prepare()
+    elif args.cmd == "render-images": render_images()
     elif args.cmd == "ocr": ocr(args.engine, args.retry_only)
     else: materialize()
 
