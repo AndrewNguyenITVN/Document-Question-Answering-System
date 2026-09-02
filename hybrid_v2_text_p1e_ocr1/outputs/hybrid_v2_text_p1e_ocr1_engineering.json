@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "Paddle": {
+    "device": "gpu:0",
+    "CPU_fallback_count": 0,
+    "OOM_count": 0,
+    "CUDA_exception_count": 0,
+    "process_crash_count": 0,
+    "cuDNN_warning_occurrences": 1,
+    "compiled_cuDNN": "9.9",
+    "runtime_cuDNN": "9.5",
+    "internal_default_max_side_resize_log_observed": true,
+    "runtime": {
+      "n": 366,
+      "mean": 1.1187150311473444,
+      "median": 1.0593489999992016,
+      "p95": 2.2199315000034403,
+      "min": 0.5937169999961043,
+      "max": 4.50267910000548
+    }
+  },
+  "Tesseract": {
+    "device": "CPU",
+    "runtime": {
+      "n": 366,
+      "mean": 0.6253675472677069,
+      "median": 0.5167534499996691,
+      "p95": 1.4224774000031175,
+      "min": 0.2678396999981487,
+      "max": 2.676804799993988
+    }
+  },
+  "network_attempts": 0,
+  "quality_retries": 0,
+  "runtime_retries": 0
+}

@@ -1,0 +1,1613 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "R0_n": 198,
+  "arms": {
+    "PA": {
+      "counts": {
+        "FINAL_TEXT_HIT": 158,
+        "TOP20_TO_TOP3_RANKING_LOSS": 35,
+        "EMPTY_OCR_ON_ALL_GOLD_PAGES": 2,
+        "TOP20_MISS": 3
+      },
+      "sum": 198,
+      "rows": [
+        {
+          "sample_id": "mmlb-0014-9b30a5cf87",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0015-ab3ed71984",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0017-83915a7b3d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0018-89677401e8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0033-65342ce908",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0034-963013d91a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0035-9c16a5a561",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0036-b5c22ad487",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0037-ba8a09fd9d",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0039-4738123564",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0041-ebf283e9ae",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0042-9616573694",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0044-90a9219692",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0045-41ffd38061",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0046-07c0967fc0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0048-f4fc6514c3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0049-3720f9e679",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0050-07ea92d73c",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0052-d6f813fa78",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0053-ae23335f75",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0054-ac8ac55444",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0055-f198e69281",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0057-68a8f3ffe5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0058-20edf86a1c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0059-91681e3f7e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0061-80b8e2fe07",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0147-4bb0ec5e83",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0149-bed7dba260",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0151-4f0559745b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0152-a812221bb9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0153-decc42fdfd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0155-6a1e0d253f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0157-737627b5d1",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0158-58e626b11d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0159-521aad4a20",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0160-3fbf03494b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0161-51bb6c9364",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0163-c888086956",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0164-e9fc9e03f6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0166-8050c9baa5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0167-9be0514fb6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0169-f53b8a85cb",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0170-e9c2d48751",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0171-03b34dc822",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0173-9664695161",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0174-fec61153a3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0175-e2759bd0b9",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0177-5dd5a4a8bd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0178-30c72c6764",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0251-ca8caaf6d3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0253-6e7dccc1a5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0255-c15e0a8759",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0257-1f0c901d79",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0258-d687253f6a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0259-7fa779f14f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0260-9683a4bf57",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0262-9d853afe1c",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0264-5dc6e76ba2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0265-65352687b3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0267-68dc1d4ca3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0269-b59218e9b1",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0270-9b6f34b804",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0272-00690f8405",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0274-fc3e1a8c1f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0275-da31714393",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0277-71e7cc6245",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0278-378d40f0af",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0280-2f712f1f7f",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0313-60413fcc1f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0315-7582dc05fc",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0317-715e0ef0e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0318-756ed3f2c3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0319-c4bde2b79d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0401-b43d100ecd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0402-4abd6ac9d8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0403-91c72853a7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0404-a8aaeea177",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0407-2203a3e529",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0409-a135230315",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0410-e84041320a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0412-f6e9e2d7ec",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0413-f2ae94ddad",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0414-94c716d5dd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0416-0f0ee30fd9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0418-b44bdb29cc",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0420-25784f618e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0422-571ec5dc38",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0423-450cb64a89",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0425-e1ed10d332",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0426-4ed11d75ac",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0428-d4cb4b0db9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0429-a35241eab7",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0431-e35273bf53",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0433-d00b041ca1",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0434-1cf77f7da5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0435-2c27993c7b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0518-3823921453",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0519-3a7f27e391",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0522-d865bc0997",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0524-b27d0d6703",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0525-5720c0d1e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0526-3ebea1b108",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0527-42aa8b3b3d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0529-e94ea9b06e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0530-144ac4220b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0531-c3493daee1",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0533-a4a1aef7fa",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0534-ff40581c57",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0535-bd5c596964",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0536-fec8adb31a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0537-09488961e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0538-abbb65835c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0597-1c215620a5",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0601-e9084cbdb3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0603-c211b0d98e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0605-b4e6330fa2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0607-3bef4bc392",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0609-176a238dbf",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0611-fda9bc22ca",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0613-490cc48e01",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0614-ba7c3a74f2",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0616-6db91df31f",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0618-65fc03a092",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0619-cf79ecc143",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0620-99ac3e15cf",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0621-77d250ea80",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0622-6f8031cbd2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0623-999b90a11f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0625-fcb9eb0062",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0651-f998385533",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0653-ea3ac8fc43",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0655-f238342957",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0656-3600923575",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0657-792d96a44b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0720-aa36a4e159",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0721-8968bd9747",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0722-f3b60fb44a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0724-a3948202fc",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0725-b04393a6b6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0726-16cf81054e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0727-52bed13991",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0729-9cde371a3b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0731-e51cfec2e7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0732-aaf8c13763",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0733-a6f7fdb170",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0735-1a1efb30e9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0736-875521615d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0737-fcd30f2d6d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0739-17e23ae2f5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0740-d62cec21b6",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0741-9c12e7ddf4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0743-53defd7c56",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0744-959136e5ee",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0746-ff5e5582ab",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0748-6087659ca5",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0749-9808c38458",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0750-099dd71657",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0751-168cafa5d7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0779-e74f6a63d3",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0837-2b7418efd2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0838-ce21f4c852",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0839-895707c924",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0840-79122aa2b0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0841-2f8cd65bb9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0843-30bb0c733f",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0844-bc6606ae14",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0846-d862c06dbe",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0848-bf2dcc22af",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0850-547aa6a932",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0851-cf5bedfa48",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0852-975a04ad78",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0853-e59558c7cf",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0854-24c477300c",
+          "category": "TOP20_MISS"
+        },
+        {
+          "sample_id": "mmlb-0855-ffe5db4bd0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0856-00bcbb634e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0857-f37f119b7c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0858-18fc3d03a7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0859-05536bccfa",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0860-a7ce7f86ff",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0861-8b5d87ecd5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0864-9dee4575b4",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0907-af206e0f0e",
+          "category": "TOP20_MISS"
+        },
+        {
+          "sample_id": "mmlb-0908-333b8a1aa2",
+          "category": "TOP20_MISS"
+        },
+        {
+          "sample_id": "mmlb-0951-46be53f8db",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0953-e3c42cfd79",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0955-51dea386cf",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0956-7290307437",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0957-59258dd2b8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0958-fe9a215e0e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0959-c17fd0ca50",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0960-d6c6c8a968",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0961-5ec335c56a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0962-8506d73d5b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0964-19ce752a64",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0965-1d9d866b5f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0967-98b640f826",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0968-29b00416ae",
+          "category": "FINAL_TEXT_HIT"
+        }
+      ]
+    },
+    "TB": {
+      "counts": {
+        "FINAL_TEXT_HIT": 163,
+        "TOP20_TO_TOP3_RANKING_LOSS": 29,
+        "EMPTY_OCR_ON_ALL_GOLD_PAGES": 4,
+        "TOP20_MISS": 2
+      },
+      "sum": 198,
+      "rows": [
+        {
+          "sample_id": "mmlb-0014-9b30a5cf87",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0015-ab3ed71984",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0017-83915a7b3d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0018-89677401e8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0033-65342ce908",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0034-963013d91a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0035-9c16a5a561",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0036-b5c22ad487",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0037-ba8a09fd9d",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0039-4738123564",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0041-ebf283e9ae",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0042-9616573694",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0044-90a9219692",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0045-41ffd38061",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0046-07c0967fc0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0048-f4fc6514c3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0049-3720f9e679",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0050-07ea92d73c",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0052-d6f813fa78",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0053-ae23335f75",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0054-ac8ac55444",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0055-f198e69281",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0057-68a8f3ffe5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0058-20edf86a1c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0059-91681e3f7e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0061-80b8e2fe07",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0147-4bb0ec5e83",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0149-bed7dba260",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0151-4f0559745b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0152-a812221bb9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0153-decc42fdfd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0155-6a1e0d253f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0157-737627b5d1",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0158-58e626b11d",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0159-521aad4a20",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0160-3fbf03494b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0161-51bb6c9364",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0163-c888086956",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0164-e9fc9e03f6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0166-8050c9baa5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0167-9be0514fb6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0169-f53b8a85cb",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0170-e9c2d48751",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0171-03b34dc822",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0173-9664695161",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0174-fec61153a3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0175-e2759bd0b9",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0177-5dd5a4a8bd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0178-30c72c6764",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0251-ca8caaf6d3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0253-6e7dccc1a5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0255-c15e0a8759",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0257-1f0c901d79",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0258-d687253f6a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0259-7fa779f14f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0260-9683a4bf57",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0262-9d853afe1c",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0264-5dc6e76ba2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0265-65352687b3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0267-68dc1d4ca3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0269-b59218e9b1",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0270-9b6f34b804",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0272-00690f8405",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0274-fc3e1a8c1f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0275-da31714393",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0277-71e7cc6245",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0278-378d40f0af",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0280-2f712f1f7f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0313-60413fcc1f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0315-7582dc05fc",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0317-715e0ef0e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0318-756ed3f2c3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0319-c4bde2b79d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0401-b43d100ecd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0402-4abd6ac9d8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0403-91c72853a7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0404-a8aaeea177",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0407-2203a3e529",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0409-a135230315",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0410-e84041320a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0412-f6e9e2d7ec",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0413-f2ae94ddad",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0414-94c716d5dd",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0416-0f0ee30fd9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0418-b44bdb29cc",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0420-25784f618e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0422-571ec5dc38",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0423-450cb64a89",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0425-e1ed10d332",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0426-4ed11d75ac",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0428-d4cb4b0db9",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0429-a35241eab7",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0431-e35273bf53",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0433-d00b041ca1",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0434-1cf77f7da5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0435-2c27993c7b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0518-3823921453",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0519-3a7f27e391",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0522-d865bc0997",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0524-b27d0d6703",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0525-5720c0d1e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0526-3ebea1b108",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0527-42aa8b3b3d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0529-e94ea9b06e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0530-144ac4220b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0531-c3493daee1",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0533-a4a1aef7fa",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0534-ff40581c57",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0535-bd5c596964",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0536-fec8adb31a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0537-09488961e4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0538-abbb65835c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0597-1c215620a5",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0601-e9084cbdb3",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0603-c211b0d98e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0605-b4e6330fa2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0607-3bef4bc392",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0609-176a238dbf",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0611-fda9bc22ca",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0613-490cc48e01",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0614-ba7c3a74f2",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0616-6db91df31f",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0618-65fc03a092",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0619-cf79ecc143",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0620-99ac3e15cf",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0621-77d250ea80",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0622-6f8031cbd2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0623-999b90a11f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0625-fcb9eb0062",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0651-f998385533",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0653-ea3ac8fc43",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0655-f238342957",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0656-3600923575",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0657-792d96a44b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0720-aa36a4e159",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0721-8968bd9747",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0722-f3b60fb44a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0724-a3948202fc",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0725-b04393a6b6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0726-16cf81054e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0727-52bed13991",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0729-9cde371a3b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0731-e51cfec2e7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0732-aaf8c13763",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0733-a6f7fdb170",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0735-1a1efb30e9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0736-875521615d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0737-fcd30f2d6d",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0739-17e23ae2f5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0740-d62cec21b6",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0741-9c12e7ddf4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0743-53defd7c56",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0744-959136e5ee",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0746-ff5e5582ab",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0748-6087659ca5",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0749-9808c38458",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0750-099dd71657",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0751-168cafa5d7",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0779-e74f6a63d3",
+          "category": "TOP20_MISS"
+        },
+        {
+          "sample_id": "mmlb-0837-2b7418efd2",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0838-ce21f4c852",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0839-895707c924",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0840-79122aa2b0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0841-2f8cd65bb9",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0843-30bb0c733f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0844-bc6606ae14",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0846-d862c06dbe",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0848-bf2dcc22af",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0850-547aa6a932",
+          "category": "TOP20_MISS"
+        },
+        {
+          "sample_id": "mmlb-0851-cf5bedfa48",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0852-975a04ad78",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0853-e59558c7cf",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0854-24c477300c",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0855-ffe5db4bd0",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0856-00bcbb634e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0857-f37f119b7c",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0858-18fc3d03a7",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0859-05536bccfa",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0860-a7ce7f86ff",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0861-8b5d87ecd5",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0862-4d263559a2",
+          "category": "TOP20_TO_TOP3_RANKING_LOSS"
+        },
+        {
+          "sample_id": "mmlb-0864-9dee4575b4",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0907-af206e0f0e",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0908-333b8a1aa2",
+          "category": "EMPTY_OCR_ON_ALL_GOLD_PAGES"
+        },
+        {
+          "sample_id": "mmlb-0951-46be53f8db",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0953-e3c42cfd79",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0955-51dea386cf",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0956-7290307437",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0957-59258dd2b8",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0958-fe9a215e0e",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0959-c17fd0ca50",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0960-d6c6c8a968",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0961-5ec335c56a",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0962-8506d73d5b",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0964-19ce752a64",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0965-1d9d866b5f",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0967-98b640f826",
+          "category": "FINAL_TEXT_HIT"
+        },
+        {
+          "sample_id": "mmlb-0968-29b00416ae",
+          "category": "FINAL_TEXT_HIT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "FlagEmbedding": "1.4.2",
+  "normalized": true,
+  "similarity": "dot_product",
+  "native_embeddings_reused": 8214,
+  "engines": {
+    "paddle": {
+      "chunk_count": 394,
+      "page_coverage": 358,
+      "token_count": {
+        "n": 394,
+        "mean": 161.48223350253807,
+        "median": 105.0,
+        "p95": 512,
+        "min": 3,
+        "max": 512
+      },
+      "chunk_manifest_sha256": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf",
+      "embedding_path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\paddle_ocr_embeddings.npy",
+      "embedding_file_sha256": "fac1b5c7abc618e2ce694b58a3de8a436e2c37b1f69c16eb9773428c6511893b",
+      "embedding_shape": [
+        394,
+        1024
+      ],
+      "embedding_dtype": "float32",
+      "encode_seconds": 2.754430000000866
+    },
+    "tesseract": {
+      "chunk_count": 390,
+      "page_coverage": 359,
+      "token_count": {
+        "n": 390,
+        "mean": 146.71794871794873,
+        "median": 93.0,
+        "p95": 512,
+        "min": 5,
+        "max": 512
+      },
+      "chunk_manifest_sha256": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954",
+      "embedding_path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\tesseract_ocr_embeddings.npy",
+      "embedding_file_sha256": "dc238ea5ab00a5034f6cc768b6b12eb9b8e81a9230e042eeb8d2629294c91892",
+      "embedding_shape": [
+        390,
+        1024
+      ],
+      "embedding_dtype": "float32",
+      "encode_seconds": 2.1355305000033695
+    }
+  }
+}

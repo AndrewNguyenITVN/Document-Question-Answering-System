@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "non_R0_n": 640,
+  "arms": {
+    "PA": {
+      "D0_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "arm_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "delta_pp": {
+        "EvidenceHit": 0.0,
+        "EvidenceRecall": 0.0,
+        "AllEvidenceRecall": 0.0
+      },
+      "maximum_regression_pp": 0
+    },
+    "TB": {
+      "D0_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "arm_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "delta_pp": {
+        "EvidenceHit": 0.0,
+        "EvidenceRecall": 0.0,
+        "AllEvidenceRecall": 0.0
+      },
+      "maximum_regression_pp": 0
+    }
+  }
+}

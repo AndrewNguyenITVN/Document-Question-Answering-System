@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "arms": {
+    "D0": {
+      "ComplementaryHit_count": 92,
+      "ComplementaryHitRate": 0.10978520286396182,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 92,
+      "ConditionalComplementaryHitRate": 0.25770308123249297,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 98
+    },
+    "PA": {
+      "ComplementaryHit_count": 128,
+      "ComplementaryHitRate": 0.15274463007159905,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 128,
+      "ConditionalComplementaryHitRate": 0.3585434173669468,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 147
+    },
+    "TB": {
+      "ComplementaryHit_count": 126,
+      "ComplementaryHitRate": 0.15035799522673032,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 126,
+      "ConditionalComplementaryHitRate": 0.35294117647058826,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 146
+    }
+  }
+}

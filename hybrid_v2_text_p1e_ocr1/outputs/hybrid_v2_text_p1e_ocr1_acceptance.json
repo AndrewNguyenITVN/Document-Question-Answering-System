@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "required_check_count": 103,
+  "passed": 103,
+  "failed": 0,
+  "checks": [
+    {
+      "id": 1,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_LINEAGE.json",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_PREREGISTRATION.json",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_input_verification.json",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engine_lock_verification.json",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_render_mapping.json",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "name": "required artifact exists: outputs\\paddle_ocr_raw.jsonl",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "name": "required artifact exists: outputs\\tesseract_ocr_raw.jsonl",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_ocr_raw_lock.json",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_extraction_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_low_dpi_strata.json",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_chunk_locks.json",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_dense_embedding_manifest.json",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_raw_rank_curves.json",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_r0_recovery.json",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_candidate_headroom.json",
+      "pass": true
+    },
+    {
+      "id": 20,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_raw_top3_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 21,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_packed_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 22,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_complementarity.json",
+      "pass": true
+    },
+    {
+      "id": 23,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_non_r0_regression.json",
+      "pass": true
+    },
+    {
+      "id": 24,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engine_selection.json",
+      "pass": true
+    },
+    {
+      "id": 25,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engineering.json",
+      "pass": true
+    },
+    {
+      "id": 26,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_storage.json",
+      "pass": true
+    },
+    {
+      "id": 27,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_call_accounting.json",
+      "pass": true
+    },
+    {
+      "id": 28,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_deviations.json",
+      "pass": true
+    },
+    {
+      "id": 29,
+      "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_acceptance.json",
+      "pass": true
+    },
+    {
+      "id": 30,
+      "name": "required artifact exists: outputs\\HYBRID_V2_TEXT_P1E_OCR1_RESULT_LOCK.json",
+      "pass": true
+    },
+    {
+      "id": 31,
+      "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_SELECTIVE_OCR_REPORT.md",
+      "pass": true
+    },
+    {
+      "id": 32,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_LINEAGE.json",
+      "pass": true
+    },
+    {
+      "id": 33,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_PREREGISTRATION.json",
+      "pass": true
+    },
+    {
+      "id": 34,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_input_verification.json",
+      "pass": true
+    },
+    {
+      "id": 35,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engine_lock_verification.json",
+      "pass": true
+    },
+    {
+      "id": 36,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_render_mapping.json",
+      "pass": true
+    },
+    {
+      "id": 37,
+      "name": "required artifact nonempty: outputs\\paddle_ocr_raw.jsonl",
+      "pass": true
+    },
+    {
+      "id": 38,
+      "name": "required artifact nonempty: outputs\\tesseract_ocr_raw.jsonl",
+      "pass": true
+    },
+    {
+      "id": 39,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+      "pass": true
+    },
+    {
+      "id": 40,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+      "pass": true
+    },
+    {
+      "id": 41,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_ocr_raw_lock.json",
+      "pass": true
+    },
+    {
+      "id": 42,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_extraction_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 43,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_low_dpi_strata.json",
+      "pass": true
+    },
+    {
+      "id": 44,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+      "pass": true
+    },
+    {
+      "id": 45,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+      "pass": true
+    },
+    {
+      "id": 46,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_chunk_locks.json",
+      "pass": true
+    },
+    {
+      "id": 47,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_dense_embedding_manifest.json",
+      "pass": true
+    },
+    {
+      "id": 48,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_raw_rank_curves.json",
+      "pass": true
+    },
+    {
+      "id": 49,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_r0_recovery.json",
+      "pass": true
+    },
+    {
+      "id": 50,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_candidate_headroom.json",
+      "pass": true
+    },
+    {
+      "id": 51,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_raw_top3_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 52,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_packed_metrics.json",
+      "pass": true
+    },
+    {
+      "id": 53,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_complementarity.json",
+      "pass": true
+    },
+    {
+      "id": 54,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_non_r0_regression.json",
+      "pass": true
+    },
+    {
+      "id": 55,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engine_selection.json",
+      "pass": true
+    },
+    {
+      "id": 56,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engineering.json",
+      "pass": true
+    },
+    {
+      "id": 57,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_storage.json",
+      "pass": true
+    },
+    {
+      "id": 58,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_call_accounting.json",
+      "pass": true
+    },
+    {
+      "id": 59,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_deviations.json",
+      "pass": true
+    },
+    {
+      "id": 60,
+      "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_acceptance.json",
+      "pass": true
+    },
+    {
+      "id": 61,
+      "name": "required artifact nonempty: outputs\\HYBRID_V2_TEXT_P1E_OCR1_RESULT_LOCK.json",
+      "pass": true
+    },
+    {
+      "id": 62,
+      "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_SELECTIVE_OCR_REPORT.md",
+      "pass": true
+    },
+    {
+      "id": 63,
+      "name": "starting OCR-ENV commit exact",
+      "pass": true
+    },
+    {
+      "id": 64,
+      "name": "preregistration commit precedes OCR call 1",
+      "pass": true
+    },
+    {
+      "id": 65,
+      "name": "OCR raw-lock commit precedes BGE analysis",
+      "pass": true
+    },
+    {
+      "id": 66,
+      "name": "R0 identity n=198",
+      "pass": true
+    },
+    {
+      "id": 67,
+      "name": "audited identity n=838",
+      "pass": true
+    },
+    {
+      "id": 68,
+      "name": "non-R0 identity n=640",
+      "pass": true
+    },
+    {
+      "id": 69,
+      "name": "369 mapped pages Paddle",
+      "pass": true
+    },
+    {
+      "id": 70,
+      "name": "369 mapped pages Tesseract",
+      "pass": true
+    },
+    {
+      "id": 71,
+      "name": "366 unique render successes Paddle",
+      "pass": true
+    },
+    {
+      "id": 72,
+      "name": "366 unique render successes Tesseract",
+      "pass": true
+    },
+    {
+      "id": 73,
+      "name": "zero OCR failures Paddle",
+      "pass": true
+    },
+    {
+      "id": 74,
+      "name": "zero OCR failures Tesseract",
+      "pass": true
+    },
+    {
+      "id": 75,
+      "name": "zero OCR retries",
+      "pass": true
+    },
+    {
+      "id": 76,
+      "name": "732 benchmark OCR calls",
+      "pass": true
+    },
+    {
+      "id": 77,
+      "name": "raw lock says no quality metrics observed",
+      "pass": true
+    },
+    {
+      "id": 78,
+      "name": "raw lock says retrieval not started",
+      "pass": true
+    },
+    {
+      "id": 79,
+      "name": "raw lock prohibits post-quality OCR rerun",
+      "pass": true
+    },
+    {
+      "id": 80,
+      "name": "Paddle useful OCR rate gate",
+      "pass": true
+    },
+    {
+      "id": 81,
+      "name": "Tesseract useful OCR rate gate",
+      "pass": true
+    },
+    {
+      "id": 82,
+      "name": "Paddle OCR chunks nonempty",
+      "pass": true
+    },
+    {
+      "id": 83,
+      "name": "Tesseract OCR chunks nonempty",
+      "pass": true
+    },
+    {
+      "id": 84,
+      "name": "native embeddings reused",
+      "pass": true
+    },
+    {
+      "id": 85,
+      "name": "no native embedding rebuild",
+      "pass": true
+    },
+    {
+      "id": 86,
+      "name": "838 frozen queries encoded",
+      "pass": true
+    },
+    {
+      "id": 87,
+      "name": "D0 packed baseline exact",
+      "pass": true
+    },
+    {
+      "id": 88,
+      "name": "D0 Text Hit exact",
+      "pass": true
+    },
+    {
+      "id": 89,
+      "name": "D0 union Hit exact",
+      "pass": true
+    },
+    {
+      "id": 90,
+      "name": "Paddle failure decomposition sums 198",
+      "pass": true
+    },
+    {
+      "id": 91,
+      "name": "Tesseract failure decomposition sums 198",
+      "pass": true
+    },
+    {
+      "id": 92,
+      "name": "Paddle non-R0 regression within gate",
+      "pass": true
+    },
+    {
+      "id": 93,
+      "name": "Tesseract non-R0 regression within gate",
+      "pass": true
+    },
+    {
+      "id": 94,
+      "name": "Paddle complementary gain positive",
+      "pass": true
+    },
+    {
+      "id": 95,
+      "name": "Tesseract complementary gain positive",
+      "pass": true
+    },
+    {
+      "id": 96,
+      "name": "Paddle all ten gates recorded",
+      "pass": true
+    },
+    {
+      "id": 97,
+      "name": "Tesseract all ten gates recorded",
+      "pass": true
+    },
+    {
+      "id": 98,
+      "name": "Paddle correctly ineligible",
+      "pass": true
+    },
+    {
+      "id": 99,
+      "name": "Tesseract correctly ineligible",
+      "pass": true
+    },
+    {
+      "id": 100,
+      "name": "winner is null",
+      "pass": true
+    },
+    {
+      "id": 101,
+      "name": "no reader calls",
+      "pass": true
+    },
+    {
+      "id": 102,
+      "name": "no ColPali calls",
+      "pass": true
+    },
+    {
+      "id": 103,
+      "name": "no external evaluator calls",
+      "pass": true
+    }
+  ]
+}

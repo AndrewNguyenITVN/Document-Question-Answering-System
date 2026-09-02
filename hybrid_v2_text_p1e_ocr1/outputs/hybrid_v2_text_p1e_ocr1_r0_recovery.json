@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "R0_n": 198,
+  "arms": {
+    "PA": {
+      "3": {
+        "n": 198,
+        "EvidenceHit": 0.797979797979798,
+        "EvidenceRecall": 0.6924216215882882,
+        "AllEvidenceRecall": 0.601010101010101
+      },
+      "20": {
+        "n": 198,
+        "EvidenceHit": 0.9747474747474747,
+        "EvidenceRecall": 0.9499481999481999,
+        "AllEvidenceRecall": 0.9040404040404041
+      }
+    },
+    "TB": {
+      "3": {
+        "n": 198,
+        "EvidenceHit": 0.8232323232323232,
+        "EvidenceRecall": 0.6918347085013751,
+        "AllEvidenceRecall": 0.5858585858585859
+      },
+      "20": {
+        "n": 198,
+        "EvidenceHit": 0.9696969696969697,
+        "EvidenceRecall": 0.9432308432308433,
+        "AllEvidenceRecall": 0.9090909090909091
+      }
+    }
+  }
+}

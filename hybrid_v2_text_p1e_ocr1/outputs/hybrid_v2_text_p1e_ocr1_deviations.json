@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "NO_SCIENTIFIC_DEVIATION",
+  "items": [
+    {
+      "type": "ENGINEERING_IMPLEMENTATION",
+      "description": "Canonical renders were materialized losslessly by pinned PyMuPDF 1.25.3 outside the isolated OCR venv because that venv intentionally lacks PyMuPDF; both engines consumed identical RGB PNG pixels.",
+      "scientific_effect": false
+    },
+    {
+      "type": "EXPECTED_RUNTIME_WARNING",
+      "description": "Paddle compiled cuDNN 9.9 vs local 9.5 warning observed once; no runtime change made.",
+      "scientific_effect": false
+    },
+    {
+      "type": "LOCKED_ENGINE_INTERNAL_BEHAVIOR",
+      "description": "Paddle default detector logged internal max-side resize for >4000 px inputs; no external resize or parameter change was made.",
+      "scientific_effect": false
+    }
+  ],
+  "manual_OCR_output_inspection": false,
+  "OCR_config_search": false,
+  "OCR_rerun_after_quality": false
+}

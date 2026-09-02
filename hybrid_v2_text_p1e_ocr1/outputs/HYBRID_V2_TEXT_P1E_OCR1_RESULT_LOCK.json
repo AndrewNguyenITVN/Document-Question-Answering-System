@@ -1,0 +1,1426 @@
+{
+  "schema_version": 1,
+  "status": "LOCKED",
+  "created_utc": "2026-09-02T10:36:36.528112+00:00",
+  "lineage": {
+    "starting_commit": "fe9b3baf56514fcf75ff64b89b4bd7000f9b9c49",
+    "preregistration_commit": "0a4e8559d751a5375804a58449d542123da0cd2b",
+    "ocr_raw_lock_commit": "78665f2f568e0538c102dbc7c02bf81982123c7e"
+  },
+  "population": {
+    "audited_n": 838,
+    "R0_n": 198,
+    "non_R0_n": 640
+  },
+  "raw_lock": {
+    "schema_version": 1,
+    "status": "OCR_RAW_LOCKED_BEFORE_RETRIEVAL_ANALYSIS",
+    "created_utc": "2026-09-02T10:25:12.509537+00:00",
+    "exact_render_unique_pages": 366,
+    "mapped_document_pages": 369,
+    "engines": {
+      "paddle": {
+        "raw_file": "outputs\\paddle_ocr_raw.jsonl",
+        "raw_sha256": "42dde298ec15d921484f38c1004d0d72e46f033255a492e77959d8f45f75a0ea",
+        "page_text_file": "outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+        "page_text_sha256": "e7199374ddb64a348520a10769b1ab6d88b3f19e20d92ade5f89acd842bc6cb9",
+        "mapped_page_rows": 369,
+        "unique_render_calls_expected": 366,
+        "unique_render_successes": 366,
+        "unique_render_failures": 0,
+        "process_meta": [
+          {
+            "engine": "paddle",
+            "model_load_seconds": 1.4195908999972744,
+            "calls_this_process": 366,
+            "retry_only": false,
+            "network_blocked_attempts": [],
+            "device": "gpu:0",
+            "completed_utc": "2026-09-02T10:20:54.140253+00:00"
+          }
+        ]
+      },
+      "tesseract": {
+        "raw_file": "outputs\\tesseract_ocr_raw.jsonl",
+        "raw_sha256": "90a85928a3906f3bc7ac80a8db7c7a6d9bfb867be341b337ae90bf82b2722527",
+        "page_text_file": "outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+        "page_text_sha256": "fb8e4090d0eeb4117c10e2d90ca98c64cd11539f81dc2ff3284e00b46309ac86",
+        "mapped_page_rows": 369,
+        "unique_render_calls_expected": 366,
+        "unique_render_successes": 366,
+        "unique_render_failures": 0,
+        "process_meta": [
+          {
+            "engine": "tesseract",
+            "model_load_seconds": 0.0,
+            "calls_this_process": 366,
+            "retry_only": false,
+            "network_blocked_attempts": [],
+            "device": "CPU",
+            "completed_utc": "2026-09-02T10:24:57.308817+00:00"
+          }
+        ]
+      }
+    },
+    "quality_metrics_observed": false,
+    "retrieval_analysis_started": false,
+    "OCR_rerun_after_quality_analysis": false
+  },
+  "extraction": {
+    "paddle": {
+      "successful_mapped_pages": 369,
+      "failed_mapped_pages": 0,
+      "successful_unique_renders": 366,
+      "nonempty_mapped_pages": 358,
+      "nonempty_mapped_rate": 0.9701897018970189,
+      "characters_mapped": 236498,
+      "line_units_mapped": 11441,
+      "recognized_units_mapped": 11441,
+      "whitespace_tokens_mapped": 36448,
+      "confidence": {
+        "n": 11384,
+        "mean": 0.9453406163202683,
+        "median": 0.9954351484775543,
+        "p95": 0.9999586939811707,
+        "min": 0.06153760850429535,
+        "max": 0.9999940991401672
+      },
+      "runtime_unique_seconds": {
+        "n": 366,
+        "mean": 1.1187150311473444,
+        "median": 1.0593489999992016,
+        "p95": 2.2199315000034403,
+        "min": 0.5937169999961043,
+        "max": 4.50267910000548
+      },
+      "runtime_unique_total_seconds": 409.449701399928,
+      "R0_samples_with_at_least_one_nonempty_OCR_gold_page": 196,
+      "R0_useful_text_rate": 0.98989898989899
+    },
+    "tesseract": {
+      "successful_mapped_pages": 369,
+      "failed_mapped_pages": 0,
+      "successful_unique_renders": 366,
+      "nonempty_mapped_pages": 359,
+      "nonempty_mapped_rate": 0.9728997289972899,
+      "characters_mapped": 211831,
+      "line_units_mapped": 6121,
+      "recognized_units_mapped": 33775,
+      "whitespace_tokens_mapped": 33775,
+      "confidence": {
+        "n": 33569,
+        "mean": 85.96461020584468,
+        "median": 96.0,
+        "p95": 96.0,
+        "min": 0.0,
+        "max": 97.0
+      },
+      "runtime_unique_seconds": {
+        "n": 366,
+        "mean": 0.6253675472677069,
+        "median": 0.5167534499996691,
+        "p95": 1.4224774000031175,
+        "min": 0.2678396999981487,
+        "max": 2.676804799993988
+      },
+      "runtime_unique_total_seconds": 228.88452229998074,
+      "R0_samples_with_at_least_one_nonempty_OCR_gold_page": 194,
+      "R0_useful_text_rate": 0.9797979797979798
+    }
+  },
+  "chunks": {
+    "paddle": {
+      "chunk_count": 394,
+      "page_coverage": 358,
+      "token_count": {
+        "n": 394,
+        "mean": 161.48223350253807,
+        "median": 105.0,
+        "p95": 512,
+        "min": 3,
+        "max": 512
+      },
+      "chunk_manifest_sha256": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf",
+      "embedding_path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\paddle_ocr_embeddings.npy",
+      "embedding_file_sha256": "fac1b5c7abc618e2ce694b58a3de8a436e2c37b1f69c16eb9773428c6511893b",
+      "embedding_shape": [
+        394,
+        1024
+      ],
+      "embedding_dtype": "float32",
+      "encode_seconds": 2.754430000000866
+    },
+    "tesseract": {
+      "chunk_count": 390,
+      "page_coverage": 359,
+      "token_count": {
+        "n": 390,
+        "mean": 146.71794871794873,
+        "median": 93.0,
+        "p95": 512,
+        "min": 5,
+        "max": 512
+      },
+      "chunk_manifest_sha256": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954",
+      "embedding_path": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1\\dense\\tesseract_ocr_embeddings.npy",
+      "embedding_file_sha256": "dc238ea5ab00a5034f6cc768b6b12eb9b8e81a9230e042eeb8d2629294c91892",
+      "embedding_shape": [
+        390,
+        1024
+      ],
+      "embedding_dtype": "float32",
+      "encode_seconds": 2.1355305000033695
+    }
+  },
+  "raw_rank_curves": {
+    "D0": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.34009546539379476,
+          "EvidenceRecall": 0.2580074658833609,
+          "AllEvidenceRecall": 0.19212410501193317
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.7911694510739857,
+          "EvidenceRecall": 0.6836718770489653,
+          "AllEvidenceRecall": 0.5954653937947494
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.4880668257756563,
+          "EvidenceRecall": 0.4029182730555046,
+          "AllEvidenceRecall": 0.3353221957040573
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8245823389021479,
+          "EvidenceRecall": 0.7237099714128352,
+          "AllEvidenceRecall": 0.636038186157518
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5441527446300716,
+          "EvidenceRecall": 0.4648787668179076,
+          "AllEvidenceRecall": 0.4021479713603819
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.847255369928401,
+          "EvidenceRecall": 0.7525843190222666,
+          "AllEvidenceRecall": 0.6670644391408115
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6145584725536993,
+          "EvidenceRecall": 0.5473770329378922,
+          "AllEvidenceRecall": 0.48448687350835323
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.869928400954654,
+          "EvidenceRecall": 0.7887099641276253,
+          "AllEvidenceRecall": 0.7088305489260143
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6861575178997613,
+          "EvidenceRecall": 0.645009376065462,
+          "AllEvidenceRecall": 0.5966587112171837
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8997613365155132,
+          "EvidenceRecall": 0.8386320123790294,
+          "AllEvidenceRecall": 0.7744630071599046
+        }
+      },
+      {
+        "K": 50,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.7386634844868735,
+          "EvidenceRecall": 0.7278478614994127,
+          "AllEvidenceRecall": 0.7124105011933174
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9367541766109785,
+          "EvidenceRecall": 0.900965326770816,
+          "AllEvidenceRecall": 0.8663484486873508
+        }
+      }
+    ],
+    "PA": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5035799522673031,
+          "EvidenceRecall": 0.37689116770262343,
+          "AllEvidenceRecall": 0.28162291169451076
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.801909307875895,
+          "EvidenceRecall": 0.6896904805616023,
+          "AllEvidenceRecall": 0.5978520286396182
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6766109785202864,
+          "EvidenceRecall": 0.5665214724283936,
+          "AllEvidenceRecall": 0.477326968973747
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8424821002386634,
+          "EvidenceRecall": 0.7423180008800533,
+          "AllEvidenceRecall": 0.652744630071599
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.7553699284009546,
+          "EvidenceRecall": 0.6498167041126468,
+          "AllEvidenceRecall": 0.5644391408114559
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8747016706443914,
+          "EvidenceRecall": 0.7832277342122209,
+          "AllEvidenceRecall": 0.6957040572792362
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.8412887828162291,
+          "EvidenceRecall": 0.7600765019917766,
+          "AllEvidenceRecall": 0.6813842482100239
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9069212410501193,
+          "EvidenceRecall": 0.8384235825166612,
+          "AllEvidenceRecall": 0.7625298329355609
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9164677804295943,
+          "EvidenceRecall": 0.8700568027835334,
+          "AllEvidenceRecall": 0.8102625298329356
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8979742016138198,
+          "AllEvidenceRecall": 0.8436754176610979
+        }
+      },
+      {
+        "K": 50,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9725536992840096,
+          "EvidenceRecall": 0.9588385990832289,
+          "AllEvidenceRecall": 0.9391408114558473
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9785202863961814,
+          "EvidenceRecall": 0.9661590332234721,
+          "AllEvidenceRecall": 0.9474940334128878
+        }
+      }
+    ],
+    "TB": [
+      {
+        "K": 1,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.5095465393794749,
+          "EvidenceRecall": 0.37910164616608527,
+          "AllEvidenceRecall": 0.2828162291169451
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8007159904534606,
+          "EvidenceRecall": 0.6904334627186655,
+          "AllEvidenceRecall": 0.5990453460620525
+        }
+      },
+      {
+        "K": 3,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.6825775656324582,
+          "EvidenceRecall": 0.5663827984532043,
+          "AllEvidenceRecall": 0.4737470167064439
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8400954653937948,
+          "EvidenceRecall": 0.7417758719668026,
+          "AllEvidenceRecall": 0.6539379474940334
+        }
+      },
+      {
+        "K": 5,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.7482100238663485,
+          "EvidenceRecall": 0.645549173711465,
+          "AllEvidenceRecall": 0.5644391408114559
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.8711217183770883,
+          "EvidenceRecall": 0.7814519642383602,
+          "AllEvidenceRecall": 0.6968973747016707
+        }
+      },
+      {
+        "K": 10,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.8365155131264916,
+          "EvidenceRecall": 0.756184414895632,
+          "AllEvidenceRecall": 0.6778042959427207
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9045346062052506,
+          "EvidenceRecall": 0.8376573969652731,
+          "AllEvidenceRecall": 0.7625298329355609
+        }
+      },
+      {
+        "K": 20,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9152744630071599,
+          "EvidenceRecall": 0.8678729881892175,
+          "AllEvidenceRecall": 0.8114558472553699
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.9379474940334129,
+          "EvidenceRecall": 0.8966811132383926,
+          "AllEvidenceRecall": 0.8436754176610979
+        }
+      },
+      {
+        "K": 50,
+        "Text": {
+          "n": 838,
+          "EvidenceHit": 0.9701670644391408,
+          "EvidenceRecall": 0.9563113232564304,
+          "AllEvidenceRecall": 0.9391408114558473
+        },
+        "C3_union": {
+          "n": 838,
+          "EvidenceHit": 0.977326968973747,
+          "EvidenceRecall": 0.9644656589763988,
+          "AllEvidenceRecall": 0.9474940334128878
+        }
+      }
+    ]
+  },
+  "packed_metrics": {
+    "D0": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.4821002386634845,
+        "EvidenceRecall": 0.39734945841747754,
+        "AllEvidenceRecall": 0.32935560859188545
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.8221957040572793,
+        "EvidenceRecall": 0.7211244503308943,
+        "AllEvidenceRecall": 0.6336515513126492
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 0.0,
+          "EvidenceRecall": 0.0,
+          "AllEvidenceRecall": 0.0
+        },
+        "C3_union": {
+          "EvidenceHit": 0.0,
+          "EvidenceRecall": 0.0,
+          "AllEvidenceRecall": 0.0
+        }
+      }
+    },
+    "PA": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.6706443914081146,
+        "EvidenceRecall": 0.5609526577903665,
+        "AllEvidenceRecall": 0.4713603818615752
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.8400954653937948,
+        "EvidenceRecall": 0.7397324797981122,
+        "AllEvidenceRecall": 0.6503579952267303
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 18.85441527446301,
+          "EvidenceRecall": 16.360319937288896,
+          "AllEvidenceRecall": 14.200477326968974
+        },
+        "C3_union": {
+          "EvidenceHit": 1.7899761336515496,
+          "EvidenceRecall": 1.8608029467217846,
+          "AllEvidenceRecall": 1.670644391408116
+        }
+      }
+    },
+    "TB": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.6766109785202864,
+        "EvidenceRecall": 0.5608139838151772,
+        "AllEvidenceRecall": 0.4677804295942721
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.837708830548926,
+        "EvidenceRecall": 0.7391903508848615,
+        "AllEvidenceRecall": 0.6515513126491647
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 19.45107398568019,
+          "EvidenceRecall": 16.346452539769967,
+          "AllEvidenceRecall": 13.842482100238662
+        },
+        "C3_union": {
+          "EvidenceHit": 1.5513126491646712,
+          "EvidenceRecall": 1.8065900553967174,
+          "AllEvidenceRecall": 1.7899761336515496
+        }
+      }
+    }
+  },
+  "complementarity": {
+    "D0": {
+      "ComplementaryHit_count": 92,
+      "ComplementaryHitRate": 0.10978520286396182,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 92,
+      "ConditionalComplementaryHitRate": 0.25770308123249297,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 98
+    },
+    "PA": {
+      "ComplementaryHit_count": 128,
+      "ComplementaryHitRate": 0.15274463007159905,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 128,
+      "ConditionalComplementaryHitRate": 0.3585434173669468,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 147
+    },
+    "TB": {
+      "ComplementaryHit_count": 126,
+      "ComplementaryHitRate": 0.15035799522673032,
+      "conditional_population_n": 357,
+      "ConditionalComplementaryHit_count": 126,
+      "ConditionalComplementaryHitRate": 0.35294117647058826,
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT": 146
+    }
+  },
+  "non_R0": {
+    "PA": {
+      "D0_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "arm_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "delta_pp": {
+        "EvidenceHit": 0.0,
+        "EvidenceRecall": 0.0,
+        "AllEvidenceRecall": 0.0
+      },
+      "maximum_regression_pp": 0
+    },
+    "TB": {
+      "D0_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "arm_union": {
+        "n": 640,
+        "EvidenceHit": 0.8234375,
+        "EvidenceRecall": 0.7237966460622711,
+        "AllEvidenceRecall": 0.634375
+      },
+      "delta_pp": {
+        "EvidenceHit": 0.0,
+        "EvidenceRecall": 0.0,
+        "AllEvidenceRecall": 0.0
+      },
+      "maximum_regression_pp": 0
+    }
+  },
+  "selection": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "gates": {
+      "PA": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": false,
+        "F": false,
+        "G": false,
+        "H": true,
+        "I": true,
+        "J": true
+      },
+      "TB": {
+        "A": true,
+        "B": true,
+        "C": true,
+        "D": true,
+        "E": false,
+        "F": false,
+        "G": false,
+        "H": true,
+        "I": true,
+        "J": true
+      }
+    },
+    "eligible": {
+      "PA": false,
+      "TB": false
+    },
+    "winner": null,
+    "interpretation": "OCR_RECOVERS_TEXT_BUT_NOT_ENOUGH_SYSTEM_GAIN",
+    "decision": "TEXT_A3_V2_P1E_OCR_NO_MEANINGFUL_SYSTEM_GAIN",
+    "recommended_next_milestone": "RETAIN_CURRENT_FROZEN_TEXT_PIPELINE_AND_STOP_OCR_QUALITY_RESEARCH"
+  },
+  "engineering": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "Paddle": {
+      "device": "gpu:0",
+      "CPU_fallback_count": 0,
+      "OOM_count": 0,
+      "CUDA_exception_count": 0,
+      "process_crash_count": 0,
+      "cuDNN_warning_occurrences": 1,
+      "compiled_cuDNN": "9.9",
+      "runtime_cuDNN": "9.5",
+      "internal_default_max_side_resize_log_observed": true,
+      "runtime": {
+        "n": 366,
+        "mean": 1.1187150311473444,
+        "median": 1.0593489999992016,
+        "p95": 2.2199315000034403,
+        "min": 0.5937169999961043,
+        "max": 4.50267910000548
+      }
+    },
+    "Tesseract": {
+      "device": "CPU",
+      "runtime": {
+        "n": 366,
+        "mean": 0.6253675472677069,
+        "median": 0.5167534499996691,
+        "p95": 1.4224774000031175,
+        "min": 0.2678396999981487,
+        "max": 2.676804799993988
+      }
+    },
+    "network_attempts": 0,
+    "quality_retries": 0,
+    "runtime_retries": 0
+  },
+  "storage": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "repo_artifact_bytes": 9115710,
+    "D_transient_render_cache_bytes": 302012829,
+    "D_embedding_bytes": 3211520,
+    "heavy_root": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr1"
+  },
+  "calls": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "benchmark_OCR_calls": {
+      "Paddle": 366,
+      "Tesseract": 366,
+      "total": 732,
+      "retries": 0,
+      "failures": 0
+    },
+    "BGE": {
+      "query_texts_encoded": 838,
+      "OCR_chunk_texts_encoded": 784,
+      "native_chunk_embeddings_reused": 8214,
+      "native_document_embedding_rebuilds": 0,
+      "query_encode_seconds": 1.0221512999996776
+    },
+    "OpenAI": 0,
+    "GPT": 0,
+    "Qwen": 0,
+    "Ollama": 0,
+    "ColPali": 0,
+    "reader_calls": 0
+  },
+  "acceptance": {
+    "schema_version": 1,
+    "status": "PASS",
+    "required_check_count": 103,
+    "passed": 103,
+    "failed": 0,
+    "checks": [
+      {
+        "id": 1,
+        "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_LINEAGE.json",
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_PREREGISTRATION.json",
+        "pass": true
+      },
+      {
+        "id": 3,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_input_verification.json",
+        "pass": true
+      },
+      {
+        "id": 4,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engine_lock_verification.json",
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_render_mapping.json",
+        "pass": true
+      },
+      {
+        "id": 6,
+        "name": "required artifact exists: outputs\\paddle_ocr_raw.jsonl",
+        "pass": true
+      },
+      {
+        "id": 7,
+        "name": "required artifact exists: outputs\\tesseract_ocr_raw.jsonl",
+        "pass": true
+      },
+      {
+        "id": 8,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+        "pass": true
+      },
+      {
+        "id": 9,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+        "pass": true
+      },
+      {
+        "id": 10,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_ocr_raw_lock.json",
+        "pass": true
+      },
+      {
+        "id": 11,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_extraction_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 12,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_low_dpi_strata.json",
+        "pass": true
+      },
+      {
+        "id": 13,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+        "pass": true
+      },
+      {
+        "id": 14,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+        "pass": true
+      },
+      {
+        "id": 15,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_chunk_locks.json",
+        "pass": true
+      },
+      {
+        "id": 16,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_dense_embedding_manifest.json",
+        "pass": true
+      },
+      {
+        "id": 17,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_raw_rank_curves.json",
+        "pass": true
+      },
+      {
+        "id": 18,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_r0_recovery.json",
+        "pass": true
+      },
+      {
+        "id": 19,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_candidate_headroom.json",
+        "pass": true
+      },
+      {
+        "id": 20,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_raw_top3_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 21,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_packed_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 22,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_complementarity.json",
+        "pass": true
+      },
+      {
+        "id": 23,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_non_r0_regression.json",
+        "pass": true
+      },
+      {
+        "id": 24,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engine_selection.json",
+        "pass": true
+      },
+      {
+        "id": 25,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_engineering.json",
+        "pass": true
+      },
+      {
+        "id": 26,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_storage.json",
+        "pass": true
+      },
+      {
+        "id": 27,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_call_accounting.json",
+        "pass": true
+      },
+      {
+        "id": 28,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_deviations.json",
+        "pass": true
+      },
+      {
+        "id": 29,
+        "name": "required artifact exists: outputs\\hybrid_v2_text_p1e_ocr1_acceptance.json",
+        "pass": true
+      },
+      {
+        "id": 30,
+        "name": "required artifact exists: outputs\\HYBRID_V2_TEXT_P1E_OCR1_RESULT_LOCK.json",
+        "pass": true
+      },
+      {
+        "id": 31,
+        "name": "required artifact exists: HYBRID_V2_TEXT_P1E_OCR1_SELECTIVE_OCR_REPORT.md",
+        "pass": true
+      },
+      {
+        "id": 32,
+        "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_LINEAGE.json",
+        "pass": true
+      },
+      {
+        "id": 33,
+        "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_PREREGISTRATION.json",
+        "pass": true
+      },
+      {
+        "id": 34,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_input_verification.json",
+        "pass": true
+      },
+      {
+        "id": 35,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engine_lock_verification.json",
+        "pass": true
+      },
+      {
+        "id": 36,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_render_mapping.json",
+        "pass": true
+      },
+      {
+        "id": 37,
+        "name": "required artifact nonempty: outputs\\paddle_ocr_raw.jsonl",
+        "pass": true
+      },
+      {
+        "id": 38,
+        "name": "required artifact nonempty: outputs\\tesseract_ocr_raw.jsonl",
+        "pass": true
+      },
+      {
+        "id": 39,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+        "pass": true
+      },
+      {
+        "id": 40,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+        "pass": true
+      },
+      {
+        "id": 41,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_ocr_raw_lock.json",
+        "pass": true
+      },
+      {
+        "id": 42,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_extraction_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 43,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_low_dpi_strata.json",
+        "pass": true
+      },
+      {
+        "id": 44,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+        "pass": true
+      },
+      {
+        "id": 45,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+        "pass": true
+      },
+      {
+        "id": 46,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_chunk_locks.json",
+        "pass": true
+      },
+      {
+        "id": 47,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_dense_embedding_manifest.json",
+        "pass": true
+      },
+      {
+        "id": 48,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_raw_rank_curves.json",
+        "pass": true
+      },
+      {
+        "id": 49,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_r0_recovery.json",
+        "pass": true
+      },
+      {
+        "id": 50,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_candidate_headroom.json",
+        "pass": true
+      },
+      {
+        "id": 51,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_raw_top3_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 52,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_packed_metrics.json",
+        "pass": true
+      },
+      {
+        "id": 53,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_complementarity.json",
+        "pass": true
+      },
+      {
+        "id": 54,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_non_r0_regression.json",
+        "pass": true
+      },
+      {
+        "id": 55,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engine_selection.json",
+        "pass": true
+      },
+      {
+        "id": 56,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_engineering.json",
+        "pass": true
+      },
+      {
+        "id": 57,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_storage.json",
+        "pass": true
+      },
+      {
+        "id": 58,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_call_accounting.json",
+        "pass": true
+      },
+      {
+        "id": 59,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_deviations.json",
+        "pass": true
+      },
+      {
+        "id": 60,
+        "name": "required artifact nonempty: outputs\\hybrid_v2_text_p1e_ocr1_acceptance.json",
+        "pass": true
+      },
+      {
+        "id": 61,
+        "name": "required artifact nonempty: outputs\\HYBRID_V2_TEXT_P1E_OCR1_RESULT_LOCK.json",
+        "pass": true
+      },
+      {
+        "id": 62,
+        "name": "required artifact nonempty: HYBRID_V2_TEXT_P1E_OCR1_SELECTIVE_OCR_REPORT.md",
+        "pass": true
+      },
+      {
+        "id": 63,
+        "name": "starting OCR-ENV commit exact",
+        "pass": true
+      },
+      {
+        "id": 64,
+        "name": "preregistration commit precedes OCR call 1",
+        "pass": true
+      },
+      {
+        "id": 65,
+        "name": "OCR raw-lock commit precedes BGE analysis",
+        "pass": true
+      },
+      {
+        "id": 66,
+        "name": "R0 identity n=198",
+        "pass": true
+      },
+      {
+        "id": 67,
+        "name": "audited identity n=838",
+        "pass": true
+      },
+      {
+        "id": 68,
+        "name": "non-R0 identity n=640",
+        "pass": true
+      },
+      {
+        "id": 69,
+        "name": "369 mapped pages Paddle",
+        "pass": true
+      },
+      {
+        "id": 70,
+        "name": "369 mapped pages Tesseract",
+        "pass": true
+      },
+      {
+        "id": 71,
+        "name": "366 unique render successes Paddle",
+        "pass": true
+      },
+      {
+        "id": 72,
+        "name": "366 unique render successes Tesseract",
+        "pass": true
+      },
+      {
+        "id": 73,
+        "name": "zero OCR failures Paddle",
+        "pass": true
+      },
+      {
+        "id": 74,
+        "name": "zero OCR failures Tesseract",
+        "pass": true
+      },
+      {
+        "id": 75,
+        "name": "zero OCR retries",
+        "pass": true
+      },
+      {
+        "id": 76,
+        "name": "732 benchmark OCR calls",
+        "pass": true
+      },
+      {
+        "id": 77,
+        "name": "raw lock says no quality metrics observed",
+        "pass": true
+      },
+      {
+        "id": 78,
+        "name": "raw lock says retrieval not started",
+        "pass": true
+      },
+      {
+        "id": 79,
+        "name": "raw lock prohibits post-quality OCR rerun",
+        "pass": true
+      },
+      {
+        "id": 80,
+        "name": "Paddle useful OCR rate gate",
+        "pass": true
+      },
+      {
+        "id": 81,
+        "name": "Tesseract useful OCR rate gate",
+        "pass": true
+      },
+      {
+        "id": 82,
+        "name": "Paddle OCR chunks nonempty",
+        "pass": true
+      },
+      {
+        "id": 83,
+        "name": "Tesseract OCR chunks nonempty",
+        "pass": true
+      },
+      {
+        "id": 84,
+        "name": "native embeddings reused",
+        "pass": true
+      },
+      {
+        "id": 85,
+        "name": "no native embedding rebuild",
+        "pass": true
+      },
+      {
+        "id": 86,
+        "name": "838 frozen queries encoded",
+        "pass": true
+      },
+      {
+        "id": 87,
+        "name": "D0 packed baseline exact",
+        "pass": true
+      },
+      {
+        "id": 88,
+        "name": "D0 Text Hit exact",
+        "pass": true
+      },
+      {
+        "id": 89,
+        "name": "D0 union Hit exact",
+        "pass": true
+      },
+      {
+        "id": 90,
+        "name": "Paddle failure decomposition sums 198",
+        "pass": true
+      },
+      {
+        "id": 91,
+        "name": "Tesseract failure decomposition sums 198",
+        "pass": true
+      },
+      {
+        "id": 92,
+        "name": "Paddle non-R0 regression within gate",
+        "pass": true
+      },
+      {
+        "id": 93,
+        "name": "Tesseract non-R0 regression within gate",
+        "pass": true
+      },
+      {
+        "id": 94,
+        "name": "Paddle complementary gain positive",
+        "pass": true
+      },
+      {
+        "id": 95,
+        "name": "Tesseract complementary gain positive",
+        "pass": true
+      },
+      {
+        "id": 96,
+        "name": "Paddle all ten gates recorded",
+        "pass": true
+      },
+      {
+        "id": 97,
+        "name": "Tesseract all ten gates recorded",
+        "pass": true
+      },
+      {
+        "id": 98,
+        "name": "Paddle correctly ineligible",
+        "pass": true
+      },
+      {
+        "id": 99,
+        "name": "Tesseract correctly ineligible",
+        "pass": true
+      },
+      {
+        "id": 100,
+        "name": "winner is null",
+        "pass": true
+      },
+      {
+        "id": 101,
+        "name": "no reader calls",
+        "pass": true
+      },
+      {
+        "id": 102,
+        "name": "no ColPali calls",
+        "pass": true
+      },
+      {
+        "id": 103,
+        "name": "no external evaluator calls",
+        "pass": true
+      }
+    ]
+  },
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_OCR_DEVELOPMENT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM",
+    "SELECTIVE_OFFLINE_INGESTION_STUDY"
+  ],
+  "stop": true,
+  "artifact_manifest_excluding_result_lock": [
+    {
+      "path": "HYBRID_V2_TEXT_P1E_OCR1_LINEAGE.json",
+      "bytes": 929,
+      "sha256": "9e5a4fe83599bd84dadae9a0320976adc94edeba2853f3bd585a5ae493b4cecc"
+    },
+    {
+      "path": "HYBRID_V2_TEXT_P1E_OCR1_PREREGISTRATION.json",
+      "bytes": 4902,
+      "sha256": "df3d6136800eb8b42269488c4df2af3d5577e82d17bb66d39ad0db50373bc331"
+    },
+    {
+      "path": "HYBRID_V2_TEXT_P1E_OCR1_SELECTIVE_OCR_REPORT.md",
+      "bytes": 5736,
+      "sha256": "151b96cdd2d9c11d4aea02b875ed1560ac6505524f684eaa39a2fdad4243f584"
+    },
+    {
+      "path": "analyze_ocr1.py",
+      "bytes": 25674,
+      "sha256": "989dd27c68d341a83dfb77377d03a1c4c8453bf116ef4ac27e7b2d94bc26df50"
+    },
+    {
+      "path": "finalize_ocr1.py",
+      "bytes": 9178,
+      "sha256": "08213a7eb5dfa5ddf7b05c9ad5eaf9e90a57ea4a1acdebde08b6251b240705fd"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_acceptance.json",
+      "bytes": 13440,
+      "sha256": "40642a64bbc974cfcefbb4426852e610a88dbda4fe3d135718ff33051bf6b71f"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_call_accounting.json",
+      "bytes": 513,
+      "sha256": "8bcd7920d87d0cf8aea72defad86cf88100e05c3a9a036f60e8ae5358c7ec2f9"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_candidate_headroom.json",
+      "bytes": 463,
+      "sha256": "ea3309ad59ae767b77815ad8cf9a284f8a923ea08eea86a5f25bebd9dc63431f"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_chunk_locks.json",
+      "bytes": 787,
+      "sha256": "90ec849b4c7f1aba4a874490b388f0cd4bf4cb4241bd246b3d3845ddb37688e6"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_complementarity.json",
+      "bytes": 989,
+      "sha256": "b007b2f32ae57fcad2ce40769e97359aedc3e93b9062b370a16a49ae710a93da"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_dense_embedding_manifest.json",
+      "bytes": 1700,
+      "sha256": "bf698ca1d61bcb640763d9ebc4a1821324073715c8d169b0e6f905b602a22c3e"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_deviations.json",
+      "bytes": 967,
+      "sha256": "d2a265c66a5e3438431adbf1492e03df155004f4cc40c20b65863863117058f1"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_engine_lock_verification.json",
+      "bytes": 492,
+      "sha256": "318d0def41cc08507bbe0c3cb8dc5ad472476d84b4a718abbc29fe1b0ee34e0a"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_engine_selection.json",
+      "bytes": 790,
+      "sha256": "df943531c7a37775aaeaa11482c7999fb8c47b52b55f5c881c2997679847f0ec"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_engineering.json",
+      "bytes": 918,
+      "sha256": "ca1e5b645d13f06551fbd6fa377eb78cb58720d61538a5f991f8dca368247354"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_extraction_metrics.json",
+      "bytes": 2091,
+      "sha256": "0cb533d679e4d966a1ed875fcd1dd58e8e4867672d93c284f9a2a1fee18fd574"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_input_verification.json",
+      "bytes": 1418,
+      "sha256": "3e736d463ace2ec6e478f0254c6d1343d1aabac31c04a1e5a7bdbef8766cfec2"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_low_dpi_strata.json",
+      "bytes": 453,
+      "sha256": "a54d51aa6c078f6b0e1a55cd6c99a4c3d06f7757f01251ca2ef15691eacfd449"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_non_r0_regression.json",
+      "bytes": 1140,
+      "sha256": "00aa429f4638d5c7c402f0c2d8b5d607a9c8c3f9c7fcdda85d67244a82a5e0df"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_ocr_raw_lock.json",
+      "bytes": 2034,
+      "sha256": "23bbe869f25eb5ff7e015e7cd0c7243b33d1061c7704ee1940269cef5899bdca"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_packed_metrics.json",
+      "bytes": 2395,
+      "sha256": "e08475ecec92ddf08dfa026ddaf097eee43482ef168f02c2d6d4e0fd254bf645"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_paddle_chunk_manifest.jsonl",
+      "bytes": 367778,
+      "sha256": "d148ef2f057530e39bf1a4b397ecc5a7caf149c824ea7034f1810e2107bb8ccf"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_paddle_page_text.jsonl",
+      "bytes": 430867,
+      "sha256": "e7199374ddb64a348520a10769b1ab6d88b3f19e20d92ade5f89acd842bc6cb9"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_r0_failure_decomposition.json",
+      "bytes": 45344,
+      "sha256": "f3f2e9e7158a42f896ac3f56ff26200dda14fb64ddd7bc97dc36ac7a5a7c60bb"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_r0_recovery.json",
+      "bytes": 860,
+      "sha256": "6854624bed99381dcd36763ae1dad7111f71d05b8260a512847cff652f994a81"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_raw_rank_curves.json",
+      "bytes": 7993,
+      "sha256": "683df11380b9606d590dc379a446d2a0c241f4991445b8d8e2e8281c27ec0ad8"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_raw_top3_metrics.json",
+      "bytes": 1257,
+      "sha256": "4e85c91e0668a35844d8793736313f77497bc9469999969662bf643d338924a3"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_render_mapping.json",
+      "bytes": 261136,
+      "sha256": "edbce4112aed2110ad3a18c0e650a57d9a97ec3448ee6ebe4e7e3cb1d30ec23e"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_storage.json",
+      "bytes": 231,
+      "sha256": "896afe9c28b75faa579b136efd6dd64a8c0c54868283892b2ad0a72ebd365c75"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_tesseract_chunk_manifest.jsonl",
+      "bytes": 343975,
+      "sha256": "c634acf49fcf7c1712035f7f615c8469cf2114a51080878e8997825345599954"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_tesseract_page_text.jsonl",
+      "bytes": 402677,
+      "sha256": "fb8e4090d0eeb4117c10e2d90ca98c64cd11539f81dc2ff3284e00b46309ac86"
+    },
+    {
+      "path": "outputs/hybrid_v2_text_p1e_ocr1_transient_render_cache.json",
+      "bytes": 84294,
+      "sha256": "065990b5ebcea2de5d7212d2536622cd9f61d6ea6b03fb8cfa84ae3da050bf90"
+    },
+    {
+      "path": "outputs/paddle_ocr_raw.jsonl",
+      "bytes": 2245485,
+      "sha256": "42dde298ec15d921484f38c1004d0d72e46f033255a492e77959d8f45f75a0ea"
+    },
+    {
+      "path": "outputs/tesseract_ocr_raw.jsonl",
+      "bytes": 4908374,
+      "sha256": "90a85928a3906f3bc7ac80a8db7c7a6d9bfb867be341b337ae90bf82b2722527"
+    },
+    {
+      "path": "run_ocr1.py",
+      "bytes": 19279,
+      "sha256": "4fc48d40c3ed903f26f331c40a871ffbbdcce46791a838c86e0b769238b64f04"
+    }
+  ],
+  "implementation_sha256": {
+    "run_ocr1.py": "4fc48d40c3ed903f26f331c40a871ffbbdcce46791a838c86e0b769238b64f04",
+    "analyze_ocr1.py": "989dd27c68d341a83dfb77377d03a1c4c8453bf116ef4ac27e7b2d94bc26df50",
+    "finalize_ocr1.py": "08213a7eb5dfa5ddf7b05c9ad5eaf9e90a57ea4a1acdebde08b6251b240705fd"
+  },
+  "exact_interpretation": "OCR_RECOVERS_TEXT_BUT_NOT_ENOUGH_SYSTEM_GAIN",
+  "exact_final_decision": "TEXT_A3_V2_P1E_OCR_NO_MEANINGFUL_SYSTEM_GAIN",
+  "exact_recommended_next_milestone": "RETAIN_CURRENT_FROZEN_TEXT_PIPELINE_AND_STOP_OCR_QUALITY_RESEARCH"
+}

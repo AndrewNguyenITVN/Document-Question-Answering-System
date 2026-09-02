@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "gates": {
+    "PA": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true,
+      "E": false,
+      "F": false,
+      "G": false,
+      "H": true,
+      "I": true,
+      "J": true
+    },
+    "TB": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true,
+      "E": false,
+      "F": false,
+      "G": false,
+      "H": true,
+      "I": true,
+      "J": true
+    }
+  },
+  "eligible": {
+    "PA": false,
+    "TB": false
+  },
+  "winner": null,
+  "interpretation": "OCR_RECOVERS_TEXT_BUT_NOT_ENOUGH_SYSTEM_GAIN",
+  "decision": "TEXT_A3_V2_P1E_OCR_NO_MEANINGFUL_SYSTEM_GAIN",
+  "recommended_next_milestone": "RETAIN_CURRENT_FROZEN_TEXT_PIPELINE_AND_STOP_OCR_QUALITY_RESEARCH"
+}

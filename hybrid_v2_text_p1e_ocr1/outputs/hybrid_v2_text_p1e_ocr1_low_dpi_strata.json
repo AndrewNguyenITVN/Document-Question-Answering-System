@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_ONLY",
+  "source": "hybrid_v2_text_p1e_ocr_pre\\outputs\\hybrid_v2_text_p1e_ocr_pre_effective_dpi.json",
+  "source_sha256": "b0015d22b469bef2876fa79b29f2c89ac45e5b914321ad454569af2d5db51fc8",
+  "source_summary": {
+    "schema_version": 1,
+    "status": "DESCRIPTIVE_PROXY_ONLY",
+    "n": 334,
+    "render_DPI_not_used_to_upscale_source_metric": true
+  },
+  "quality_selection_use": false
+}

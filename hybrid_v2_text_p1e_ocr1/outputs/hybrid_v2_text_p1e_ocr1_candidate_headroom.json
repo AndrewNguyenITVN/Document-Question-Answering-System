@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "ORACLE_CANDIDATE_HEADROOM",
+  "R0_n": 198,
+  "C3_union_Text_at20": {
+    "PA": {
+      "n": 198,
+      "EvidenceHit": 0.9797979797979798,
+      "EvidenceRecall": 0.9611171236171238,
+      "AllEvidenceRecall": 0.9242424242424242
+    },
+    "TB": {
+      "n": 198,
+      "EvidenceHit": 0.9797979797979798,
+      "EvidenceRecall": 0.9581696081696082,
+      "AllEvidenceRecall": 0.9242424242424242
+    }
+  }
+}

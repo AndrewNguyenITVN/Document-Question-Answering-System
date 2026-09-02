@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_BASELINE_EXACT",
+  "D0_baseline_exact": true,
+  "arms": {
+    "D0": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.4821002386634845,
+        "EvidenceRecall": 0.39734945841747754,
+        "AllEvidenceRecall": 0.32935560859188545
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.8221957040572793,
+        "EvidenceRecall": 0.7211244503308943,
+        "AllEvidenceRecall": 0.6336515513126492
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 0.0,
+          "EvidenceRecall": 0.0,
+          "AllEvidenceRecall": 0.0
+        },
+        "C3_union": {
+          "EvidenceHit": 0.0,
+          "EvidenceRecall": 0.0,
+          "AllEvidenceRecall": 0.0
+        }
+      }
+    },
+    "PA": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.6706443914081146,
+        "EvidenceRecall": 0.5609526577903665,
+        "AllEvidenceRecall": 0.4713603818615752
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.8400954653937948,
+        "EvidenceRecall": 0.7397324797981122,
+        "AllEvidenceRecall": 0.6503579952267303
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 18.85441527446301,
+          "EvidenceRecall": 16.360319937288896,
+          "AllEvidenceRecall": 14.200477326968974
+        },
+        "C3_union": {
+          "EvidenceHit": 1.7899761336515496,
+          "EvidenceRecall": 1.8608029467217846,
+          "AllEvidenceRecall": 1.670644391408116
+        }
+      }
+    },
+    "TB": {
+      "Text": {
+        "n": 838,
+        "EvidenceHit": 0.6766109785202864,
+        "EvidenceRecall": 0.5608139838151772,
+        "AllEvidenceRecall": 0.4677804295942721
+      },
+      "C3_union": {
+        "n": 838,
+        "EvidenceHit": 0.837708830548926,
+        "EvidenceRecall": 0.7391903508848615,
+        "AllEvidenceRecall": 0.6515513126491647
+      },
+      "delta_vs_D0_pp": {
+        "Text": {
+          "EvidenceHit": 19.45107398568019,
+          "EvidenceRecall": 16.346452539769967,
+          "AllEvidenceRecall": 13.842482100238662
+        },
+        "C3_union": {
+          "EvidenceHit": 1.5513126491646712,
+          "EvidenceRecall": 1.8065900553967174,
+          "AllEvidenceRecall": 1.7899761336515496
+        }
+      }
+    }
+  }
+}
