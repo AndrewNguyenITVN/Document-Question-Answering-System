@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE",
+  "population": "FULL1091",
+  "A0_count": 756,
+  "A3_count": 335,
+  "A3_activation_rate": 0.307057745187901,
+  "full": {
+    "n": 1091,
+    "mean_ms": 2920.339092575619,
+    "median_ms": 2139.24,
+    "p50_ms": 2139.24,
+    "p90_ms": 4146.12,
+    "p95_ms": 5664.02,
+    "p99_ms": 8704.63,
+    "max_ms": 8994.82,
+    "std_population_ms": 1456.150624785893,
+    "mean_generation_ms": 2766.5467277726857
+  },
+  "A0_routed": {
+    "n": 756,
+    "mean_ms": 2193.684113756614,
+    "median_ms": 2064.395,
+    "p50_ms": 2064.32,
+    "p90_ms": 2461.6,
+    "p95_ms": 3090.15,
+    "p99_ms": 4201.85,
+    "max_ms": 5996.53,
+    "std_population_ms": 463.55412272674903,
+    "mean_generation_ms": 2040.3295899470897
+  },
+  "A3_routed": {
+    "n": 335,
+    "mean_ms": 4560.193313432836,
+    "median_ms": 3945.89,
+    "p50_ms": 3945.89,
+    "p90_ms": 8122.79,
+    "p95_ms": 8677.0,
+    "p99_ms": 8794.17,
+    "max_ms": 8994.82,
+    "std_population_ms": 1593.6750338169352,
+    "mean_generation_ms": 4405.412865671642
+  },
+  "timing_contract": {
+    "status": "HISTORICAL_READER_E2E_BOUNDARIES_REUSED_WITH_MANDATED_CUDA_SYNCHRONIZATION",
+    "includes": [
+      "image open and RGB conversion",
+      "exact arm message construction",
+      "processor chat-template tokenization and image preparation",
+      "device transfer",
+      "model prefill and deterministic generation",
+      "decode",
+      "reader-path cleanup"
+    ],
+    "excludes": [
+      "model load",
+      "route decision",
+      "retrieval",
+      "quality evaluation"
+    ],
+    "clock": "time.perf_counter",
+    "cuda_sync_before_reader_e2e": true,
+    "cuda_sync_before_generation": true,
+    "cuda_sync_after_generation": true,
+    "cuda_sync_after_reader_e2e": true,
+    "quality_warmup_generations": 0
+  },
+  "quality_authority": {
+    "authority": "FROZEN_OPT1_OFFLINE_REPLAY_ONLY",
+    "A0": {
+      "acc": 0.29138278689636626,
+      "f1": 0.34834328934540887
+    },
+    "A3": {
+      "acc": 0.3165004742563651,
+      "f1": 0.3710393103046938
+    },
+    "P3_T09": {
+      "acc": 0.3121053230802556,
+      "f1": 0.3689507447996881,
+      "delta_vs_A0_acc_pp": 2.0722536183889364,
+      "delta_vs_A0_f1_pp": 2.060745545427922,
+      "delta_vs_A3_acc_pp": -0.4395151176109502,
+      "delta_vs_A3_f1_pp": -0.20885655050056906
+    },
+    "status": "NO_NEW_QUALITY_EVALUATION"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V1_ROUTED_RUNTIME_LOCKED",
+  "created_utc": "2026-09-02T00:19:47.632994+00:00",
+  "final_decision": "HYBRID_V1_ROUTED_RUNTIME_PASS",
+  "secondary_p95_decision": "P95_TARGET_PASS",
+  "labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_ROUTING_OPTIMIZATION",
+    "OUTCOME_GUIDED_POLICY_SELECTION",
+    "NOT_INDEPENDENT_CONFIRMATION"
+  ],
+  "starting_commit": "7052d6bd0fa4d31519eb8e20fb539c1221c80bfd",
+  "preregistration_commit": "45be4a226862251642e1539171b0466a92cf5432",
+  "runtime_raw_lock_commit": "0d053e12f82aed829f14b018559d2314d084b183",
+  "policy_lock_sha256": "c00c2ee988ca67a772c31200428efa3fbdf1449daadd05f46d36a3f9b86da33e",
+  "route_choices_sha256": "f1181145be3ae6530af4668ae4fe41909be43ebe69e7b980f11560cda0f40454",
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "snapshot_path": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "bnb_4bit_compute_dtype": "bfloat16"
+    },
+    "dtype": "bfloat16",
+    "device_map": "auto",
+    "attention_backend": "sdpa",
+    "batch_size": 1,
+    "processor": {
+      "min_pixels": 200704,
+      "max_pixels": 401408
+    },
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "semantic_protocol_sha256": "93b16c935f386af4b17f91fa27fcc3eb5dee31057b55baaa35371f5d353176ac",
+    "A0_wrapper_sha256": "abb51afcd6c48f0857e23e949a0ed606b174b16713a9681bcb07dd17b77429e7",
+    "A3_wrapper_sha256": "c73fb6e53a38ecb2c3305124a48a7a798cff5b247a82a8b6ca7b49396a0d6331"
+  },
+  "actual_runtime": {
+    "schema_version": 1,
+    "status": "COMPLETE",
+    "population": "FULL1091",
+    "A0_count": 756,
+    "A3_count": 335,
+    "A3_activation_rate": 0.307057745187901,
+    "full": {
+      "n": 1091,
+      "mean_ms": 2920.339092575619,
+      "median_ms": 2139.24,
+      "p50_ms": 2139.24,
+      "p90_ms": 4146.12,
+      "p95_ms": 5664.02,
+      "p99_ms": 8704.63,
+      "max_ms": 8994.82,
+      "std_population_ms": 1456.150624785893,
+      "mean_generation_ms": 2766.5467277726857
+    },
+    "A0_routed": {
+      "n": 756,
+      "mean_ms": 2193.684113756614,
+      "median_ms": 2064.395,
+      "p50_ms": 2064.32,
+      "p90_ms": 2461.6,
+      "p95_ms": 3090.15,
+      "p99_ms": 4201.85,
+      "max_ms": 5996.53,
+      "std_population_ms": 463.55412272674903,
+      "mean_generation_ms": 2040.3295899470897
+    },
+    "A3_routed": {
+      "n": 335,
+      "mean_ms": 4560.193313432836,
+      "median_ms": 3945.89,
+      "p50_ms": 3945.89,
+      "p90_ms": 8122.79,
+      "p95_ms": 8677.0,
+      "p99_ms": 8794.17,
+      "max_ms": 8994.82,
+      "std_population_ms": 1593.6750338169352,
+      "mean_generation_ms": 4405.412865671642
+    },
+    "timing_contract": {
+      "status": "HISTORICAL_READER_E2E_BOUNDARIES_REUSED_WITH_MANDATED_CUDA_SYNCHRONIZATION",
+      "includes": [
+        "image open and RGB conversion",
+        "exact arm message construction",
+        "processor chat-template tokenization and image preparation",
+        "device transfer",
+        "model prefill and deterministic generation",
+        "decode",
+        "reader-path cleanup"
+      ],
+      "excludes": [
+        "model load",
+        "route decision",
+        "retrieval",
+        "quality evaluation"
+      ],
+      "clock": "time.perf_counter",
+      "cuda_sync_before_reader_e2e": true,
+      "cuda_sync_before_generation": true,
+      "cuda_sync_after_generation": true,
+      "cuda_sync_after_reader_e2e": true,
+      "quality_warmup_generations": 0
+    },
+    "quality_authority": {
+      "authority": "FROZEN_OPT1_OFFLINE_REPLAY_ONLY",
+      "A0": {
+        "acc": 0.29138278689636626,
+        "f1": 0.34834328934540887
+      },
+      "A3": {
+        "acc": 0.3165004742563651,
+        "f1": 0.3710393103046938
+      },
+      "P3_T09": {
+        "acc": 0.3121053230802556,
+        "f1": 0.3689507447996881,
+        "delta_vs_A0_acc_pp": 2.0722536183889364,
+        "delta_vs_A0_f1_pp": 2.060745545427922,
+        "delta_vs_A3_acc_pp": -0.4395151176109502,
+        "delta_vs_A3_f1_pp": -0.20885655050056906
+      },
+      "status": "NO_NEW_QUALITY_EVALUATION"
+    }
+  },
+  "estimate_vs_actual": {
+    "schema_version": 1,
+    "estimate": {
+      "mean_ms": 2878.763519706691,
+      "median_ms": 2053.02,
+      "p95_ms": 5604.53,
+      "A3_activation_rate": 0.307057745187901
+    },
+    "actual": {
+      "mean_ms": 2920.339092575619,
+      "median_ms": 2139.24,
+      "p95_ms": 5664.02,
+      "A3_activation_rate": 0.307057745187901
+    },
+    "delta": {
+      "mean_ms": 41.57557286892779,
+      "mean_percent": 1.4442163305294284,
+      "median_ms": 86.2199999999998,
+      "p95_ms": 59.49000000000069,
+      "A3_activation_rate": 0.0,
+      "A3_count": 0,
+      "A0_count": 0
+    },
+    "policy_unchanged_after_runtime_observation": true
+  },
+  "cuda": {
+    "schema_version": 1,
+    "peak_allocated_mib": 8395.24,
+    "peak_reserved_mib": 8544.0,
+    "OOM_count": 0,
+    "CPU_offload_count": 0,
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "call_accounting": {
+    "schema_version": 1,
+    "local_reader": {
+      "started_attempts": 1091,
+      "successful": 1091,
+      "failed_attempts": 0,
+      "resume_attempts": 0,
+      "duplicate_completed_calls": 0,
+      "one_selected_arm_per_query": true
+    },
+    "external": {
+      "OpenAI": 0,
+      "GPT_evaluator": 0,
+      "other_external": 0
+    },
+    "quality": {
+      "new_outputs_evaluated": false,
+      "new_ACC_F1": false,
+      "new_p_value_CI": false
+    }
+  },
+  "frozen_quality_authority": {
+    "authority": "FROZEN_OPT1_OFFLINE_REPLAY_ONLY",
+    "A0": {
+      "acc": 0.29138278689636626,
+      "f1": 0.34834328934540887
+    },
+    "A3": {
+      "acc": 0.3165004742563651,
+      "f1": 0.3710393103046938
+    },
+    "P3_T09": {
+      "acc": 0.3121053230802556,
+      "f1": 0.3689507447996881,
+      "delta_vs_A0_acc_pp": 2.0722536183889364,
+      "delta_vs_A0_f1_pp": 2.060745545427922,
+      "delta_vs_A3_acc_pp": -0.4395151176109502,
+      "delta_vs_A3_f1_pp": -0.20885655050056906
+    },
+    "status": "NO_NEW_QUALITY_EVALUATION"
+  },
+  "primary_deployment_gate": {
+    "mean_lte_3000": true,
+    "OOM_zero": true,
+    "CPU_offload_zero": true,
+    "completed_1091": true,
+    "route_identity_exact": true,
+    "one_arm_per_query": true,
+    "model_config_evidence_exact": true,
+    "pass": true
+  },
+  "artifact_sha256": {
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_runtime_summary.json": "56855761cef0094b26d0f58148e6ce6e2e1deeb3e43c18cbea3cde4a9c430073",
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_latency_comparison.json": "c8daf5f602dcb79d5624c6da920573d744a8612a4968c02648df842e65980969",
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_cuda_summary.json": "0d2643ab51356b510107ea8828d8a5ce24a32db607b91a844e6fd16c194c605c",
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_call_accounting.json": "5042a2e069a8b7c107aa8ba474b510501b140e21afa0873d32241c6b17434d78",
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_deviations.json": "88fd936dcd5d10cbe651c16e455e6b8475461ba0d8e1ca969a90f73e41e83218",
+    "hybrid_v1_opt2/outputs/HYBRID_V1_ROUTED_RUNTIME_RAW_LOCK.json": "f8babd6cd96512737c3758744e5ee67cb564171333ffa807cb563bcc7e2358f9",
+    "hybrid_v1_opt2/outputs/hybrid_v1_opt2_route_identity_preflight.json": "dea74ba744aa684916c32feae8d95c2deb30a9e46af36dfd8e1a811bf1694dac",
+    "hybrid_v1_opt2/HYBRID_V1_OPT2_RUNTIME_PREREGISTRATION.json": "344628de47c8f9bc3d7ee058efea4cf8b57fdf7b1398bcfd80260354ab86d352"
+  },
+  "new_quality_evaluation": false,
+  "stop": true
+}

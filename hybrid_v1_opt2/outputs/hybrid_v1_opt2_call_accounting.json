@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "local_reader": {
+    "started_attempts": 1091,
+    "successful": 1091,
+    "failed_attempts": 0,
+    "resume_attempts": 0,
+    "duplicate_completed_calls": 0,
+    "one_selected_arm_per_query": true
+  },
+  "external": {
+    "OpenAI": 0,
+    "GPT_evaluator": 0,
+    "other_external": 0
+  },
+  "quality": {
+    "new_outputs_evaluated": false,
+    "new_ACC_F1": false,
+    "new_p_value_CI": false
+  }
+}

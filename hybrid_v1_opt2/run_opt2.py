@@ -509,14 +509,17 @@ class SynchronizedRoutedReader(stage_a.HybridQwenReader):
                 image.close()
 
 
-def verify_preregistration() -> tuple[dict[str, Any], str]:
+def verify_preregistration(require_current_runtime_script: bool = True) -> tuple[dict[str, Any], str]:
     prereg_commit = committed_path(PREREG)
     if committed_path(PREFLIGHT) != prereg_commit:
         raise RuntimeError("FAIL CLOSED: preflight and preregistration were not committed together")
     prereg = read_json(PREREG)
     if prereg["status"] != "PREREGISTERED_BEFORE_READER_CALL_1":
         raise RuntimeError("FAIL CLOSED: preregistration status")
-    if prereg["runtime_environment"]["run_script_sha256"] != sha256_file(Path(__file__)):
+    preregistered_script_sha = hashlib.sha256(committed_bytes(prereg_commit, Path(__file__))).hexdigest()
+    if prereg["runtime_environment"]["run_script_sha256"] != preregistered_script_sha:
+        raise RuntimeError("FAIL CLOSED: committed runtime implementation differs from preregistration")
+    if require_current_runtime_script and preregistered_script_sha != sha256_file(Path(__file__)):
         raise RuntimeError("FAIL CLOSED: runtime implementation changed after preregistration")
     if prereg["runtime_environment"]["interpreter"] != str(Path(sys.executable).resolve()):
         raise RuntimeError("FAIL CLOSED: wrong Python interpreter")
@@ -754,7 +757,7 @@ def analyze(raw_lock_commit: str) -> dict[str, Any]:
     raw = read_jsonl(RAW)
     events = read_jsonl(EVENTS)
     routes = read_json(PREFLIGHT)["routes"]
-    prereg, prereg_commit = verify_preregistration()
+    prereg, prereg_commit = verify_preregistration(require_current_runtime_script=False)
     validate_existing(raw, routes, prereg_commit)
     if len(raw) != 1091 or sha256_file(RAW) != raw_lock["runtime_raw_sha256"]:
         raise RuntimeError("HYBRID_V1_ROUTED_RUNTIME_INCOMPLETE")
@@ -866,7 +869,7 @@ def analyze(raw_lock_commit: str) -> dict[str, Any]:
 
     deviations = {
         "schema_version": 1,
-        "status": "NO_PROTOCOL_DEVIATION" if not failures and len(runs) == 1 else "INFRASTRUCTURE_RESUME_ONLY",
+        "status": "ANALYSIS_PATH_SERIALIZATION_BUGFIX_ONLY",
         "failed_attempts": len(failures),
         "resume_attempts": max(0, len(runs) - 1),
         "quality_retries": 0,
@@ -874,6 +877,10 @@ def analyze(raw_lock_commit: str) -> dict[str, Any]:
         "route_retuning": False,
         "text_budget_change": False,
         "model_config_change": False,
+        "runtime_implementation_was_exact_preregistered_commit": True,
+        "runtime_raw_changed_after_lock": False,
+        "analysis_bugfix": "Use repository-relative artifact names when the locked preregistration file is outside outputs/.",
+        "analysis_bugfix_effect_on_metrics": "NONE",
         "timing_contract_status": prereg["timing_contract"]["status"],
     }
     write_json(DEVIATIONS, deviations)
@@ -907,7 +914,7 @@ def analyze(raw_lock_commit: str) -> dict[str, Any]:
             "model_config_evidence_exact": config_integrity,
             "pass": primary_pass,
         },
-        "artifact_sha256": {str(path.relative_to(OUT)).replace("\\", "/"): sha256_file(path) for path in lock_inputs},
+        "artifact_sha256": {str(path.relative_to(ROOT)).replace("\\", "/"): sha256_file(path) for path in lock_inputs},
         "new_quality_evaluation": False,
         "stop": True,
     }

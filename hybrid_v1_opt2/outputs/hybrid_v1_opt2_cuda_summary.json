@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "peak_allocated_mib": 8395.24,
+  "peak_reserved_mib": 8544.0,
+  "OOM_count": 0,
+  "CPU_offload_count": 0,
+  "gpu": "NVIDIA GeForce RTX 3060"
+}

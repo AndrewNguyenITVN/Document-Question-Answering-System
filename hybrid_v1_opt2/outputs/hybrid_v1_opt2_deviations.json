@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "ANALYSIS_PATH_SERIALIZATION_BUGFIX_ONLY",
+  "failed_attempts": 0,
+  "resume_attempts": 0,
+  "quality_retries": 0,
+  "manual_answer_edits": 0,
+  "route_retuning": false,
+  "text_budget_change": false,
+  "model_config_change": false,
+  "runtime_implementation_was_exact_preregistered_commit": true,
+  "runtime_raw_changed_after_lock": false,
+  "analysis_bugfix": "Use repository-relative artifact names when the locked preregistration file is outside outputs/.",
+  "analysis_bugfix_effect_on_metrics": "NONE",
+  "timing_contract_status": "HISTORICAL_READER_E2E_BOUNDARIES_REUSED_WITH_MANDATED_CUDA_SYNCHRONIZATION"
+}
