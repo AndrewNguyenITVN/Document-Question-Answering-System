@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "OPERATIONAL_SELECTION_FROZEN_NO_QUALITY_USE",
+  "created_utc": "2026-09-02T09:12:56.846123+00:00",
+  "maximum_engines": 2,
+  "OCR_A": {
+    "engine": "PaddleOCR",
+    "paddleocr_version": "3.7.0",
+    "paddlepaddle_gpu_version": "3.3.1",
+    "wheel_channel": "https://www.paddlepaddle.org.cn/packages/stable/cu126/",
+    "device_intent": "gpu:0",
+    "language": "en",
+    "ocr_version": "PP-OCRv5",
+    "rationale": [
+      "official Windows-compatible CUDA 12.6 wheel available for Python 3.10",
+      "driver 560.94 exceeds documented Windows CUDA 12.6 minimum 550.54.14",
+      "local model directories and explicit GPU device are supported",
+      "isolated pinning and offline cache verification are possible"
+    ]
+  },
+  "OCR_B": {
+    "engine": "Tesseract",
+    "version": "5.4.0.20240606",
+    "pytesseract_version": "0.3.13",
+    "language": "eng",
+    "execution": "CPU",
+    "config": "--oem 3 --psm 3",
+    "rationale": "simple independent executable baseline"
+  },
+  "rejected_modern_alternative": {
+    "engine": "EasyOCR",
+    "reason": "PaddleOCR satisfies the preregistered preferred operational order; installing a second modern framework would violate the no-framework-zoo rule"
+  },
+  "quality_evidence_used": false,
+  "benchmark_pages_used": 0,
+  "official_references": [
+    "https://www.paddleocr.ai/latest/en/version3.x/paddlepaddle_installation.html",
+    "https://www.paddleocr.ai/main/en/version3.x/installation.html",
+    "https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/OCR.html",
+    "https://github.com/tesseract-ocr/tessdoc/blob/main/Installation.md"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "milestone": "TEXT-A3-V2-P1E-OCR-ENV",
+  "parent_commit": "0b5130b4ae6a31d0c553e938ce1f74a70471b3e8",
+  "parent_tag": "hybrid-v2-text-p1e-ocr-pre-selective-audit-v1",
+  "states": {
+    "V1": "FROZEN",
+    "P0": "FROZEN",
+    "P1C": "FROZEN_NEGATIVE_RESULT",
+    "P1A": "FROZEN_NEGATIVE_RESULT",
+    "P1E0": "FROZEN_NATIVE_HEADROOM_LIMITED",
+    "OCR_PRE": "FROZEN_READY_FOR_SELECTIVE_OCR_PILOT"
+  },
+  "locks": {
+    "V1": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+    "P0": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+    "P1C": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+    "P1A": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966",
+    "P1E0": "8bcbaa55f579c85bdd15a91dd6a4b8246c767baaf51441d04d79992e70af0171",
+    "OCR_PRE": "6fda3cdd7452aa17c989004e40a567999eff6b54ff43a304b63c3555908cd185"
+  }
+}
+

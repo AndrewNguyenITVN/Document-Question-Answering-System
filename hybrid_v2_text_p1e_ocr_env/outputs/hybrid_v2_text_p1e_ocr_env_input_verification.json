@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "created_utc": "2026-09-02T09:12:56.845623+00:00",
+  "parent_commit": "0b5130b4ae6a31d0c553e938ce1f74a70471b3e8",
+  "branch": "hybrid-v2-text-p1e-ocr-env-pinned-local",
+  "frozen_verification": {
+    "locks": {
+      "V1": {
+        "path": "hybrid_v1_opt2\\outputs\\HYBRID_V1_ROUTED_RUNTIME_LOCK.json",
+        "expected_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+        "actual_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+        "pass": true
+      },
+      "P0": {
+        "path": "hybrid_v2_text_p0\\outputs\\HYBRID_V2_TEXT_P0_AUDIT_LOCK.json",
+        "expected_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+        "actual_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+        "pass": true
+      },
+      "P1C": {
+        "path": "hybrid_v2_text_p1c\\outputs\\HYBRID_V2_TEXT_P1C_RESULT_LOCK.json",
+        "expected_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+        "actual_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+        "pass": true
+      },
+      "P1A": {
+        "path": "hybrid_v2_text_p1a\\outputs\\HYBRID_V2_TEXT_P1A_RESULT_LOCK.json",
+        "expected_sha256": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966",
+        "actual_sha256": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966",
+        "pass": true
+      },
+      "P1E0": {
+        "path": "hybrid_v2_text_p1e0\\outputs\\HYBRID_V2_TEXT_P1E0_AUDIT_LOCK.json",
+        "expected_sha256": "8bcbaa55f579c85bdd15a91dd6a4b8246c767baaf51441d04d79992e70af0171",
+        "actual_sha256": "8bcbaa55f579c85bdd15a91dd6a4b8246c767baaf51441d04d79992e70af0171",
+        "pass": true
+      },
+      "OCR_PRE": {
+        "path": "hybrid_v2_text_p1e_ocr_pre\\outputs\\HYBRID_V2_TEXT_P1E_OCR_PRE_LOCK.json",
+        "expected_sha256": "6fda3cdd7452aa17c989004e40a567999eff6b54ff43a304b63c3555908cd185",
+        "actual_sha256": "6fda3cdd7452aa17c989004e40a567999eff6b54ff43a304b63c3555908cd185",
+        "pass": true
+      }
+    },
+    "all_lock_hashes_pass": true,
+    "previous_artifact_changes": [],
+    "previous_artifacts_unchanged": true
+  },
+  "OCR_PRE_population_reference_only": {
+    "R0_samples": 198,
+    "sample_page_instances": 441,
+    "unique_document_pages": 369,
+    "exact_render_unique_pages": 366,
+    "R3_excluded": 8
+  },
+  "heavy_storage": {
+    "root": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env",
+    "drive": "D:\\",
+    "free_bytes_before_setup": 211583299584,
+    "total_bytes": 256042332160
+  },
+  "benchmark_files_opened_for_OCR": 0
+}

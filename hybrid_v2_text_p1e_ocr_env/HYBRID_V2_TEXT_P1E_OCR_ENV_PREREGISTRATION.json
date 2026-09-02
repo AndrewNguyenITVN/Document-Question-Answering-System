@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P1E_OCR_ENV_PREREGISTERED_BEFORE_INSTALLATION",
+  "created_utc": "2026-09-02T09:12:56.846623+00:00",
+  "scientific_labels": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_OCR_DEVELOPMENT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM",
+    "SELECTIVE_OFFLINE_INGESTION_STUDY",
+    "OCR_ENVIRONMENT_ENGINEERING_ONLY",
+    "NO_BENCHMARK_OCR",
+    "NO_QA_OUTCOME_USE"
+  ],
+  "lineage": {
+    "schema_version": 1,
+    "milestone": "TEXT-A3-V2-P1E-OCR-ENV",
+    "parent_commit": "0b5130b4ae6a31d0c553e938ce1f74a70471b3e8",
+    "parent_tag": "hybrid-v2-text-p1e-ocr-pre-selective-audit-v1",
+    "states": {
+      "V1": "FROZEN",
+      "P0": "FROZEN",
+      "P1C": "FROZEN_NEGATIVE_RESULT",
+      "P1A": "FROZEN_NEGATIVE_RESULT",
+      "P1E0": "FROZEN_NATIVE_HEADROOM_LIMITED",
+      "OCR_PRE": "FROZEN_READY_FOR_SELECTIVE_OCR_PILOT"
+    },
+    "locks": {
+      "V1": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+      "P0": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+      "P1C": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+      "P1A": "6518a81527176d09c428112d1068ca35a4ac09fdbc500b9f65814f754d0ae966",
+      "P1E0": "8bcbaa55f579c85bdd15a91dd6a4b8246c767baaf51441d04d79992e70af0171",
+      "OCR_PRE": "6fda3cdd7452aa17c989004e40a567999eff6b54ff43a304b63c3555908cd185"
+    }
+  },
+  "input_verification_sha256": "01dafa917188c44d02f062129dbfe6ae438cafea2a82358b25577b2ea126f5d3",
+  "candidate_selection_sha256": "cc9d9212c866c9b16eaf205b2d10392a36b58fccc2b4424a948a70b3cc76904d",
+  "original_venv_lock_sha256": "801cf312204c7654e1c112ba1b7c7c733c31771f2a6a7d75b630556ffc37a64d",
+  "isolation": {
+    "OCR_environment": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\.venv_ocr",
+    "model_cache": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\paddlex_cache",
+    "tesseract_root": "D:\\LuanVan_OCR\\hybrid_v2_text_p1e_ocr_env\\Tesseract-OCR",
+    "original_environment": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv",
+    "original_environment_mutation_allowed": false
+  },
+  "engines": {
+    "schema_version": 1,
+    "status": "OPERATIONAL_SELECTION_FROZEN_NO_QUALITY_USE",
+    "created_utc": "2026-09-02T09:12:56.846123+00:00",
+    "maximum_engines": 2,
+    "OCR_A": {
+      "engine": "PaddleOCR",
+      "paddleocr_version": "3.7.0",
+      "paddlepaddle_gpu_version": "3.3.1",
+      "wheel_channel": "https://www.paddlepaddle.org.cn/packages/stable/cu126/",
+      "device_intent": "gpu:0",
+      "language": "en",
+      "ocr_version": "PP-OCRv5",
+      "rationale": [
+        "official Windows-compatible CUDA 12.6 wheel available for Python 3.10",
+        "driver 560.94 exceeds documented Windows CUDA 12.6 minimum 550.54.14",
+        "local model directories and explicit GPU device are supported",
+        "isolated pinning and offline cache verification are possible"
+      ]
+    },
+    "OCR_B": {
+      "engine": "Tesseract",
+      "version": "5.4.0.20240606",
+      "pytesseract_version": "0.3.13",
+      "language": "eng",
+      "execution": "CPU",
+      "config": "--oem 3 --psm 3",
+      "rationale": "simple independent executable baseline"
+    },
+    "rejected_modern_alternative": {
+      "engine": "EasyOCR",
+      "reason": "PaddleOCR satisfies the preregistered preferred operational order; installing a second modern framework would violate the no-framework-zoo rule"
+    },
+    "quality_evidence_used": false,
+    "benchmark_pages_used": 0,
+    "official_references": [
+      "https://www.paddleocr.ai/latest/en/version3.x/paddlepaddle_installation.html",
+      "https://www.paddleocr.ai/main/en/version3.x/installation.html",
+      "https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/OCR.html",
+      "https://github.com/tesseract-ocr/tessdoc/blob/main/Installation.md"
+    ]
+  },
+  "network_setup_allowlist": [
+    "official Python package repositories",
+    "official PaddlePaddle CUDA 12.6 wheel channel",
+    "official PaddleOCR/PaddleX model asset hosts",
+    "winget source for UB-Mannheim Tesseract package"
+  ],
+  "network_forbidden": [
+    "remote inference",
+    "cloud OCR",
+    "OpenAI",
+    "dataset upload",
+    "PDF upload",
+    "benchmark image upload",
+    "third-party OCR API"
+  ],
+  "synthetic_contract": {
+    "font": "C:\\Windows\\Fonts\\arial.ttf",
+    "canvas": [
+      1600,
+      600
+    ],
+    "background": "white",
+    "foreground": "black",
+    "strings": [
+      "HYBRID OCR TEST 2026",
+      "Revenue 12.5 million",
+      "Growth 8.3%",
+      "Table A-17"
+    ],
+    "low_resolution_scale": 0.32,
+    "upscale_to_original_canvas": true,
+    "resampling": "Pillow LANCZOS downsample then BICUBIC upscale",
+    "quality_selection": false
+  },
+  "smoke_calls": {
+    "per_engine_online": 2,
+    "per_engine_offline": 2,
+    "images": [
+      "normal",
+      "96_DPI_equivalent"
+    ],
+    "purpose": "execution only"
+  },
+  "offline_verification": {
+    "network_socket_block": true,
+    "local_model_paths_or_cache_only": true,
+    "PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK": "True"
+  },
+  "GPU_verification": {
+    "claim_requires": [
+      "CUDA visible",
+      "paddle compiled with CUDA",
+      "selected device gpu:0",
+      "successful inference",
+      "peak allocator measurement if API available"
+    ]
+  },
+  "future_reference_not_executed": {
+    "R0_samples": 198,
+    "unique_document_pages": 369,
+    "exact_render_unique_pages": 366,
+    "R3_excluded": 8,
+    "canonical_render": "PyMuPDF 1.25.3 full-page 300-DPI RGB alpha=false",
+    "source_DPI_limitation": "dominant-raster subset median approximately 96 DPI"
+  },
+  "success_gate": {
+    "isolated_environment": true,
+    "at_least_one_engine_installed": true,
+    "at_least_one_fully_local_asset_set": true,
+    "at_least_one_offline_synthetic_pass": true,
+    "MMLongBench_OCR_calls": 0,
+    "required_hashes": true
+  },
+  "decisions": {
+    "ready": "TEXT_A3_V2_P1E_OCR_ENV_READY",
+    "failed": "TEXT_A3_V2_P1E_OCR_ENV_SETUP_FAILED",
+    "two": "OCR_ENV_TWO_ENGINE_READY",
+    "one": "OCR_ENV_ONE_ENGINE_READY",
+    "none": "OCR_ENV_NOT_READY"
+  },
+  "next": {
+    "ready": "TEXT-A3-V2-P1E-OCR-1 — SELECTIVE LOCAL OCR EXTRACTION SHOOTOUT",
+    "failed": "TEXT-A3-V2-P1E-OCR-ENV-DEBUG — LOCAL OCR ENVIRONMENT FAILURE ANALYSIS",
+    "auto_launch": false
+  },
+  "firewall": {
+    "MMLongBench_OCR_calls": 0,
+    "MMLongBench_OCR_text_outputs": 0,
+    "OpenAI": 0,
+    "GPT": 0,
+    "Qwen": 0,
+    "Ollama": 0,
+    "BGE": 0,
+    "ColPali": 0,
+    "QA_outcomes": 0,
+    "answer_string_analysis": 0,
+    "benchmark_pages_for_smoke": 0,
+    "quality_selection": 0,
+    "preprocessing_search": 0,
+    "DPI_search": 0,
+    "OCR_parameter_tuning": 0
+  },
+  "analysis_script_sha256": "cc8cebaaba39a8586a6feb5c8b76f20db8fada992f6505e3a99caddfe9b39223",
+  "preregistration_content_sha256": "0c07deda858a9d56ce74f95d19f91462d762912af0fdc2eda886eff7c6071758"
+}
