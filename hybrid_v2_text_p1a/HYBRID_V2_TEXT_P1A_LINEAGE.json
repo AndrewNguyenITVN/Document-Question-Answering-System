@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "track": "TEXT-A3-V2-P1A",
+  "purpose": "BGE-M3 DENSE + SPARSE RETRIEVAL STUDY",
+  "branch": "hybrid-v2-text-p1a-dense-sparse-retrieval",
+  "starting_P1C_commit": "6e605340a320f9a4a9ae9ff19f9fcbbb3fc69c2c",
+  "P1C_result_lock_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+  "P1C_decision": "TEXT_A3_V2_P1C_MULTIVECTOR_NO_MEANINGFUL_GAIN",
+  "P0_final_commit": "8de63f5e9d546e109ebd64b80f691566972a8c6b",
+  "P0_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+  "V1_final_commit": "421a74ec6458b2f2cc344561b9b3c892940fedd4",
+  "V1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "V1_status": "FROZEN",
+  "P0_status": "FROZEN",
+  "P1C_status": "FROZEN_NEGATIVE_RESULT",
+  "previous_artifacts_modified": false,
+  "P1C_multivector_cache_used_for_retrieval": false
+}

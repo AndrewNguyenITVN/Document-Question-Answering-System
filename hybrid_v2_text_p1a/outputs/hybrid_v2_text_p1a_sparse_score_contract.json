@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "CANONICAL_BGE_M3_SPARSE_SCORE_CONTRACT_ESTABLISHED",
+  "inspection_only_before_sparse_encode": true,
+  "library": "FlagEmbedding",
+  "version": "1.4.2",
+  "source_module": "FlagEmbedding.inference.embedder.encoder_only.m3",
+  "class_name": "M3Embedder",
+  "method": "compute_lexical_matching_score",
+  "source_file": "C:\\Users\\Admin\\Documents\\LuanVan\\Code\\b0_bge_m3_test\\.venv\\lib\\site-packages\\FlagEmbedding\\inference\\embedder\\encoder_only\\m3.py",
+  "source_file_sha256": "e795219b34d96340c7adaf4902f771aaca9246448f9d1dd334b1757cb0c1f978",
+  "function_source_sha256": "06561a01b404d90ba4bc7981bd7691e2462566c3328b882003813408743a9073",
+  "formula": "sum(query_weight[token_id] * passage_weight[token_id]) over token IDs present in both sparse dictionaries",
+  "score_direction": "higher_is_better",
+  "token_id_representation": "stringified tokenizer integer token IDs",
+  "weight_dtype": "TO_BE_OBSERVED_AND_PERSISTED_AFTER_ENCODING",
+  "query_max_length": 512,
+  "passage_max_length": 512,
+  "native_method_required_for_scoring": true,
+  "undocumented_formula_invented": false
+}

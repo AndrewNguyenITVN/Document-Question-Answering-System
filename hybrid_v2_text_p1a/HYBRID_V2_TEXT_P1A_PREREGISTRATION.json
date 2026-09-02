@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P1A_PREREGISTERED_BEFORE_FIRST_SPARSE_MODEL_CALL",
+  "created_utc": "2026-09-02T06:24:45.931682+00:00",
+  "scientific_status": [
+    "MMLONGBENCH_BENCHMARK_TUNED",
+    "POST_SELECTION_TEXT_RETRIEVAL_OPTIMIZATION",
+    "EVIDENCE_LABEL_GUIDED_RETRIEVAL_DEVELOPMENT",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_EXTERNAL_GENERALIZATION_CLAIM"
+  ],
+  "lineage": {
+    "P1C_final_commit": "6e605340a320f9a4a9ae9ff19f9fcbbb3fc69c2c",
+    "P1C_result_lock_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+    "P1C_status": "FROZEN_NEGATIVE_RESULT",
+    "P0_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+    "P0_status": "FROZEN",
+    "V1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+    "V1_status": "FROZEN"
+  },
+  "dataset": {
+    "name": "MMLongBench-Doc",
+    "version": "V1",
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "audited_n": 838,
+    "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199"
+  },
+  "corpus": {
+    "dense_cache_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+    "documents": 135,
+    "chunks": 8214,
+    "native_PyMuPDF": true,
+    "page_local": true,
+    "max_tokens": 512,
+    "overlap": 64,
+    "changed": false
+  },
+  "BGE": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "local_snapshot_only": true,
+    "use_fp16_on_CUDA": true,
+    "return_dense": false,
+    "return_sparse": true,
+    "return_colbert_vecs": false,
+    "passage_batch_size": 4,
+    "query_batch_size": 1,
+    "max_lengths": {
+      "passage": 512,
+      "query": 512
+    },
+    "package_upgrade": false
+  },
+  "sparse_score_contract": {
+    "artifact_sha256": "6e0dd5cd5431336a361ab7de750144497a4baf47dd24e8f0715d419b94de9391",
+    "source_file_sha256": "e795219b34d96340c7adaf4902f771aaca9246448f9d1dd334b1757cb0c1f978",
+    "function_source_sha256": "06561a01b404d90ba4bc7981bd7691e2462566c3328b882003813408743a9073",
+    "method": "M3Embedder.compute_lexical_matching_score",
+    "formula": "sum(query_weight[token_id] * passage_weight[token_id]) over token IDs present in both sparse dictionaries",
+    "direction": "higher_is_better"
+  },
+  "retrieval": {
+    "scope": "document_local_exact_associated_document",
+    "sparse_curve_K": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "candidate_oracle": "dense_top20 union sparse_top20 diagnostic only",
+    "reader_receives_candidate_oracle": false
+  },
+  "RRF": {
+    "artifact_sha256": "13325a56d62ce6ccddb78b8fb0d327dc33d9dd6dc49d347f038f5d71f493b20e",
+    "RRF_K": 60,
+    "formula": "w_dense/(60+dense_rank) + w_sparse/(60+sparse_rank)",
+    "policies": {
+      "D0": {
+        "dense": 1.0,
+        "sparse": 0.0,
+        "kind": "DENSE_ONLY"
+      },
+      "S0": {
+        "dense": 0.0,
+        "sparse": 1.0,
+        "kind": "SPARSE_ONLY"
+      },
+      "H1": {
+        "dense": 0.75,
+        "sparse": 0.25,
+        "kind": "WEIGHTED_RRF"
+      },
+      "H2": {
+        "dense": 0.5,
+        "sparse": 0.5,
+        "kind": "WEIGHTED_RRF"
+      },
+      "H3": {
+        "dense": 0.25,
+        "sparse": 0.75,
+        "kind": "WEIGHTED_RRF"
+      }
+    },
+    "tested_policy_order": [
+      "D0",
+      "S0",
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "extra_weight_search": false,
+    "fusion_tie_break": [
+      "better_dense_rank",
+      "better_sparse_rank",
+      "chunk_id_ascending"
+    ],
+    "final_K": 3,
+    "token_cap": 1024
+  },
+  "packing": {
+    "implementation": "exact hybrid_v1_p1.core.rank_and_pack over selected raw top3",
+    "source_sha256": "b38a2c34da848e4a1570ccaf8c70df76540122d658dd74b400812919b9f786ae",
+    "K_text": 3,
+    "Qwen_content_token_cap": 1024,
+    "changed": false
+  },
+  "metrics": {
+    "EvidenceHit": "mean bool(gold intersection predicted)",
+    "EvidenceRecall": "mean |gold intersection predicted|/|gold|",
+    "AllEvidenceRecall": "mean gold subset predicted",
+    "primary_selection_priority": [
+      "final C3 union EvidenceHit",
+      "final C3 union EvidenceRecall",
+      "final C3 union AllEvidenceRecall",
+      "ComplementaryHitRate",
+      "ConditionalComplementaryHitRate",
+      "NEW_GOLD_PAGE_BEYOND_C3_COUNT",
+      "standalone Text EvidenceHit"
+    ]
+  },
+  "eligibility": {
+    "union_hit_delta_min": 0.02,
+    "union_recall_delta_min": 0.02,
+    "union_all_recall_delta_min": 0.02,
+    "complementary_hit_delta_min": 0.02,
+    "standalone_text_hit_max_decrease": 0.01,
+    "unsupported_mutations": 0
+  },
+  "winner_selection": {
+    "union_hit_primary": true,
+    "tie_tolerance_absolute": 0.001,
+    "tie_second": "union AllEvidenceRecall",
+    "tie_third": "ComplementaryHitRate",
+    "final_simplicity_order": [
+      "H1",
+      "H2",
+      "H3",
+      "S0"
+    ],
+    "exactly_one_or_none": true
+  },
+  "interpretation_rule": {
+    "A": "eligible winner exists",
+    "D": "no eligible winner and any candidate standalone packed Text Hit improves >=2pp while its packed union Hit improves <2pp",
+    "B": "otherwise no eligible winner and either Dense20UnionSparse20 Hit improves >=2pp over Dense20 or F1 sparse@20 rescue rate >=20%",
+    "C": "otherwise"
+  },
+  "engineering": {
+    "passage_encoding": true,
+    "query_encoding": true,
+    "document_local_scoring": true,
+    "RRF_family_fusion": true,
+    "new_query_overhead": true,
+    "CUDA": true,
+    "storage": true,
+    "model_load_excluded": true
+  },
+  "calls_planned": {
+    "OpenAI": 0,
+    "GPT": 0,
+    "Qwen": 0,
+    "ColPali": 0,
+    "multivector": 0,
+    "dense_rebuild": 0,
+    "sparse_passage_encodes": 8214,
+    "sparse_query_encodes": 838,
+    "external_payloads": 0
+  },
+  "firewall": {
+    "QA_outcomes": false,
+    "ACC_F1": false,
+    "OpenAI": false,
+    "Qwen": false,
+    "multi_vector": false,
+    "cross_encoder": false,
+    "OCR": false,
+    "layout_extraction": false,
+    "new_chunks": false,
+    "page_balancing": false,
+    "reader_K_increase": false,
+    "token_budget_increase": false
+  },
+  "analysis_script_sha256": "542478fa4c38023cbea86d3b119cebfb55ab43d2e273c3efe05fb5b1c9d36df3",
+  "preregistration_content_sha256": "1b45a9c61498b4af9c3608267d2468f6288359205550b1fcee8ea67ea7523683"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "HYBRID_V2_TEXT_P1A_INPUT_VERIFICATION_PASS",
+  "created_utc": "2026-09-02T06:24:41.563080+00:00",
+  "branch": "hybrid-v2-text-p1a-dense-sparse-retrieval",
+  "starting_P1C_commit": "6e605340a320f9a4a9ae9ff19f9fcbbb3fc69c2c",
+  "P1C_result_lock_sha256": "529907c70e2059509761b9c2c46a1550e3eda9282e730e4d4ca599abdc44d910",
+  "P1C_negative_decision": "TEXT_A3_V2_P1C_MULTIVECTOR_NO_MEANINGFUL_GAIN",
+  "P0_audit_lock_sha256": "71fff482698e23866e8af3e3cdc97ec6900f7698b6c2767e997fc39060924673",
+  "V1_runtime_lock_sha256": "eb2adbd748b8c0ebf0e35f20f0459e95f8599727b9e8dee4afde78a554303e09",
+  "dataset": {
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "rows": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "audited_n": 838,
+  "audited_sample_list_sha256": "0edf452b7efc193a642dc0645933d5ed78aedc11f65b7764a2f7f989ce6c7199",
+  "C3_manifest_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+  "BGE": {
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "FlagEmbedding": "1.4.2",
+    "dense_cache_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83",
+    "chunks": 8214,
+    "documents": 135
+  },
+  "baseline": {
+    "current_text": {
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545
+    },
+    "current_union": {
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492
+    },
+    "current_complementarity": {
+      "count": 92,
+      "rate": 0.10978520286396182,
+      "conditional_n": 357,
+      "conditional_rate": 0.25770308123249297,
+      "new_gold_pages": 98
+    },
+    "dense_hit_at3": 0.4880668257756563,
+    "dense_hit_at20": 0.6861575178997613
+  },
+  "previous_artifacts_mutated": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "FIXED_PREREGISTERED_RRF_FAMILY",
+  "RRF_K": 60,
+  "formula": "w_dense/(60+dense_rank) + w_sparse/(60+sparse_rank)",
+  "ranks_one_based": true,
+  "rank_scope": "all chunks within exact associated document",
+  "policies": {
+    "D0": {
+      "dense": 1.0,
+      "sparse": 0.0,
+      "kind": "DENSE_ONLY"
+    },
+    "S0": {
+      "dense": 0.0,
+      "sparse": 1.0,
+      "kind": "SPARSE_ONLY"
+    },
+    "H1": {
+      "dense": 0.75,
+      "sparse": 0.25,
+      "kind": "WEIGHTED_RRF"
+    },
+    "H2": {
+      "dense": 0.5,
+      "sparse": 0.5,
+      "kind": "WEIGHTED_RRF"
+    },
+    "H3": {
+      "dense": 0.25,
+      "sparse": 0.75,
+      "kind": "WEIGHTED_RRF"
+    }
+  },
+  "tested_policy_order": [
+    "D0",
+    "S0",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "extra_weight_search": false,
+  "fusion_tie_break": [
+    "better_dense_rank",
+    "better_sparse_rank",
+    "chunk_id_ascending"
+  ],
+  "sparse_tie_break": [
+    "higher_sparse_score",
+    "chunk_id_ascending"
+  ],
+  "final_K": 3,
+  "token_cap": 1024
+}
