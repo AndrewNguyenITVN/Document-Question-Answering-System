@@ -1,0 +1,9 @@
+{
+  "queries": 320,
+  "mean_ms": 47.587514062490754,
+  "p95_ms": 63.02700000014738,
+  "peak_cuda_allocated_mb": 5733.03466796875,
+  "peak_cuda_reserved_mb": 5998.0,
+  "gold_loaded": false,
+  "external_calls": 0
+}
