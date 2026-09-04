@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "A3_V2_FULL1091_QA_TELEMETRY_COMPLETE_NO_GOLD",
+  "rows": 1091,
+  "model_load": {
+    "model_load_ms": 14780.88,
+    "peak_cpu_rss_mb": 5774.59,
+    "peak_cuda_allocated_mb": 6151.36,
+    "peak_cuda_reserved_mb": 6328.0
+  },
+  "environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  },
+  "latency_ms": {
+    "generation_mean": 4126.614573785518,
+    "generation_p50": 3832.56,
+    "generation_p90": 7926.77,
+    "generation_p95": 8588.89,
+    "generation_p99": 9230.71,
+    "total_pipeline_mean": 4756.933693858845,
+    "total_pipeline_p50": 4667.0,
+    "total_pipeline_p90": 8478.59,
+    "total_pipeline_p95": 9429.49,
+    "total_pipeline_p99": 10087.47
+  },
+  "memory": {
+    "peak_cuda_allocated_mb": 10526.81,
+    "peak_cuda_reserved_mb": 10974.0,
+    "max_allocated_after_qwen_mb": 6094.56,
+    "max_reserved_after_qwen_mb": 6328.0,
+    "oom": 0,
+    "cpu_offload": false
+  },
+  "token_ceiling": {
+    "count": 101,
+    "percentage": 9.25756186984418,
+    "answerability_breakdown": {
+      "answerable": 82,
+      "unanswerable": 19
+    },
+    "subgroup_tag_breakdown_nonexclusive": {
+      "single_page": 50,
+      "text_layout": 33,
+      "chart_figure": 39,
+      "cross_page": 31,
+      "table": 25
+    },
+    "finish_reason_available": false,
+    "interpretation": "Exact 64-token diagnostic; natural stop and length termination cannot be distinguished by the frozen runner."
+  },
+  "failed_requests": 0,
+  "blank_outputs": 0,
+  "quality_retries": 0,
+  "infrastructure_retries": 0,
+  "Qwen_calls": 1091,
+  "external_calls": 0,
+  "gold_loaded": false
+}
