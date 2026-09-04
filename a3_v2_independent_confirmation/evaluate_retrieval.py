@@ -55,10 +55,17 @@ def require(condition: bool, message: str) -> None:
 def committed_sha(path: Path) -> str:
     relative = path.relative_to(ROOT).as_posix()
     subprocess.check_output(["git", "ls-files", "--error-unmatch", relative], cwd=ROOT, stderr=subprocess.STDOUT)
-    blob = subprocess.check_output(["git", "show", f"HEAD:{relative}"], cwd=ROOT)
-    current = path.read_bytes()
-    require(blob == current, f"Committed file drift: {relative}")
-    return hashlib.sha256(current).hexdigest()
+    # Git may normalize CRLF working-tree JSON to LF in the committed blob on
+    # Windows. `git diff --exit-code` is the authoritative no-drift check;
+    # scientific locks continue to hash the exact working-tree bytes.
+    completed = subprocess.run(
+        ["git", "diff", "--exit-code", "HEAD", "--", relative],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    require(completed.returncode == 0, f"Committed file drift: {relative}")
+    return sha_file(path)
 
 
 def percentile(values: list[float], probability: float) -> float:
