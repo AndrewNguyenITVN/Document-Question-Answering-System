@@ -110,7 +110,12 @@ def verify_committed(path: Path) -> str:
     ).strip()
     require(bool(commit), f"No commit found for {relative}")
     committed = subprocess.check_output(["git", "show", f"{commit}:{relative}"], cwd=ROOT)
-    require(committed == path.read_bytes(), f"Committed bytes drift for {relative}")
+    # Git may materialize CRLF on Windows even when the committed JSON blob uses LF.
+    # Compare parsed JSON so line-ending normalization cannot create a false drift.
+    require(
+        json.loads(committed.decode("utf-8")) == read_json(path),
+        f"Committed JSON content drift for {relative}",
+    )
     return commit
 
 
