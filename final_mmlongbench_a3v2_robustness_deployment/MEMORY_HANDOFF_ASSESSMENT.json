@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "PROCESS_ISOLATED_RERANKER_TO_QWEN_HANDOFF_VERIFIED_WITH_LIMITATION",
+  "created_utc": "2026-09-04T23:08:20.345143+00:00",
+  "reranker_full_pass": {
+    "peak_cuda_allocated_mb": 1181.22216796875,
+    "peak_cuda_reserved_mb": 1450.0,
+    "oom": 0,
+    "process_completed_before_qwen_process": true
+  },
+  "qwen_full_pass": {
+    "peak_cuda_allocated_mb": 10526.81,
+    "peak_cuda_reserved_mb": 10974.0,
+    "allocated_after_request_plateau_mb": 6094.56,
+    "reserved_after_request_plateau_mb": 6328.0,
+    "oom": 0
+  },
+  "same_process_direct_handoff": "NOT_RUN_USER_WAIVED_COLD_START_SEQUENCE",
+  "deployment_requirement": "Keep reranker and Qwen GPU residency mutually exclusive, preferably with process-boundary handoff or an explicit unload/synchronize boundary.",
+  "interpretation": "The full reranker pass and the full Qwen pass both completed on the same RTX 3060 in separate sequential processes. Their peaks did not overlap. Same-process unload behavior was not directly measured after the user waived cold-start testing."
+}

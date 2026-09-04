@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "NOT_RUN_USER_WAIVED",
+  "created_utc": "2026-09-04T23:08:20.345143+00:00",
+  "required_trials_in_original_prompt": 5,
+  "completed_measured_trials": 0,
+  "preflight_attempt": {
+    "model_loaded": false,
+    "measurement_created": false,
+    "failure": "JSONL helper treated an embedded Unicode line separator as a record boundary.",
+    "frozen_input_sha256_still_matches": true
+  },
+  "user_instruction": "Cold-start testing may be skipped.",
+  "deployment_effect": "Cold-start latency remains uncharacterized; warm and sustained operation are characterized."
+}

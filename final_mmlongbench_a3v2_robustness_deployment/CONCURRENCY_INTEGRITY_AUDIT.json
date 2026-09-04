@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "CONCURRENCY_2_UNSUPPORTED_OUTPUT_INTEGRITY_FAILURE",
+  "created_utc": "2026-09-04T23:08:20.342638+00:00",
+  "sequential_determinism_control": {
+    "rows": 100,
+    "exact_output_hash_matches": 100,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "concurrency_2": {
+    "rows": 20,
+    "exact_output_hash_matches": 17,
+    "mismatch_count": 3,
+    "mismatches": [
+      {
+        "sample_id": "mmlb-0019-fc0cc7c5f9",
+        "sequential_full_sha256": "4e86abe6fbb253a5d25fd802407618ff7731b162744d7b6685cf446f71506c50",
+        "concurrent_sha256": "cd486c42d4cc425039047f70bfae05f1f80abc9334727ceaddad2f65e75af780"
+      },
+      {
+        "sample_id": "mmlb-0035-9c16a5a561",
+        "sequential_full_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+        "concurrent_sha256": "79bd7d7fd684b399857c582b1b7172ddf277d4fe1b027ec52b28da3ae381e675"
+      },
+      {
+        "sample_id": "mmlb-0095-7c7f713408",
+        "sequential_full_sha256": "2a0919d1df30448d307d50b08cb3e69dd2a52c20f7c77cbdd1881001f817c661",
+        "concurrent_sha256": "fbe794799d844879d67da8e5aac7cc75114174ff031d3239045fbd177456f0e7"
+      }
+    ],
+    "runtime_failures": 0,
+    "oom_failures": 0,
+    "probe_runtime_status": "CONCURRENCY_2_SUPPORTED_FOR_PROBE",
+    "final_integrity_status": "FAIL"
+  },
+  "interpretation": "The frozen greedy sequential control reproduced 100/100 outputs exactly, while shared-model concurrency=2 changed 3/20 outputs. This is an engineering integrity failure even though no OOM or Python exception occurred.",
+  "production_policy": "CONCURRENCY_1_ONLY",
+  "quality_evaluated": false,
+  "gold_loaded": false,
+  "external_calls": 0
+}
