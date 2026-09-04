@@ -1,0 +1,959 @@
+{
+  "schema_version": 1,
+  "status": "DEV_SEALED_NO_GOLD",
+  "dataset": "SciEGQA",
+  "dataset_revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+  "seed": 20260904,
+  "split": "DEV",
+  "documents": 16,
+  "qa": 80,
+  "gold_fields_present": false,
+  "document_keys": [
+    {
+      "category": "cs",
+      "doc_id": "2408.14349"
+    },
+    {
+      "category": "cs",
+      "doc_id": "2501.03254"
+    },
+    {
+      "category": "econ",
+      "doc_id": "2406.05299"
+    },
+    {
+      "category": "econ",
+      "doc_id": "2412.19024"
+    },
+    {
+      "category": "eess",
+      "doc_id": "2412.13786"
+    },
+    {
+      "category": "eess",
+      "doc_id": "2412.20805"
+    },
+    {
+      "category": "math",
+      "doc_id": "2412.12319"
+    },
+    {
+      "category": "math",
+      "doc_id": "2412.12372"
+    },
+    {
+      "category": "physics",
+      "doc_id": "2411.15169"
+    },
+    {
+      "category": "physics",
+      "doc_id": "2412.14319"
+    },
+    {
+      "category": "q-bio",
+      "doc_id": "2411.12087"
+    },
+    {
+      "category": "q-bio",
+      "doc_id": "2412.15227"
+    },
+    {
+      "category": "q-fin",
+      "doc_id": "2411.08145"
+    },
+    {
+      "category": "q-fin",
+      "doc_id": "2412.13101"
+    },
+    {
+      "category": "stat",
+      "doc_id": "2405.20601"
+    },
+    {
+      "category": "stat",
+      "doc_id": "2410.12930"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "sciegqa-0787-a1f1d3e045",
+      "source_index": 787,
+      "doc_id": "2408.14349",
+      "category": "cs",
+      "question": "Based on the figure and paragraph, which shape type must integrate with mobile service operators, and with what numbered interaction?",
+      "question_sha256": "69854679130a8baf8488e9f3f1b5e77b2f7c58c4dada6de9c0c928c223b3e026",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2408.14349_Evaluating_the_Usability_of_Qualified_Electronic_Signatures_Systematized_Use_Cases_and_Design_Paradigms.pdf",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "selection_hash": "0b1e2cef2f1b5c1ba8c15d1ba2a801f9a82498be618728fbd346ccbe06d4cbc7"
+    },
+    {
+      "sample_id": "sciegqa-1325-47da322a77",
+      "source_index": 1325,
+      "doc_id": "2408.14349",
+      "category": "cs",
+      "question": "Among the platform types named in the Platforms paragraph (TSP-owned, institutional TSP-integrated, third-party TSP-integrated), which one corresponds in Table 2 to the only U2/1 web applications design paradigm whose TR/EU status includes “(P)”?",
+      "question_sha256": "ee4689964846cd11b8110f69b24ce894663d710bb30b8cd522b720267009ecd2",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2408.14349_Evaluating_the_Usability_of_Qualified_Electronic_Signatures_Systematized_Use_Cases_and_Design_Paradigms.pdf",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "selection_hash": "163c5dc5dcb9f0f64714f47cf6733e44868c30cbf658918718b172b6b43a1d5b"
+    },
+    {
+      "sample_id": "sciegqa-1326-9c40bfa015",
+      "source_index": 1326,
+      "doc_id": "2408.14349",
+      "category": "cs",
+      "question": "In Table 2, which U3 subcase is 'via TSPs—signed with remote signature,' and in Figure 1, what number labels the direct link from Mobile Service Operators to the user?",
+      "question_sha256": "0c17f1f5637d62c8b217d24f1af20189c808c00bf0381efd7c66b5bbd059287a",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2408.14349_Evaluating_the_Usability_of_Qualified_Electronic_Signatures_Systematized_Use_Cases_and_Design_Paradigms.pdf",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "selection_hash": "1b00e36a4953b8439d40c63b6436ccef3dc22b172093b6770652ce8c7cf917f3"
+    },
+    {
+      "sample_id": "sciegqa-0050-c9ac96dab1",
+      "source_index": 50,
+      "doc_id": "2408.14349",
+      "category": "cs",
+      "question": "Which circled numbers label, in order: trust service providers authorized by regulators, revoking certificates, integrators, and signature creation?",
+      "question_sha256": "297dd93c998afaffb59df891b8c6d5cb97302e7e1d2658bf80b1db3c9f965e92",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2408.14349_Evaluating_the_Usability_of_Qualified_Electronic_Signatures_Systematized_Use_Cases_and_Design_Paradigms.pdf",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "selection_hash": "1f19ba5a3f8d2544516434c8e5f0e290090af95794185f3fceee64eff514e59b"
+    },
+    {
+      "sample_id": "sciegqa-0052-d605138abd",
+      "source_index": 52,
+      "doc_id": "2408.14349",
+      "category": "cs",
+      "question": "Which selected solution has different validity status between Türkiye and the European Union?",
+      "question_sha256": "58620a8ac435bd11a2b9d2f287e4c8ec6853be50e84b5ab9e1ebb7b9a57ddf9c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2408.14349_Evaluating_the_Usability_of_Qualified_Electronic_Signatures_Systematized_Use_Cases_and_Design_Paradigms.pdf",
+      "pdf_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "selection_hash": "22a57dd270b36c105f116ef5c5d261aad4dfa51ce272014f94b90754ba35c5c0"
+    },
+    {
+      "sample_id": "sciegqa-0953-b7b7bda916",
+      "source_index": 953,
+      "doc_id": "2501.03254",
+      "category": "cs",
+      "question": "Using the caption’s mapping of panels to models, what are the maximum Absolute Error colorbar tick labels for the PINN model (a) and the Linear regression model (b)?",
+      "question_sha256": "efefef0a132d48706eeb15a2260964529f6249aa2d5ee6889afa5784555b9f25",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2501.03254_Advanced_Displacement_Magnitude_Prediction_in_Multi-Material_Architected_Lattice_Structure_Beams_Using_Physics_Informed_Neural_Network_Architecture.pdf",
+      "pdf_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "selection_hash": "02619d6a6c536b1c8285c7ce1f10fab6dbf5a8914d6a415da2105124ee98de88"
+    },
+    {
+      "sample_id": "sciegqa-0283-425a605a60",
+      "source_index": 283,
+      "doc_id": "2501.03254",
+      "category": "cs",
+      "question": "Which equation number is cited for the boundary conditions, and what do they represent regarding x?",
+      "question_sha256": "40b2454397faacf87324e21ae79d2cffb6e8986241d513e647e3b265ee74069d",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2501.03254_Advanced_Displacement_Magnitude_Prediction_in_Multi-Material_Architected_Lattice_Structure_Beams_Using_Physics_Informed_Neural_Network_Architecture.pdf",
+      "pdf_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "selection_hash": "0d9b9f1b1ee5091b47f19fc03e96cab3b15f320c46af936ed3403a0cb9e9ed79"
+    },
+    {
+      "sample_id": "sciegqa-0285-633022b652",
+      "source_index": 285,
+      "doc_id": "2501.03254",
+      "category": "cs",
+      "question": "By how many millimeters does the PINN model’s upper displacement order exceed the Linear Regression model’s maximum displacement?",
+      "question_sha256": "c53a2ed595bc1fabc27985bae69baa430ecf0417d8d4972ce7f586ac249427f1",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2501.03254_Advanced_Displacement_Magnitude_Prediction_in_Multi-Material_Architected_Lattice_Structure_Beams_Using_Physics_Informed_Neural_Network_Architecture.pdf",
+      "pdf_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "selection_hash": "16b2588150603cef9430c19d3e6506278d4741842b7c849db73cc929347a07c1"
+    },
+    {
+      "sample_id": "sciegqa-1417-577173b12f",
+      "source_index": 1417,
+      "doc_id": "2501.03254",
+      "category": "cs",
+      "question": "In the pendulum figure, what is the highest energy value on the colorbar, and in the loss plot, what is the largest epoch shown?",
+      "question_sha256": "041b3d205ede20203158688714149a8d9a7171de9688c897951c78dab9212d30",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2501.03254_Advanced_Displacement_Magnitude_Prediction_in_Multi-Material_Architected_Lattice_Structure_Beams_Using_Physics_Informed_Neural_Network_Architecture.pdf",
+      "pdf_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "selection_hash": "32157a7ecd13d79cbc029e12eeb52e96637a2a736c4e302154420ee21b5ccf7e"
+    },
+    {
+      "sample_id": "sciegqa-0286-b8e36ae403",
+      "source_index": 286,
+      "doc_id": "2501.03254",
+      "category": "cs",
+      "question": "In the last sentence, physical laws are stated by what exact singular phrase?",
+      "question_sha256": "68267601759fc4127d3077fa6d73dd22f087b0a81879da8e7c8423ac6f12eeaa",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/cs/2501.03254_Advanced_Displacement_Magnitude_Prediction_in_Multi-Material_Architected_Lattice_Structure_Beams_Using_Physics_Informed_Neural_Network_Architecture.pdf",
+      "pdf_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "selection_hash": "4e0377423a0a732c9b754dff981a00c6107842e6d5efb81bf8ccad73703cfd15"
+    },
+    {
+      "sample_id": "sciegqa-1313-9f6ea75f50",
+      "source_index": 1313,
+      "doc_id": "2406.05299",
+      "category": "econ",
+      "question": "Under ω=1, what is ℓ, and how does L_t relate to r_t and ℓ_t?",
+      "question_sha256": "fe6fb6298a1230fbded2096da52cf2ed13924376bfff6aa1d2b5d2e17979daf3",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2406.05299_Learning_about_informativeness.pdf",
+      "pdf_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "selection_hash": "088914796714556b688d2306c040e7bb73684c76bc277587c84ed56a751c00c0"
+    },
+    {
+      "sample_id": "sciegqa-0770-855dd85de0",
+      "source_index": 770,
+      "doc_id": "2406.05299",
+      "category": "econ",
+      "question": "Combining Claims 1 and 2, what is the conditioning event inside P_{ω̃,θ̃}[· | ·], and when a_t = b, what inequality does π_{t+1} satisfy?",
+      "question_sha256": "6c110d712ecdef90cb4edca595c1e535e654e7f695fda461e3263974ce1bb3da",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2406.05299_Learning_about_informativeness.pdf",
+      "pdf_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "selection_hash": "1148ccdfc0442101197eb987ee227925691ec0887cfff35580c39fb2f9c756bc"
+    },
+    {
+      "sample_id": "sciegqa-1316-70ce7c5cfb",
+      "source_index": 1316,
+      "doc_id": "2406.05299",
+      "category": "econ",
+      "question": "Given that F_g and F_b are the CDFs of ℓ, in the displayed inequality for −D'_g(−x), which exact term is subtracted from 1/(1−F_b(−x)) inside the parentheses?",
+      "question_sha256": "772cad89ce859f0d66a233f20e76a5ebe7f735a56f2d62cf2b8c662ad2e86ba0",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2406.05299_Learning_about_informativeness.pdf",
+      "pdf_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "selection_hash": "35e537920418ccc19bbcb277bd33d9a79e061fe241556f81b55cb05f52f3e334"
+    },
+    {
+      "sample_id": "sciegqa-0768-85fe4a2e3c",
+      "source_index": 768,
+      "doc_id": "2406.05299",
+      "category": "econ",
+      "question": "When uninformative signals have fatter tails, which learning result follows, and which two outcomes does information uncertainty decouple?",
+      "question_sha256": "54279325d1fd51fd5dc9db04656285541fc481254cb2eed3fa6dc7b23d4582ec",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2406.05299_Learning_about_informativeness.pdf",
+      "pdf_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "selection_hash": "3ce1c821bf7d86b32e6e79d4dabc39e06ab3c9dec48b9e8a0c398216100f2aa6"
+    },
+    {
+      "sample_id": "sciegqa-0026-c551ae63e8",
+      "source_index": 26,
+      "doc_id": "2406.05299",
+      "category": "econ",
+      "question": "In the proof, what explicit expression does Bayes’ rule give for the ratio P0[q_t = q̃] divided by P1[q_t = q̃]?",
+      "question_sha256": "cb6f8d94fa8cd648b3d0ba4be26434818546da9911a58bf3480db97b040b6e2a",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2406.05299_Learning_about_informativeness.pdf",
+      "pdf_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "selection_hash": "47dc430a223cf98c5d28a5e57726cc1c3f5b63cbaa1f3525fa4452db2985303a"
+    },
+    {
+      "sample_id": "sciegqa-0229-ac7746c0ea",
+      "source_index": 229,
+      "doc_id": "2412.19024",
+      "category": "econ",
+      "question": "In Panel (c), approximately what values do H/U and H/V reach, respectively?",
+      "question_sha256": "9cd229273ab180b1172b15f375070ff9b9dfbdbe7dd341a3af95bbaa3b9121e3",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2412.19024_Nonparametric_Estimation_of_Matching_Efficiency_and_Elasticity_in_a_Spot_Gig_Work_Platform_2019-2023.pdf",
+      "pdf_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "selection_hash": "0791d74dc32f1350e17b51b741a754b5bbc14991fea61fa72d09fe1da7db881a"
+    },
+    {
+      "sample_id": "sciegqa-0227-bf3d9131a0",
+      "source_index": 227,
+      "doc_id": "2412.19024",
+      "category": "econ",
+      "question": "Which measure shows similar trends across regions, suggesting lower geographical heterogeneity in spot work?",
+      "question_sha256": "b2713754a379c71663b15236d1b7da60f9968014c4b0620dac6963923d0b92ca",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2412.19024_Nonparametric_Estimation_of_Matching_Efficiency_and_Elasticity_in_a_Spot_Gig_Work_Platform_2019-2023.pdf",
+      "pdf_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "selection_hash": "0b29b6a598df067114973c8cf2c9215d364c98cc3bdc4f3e98814763decb7df2"
+    },
+    {
+      "sample_id": "sciegqa-1396-13c51ad80c",
+      "source_index": 1396,
+      "doc_id": "2412.19024",
+      "category": "econ",
+      "question": "According to the captions, which figure covers Hello Work part-time and which full-time, and what are their year ranges?",
+      "question_sha256": "6a1409dca7add83095c9bf337404de1abe3beb15c3002534fba684d7b9d71e10",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2412.19024_Nonparametric_Estimation_of_Matching_Efficiency_and_Elasticity_in_a_Spot_Gig_Work_Platform_2019-2023.pdf",
+      "pdf_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "selection_hash": "11026bf2e28aa34e595433738ff3ea64167e023f1be2b60e2c5c46fba2dd93f3"
+    },
+    {
+      "sample_id": "sciegqa-0916-0205f1f004",
+      "source_index": 916,
+      "doc_id": "2412.19024",
+      "category": "econ",
+      "question": "Across the excerpts, what is the baseline month/location for the y-axis values, and which platform shows vacancy elasticity around 0.6?",
+      "question_sha256": "3fe662fb6be01b37d4016c2f3ff917683d9ca9c5e892696fbc51b99c1f3492d9",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2412.19024_Nonparametric_Estimation_of_Matching_Efficiency_and_Elasticity_in_a_Spot_Gig_Work_Platform_2019-2023.pdf",
+      "pdf_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "selection_hash": "19e7cb471e3ec029578300599b980cb60d835e12aba3f98e7a2555120a4230d0"
+    },
+    {
+      "sample_id": "sciegqa-0223-e3bf1926f6",
+      "source_index": 223,
+      "doc_id": "2412.19024",
+      "category": "econ",
+      "question": "Which platform is said to become increasingly effective, and what worker finding rate does it achieve?",
+      "question_sha256": "3e6dab3be2ef6476d738964b82fba50b9caa6af88c2376600927a3e885eb8f56",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/econ/2412.19024_Nonparametric_Estimation_of_Matching_Efficiency_and_Elasticity_in_a_Spot_Gig_Work_Platform_2019-2023.pdf",
+      "pdf_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "selection_hash": "21d15ade415e3735d1fbaba8ad93d3714d6e6b70f11cda3c34ab6ef0726bbb7f"
+    },
+    {
+      "sample_id": "sciegqa-0151-2eeb9d10d0",
+      "source_index": 151,
+      "doc_id": "2412.13786",
+      "category": "eess",
+      "question": "Which task displays orange notes in the staff and uses an orange label?",
+      "question_sha256": "7e9fbc595ff4e559e5041dd81affb006b5d64892898104d0c7c1c75f27d67b87",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.13786_SongEditor_Adapting_Zero-Shot_Song_Generation_Language_Model_as_a_Multi-Task_Editor.pdf",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "selection_hash": "032c2923a91d07cfe8f39b3d6fe81738702f2780c9fbc3b00501fc99895dbe35"
+    },
+    {
+      "sample_id": "sciegqa-0867-57ca3de6d2",
+      "source_index": 867,
+      "doc_id": "2412.13786",
+      "category": "eess",
+      "question": "By how much does Musicality exceed Quality for GT(restore), and from which layer are representations taken to compute FAD?",
+      "question_sha256": "d2ad1ef5132493bd7fb6ceeaa5310a0129443f521ec157f9a78ea9d7d402426a",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.13786_SongEditor_Adapting_Zero-Shot_Song_Generation_Language_Model_as_a_Multi-Task_Editor.pdf",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "selection_hash": "084848641aff20d0e675f02f59a62958073fc8419a89e0a2a0c7ac59cf78e565"
+    },
+    {
+      "sample_id": "sciegqa-0868-d0e9831275",
+      "source_index": 868,
+      "doc_id": "2412.13786",
+      "category": "eess",
+      "question": "Using the paragraph and Figure 5, which bracketed tags in the Lyrics row receive the addition operation, and which tag denotes tokens inserted by repetition?",
+      "question_sha256": "b2632dfca8242c59806e586e947bef14a59d107bd4de1cbaf39c79a9a4262211",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.13786_SongEditor_Adapting_Zero-Shot_Song_Generation_Language_Model_as_a_Multi-Task_Editor.pdf",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "selection_hash": "319c77f4c247a83a3e23aacc659ed19f400e495319311e77df17619ba3ece8ca"
+    },
+    {
+      "sample_id": "sciegqa-0157-c047d61b7f",
+      "source_index": 157,
+      "doc_id": "2412.13786",
+      "category": "eess",
+      "question": "According to the crop, Wang et al. are cited with two year suffixes. Which suffix corresponds to language-modeling approaches and which to diffusion approaches?",
+      "question_sha256": "612c83d73b63da79a0633ff18634051b95080b53428586e940a374921530c42f",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.13786_SongEditor_Adapting_Zero-Shot_Song_Generation_Language_Model_as_a_Multi-Task_Editor.pdf",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "selection_hash": "4c6f9690a931102c91883d058b2e4c530ac0b26ac2d89f44a35ba337821a85c9"
+    },
+    {
+      "sample_id": "sciegqa-0865-4b4f7512bb",
+      "source_index": 865,
+      "doc_id": "2412.13786",
+      "category": "eess",
+      "question": "In the table’s pure-generation setting (no context), what is the Quality MOS difference between vocal-only and accompaniment-only inputs, and which is higher?",
+      "question_sha256": "0109ecc415e5c7480d1ceb868fd724a6b9c3b2bb5dd58ae179bcb5d0874a1cbe",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.13786_SongEditor_Adapting_Zero-Shot_Song_Generation_Language_Model_as_a_Multi-Task_Editor.pdf",
+      "pdf_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "selection_hash": "5c0a36cdbfe256b913368ee63b4341c4ce76eaf8b9dba74505e80f8caff81ae2"
+    },
+    {
+      "sample_id": "sciegqa-0267-e3dfc40138",
+      "source_index": 267,
+      "doc_id": "2412.20805",
+      "category": "eess",
+      "question": "In the summarized contributions, which numbered item covers the context-agnostic phoneme memory bank, and exactly what two aspects does it enhance?",
+      "question_sha256": "516a927af831a2496d5140fd8c1ead10c6280960cbcffef8e0616ccb9cb27ca6",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "selection_hash": "045b8b0e808e2b7c0e355fc27ace4664de972a1d29174d88cc9db81598ddecc7"
+    },
+    {
+      "sample_id": "sciegqa-0940-33bb85f263",
+      "source_index": 940,
+      "doc_id": "2412.20805",
+      "category": "eess",
+      "question": "Among TA-enrolled methods in Table I, which achieves the highest LPH AUC(%), and what is the dimensionality of the similarity matrix M^{at} used for self-attention?",
+      "question_sha256": "8769c327561aa3d06e12fb28c458d5bd0f65d42cfdaf6a462d6d842c6e4a4b0c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "selection_hash": "17cadc09dff035941c677bf58896cc71c6adff80b103f170b292b715c59d7d00"
+    },
+    {
+      "sample_id": "sciegqa-1410-5362977518",
+      "source_index": 1410,
+      "doc_id": "2412.20805",
+      "category": "eess",
+      "question": "Among methods with text enrollment (EM = T) that use data augmentation (*), what is the range (maximum minus minimum) of their LPE EER(%) values?",
+      "question_sha256": "8621f6701e356584bae79ed317b215309de1f6f5a7344f825fe8eccba7f4f2de",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "selection_hash": "348e43dbdad3d59eb0b870b1ae328e7cef0dfe432893eca80a70fa752c288641"
+    },
+    {
+      "sample_id": "sciegqa-0264-6c1893a413",
+      "source_index": 264,
+      "doc_id": "2412.20805",
+      "category": "eess",
+      "question": "Which similarity metric produces the similarity matrix, and what are the query, key, and value inputs to the self-attention that yields E^{at}?",
+      "question_sha256": "4a37fd341f78b60aab67471dfacaf9013a2f50ae7c3177a2d144c75ed894b3fc",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "selection_hash": "457ae0fa83aed19963274039bcf4a132d651c03827284288beef3427e04a969e"
+    },
+    {
+      "sample_id": "sciegqa-0941-9a535f16ed",
+      "source_index": 941,
+      "doc_id": "2412.20805",
+      "category": "eess",
+      "question": "In Eq. (2) for L_claa, what operation does sim(·,·) represent according to the 'CS' legend in Fig. 1?",
+      "question_sha256": "9778f1e2a25cc981fe063ccac81235db207d0ca94129ccad7d4b2ec60ccada37",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/eess/2412.20805_Phoneme-Level_Contrastive_Learning_for_User-Defined_Keyword_Spotting_with_Flexible_Enrollment.pdf",
+      "pdf_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "selection_hash": "474624e3779b7d064d7b700eb6ab1654e2e90b766d41e923e91af2266b747cfb"
+    },
+    {
+      "sample_id": "sciegqa-0326-5909c8f78f",
+      "source_index": 326,
+      "doc_id": "2412.12319",
+      "category": "math",
+      "question": "According to equation (2.2), what limit defines P_{t,ℓ}?",
+      "question_sha256": "6a9e766ecf6d48cbe7841a6328bfb37a2d741ce82a244ef4e134271e340c508b",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12319_The_Critical_Beta-splitting_Random_Tree_IV_Mellin_analysis_of_Leaf_Height.pdf",
+      "pdf_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "selection_hash": "0045d50dc161b3a39f3b1ceff73a38115c262d1d93a5f98f217f20bb9e2df688"
+    },
+    {
+      "sample_id": "sciegqa-0989-1cccd409d3",
+      "source_index": 989,
+      "doc_id": "2412.12319",
+      "category": "math",
+      "question": "Across the two crops, which equation numbers respectively present the same kernel (·)^{j−1}(1−·)^{n−j} as an integral against dΥ(x) and as an expectation in P_{t,1}?",
+      "question_sha256": "04f49029b1df52dbbf41e31ff8d84a22096a4534c70b8bc4fd5f21f10a0f6ccd",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12319_The_Critical_Beta-splitting_Random_Tree_IV_Mellin_analysis_of_Leaf_Height.pdf",
+      "pdf_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "selection_hash": "05a9a85261190830b5803c54ef1a3376956e25d919cfd5308575d1af743c5b81"
+    },
+    {
+      "sample_id": "sciegqa-0982-bf91edfd50",
+      "source_index": 982,
+      "doc_id": "2412.12319",
+      "category": "math",
+      "question": "In the harmonic descent (HD) chains, which of D_n or L_n is defined by an infimum, and to which time version of the chain does it correspond?",
+      "question_sha256": "088f980be0d84f387b1ab590fb7078eb815cbe7f57a978d7e320584093bcdefc",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12319_The_Critical_Beta-splitting_Random_Tree_IV_Mellin_analysis_of_Leaf_Height.pdf",
+      "pdf_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "selection_hash": "05c32d53270c7616620d123ee39d6ba5eac024a0f493d71dc90d27ed0b669be2"
+    },
+    {
+      "sample_id": "sciegqa-0986-17b88e2cc6",
+      "source_index": 986,
+      "doc_id": "2412.12319",
+      "category": "math",
+      "question": "Using the crops, what is the scalar factor in (10.1) and, after y=log x in the proof, what F(y) makes f~(σ+iτ)=F^(τ)?",
+      "question_sha256": "3faeea5aae1080eac6903ee840637e5f8d7ea04926618f72db51f40d70b33918",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12319_The_Critical_Beta-splitting_Random_Tree_IV_Mellin_analysis_of_Leaf_Height.pdf",
+      "pdf_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "selection_hash": "08cac355b0e74ceb299800c726463a25681f9251c0c955461d3f0da5b0e3a635"
+    },
+    {
+      "sample_id": "sciegqa-0988-5690dcd32e",
+      "source_index": 988,
+      "doc_id": "2412.12319",
+      "category": "math",
+      "question": "What is the ratio of the coefficient of −log x in h0(x) (11.18) to the coefficient of h_{n−1}^2 in E[D_n^2] (11.14)?",
+      "question_sha256": "5255bf76c49cb27f65e9751e758e5ed1e734153587302afcb13d73cbab02a435",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12319_The_Critical_Beta-splitting_Random_Tree_IV_Mellin_analysis_of_Leaf_Height.pdf",
+      "pdf_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "selection_hash": "258abeda3b7842ad512395a5f065114272f8ae6a8d7296c0dfe7eb1103627c99"
+    },
+    {
+      "sample_id": "sciegqa-0343-28cf332863",
+      "source_index": 343,
+      "doc_id": "2412.12372",
+      "category": "math",
+      "question": "In Remark 3.6, replacing what object yields K_{L,m}(f) satisfying Mahler’s conjecture, and in what dimension?",
+      "question_sha256": "40e04c368ec3cb90a052f0152137e90607c8d64efda62ae3fb8c248fbea38862",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12372_On_Mahlers_conjecture_for_even_s-concave_functions_in_dimensions_1_and_2.pdf",
+      "pdf_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "selection_hash": "2325673b0927a332bedb1694b6ea10a17a003964bae7ecee78c0f3841c42f616"
+    },
+    {
+      "sample_id": "sciegqa-1441-f6758fa205",
+      "source_index": 1441,
+      "doc_id": "2412.12372",
+      "category": "math",
+      "question": "Using the s<0 reformulation of Conjecture 1.2 and Theorem 4.2, what is the explicit expression for M f(y) and the value of Q_m(1+I_{[-1,1]})?",
+      "question_sha256": "dd4819c68994a10a14c24121f50b8dc3d0c40296fa3491aeab0c3340dc2b208f",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12372_On_Mahlers_conjecture_for_even_s-concave_functions_in_dimensions_1_and_2.pdf",
+      "pdf_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "selection_hash": "25069d65c4fbc7ebe95d349071c2b5966e86a4fd65b40032fe14712f352c7cc8"
+    },
+    {
+      "sample_id": "sciegqa-0994-c081c6a80f",
+      "source_index": 994,
+      "doc_id": "2412.12372",
+      "category": "math",
+      "question": "Given −1/n < s = −1/m < 0, express the number of equal-volume pieces in the partition of C_{m−2}^∞(f) as a power of 2 in terms of s.",
+      "question_sha256": "e564452147230cdbeda35c5e9870d2a69c4e450a2acce9c639558a7080e9e38c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12372_On_Mahlers_conjecture_for_even_s-concave_functions_in_dimensions_1_and_2.pdf",
+      "pdf_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "selection_hash": "28fa9432934b5ad9af1f6172d6a61d8a246206ee229a798fcfb4a467d46ee8da"
+    },
+    {
+      "sample_id": "sciegqa-0338-f8a1cfa01b",
+      "source_index": 338,
+      "doc_id": "2412.12372",
+      "category": "math",
+      "question": "In the reformulations of Conjecture 1.2, which operator is applied to f in the s>0 case, and what is the exact formula given for Mf(y)?",
+      "question_sha256": "d16acab7281147611d8178477dd5769bd964a3ab46b97824262dbccc0624aa0d",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12372_On_Mahlers_conjecture_for_even_s-concave_functions_in_dimensions_1_and_2.pdf",
+      "pdf_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "selection_hash": "36ad8eb05e7d588ac43aa3591c5c120a4fc5b76fe1dc564417c7207a5aa2e7b6"
+    },
+    {
+      "sample_id": "sciegqa-0993-b901532cc8",
+      "source_index": 993,
+      "doc_id": "2412.12372",
+      "category": "math",
+      "question": "In inequality (2.2), what explicit value is Q_m(1 + I_{[-1,1]^n}) set equal to, and, from Lemma 2.1, what is supp Lf in terms of supp f?",
+      "question_sha256": "b1f054e724d94fafbf51269385e8606a17c0803f33874a70bbb3763fd5bdc4c1",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/math/2412.12372_On_Mahlers_conjecture_for_even_s-concave_functions_in_dimensions_1_and_2.pdf",
+      "pdf_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "selection_hash": "38e53717c7d6b479ff5b58643aa097720026fd31d1982bf211eca7e03e83b8db"
+    },
+    {
+      "sample_id": "sciegqa-0410-7f736b72bf",
+      "source_index": 410,
+      "doc_id": "2411.15169",
+      "category": "physics",
+      "question": "In φ(x,t) = 1/2[χ1(x−a0,t) − 2χ1(x−a1,t) + χ1(x−a2,t)], what is the overall coefficient multiplying χ1(x−a1,t)?",
+      "question_sha256": "bf013dbcb19b78412424f54d7b868b8d287222ff826865fe0210446762634619",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2411.15169_Exact_solution_of_the_Heat_Equation_for_initial_polynomials_or_splines.pdf",
+      "pdf_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "selection_hash": "0b073d934f45caa409375b18b836dc5d3d9de6880f5e4a5ee654a1f23c471385"
+    },
+    {
+      "sample_id": "sciegqa-0405-9cc474c45f",
+      "source_index": 405,
+      "doc_id": "2411.15169",
+      "category": "physics",
+      "question": "Across the four panels (t=0, 0.1, 0.3, 1), which contour value appears in exactly three of them?",
+      "question_sha256": "92db29be2b60990d2644bfcfba978d75e4a1b51f2b672a644d88ee348d8f69be",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2411.15169_Exact_solution_of_the_Heat_Equation_for_initial_polynomials_or_splines.pdf",
+      "pdf_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "selection_hash": "0caf88b3112ace98250dd832ac420e1d29b24de53056f61cd3cf0a69ae08fdca"
+    },
+    {
+      "sample_id": "sciegqa-1042-93291b96ce",
+      "source_index": 1042,
+      "doc_id": "2411.15169",
+      "category": "physics",
+      "question": "In the figure's panels, what is the inner-to-outer contour density ratio at Time = 10 and at Time = 50?",
+      "question_sha256": "742c0ca03e7d28bbcad0b6eb270d9a93538c004d74770f9e32c3838ef32fed21",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2411.15169_Exact_solution_of_the_Heat_Equation_for_initial_polynomials_or_splines.pdf",
+      "pdf_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "selection_hash": "17838978e6699732d58fadf02e2c5fe7af6f982d228e49c89a61797dd0a78595"
+    },
+    {
+      "sample_id": "sciegqa-0408-b9e005168c",
+      "source_index": 408,
+      "doc_id": "2411.15169",
+      "category": "physics",
+      "question": "According to (16), in alpha_i + 4 alpha_{i-1} + alpha_{i+1} = 6 u_i, which alpha-index has coefficient 4?",
+      "question_sha256": "34c862fd3b87c7aa85a5f69b0f669a638afa166b6048b34551d1cf512213041e",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2411.15169_Exact_solution_of_the_Heat_Equation_for_initial_polynomials_or_splines.pdf",
+      "pdf_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "selection_hash": "3b35517c0b5a80907d1d82796f75f5f53f602d30408ff6f8f92a973f5c1245f8"
+    },
+    {
+      "sample_id": "sciegqa-0409-83d0fdf753",
+      "source_index": 409,
+      "doc_id": "2411.15169",
+      "category": "physics",
+      "question": "According to Eqs. (21)–(22), which two surrounding polynomials have σ=+1, and to what point does C_{i,j} relate?",
+      "question_sha256": "7f023378a784e1fcb7c9e09c6b3954b6cd1ed0f59e544724220c4de33f3070fb",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2411.15169_Exact_solution_of_the_Heat_Equation_for_initial_polynomials_or_splines.pdf",
+      "pdf_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "selection_hash": "3cc2e5ed0cbac3a06b727b0ac54711e450420d7be25bda314325e1abe4573276"
+    },
+    {
+      "sample_id": "sciegqa-1482-ac6908aad6",
+      "source_index": 1482,
+      "doc_id": "2412.14319",
+      "category": "physics",
+      "question": "Across the two paradigms described, which connection-characterizing tensor is 'with respect to G', and which tensor becomes irrelevant to the constitutive relation in isotropic materials?",
+      "question_sha256": "709cd8d0501318ffccf29cc764403b6dcc68844cf38fd3512d9330cc6b02dcfb",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2412.14319_On_material-uniform_elastic_bodies_with_disclinations_and_their_homogenization.pdf",
+      "pdf_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "selection_hash": "0c6c89194a19b8f155c68e5c091fd50ad475481e6be09c76c7a218d48874aa08"
+    },
+    {
+      "sample_id": "sciegqa-0422-85f06c61f0",
+      "source_index": 422,
+      "doc_id": "2412.14319",
+      "category": "physics",
+      "question": "When the archetype is isotropic, what specific object(s) cannot be obtained from E_(M,W,Vol)?",
+      "question_sha256": "5efc9e0d0518c3bd1cd11ff91d3a395f30ba13daf0a03c4d52e103ae2879219e",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2412.14319_On_material-uniform_elastic_bodies_with_disclinations_and_their_homogenization.pdf",
+      "pdf_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "selection_hash": "0dbb6553be0c3a9e74fdaa8445c03d7b9bbf028cf3e1899838526f116ccc00f2"
+    },
+    {
+      "sample_id": "sciegqa-0430-cf2d3f72a9",
+      "source_index": 430,
+      "doc_id": "2412.14319",
+      "category": "physics",
+      "question": "In Definition 2.1, to what set does the energy-density function W map?",
+      "question_sha256": "3b9105038077c6e8f824929d351eae57a24a0bdf37f53d1bfde2d5fe0b9e0798",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2412.14319_On_material-uniform_elastic_bodies_with_disclinations_and_their_homogenization.pdf",
+      "pdf_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "selection_hash": "102c097ff5bb6d198d060b6afcdb1282a42d75174e148581aaf990b37d98fef5"
+    },
+    {
+      "sample_id": "sciegqa-0428-206dee5346",
+      "source_index": 428,
+      "doc_id": "2412.14319",
+      "category": "physics",
+      "question": "In Corollary 4.2(1), the dislocation content of any curve in a body with discrete defects (M, {Uα, Pα}α, W) is either what or what?",
+      "question_sha256": "236a804053460ccd0515a6bb39db3e18fee423ac2a7e9206cfd7918cc1d3e5cd",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2412.14319_On_material-uniform_elastic_bodies_with_disclinations_and_their_homogenization.pdf",
+      "pdf_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "selection_hash": "103759956fc69631d87dc82c3e18216299d12920a3429f6d4ac3e1ea4e517ce8"
+    },
+    {
+      "sample_id": "sciegqa-0429-34d87d6221",
+      "source_index": 429,
+      "doc_id": "2412.14319",
+      "category": "physics",
+      "question": "In Proposition 3.4, which equation number is cited to conclude the bracketed terms belong to G, and in Example 3.5, which two edges are glued?",
+      "question_sha256": "38645b807c7e696fe3d8ab0fbbec0587ec03f65a57873c3a59b22437c4e333b0",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/physics/2412.14319_On_material-uniform_elastic_bodies_with_disclinations_and_their_homogenization.pdf",
+      "pdf_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "selection_hash": "17871d19447a861c064bbc8f9829da2159ca12e65c75f166bbb9a8e44aad268e"
+    },
+    {
+      "sample_id": "sciegqa-0518-3fed5d3c94",
+      "source_index": 518,
+      "doc_id": "2411.12087",
+      "category": "q-bio",
+      "question": "Rounded to two decimals, what is GDLS(Add) divided by GDLS(Del) in Dataset 4?",
+      "question_sha256": "65f19f54f837f2ab19c50a5c94ac3518b347ff8f640d256544e68545b0f659f8",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2411.12087_RatGene_Gene_deletion-addition_algorithms_using_growth_to_production_ratio_for_growth-coupled_production_in_constraint-based_metabolic_networks.pdf",
+      "pdf_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "selection_hash": "0069df9ecdc7b7d7369526525b4247160c7f1bbab3be60832ffc0bef05681606"
+    },
+    {
+      "sample_id": "sciegqa-0517-fdde2d8ed3",
+      "source_index": 517,
+      "doc_id": "2411.12087",
+      "category": "q-bio",
+      "question": "Which dataset shows a GDLS time less than one-tenth of its RatGene time, and what is that GDLS time?",
+      "question_sha256": "c0b35f793934a0b9a67d483dfbb4642bd9e9bec103a9d64b40a109abe3f0833f",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2411.12087_RatGene_Gene_deletion-addition_algorithms_using_growth_to_production_ratio_for_growth-coupled_production_in_constraint-based_metabolic_networks.pdf",
+      "pdf_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "selection_hash": "07c1e4c03d1e8194393dfbf8ffad43b1344c5c74a4c35d8822377c52f7e11d6c"
+    },
+    {
+      "sample_id": "sciegqa-1126-556c487e45",
+      "source_index": 1126,
+      "doc_id": "2411.12087",
+      "category": "q-bio",
+      "question": "In Figure 3’s integrated matrix, the zero block corresponding to Mc rows and Rec columns lies in which quadrant, and in the example what reactions constitute Rec?",
+      "question_sha256": "836b7e9b575fa4277ff5782f4cf1440b968b10e9f92980198b172d7ccf693ca6",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2411.12087_RatGene_Gene_deletion-addition_algorithms_using_growth_to_production_ratio_for_growth-coupled_production_in_constraint-based_metabolic_networks.pdf",
+      "pdf_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "selection_hash": "0f193b0defee3b61e06aab34f840d8e4211495a3a9370221f4d3fde1fbb473e5"
+    },
+    {
+      "sample_id": "sciegqa-1123-b34e7f643f",
+      "source_index": 1123,
+      "doc_id": "2411.12087",
+      "category": "q-bio",
+      "question": "Comparing Figure 5 with the paragraph’s “approximately 50%–65%” claim, by how many percentage points does the closest post-reduction percentage fall below 50%?",
+      "question_sha256": "620de919983da3ae7fb41349c0cad9968922798b23ad37ecad44b73bc36001a6",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2411.12087_RatGene_Gene_deletion-addition_algorithms_using_growth_to_production_ratio_for_growth-coupled_production_in_constraint-based_metabolic_networks.pdf",
+      "pdf_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "selection_hash": "1c757d7c6370c047cdff78cf549aebfa8da58da0286c7f227d094f0c38dff7b3"
+    },
+    {
+      "sample_id": "sciegqa-0519-16cfbe1817",
+      "source_index": 519,
+      "doc_id": "2411.12087",
+      "category": "q-bio",
+      "question": "Using a complementary approach, which two methods significantly improve success ratios, and for which two problems?",
+      "question_sha256": "eb9ee03b9ec283a2dcaaf86a6f13dfd7cb976de102be6112f1678d63875941fe",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2411.12087_RatGene_Gene_deletion-addition_algorithms_using_growth_to_production_ratio_for_growth-coupled_production_in_constraint-based_metabolic_networks.pdf",
+      "pdf_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "selection_hash": "265fe3903d64a4f7a69f2ab9ad29c19fc95ddddee93fea2678a401f00b264f65"
+    },
+    {
+      "sample_id": "sciegqa-0552-9602f544e2",
+      "source_index": 552,
+      "doc_id": "2412.15227",
+      "category": "q-bio",
+      "question": "According to the crop, which algorithms run into scalability issues for larger datasets, and what method do they use?",
+      "question_sha256": "472da852b8ca3336803055a9bcfda2eb89a4f9f64f1a23570219302a6de37002",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2412.15227_Learning_Biomolecular_Models_using_Signal_Temporal_Logic.pdf",
+      "pdf_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "selection_hash": "0865202f53671688506f52eeee1098c554d97eebc0d90f14faffea5e37608761"
+    },
+    {
+      "sample_id": "sciegqa-0551-73786fca3a",
+      "source_index": 551,
+      "doc_id": "2412.15227",
+      "category": "q-bio",
+      "question": "In Eq. (7), what exact fraction is subtracted from ρ*/ρ_best + 1 in L_GA?",
+      "question_sha256": "01c5a6201477aafc0fab4dbedb3677f295fe459e48e142776dd0b353958d534c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2412.15227_Learning_Biomolecular_Models_using_Signal_Temporal_Logic.pdf",
+      "pdf_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "selection_hash": "136bb6751c4a30623d4cb3f45a1bfe6304fbff9fb2ebea7a5ee2da036105a82f"
+    },
+    {
+      "sample_id": "sciegqa-1542-650b02769b",
+      "source_index": 1542,
+      "doc_id": "2412.15227",
+      "category": "q-bio",
+      "question": "In the most robust gene network, which directed edge has affinity 1, and in the referenced STL specification, what constraint is imposed on x5 with its time window?",
+      "question_sha256": "ec0eee95898c22280f04dfde4bf035beb8f8e115e2f32da133e388cf3bb7c46d",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2412.15227_Learning_Biomolecular_Models_using_Signal_Temporal_Logic.pdf",
+      "pdf_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "selection_hash": "1644222ee0d34bf02bb833839c5eaabbf8a99b7010ef7b511bfdedec4758c09b"
+    },
+    {
+      "sample_id": "sciegqa-1157-1373cc9424",
+      "source_index": 1157,
+      "doc_id": "2412.15227",
+      "category": "q-bio",
+      "question": "Whose differentiable robustness formulation is adopted, and in which section is the algorithm described?",
+      "question_sha256": "d005d10a8476bca1e1b73b65d3a3c14b46818d56a591513eb10974f48ec50a31",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2412.15227_Learning_Biomolecular_Models_using_Signal_Temporal_Logic.pdf",
+      "pdf_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "selection_hash": "23937962688704dd4d52c3e8d817a814cc096ef288f4b9672ab939a9850c9b63"
+    },
+    {
+      "sample_id": "sciegqa-0558-1174ed8b41",
+      "source_index": 558,
+      "doc_id": "2412.15227",
+      "category": "q-bio",
+      "question": "According to the paragraph, which method optimizes the ODE parameters when extending to state and input sets, and which approach relaxes the pre-defined species assumption?",
+      "question_sha256": "3d4702562814cd83e97110f1b1754bb91b666ac57880fd7508cd4541e00c9573",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-bio/2412.15227_Learning_Biomolecular_Models_using_Signal_Temporal_Logic.pdf",
+      "pdf_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "selection_hash": "2be499418cfd8938d024a7394d076377271d6e2e3130e8e29844c3e8ca564b89"
+    },
+    {
+      "sample_id": "sciegqa-1177-cd81a41b98",
+      "source_index": 1177,
+      "doc_id": "2411.08145",
+      "category": "q-fin",
+      "question": "According to the Figure 5 caption, what does the light line show, and in Table 1 which estimation period lists ν as 5.45 × 10−5?",
+      "question_sha256": "67e94a0b0ed081cd02587d2a522266ba15b4be687b59949ac4da76ef68ce9eb2",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2411.08145_Automated_Market_Making_the_case_of_Pegged_Assets.pdf",
+      "pdf_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "selection_hash": "07425d723f9d0481cbcd805c208a16c2bd446233e3a6aaa30668262da154a969"
+    },
+    {
+      "sample_id": "sciegqa-1553-bf54b10b97",
+      "source_index": 1553,
+      "doc_id": "2411.08145",
+      "category": "q-fin",
+      "question": "What is the numerical difference between the figure numbers of the USDT/USD price chart and the mean-standard deviation performance plot?",
+      "question_sha256": "1d895812ea29000d472d45d43cd2711a3f623c159f6750a06fc26dac03b26758",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2411.08145_Automated_Market_Making_the_case_of_Pegged_Assets.pdf",
+      "pdf_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "selection_hash": "0f21ff62b9928fe16701057cc962e2dd2d4ef17c210054236837c8527d13b855"
+    },
+    {
+      "sample_id": "sciegqa-0578-5c757a2406",
+      "source_index": 578,
+      "doc_id": "2411.08145",
+      "category": "q-fin",
+      "question": "In the plot's legend, what marker shape denotes the GBM AMM series?",
+      "question_sha256": "50c9d180a9f56a219bc3de0e9349e407083ca3791df7e2d56cf719e1ee82132f",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2411.08145_Automated_Market_Making_the_case_of_Pegged_Assets.pdf",
+      "pdf_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "selection_hash": "19944b4f2752bf0a0a964efc2126ca02e140a4781eca41768e4dd3a3fec16ce1"
+    },
+    {
+      "sample_id": "sciegqa-0584-16cbbfa7ae",
+      "source_index": 584,
+      "doc_id": "2411.08145",
+      "category": "q-fin",
+      "question": "According to the caption, the filtering covers up to what date, and what is the rightmost x-axis tick labeled?",
+      "question_sha256": "3940b927ee33c68aa346e5de67b14897d3c81139b9ab895e642be83339e8183d",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2411.08145_Automated_Market_Making_the_case_of_Pegged_Assets.pdf",
+      "pdf_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "selection_hash": "1f9408e2ed44a9a68d6b3838a5a2a47014b95ab64bf2e5fabb9c4072d57024a4"
+    },
+    {
+      "sample_id": "sciegqa-0582-d67e3e55c0",
+      "source_index": 582,
+      "doc_id": "2411.08145",
+      "category": "q-fin",
+      "question": "In Table 3, which volatility parameters share the same numeric value, and what is that shared value with units?",
+      "question_sha256": "874aeca99883fa80a3af16148b0ac2219953310c8ce1bb45c0e89057aba5dd0e",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2411.08145_Automated_Market_Making_the_case_of_Pegged_Assets.pdf",
+      "pdf_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "selection_hash": "24dbba4094eeec53b2f3194c80bb0b34d5b395fe765b52ab62f79da845ccca1d"
+    },
+    {
+      "sample_id": "sciegqa-1206-3870cdaf4c",
+      "source_index": 1206,
+      "doc_id": "2412.13101",
+      "category": "q-fin",
+      "question": "In the first crop, which acronym names the continuous-time conditions guiding gradient updates, and in the second crop, what year is cited with Merton?",
+      "question_sha256": "1c82f5aca29e041866064cce4ba6bbdc349ac4d99d24d6e1db41596224c4cf9c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2412.13101_Pontryagin-Guided_Policy_Optimization_for_Mertons_Portfolio_Problem.pdf",
+      "pdf_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "selection_hash": "0275637a49c1c01744a7ccbc8eda838525743278adb31b4460d5c750e2a3eca5"
+    },
+    {
+      "sample_id": "sciegqa-0620-65038bae3e",
+      "source_index": 620,
+      "doc_id": "2412.13101",
+      "category": "q-fin",
+      "question": "In the Hamiltonian H, which term multiplies σ(t, X_t, u_t), and how is λ_t^* defined in terms of the optimal value J^*?",
+      "question_sha256": "208d0682c568dde7bcea37664f58239beded1bdf366ba45dd2b8e2a23f9a296a",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2412.13101_Pontryagin-Guided_Policy_Optimization_for_Mertons_Portfolio_Problem.pdf",
+      "pdf_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "selection_hash": "0cd9c6881329480b822e44067c6a526561ec0700d4358d086e0dc0c22a107994"
+    },
+    {
+      "sample_id": "sciegqa-1205-5de55913d7",
+      "source_index": 1205,
+      "doc_id": "2412.13101",
+      "category": "q-fin",
+      "question": "Comparing panels (a) and (b), what are their maximum colorbar values, and by how much is the exact (b) lower?",
+      "question_sha256": "827ca7777476057e187cdfbea8188a04a82170b5e9309513dff0e214b2fbad3e",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2412.13101_Pontryagin-Guided_Policy_Optimization_for_Mertons_Portfolio_Problem.pdf",
+      "pdf_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "selection_hash": "1e8754b397f8ef082e27df9637eef07c1561f25b03ff00e99c71494964a2ea62"
+    },
+    {
+      "sample_id": "sciegqa-1571-fe490d9c42",
+      "source_index": 1571,
+      "doc_id": "2412.13101",
+      "category": "q-fin",
+      "question": "In the augmented objective, the β_C term penalizes |C_φ(t0,X0) − C0^PMP|. In Figure 1, what is the difference between the maximum colorbar values of the learned and exact plots for this corresponding policy?",
+      "question_sha256": "d8fdfe9527b850c3e4320ae7e8834faa53dfe3cbd2765ce9c7d0aee997009c75",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2412.13101_Pontryagin-Guided_Policy_Optimization_for_Mertons_Portfolio_Problem.pdf",
+      "pdf_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "selection_hash": "29b76c84f8d478850eebfbc78a3c29887c28ff3eef2183dc85ac8af58da2af2c"
+    },
+    {
+      "sample_id": "sciegqa-1207-318b088557",
+      "source_index": 1207,
+      "doc_id": "2412.13101",
+      "category": "q-fin",
+      "question": "Which variant omits the Pontryagin alignment term, and after adding the alignment penalty, to what does the scheme converge?",
+      "question_sha256": "e0657bce4bee16217ae391b08751a7e47916b80e8616950d86392f8e479cc567",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/q-fin/2412.13101_Pontryagin-Guided_Policy_Optimization_for_Mertons_Portfolio_Problem.pdf",
+      "pdf_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "selection_hash": "2d14e7d2f69bf724462a2f58186f1f16a0130179bd71712e2b48e89ae5edf2dd"
+    },
+    {
+      "sample_id": "sciegqa-0685-e555d1118d",
+      "source_index": 685,
+      "doc_id": "2405.20601",
+      "category": "stat",
+      "question": "In the final expression for L(T_t), what exponent is applied to (b + B_ℓ) in the denominator of each product term?",
+      "question_sha256": "86ef6b3af4f45d6f1b727b691b394ef0045216c57bef447f7a232a7a3fce3b85",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2405.20601_Bayesian_Nonparametric_Quasi_Likelihood.pdf",
+      "pdf_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "selection_hash": "047cd7f608331f4dda744f3783d529ac9dc62323d5a1c3ea02294d028a03da59"
+    },
+    {
+      "sample_id": "sciegqa-0680-d0f063a04f",
+      "source_index": 680,
+      "doc_id": "2405.20601",
+      "category": "stat",
+      "question": "In Figure 6, what is N, and what is the smallest labeled y-tick for κ?",
+      "question_sha256": "7d88ba8c01f1ed4e94af0020e4313ab69a43e0614ae8e99ad2d6867eb4116e7e",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2405.20601_Bayesian_Nonparametric_Quasi_Likelihood.pdf",
+      "pdf_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "selection_hash": "10ea2affc1bf930cfb4127e725e71050a06985af6cafa796be4a4c93cb948cdb"
+    },
+    {
+      "sample_id": "sciegqa-1252-cea5145ec7",
+      "source_index": 1252,
+      "doc_id": "2405.20601",
+      "category": "stat",
+      "question": "In Table 2, by how much is QMN's Width smaller than BART's, and to what specific 95% interval type does 'Width' refer according to the text?",
+      "question_sha256": "3210fb50d40dcd66d7b6b0d8fc7ef09d2e9137b83ccce862a325386338169bf3",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2405.20601_Bayesian_Nonparametric_Quasi_Likelihood.pdf",
+      "pdf_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "selection_hash": "224ddd72d9ba465b49e39d319101b0c8e33925706f4035970ed5cd3c1e63c622"
+    },
+    {
+      "sample_id": "sciegqa-1249-bc87968bd3",
+      "source_index": 1249,
+      "doc_id": "2405.20601",
+      "category": "stat",
+      "question": "According to Figure 2’s caption, which panel label denotes the asymptotic distribution (mean MLE, variance inverse Fisher), and which evaluated model samples p ~ Dirichlet(1,...,1) and solves ∑i p_i (Yi−μβ(Xi))/μβ(Xi) Xi = 0?",
+      "question_sha256": "11f14ff74624d2f0325cf006e483ca83ca22af7781dc612993ddebf2c09e9b02",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2405.20601_Bayesian_Nonparametric_Quasi_Likelihood.pdf",
+      "pdf_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "selection_hash": "2ed5663e4b7237bc039510af700b45a94884da4a26ab439b8b83671139635bb4"
+    },
+    {
+      "sample_id": "sciegqa-1592-c3a64a3cdf",
+      "source_index": 1592,
+      "doc_id": "2405.20601",
+      "category": "stat",
+      "question": "Figure 10 summarizes the quasi-power BART model. From Table 1, what are this model’s weight ω and variance function V(μ)?",
+      "question_sha256": "d35db4d4eb3c4c0acf306c69bf9ea017b5f532bd27e90d752e6e96af807e4ef1",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2405.20601_Bayesian_Nonparametric_Quasi_Likelihood.pdf",
+      "pdf_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "selection_hash": "51e6d048cbd1c8095475b97a5edd2652ee7c8a8011b1f9511ff50d6a77218463"
+    },
+    {
+      "sample_id": "sciegqa-1267-a03ab70c91",
+      "source_index": 1267,
+      "doc_id": "2410.12930",
+      "category": "stat",
+      "question": "In equation (2), what are the summation limits, and where does the text say further technical details appear for the closed population case?",
+      "question_sha256": "73f7445bb584cccbd16340bdaa663beb2bc81fa062367c7469ec148041e314f4",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2410.12930_Probabilistic_inference_when_the_population_space_is_open.pdf",
+      "pdf_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "selection_hash": "012fde3d298ca37f406317c4fba15188b3bef57d87c431f801a237b2444d0007"
+    },
+    {
+      "sample_id": "sciegqa-0704-87dafbc48d",
+      "source_index": 704,
+      "doc_id": "2410.12930",
+      "category": "stat",
+      "question": "Under the second condition, how many parametric families may any given sampling distribution belong to?",
+      "question_sha256": "c0955af3fc06115cbfb5eef165a9d9980292ac97a5307a5d3e426c25abff463d",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2410.12930_Probabilistic_inference_when_the_population_space_is_open.pdf",
+      "pdf_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "selection_hash": "0fe0d67011e4e63af17dab9f587d19cea61aebe55e3c19bb6135dc27ae983574"
+    },
+    {
+      "sample_id": "sciegqa-1268-9414113b30",
+      "source_index": 1268,
+      "doc_id": "2410.12930",
+      "category": "stat",
+      "question": "Under which population-space conditions does the text use (a) a partition into subsets and (b) the two-step procedure associated with equation (2) to determine π(Q|y)?",
+      "question_sha256": "1e20d3fff006fe90e9d7e7b5f3732d03262d7424341eb47feed1ac512cf2427c",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2410.12930_Probabilistic_inference_when_the_population_space_is_open.pdf",
+      "pdf_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "selection_hash": "2b5e33b700cdc0ad65e23f00e3b65366883d283ca3160f02322fb6d2c60c60d1"
+    },
+    {
+      "sample_id": "sciegqa-1271-354c3d0076",
+      "source_index": 1271,
+      "doc_id": "2410.12930",
+      "category": "stat",
+      "question": "Across the crops, which strategy's usefulness is an open issue, and what notation denotes post-data probabilities measuring relative compatibility?",
+      "question_sha256": "558398095113af78b5fbebc4999d2369b4e8b3458a3d55ec347e58c626a5d788",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2410.12930_Probabilistic_inference_when_the_population_space_is_open.pdf",
+      "pdf_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "selection_hash": "3504925d648c99cd9549e0dfc3b11c2319e000101ab010d113a532fd33b4557c"
+    },
+    {
+      "sample_id": "sciegqa-0703-0d87b41827",
+      "source_index": 703,
+      "doc_id": "2410.12930",
+      "category": "stat",
+      "question": "In this excerpt, what exact set notation denotes a closed population space, including the indices on F?",
+      "question_sha256": "c9669e0fe78cd93a9e10ba18e07e6e3793e38c7bfe686a90832694e3b7c65068",
+      "pdf_relative_path": "hybrid_p1a_sciegqa/source/pdfs/PDF/stat/2410.12930_Probabilistic_inference_when_the_population_space_is_open.pdf",
+      "pdf_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "selection_hash": "3f967dc18d0dca332f5a38343e7e2bf564b3868abccf7778f1b86c765b1b973c"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "POPULATION_AND_INDEPENDENCE_LOCKED_BEFORE_RESULTS",
+  "created_utc": "2026-09-04T08:39:14.206553+00:00",
+  "independence_status": "PASS_GENUINELY_INDEPENDENT",
+  "dev": {
+    "qa": 80,
+    "documents": 16,
+    "sha256": "16858d96e38cee627956eb2544d692757a943343e40f965d814bc76cb3c5129f"
+  },
+  "test": {
+    "qa": 320,
+    "documents": 64,
+    "sha256": "a1f9ac736b4a3d2e8e7d40d33913b5d360aac6f3d53dafc5ee34377eb42cf572"
+  },
+  "independence_audit_sha256": "fb4aae925b75075311987eb6f4c5b9049529fa502eafde7e4181f0b6948b1871",
+  "dataset_selection_sha256": "1d813b27ef120f4c56f33ab2a3aa28aedf6a5d1a4e9cdb52c0c35d3d083136cc",
+  "source_jsonl_sha256": "338b701830495b984acca753e5b5065b35a7566c308f2d5c81f76b8401a3053f",
+  "gold_in_manifests": false,
+  "model_results_inspected": false,
+  "external_calls": 0
+}

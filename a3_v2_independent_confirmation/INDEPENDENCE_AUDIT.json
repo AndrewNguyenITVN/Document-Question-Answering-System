@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-04T08:39:14.191535+00:00",
+  "status": "PASS_GENUINELY_INDEPENDENT",
+  "candidate": {
+    "dataset": "SciEGQA",
+    "revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+    "qa": 1623,
+    "documents": 80
+  },
+  "historical_registries": {
+    "MMLongBench-Doc_V1": {
+      "qa": 1091,
+      "documents": 135,
+      "exposure": "BFULL and all historical thesis cohorts"
+    },
+    "QASPER": {
+      "qa": 1005,
+      "documents": 281,
+      "exposure": "application development/evaluation and ablations"
+    }
+  },
+  "checks": {
+    "exact_pdf_sha256_overlaps": [],
+    "stable_arxiv_or_doi_overlaps": [],
+    "exact_normalized_title_overlaps": [],
+    "exact_normalized_full_text_overlaps": [],
+    "near_duplicate_title_or_bottom_k_shingle_flags": [],
+    "exact_normalized_question_overlaps": [],
+    "unresolved_identity_cases": []
+  },
+  "exclusions": [],
+  "eligible": {
+    "documents": 80,
+    "qa": 1623
+  },
+  "authoritative_prior_audit": {
+    "commit": "2e007c89660bdda3b3aeff0331650fcc91067c9c",
+    "status": "PASS_NO_DOCUMENT_OVERLAP",
+    "scientific_calls": 0,
+    "quality_metrics": []
+  },
+  "method": {
+    "normalized_text": "NFKC + casefold + whitespace collapse; exact SHA-256",
+    "near_duplicate": "normalized-title token Jaccard >=0.90 (minimum four tokens) or 128-value bottom-k BLAKE2b sketch Jaccard >=0.80 over normalized 5-token shingles from first 30,000 tokens",
+    "question": "NFKC + casefold + whitespace collapse; exact SHA-256",
+    "selection_outcome_dependency": false
+  }
+}
