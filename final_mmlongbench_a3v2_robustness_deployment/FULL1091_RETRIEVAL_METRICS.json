@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "POST_CONFIRMATORY_RETROSPECTIVE_FULL_CORPUS_RETRIEVAL_COMPLETE",
+  "created_utc": "2026-09-04T15:08:52.672903+00:00",
+  "scope": "RETROSPECTIVE_ROBUSTNESS_ANALYSIS_ON_REUSED_POPULATION",
+  "full_population": {
+    "qa": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "retrieval_evaluable_population": {
+    "qa": 838,
+    "documents": 135,
+    "excluded_invalid_or_empty_evidence_labels": 9,
+    "historical_audited_population_sha256": "72740fce0ee9355d91f5d4227b899b84f6b1ebeb03a8dbbfa756c777a7105b3b"
+  },
+  "metrics": {
+    "C3": {
+      "n": 838,
+      "EvidenceHit": 0.7696897374701671,
+      "EvidenceRecall": 0.6610064954933691,
+      "AllEvidenceRecall": 0.5739856801909308,
+      "hit_count": 645,
+      "all_evidence_count": 481
+    },
+    "A3_text": {
+      "n": 838,
+      "EvidenceHit": 0.4821002386634845,
+      "EvidenceRecall": 0.39734945841747754,
+      "AllEvidenceRecall": 0.32935560859188545,
+      "hit_count": 404,
+      "all_evidence_count": 276
+    },
+    "A3_union_C3": {
+      "n": 838,
+      "EvidenceHit": 0.8221957040572793,
+      "EvidenceRecall": 0.7211244503308943,
+      "AllEvidenceRecall": 0.6336515513126492,
+      "hit_count": 689,
+      "all_evidence_count": 531
+    },
+    "A3_V2_text": {
+      "n": 838,
+      "EvidenceHit": 0.5536992840095465,
+      "EvidenceRecall": 0.47337689160481516,
+      "AllEvidenceRecall": 0.4021479713603819,
+      "hit_count": 464,
+      "all_evidence_count": 337
+    },
+    "A3_V2_union_C3": {
+      "n": 838,
+      "EvidenceHit": 0.8436754176610979,
+      "EvidenceRecall": 0.7539548856076305,
+      "AllEvidenceRecall": 0.6718377088305489,
+      "hit_count": 707,
+      "all_evidence_count": 563
+    }
+  },
+  "A3_V2_vs_A3": {
+    "text_delta": {
+      "EvidenceHit_pp": 7.1599045346061985,
+      "EvidenceRecall_pp": 7.602743318733762,
+      "AllEvidenceRecall_pp": 7.279236276849643
+    },
+    "union_delta": {
+      "EvidenceHit_pp": 2.1479713603818618,
+      "EvidenceRecall_pp": 3.2830435276736125,
+      "AllEvidenceRecall_pp": 3.8186157517899777
+    },
+    "text_hit_transitions": {
+      "rescues": 102,
+      "regressions": 42,
+      "net": 60
+    },
+    "union_hit_transitions": {
+      "rescues": 32,
+      "regressions": 14,
+      "net": 18
+    }
+  },
+  "raw_retrieval_lock_commit": "6ce98eb0fc52f0fb5f6305a1f8f14f183366eb92",
+  "raw_retrieval_sha256": "96f099934d4b704fc0b72630ea1af48c737e8aae8997e70d694d4f1b41583f74",
+  "gold_loaded_only_after_raw_commit": true,
+  "new_quality_gate_defined": false,
+  "Qwen_calls": 0,
+  "external_calls": 0
+}
