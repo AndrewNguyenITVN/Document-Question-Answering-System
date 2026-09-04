@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_A3_V2_CONFIRMED",
+  "created_utc": "2026-09-04T10:47:04.454510+00:00",
+  "population": {
+    "dataset": "Yuwh07/SciEGQA-Bench",
+    "dataset_revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+    "test_rows": 320,
+    "test_documents": 64,
+    "test_manifest_sha256": "a1f9ac736b4a3d2e8e7d40d33913b5d360aac6f3d53dafc5ee34377eb42cf572",
+    "independent_overlap_audit_passed": true
+  },
+  "retrieval": {
+    "status": "INDEPENDENT_RETRIEVAL_GATE_PASS",
+    "result_lock_sha256": "0dceef7e4e603139e76c2c7dcd8fc9153fcf8752205472bcb6a7dcd282f1dfbb"
+  },
+  "qa": {
+    "arms": [
+      "A0",
+      "A3",
+      "A3_V2"
+    ],
+    "rows_per_arm": 320,
+    "total_qwen_calls": 960,
+    "raw_lock_sha256": {
+      "A0": "f972729a1f2533d5ac73a65804c2d5f34c04377a40b6b1cb68d63a6af61b40e3",
+      "A3": "26ec3f4a7ad03124d9dd70f4261f9b037f6faf54a6f1744b2dca765733dde6f2",
+      "A3_V2": "4b6a76dd09cc3dc57692eb844ff950f4fd997c4f821b2c4a90894c92e3449877"
+    },
+    "raw_commits": {
+      "A0": "9361df4",
+      "A3": "198c37b",
+      "A3_V2": "c16fb47"
+    },
+    "evaluator_commit": "ded0a2c",
+    "metrics_sha256": "318b85816271b8ead2b744ff177bde1d6217d825291dc262b0f7fb79f3d8b9a2",
+    "report_sha256": "79cb75c25b25995681eee8291a192aaf2480ca032081494dd736cd56a596f24b",
+    "official_sciegqa_evaluator_used": false,
+    "metric_scope": "deterministic local normalized token F1 and exact match"
+  },
+  "engineering": {
+    "new_models_added": 0,
+    "oom_count": 0,
+    "cpu_offload_used": false,
+    "quality_retry_count": 0
+  },
+  "external_calls": 0,
+  "protocol_violation": false,
+  "QUALITY_RESEARCH": "STOP",
+  "DEPLOYMENT": "DEPLOYMENT_NOT_EVALUATED"
+}

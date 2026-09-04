@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_A3_V2_CONFIRMED",
+  "created_utc": "2026-09-04T10:47:04.449510+00:00",
+  "primary_comparison": "A3_V2_vs_A3",
+  "qa": 320,
+  "documents": 64,
+  "overall": {
+    "A0": {
+      "f1": 25.58402702836916,
+      "em": 5.625,
+      "mean_generation_ms": 3032.95125,
+      "p95_generation_ms": 5159.45,
+      "peak_cuda_allocated_mb": 6911.33,
+      "token_ceiling_hits": 7
+    },
+    "A3": {
+      "f1": 24.899252459678443,
+      "em": 4.6875,
+      "mean_generation_ms": 5730.19815625,
+      "p95_generation_ms": 8523.54,
+      "peak_cuda_allocated_mb": 8329.99,
+      "token_ceiling_hits": 50
+    },
+    "A3_V2": {
+      "f1": 30.420197454786436,
+      "em": 8.75,
+      "mean_generation_ms": 6046.0569375,
+      "p95_generation_ms": 8781.55,
+      "peak_cuda_allocated_mb": 11240.68,
+      "token_ceiling_hits": 48
+    }
+  },
+  "comparisons": {
+    "A3_V2_vs_A0": {
+      "f1": {
+        "delta_pp": 4.836170426417276,
+        "paired_bootstrap_95ci_pp": [
+          2.0763631537231544,
+          7.7234246329700955
+        ],
+        "document_cluster_bootstrap_95ci_pp": [
+          2.2279547132705475,
+          7.467696001515815
+        ]
+      },
+      "em": {
+        "delta_pp": 3.125,
+        "paired_bootstrap_95ci_pp": [
+          0.625,
+          5.9375
+        ],
+        "document_cluster_bootstrap_95ci_pp": [
+          0.625,
+          5.625
+        ]
+      },
+      "em_transitions": {
+        "rescues": 15,
+        "regressions": 5,
+        "net": 10,
+        "mcnemar_exact_p": 0.04138946533203125
+      },
+      "f1_improved_equal_regressed": {
+        "improved": 124,
+        "equal": 117,
+        "regressed": 79
+      }
+    },
+    "A3_V2_vs_A3": {
+      "f1": {
+        "delta_pp": 5.5209449951079925,
+        "paired_bootstrap_95ci_pp": [
+          2.6340646765190185,
+          8.360524750046762
+        ],
+        "document_cluster_bootstrap_95ci_pp": [
+          2.5620275842936113,
+          8.444921408246786
+        ]
+      },
+      "em": {
+        "delta_pp": 4.0625,
+        "paired_bootstrap_95ci_pp": [
+          1.25,
+          6.875000000000001
+        ],
+        "document_cluster_bootstrap_95ci_pp": [
+          1.5625,
+          6.5625
+        ]
+      },
+      "em_transitions": {
+        "rescues": 17,
+        "regressions": 4,
+        "net": 13,
+        "mcnemar_exact_p": 0.007197380065917969
+      },
+      "f1_improved_equal_regressed": {
+        "improved": 110,
+        "equal": 132,
+        "regressed": 78
+      }
+    }
+  },
+  "categories": {
+    "cs": {
+      "A0": {
+        "f1": 27.706648774450876,
+        "em": 7.5
+      },
+      "A3": {
+        "f1": 24.94792948318373,
+        "em": 7.5
+      },
+      "A3_V2": {
+        "f1": 34.38627630205008,
+        "em": 15.0
+      }
+    },
+    "econ": {
+      "A0": {
+        "f1": 26.67352424279078,
+        "em": 2.5
+      },
+      "A3": {
+        "f1": 27.686860281953773,
+        "em": 5.0
+      },
+      "A3_V2": {
+        "f1": 23.215289935814816,
+        "em": 0.0
+      }
+    },
+    "eess": {
+      "A0": {
+        "f1": 12.417021591904613,
+        "em": 0.0
+      },
+      "A3": {
+        "f1": 12.854843463315394,
+        "em": 0.0
+      },
+      "A3_V2": {
+        "f1": 18.57235662506045,
+        "em": 5.0
+      }
+    },
+    "math": {
+      "A0": {
+        "f1": 28.06943359107275,
+        "em": 7.5
+      },
+      "A3": {
+        "f1": 31.561089862394454,
+        "em": 5.0
+      },
+      "A3_V2": {
+        "f1": 40.111435036279616,
+        "em": 12.5
+      }
+    },
+    "physics": {
+      "A0": {
+        "f1": 29.3209644491286,
+        "em": 7.5
+      },
+      "A3": {
+        "f1": 25.514515497779566,
+        "em": 5.0
+      },
+      "A3_V2": {
+        "f1": 30.9683161895085,
+        "em": 7.5
+      }
+    },
+    "q-bio": {
+      "A0": {
+        "f1": 27.43603887191066,
+        "em": 7.5
+      },
+      "A3": {
+        "f1": 27.095333887585976,
+        "em": 7.5
+      },
+      "A3_V2": {
+        "f1": 30.438452202811444,
+        "em": 7.5
+      }
+    },
+    "q-fin": {
+      "A0": {
+        "f1": 24.924092486851578,
+        "em": 5.0
+      },
+      "A3": {
+        "f1": 24.063265478329203,
+        "em": 2.5
+      },
+      "A3_V2": {
+        "f1": 32.53843573007586,
+        "em": 12.5
+      }
+    },
+    "stat": {
+      "A0": {
+        "f1": 28.124492218843457,
+        "em": 7.5
+      },
+      "A3": {
+        "f1": 25.470181722885453,
+        "em": 5.0
+      },
+      "A3_V2": {
+        "f1": 33.13101761669069,
+        "em": 10.0
+      }
+    }
+  },
+  "serious_em_regression": false,
+  "bootstrap_draws": 10000,
+  "seed": 20260904,
+  "metric_note": "Local normalized token F1/EM; not official SciEGQA LLM accuracy.",
+  "raw_committed_before_gold": true,
+  "Qwen_calls": 960,
+  "external_calls": 0,
+  "QUALITY_RESEARCH": "STOP",
+  "DEPLOYMENT": "DEPLOYMENT_NOT_EVALUATED"
+}
