@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_AFTER_DEV_BEFORE_TEST",
+  "milestone": "A3-V2-IND",
+  "scientific_design": "D3_SPAN_CE",
+  "design_changed_after_dev": false,
+  "lineage": {
+    "start_tag": "a3-v2-structure-rerank-smoke-v1",
+    "start_commit": "5ce7931da74f396ec36a2897a48d7e231f183d68",
+    "population_lock_commit": "78e055e",
+    "pipeline_freeze_commit": "3b0b6e4",
+    "dev_raw_lock_commit": "79402c6",
+    "dev_diagnostic_commit": "b348bc8"
+  },
+  "population": {
+    "dataset": "SciEGQA",
+    "revision": "9bdca77be633cc3259d7e3739d35b38ab00bf5d9",
+    "independence_status": "PASS_GENUINELY_INDEPENDENT",
+    "test_qa": 320,
+    "test_documents": 64,
+    "test_manifest_sha256": "a1f9ac736b4a3d2e8e7d40d33913b5d360aac6f3d53dafc5ee34377eb42cf572"
+  },
+  "implementation_sha256": {
+    "run_retrieval.py": "618ee94c1306ff2e9e35b6f8dbd7b92ea2e764aafc9e16a0b2eb628f5bac2f06",
+    "evaluate_retrieval.py": "f4c6ce72a0ba4a052f66ee39c376337a221365157677e13c003923561e6c83e5",
+    "frozen_smoke_span_implementation": "c3c0379dcc644018a6c6433e04df613f404667c2da26c0d66c1b31d3e5c668c3",
+    "frozen_a3_packer": "b38a2c34da848e4a1570ccaf8c70df76540122d658dd74b400812919b9f786ae"
+  },
+  "retrieval": {
+    "bge": {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "chunk_tokens": 512,
+      "overlap_tokens": 64,
+      "candidate_top_k": 20,
+      "runtime": "b0_bge_m3_test/.venv"
+    },
+    "colpali": {
+      "backbone": "vidore/colpaligemma-3b-pt-448-base",
+      "backbone_revision": "30ab955d073de4a91dc5a288e8c97226647e3e5a",
+      "adapter": "vidore/colpali-v1.2",
+      "adapter_revision": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+      "dpi": 144,
+      "top_k": 3,
+      "runtime": "b1_m3docrag_test/.venv"
+    },
+    "reranker": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "pair_max_length": 512,
+      "batch_size": 8,
+      "device": "cuda:0",
+      "dtype": "float16",
+      "runtime": "BEAI/.venv"
+    },
+    "qwen_packing_tokenizer_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "text_content_token_cap": 1024,
+    "test_arms": ["D0_A3_FROZEN", "D3_SPAN_CE"]
+  },
+  "dev_diagnostic": {
+    "metrics_sha256": "eb0fe653cfee5eb675b577da0059f9f4f287cb8e3c4a94b520a884967c2ac131",
+    "D3_vs_D0_union_delta_pp": {
+      "evidence_hit": 5.0,
+      "evidence_recall": 5.625,
+      "all_evidence_recall": 6.25
+    },
+    "union_hit_rescues": 4,
+    "union_hit_regressions": 0,
+    "interpretation": "Cross-encoder is the dominant DEV mechanism; D3 remains frozen exactly as preregistered and is not selected or tuned from DEV."
+  },
+  "sealed_test_gate": {
+    "union_recall_delta_pp_min": 2.0,
+    "union_all_recall_delta_pp_min": 2.0,
+    "union_hit_delta_pp_min": -0.5,
+    "require_union_hit_rescues_gt_regressions": true,
+    "require_all_hashes": true,
+    "require_no_protocol_violation": true
+  },
+  "firewall": {
+    "retrieval_runner_may_load_gold": false,
+    "test_gold_only_after_raw_lock_commit": true,
+    "Qwen_calls_before_retrieval_gate": 0,
+    "external_calls_authorized": false,
+    "test_tuning_forbidden": true
+  },
+  "cache_root": "D:\\LuanVan\\a3_v2_independent_confirmation_cache"
+}
+
