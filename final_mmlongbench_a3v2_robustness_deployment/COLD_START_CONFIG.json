@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_COLD_START_TEST",
+  "purpose": "ENGINEERING_ONLY_NO_QUALITY_EVALUATION",
+  "trials": 5,
+  "sample_policy": "FIRST_FIVE_DISTINCT_ROWS_OF_FROZEN_HARDWARE_SUBSET",
+  "process_policy": "ONE_FRESH_PROCESS_PER_TRIAL",
+  "lifecycle": [
+    "load_frozen_top20_native_text",
+    "load_reranker",
+    "construct_rerank_pack",
+    "verify_packed_hash",
+    "release_reranker_and_synchronize_cuda",
+    "load_qwen_nf4",
+    "generate_first_answer"
+  ],
+  "seed": 20260904,
+  "max_new_tokens": 64,
+  "gold_loaded": false,
+  "external_calls": 0,
+  "quality_evaluation": false,
+  "runner_sha256": "61f4b7b6ad7564438c7a7c963b1d36bd814e66dec5f4db4aa49e9bcd785d8544"
+}
