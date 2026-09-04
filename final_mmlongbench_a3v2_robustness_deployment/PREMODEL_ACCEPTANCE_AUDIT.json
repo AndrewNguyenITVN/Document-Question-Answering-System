@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "ALL_PREMODEL_INPUTS_VERIFIED",
+  "created_utc": "2026-09-04T14:57:57.932846+00:00",
+  "branch": "final-mmlongbench-a3v2-robustness-deployment",
+  "head": "de9a18f455f3add55ac4370b2876876f0cacd746",
+  "starting_tag_commit": "cdb3e9c547a15c46584b84cbb00a5c3f5a9a51c7",
+  "preregistration_commit": "384f27f4229f8318e9607c913e024612d6bbb01d",
+  "population": {
+    "qa": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "dataset_pdfs_verified": 135,
+  "c3_rows_verified": 1091,
+  "c3_image_references_verified": 3273,
+  "bge_cache_files_verified": 675,
+  "historical_A0_raw_and_evaluated_verified": true,
+  "historical_A3_raw_and_evaluated_verified": true,
+  "frozen_code_hashes_verified": true,
+  "model_snapshots_available": {
+    "qwen": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--Qwen--Qwen3-VL-8B-Instruct\\snapshots\\0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "bge": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--BAAI--bge-m3\\snapshots\\5617a9f61b028005a4858fdac845db406aefb181",
+    "reranker": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "colpali_backbone": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--vidore--colpaligemma-3b-pt-448-base\\snapshots\\30ab955d073de4a91dc5a288e8c97226647e3e5a",
+    "colpali_adapter_actual": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--vidore--colpali-v1.2\\snapshots\\6e6cf48566f6fbb8eb429a4bf90f39006d703317"
+  },
+  "adapter_metadata_defect_disclosed": true,
+  "gold_loaded": false,
+  "Qwen_calls": 0,
+  "external_calls": 0,
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.10.8 (tags/v3.10.8:aaaf517, Oct 11 2022, 16:50:30) [MSC v.1933 64 bit (AMD64)]"
+}

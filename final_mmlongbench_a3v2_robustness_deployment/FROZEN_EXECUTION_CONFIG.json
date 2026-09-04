@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_NEW_MODEL_OUTPUT",
+  "created_utc": "2026-09-04T14:57:57.923846+00:00",
+  "branch": "final-mmlongbench-a3v2-robustness-deployment",
+  "starting_commit": "cdb3e9c547a15c46584b84cbb00a5c3f5a9a51c7",
+  "preregistration_commit": "384f27f4229f8318e9607c913e024612d6bbb01d",
+  "preregistration_sha256": "22e314bcb4ec630676f7c53ccc293719dc5ba9c84bea93908467fa84ef684279",
+  "population_manifest_sha256": "ab93582bc9a5566f9dc737589dd4e520246626b343482456ef73a3dcdc51ff19",
+  "dataset": {
+    "revision": "2ff6aa9237fc777b6627dc57a486e9225ac5fb86",
+    "samples_json_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "pdf_aggregate_sha256": "46452b3f7930ec18456a097d9efa1b8e30104cccbaa8dd6fc13f7aef58dc8a34",
+    "samples": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244,
+    "status": "REUSED_EXPOSED"
+  },
+  "frozen_inputs": {
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_population_manifest.json": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409",
+    "bfull_c3_full_v1/outputs/bfull_c3_page_inputs.jsonl": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "hybrid_v1_p1/outputs/hybrid_v1_prepared_evidence.jsonl": "0520083b7ff3552c3b81800b5e303e25d73be8f0df053865818df68828a0b6d9",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_raw_predictions.jsonl": "da698a5778699fc38758dc10cdef415cb1beec943f55a613c3754687c52f6f76",
+    "bfull_qwen3_c3_full_v1_robustness/outputs/bfull_q3_evaluated_predictions.jsonl": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "hybrid_v1_p1/outputs/hybrid_v1_a3_raw.jsonl": "927817fa1d4e63c6dcddb517ede62e59375a1e21c96dd3961a87eebadd39437e",
+    "hybrid_v1_p1_stage_b/outputs/hybrid_v1_a3_official_evaluated.jsonl": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967",
+    "qwen3_reader_upgrade/outputs/qwen3_model_verification.json": "e6e1bd8aa3ee605dcd05d404d5de8be21f623e36f8a73788f184471495e56ccd",
+    "a3_v2_independent_confirmation/run_retrieval.py": "618ee94c1306ff2e9e35b6f8dbd7b92ea2e764aafc9e16a0b2eb628f5bac2f06",
+    "a3_v2_independent_confirmation/evaluate_retrieval.py": "f4c6ce72a0ba4a052f66ee39c376337a221365157677e13c003923561e6c83e5",
+    "a3_v2_structure_rerank_smoke/run_smoke.py": "c3c0379dcc644018a6c6433e04df613f404667c2da26c0d66c1b31d3e5c668c3",
+    "hybrid_v1_p1/core.py": "b38a2c34da848e4a1570ccaf8c70df76540122d658dd74b400812919b9f786ae",
+    "a3_v2_independent_confirmation/run_qa.py": "931d52be0cd47b0edf80bdb35aeb25f9428d967fb4f2ca79c14d190328416a54"
+  },
+  "c3": {
+    "rerun": false,
+    "input_sha256": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "image_references_verified": 3273
+  },
+  "bge": {
+    "rerun": false,
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "top_k": 20,
+    "chunk_tokens": 512,
+    "overlap_tokens": 64,
+    "cache_aggregate_sha256": "86db5ee5dbc95c2bc66ebec7eb9e1aef78d057885d98c5456902432ed4d7bd83"
+  },
+  "a3_v2": {
+    "span_and_pack_implementation": "imported_from_frozen_files",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "pair_max_length": 512,
+    "batch_size": 8,
+    "cuda_dtype": "float16",
+    "text_content_token_cap": 1024
+  },
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "bfloat16",
+    "attention": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "calls_per_query": 1
+  },
+  "adapter_metadata_defect": {
+    "recorded_39_character_revision": "6e6cf48566f6bb8eb429a4bf90f39006d703317",
+    "available_40_character_snapshot": "6e6cf48566f6fbb8eb429a4bf90f39006d703317",
+    "execution_impact": "NONE_C3_INPUTS_REUSED_NO_COLPALI_RERUN"
+  },
+  "comparators": {
+    "A0_full_raw_reused": true,
+    "A3_full_raw_reused": true,
+    "A0_A3_full_generation_rerun": false
+  },
+  "firewall": {
+    "gold_answers_loaded": false,
+    "gold_evidence_loaded": false,
+    "external_calls_authorized": false,
+    "quality_tuning": false
+  },
+  "execution_adapters": {
+    "prepare.py_sha256": "78d69391b2773ef531fe2a6823a005ec41ad9555eaff0cbb9043080148b3b392",
+    "run_retrieval.py_sha256": "40fd1c4ef28d85f84ade6646aa3ffc7b6196ebfecfebc2d84cf1be7033f9f8ab"
+  }
+}
