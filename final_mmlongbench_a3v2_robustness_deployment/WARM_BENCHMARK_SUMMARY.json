@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "WARM_SINGLE_REQUEST_BENCHMARK_COMPLETE",
+  "purpose": "ENGINEERING_ONLY_NO_QUALITY_EVALUATION",
+  "requests": 300,
+  "warmup_calls": 1,
+  "concurrency": 1,
+  "model_load": {
+    "model_load_ms": 10164.46,
+    "peak_cpu_rss_mb": 5600.23,
+    "peak_cuda_allocated_mb": 6151.36,
+    "peak_cuda_reserved_mb": 6328.0
+  },
+  "arms": {
+    "A0": {
+      "requests": 100,
+      "latency_ms": {
+        "qwen_generate": {
+          "mean": 2034.8645999999999,
+          "median": 1898.185,
+          "p90": 2185.49,
+          "p95": 3105.36,
+          "p99": 3856.48,
+          "min": 1732.77,
+          "max": 5272.32
+        },
+        "qwen_call_e2e": {
+          "mean": 2166.7153820001113,
+          "median": 2027.4417499967967,
+          "p90": 2311.620699998457,
+          "p95": 3295.6142999973963,
+          "p99": 3990.97850000544,
+          "min": 1853.632500002277,
+          "max": 5404.06410000287
+        },
+        "total_after_frozen_candidate_reuse": {
+          "mean": 2166.7153820001113,
+          "median": 2027.4417499967967,
+          "p90": 2311.620699998457,
+          "p95": 3295.6142999973963,
+          "p99": 3990.97850000544,
+          "min": 1853.632500002277,
+          "max": 5404.06410000287
+        },
+        "rerank_pack_current_full_pass": null,
+        "visual_retrieval": "NOT_RERUN_FROZEN_C3_REUSED",
+        "bge_retrieval": "NOT_RERUN_FROZEN_TOP20_REUSED"
+      },
+      "tokens_per_second": {
+        "mean": 2.723508454624363,
+        "median": 2.1100386923339194,
+        "p90": 4.169388350728948,
+        "p95": 8.372620243707653,
+        "p99": 10.112849022943202,
+        "min": 1.1026270088485817,
+        "max": 12.138868657441128
+      },
+      "memory": {
+        "peak_cuda_allocated_mb": 6903.27,
+        "peak_cuda_reserved_mb": 6986.0,
+        "peak_cpu_rss_mb": 1670.73828125,
+        "max_allocated_after_mb": 6094.55615234375,
+        "max_reserved_after_mb": 6328.0
+      },
+      "oom": 0,
+      "offload": false,
+      "failures": 0,
+      "retries": 0
+    },
+    "A3": {
+      "requests": 100,
+      "latency_ms": {
+        "qwen_generate": {
+          "mean": 3811.3642999999997,
+          "median": 3606.295,
+          "p90": 7351.5,
+          "p95": 8373.99,
+          "p99": 8529.68,
+          "min": 1781.34,
+          "max": 8589.08
+        },
+        "qwen_call_e2e": {
+          "mean": 3945.411898000166,
+          "median": 3743.558350000967,
+          "p90": 7485.380599995551,
+          "p95": 8504.527299999609,
+          "p99": 8665.322799999558,
+          "min": 1908.792900001572,
+          "max": 8725.284799998917
+        },
+        "total_after_frozen_candidate_reuse": {
+          "mean": 3945.411898000166,
+          "median": 3743.558350000967,
+          "p90": 7485.380599995551,
+          "p95": 8504.527299999609,
+          "p99": 8665.322799999558,
+          "min": 1908.792900001572,
+          "max": 8725.284799998917
+        },
+        "rerank_pack_current_full_pass": null,
+        "visual_retrieval": "NOT_RERUN_FROZEN_C3_REUSED",
+        "bge_retrieval": "NOT_RERUN_FROZEN_TOP20_REUSED"
+      },
+      "tokens_per_second": {
+        "mean": 2.4476018359953597,
+        "median": 1.330343388210898,
+        "p90": 7.172740456342789,
+        "p95": 7.631630724468321,
+        "p99": 8.350273080024321,
+        "min": 0.5513667002081409,
+        "max": 10.056911806040853
+      },
+      "memory": {
+        "peak_cuda_allocated_mb": 8393.74,
+        "peak_cuda_reserved_mb": 8524.0,
+        "peak_cpu_rss_mb": 1653.125,
+        "max_allocated_after_mb": 6094.55615234375,
+        "max_reserved_after_mb": 6328.0
+      },
+      "oom": 0,
+      "offload": false,
+      "failures": 0,
+      "retries": 0
+    },
+    "A3_V2": {
+      "requests": 100,
+      "latency_ms": {
+        "qwen_generate": {
+          "mean": 4131.7615000000005,
+          "median": 3866.24,
+          "p90": 6581.57,
+          "p95": 8542.69,
+          "p99": 9112.81,
+          "min": 1777.95,
+          "max": 9245.98
+        },
+        "qwen_call_e2e": {
+          "mean": 4269.940769999739,
+          "median": 4005.738300002122,
+          "p90": 6714.928399997007,
+          "p95": 8682.483500000671,
+          "p99": 9305.237300002773,
+          "min": 1896.0165000025881,
+          "max": 9380.108199999086
+        },
+        "total_after_frozen_candidate_reuse": {
+          "mean": 4749.441932999739,
+          "median": 4643.106149998357,
+          "p90": 7099.344599997006,
+          "p95": 9381.866699996286,
+          "p99": 9771.475300002772,
+          "min": 1896.0704000025883,
+          "max": 9880.528099999086
+        },
+        "rerank_pack_current_full_pass": {
+          "mean": 479.501163,
+          "median": 579.1899,
+          "p90": 774.393,
+          "p95": 842.0667,
+          "p99": 902.581,
+          "min": 0.0477,
+          "max": 906.8748
+        },
+        "visual_retrieval": "NOT_RERUN_FROZEN_C3_REUSED",
+        "bge_retrieval": "NOT_RERUN_FROZEN_TOP20_REUSED"
+      },
+      "tokens_per_second": {
+        "mean": 2.0991354521882872,
+        "median": 1.1009906589476604,
+        "p90": 6.530436915253794,
+        "p95": 7.427152974980937,
+        "p99": 7.6317945330116865,
+        "min": 0.508357395583391,
+        "max": 9.080135689822564
+      },
+      "memory": {
+        "peak_cuda_allocated_mb": 10527.88,
+        "peak_cuda_reserved_mb": 10982.0,
+        "peak_cpu_rss_mb": 1659.546875,
+        "max_allocated_after_mb": 6094.55615234375,
+        "max_reserved_after_mb": 6328.0
+      },
+      "oom": 0,
+      "offload": false,
+      "failures": 0,
+      "retries": 0
+    }
+  },
+  "subset_sha256": "7a0358713e714b4251f3d2caa1d23a8e91e52fcc1947bd76798dbff738150e6a",
+  "config_sha256": "3b0a1484d71bd3e20d0a9119f9ba8fdbd9847db9f3145ac9d7814f9f26065873",
+  "telemetry_sha256": "db59ae9bd1bebfd1dd47ffe318574e34be24045c0e0486b1666bd277c9de0981",
+  "gold_loaded": false,
+  "external_calls": 0,
+  "quality_evaluated": false,
+  "measurement_limitations": [
+    "Frozen C3 and BGE top20 candidates were reused and not rerun.",
+    "A3-V2 rerank/pack latency is replayed per sample from the current-hardware full retrieval pass.",
+    "nvidia-smi process peak was not sampled; exact PyTorch allocator peaks are reported."
+  ]
+}
