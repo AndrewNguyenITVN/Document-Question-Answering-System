@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_HARDWARE_BENCHMARK",
+  "purpose": "ENGINEERING_ONLY_NO_QUALITY_EVALUATION",
+  "arms": [
+    "A0",
+    "A3",
+    "A3_V2"
+  ],
+  "requests_per_arm": 100,
+  "arm_order": [
+    "A0",
+    "A3",
+    "A3_V2"
+  ],
+  "concurrency": 1,
+  "warmup_calls": 1,
+  "reader_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "max_new_tokens": 64,
+  "do_sample": false,
+  "quantization": "NF4_DOUBLE_QUANT_BF16_COMPUTE",
+  "attention_backend": "sdpa",
+  "processor_min_pixels": 200704,
+  "processor_max_pixels": 401408,
+  "c3_candidate_policy": "REUSE_EXACT_FROZEN_C3_NO_COLPALI_RERUN",
+  "bge_candidate_policy": "REUSE_EXACT_FROZEN_TOP20_NO_BGE_RERUN",
+  "a3_v2_rerank_latency_policy": "REPLAY_PER_SAMPLE_CURRENT_HARDWARE_FULL_RETRIEVAL_MEASUREMENT",
+  "latency_scope_note": "Total is Qwen call E2E plus A3-V2 rerank/pack when applicable; frozen C3 and BGE candidate-generation latency is excluded and reported as not rerun.",
+  "quality_evaluation": false,
+  "gold_loaded": false,
+  "external_calls": 0,
+  "subset_sha256": "7a0358713e714b4251f3d2caa1d23a8e91e52fcc1947bd76798dbff738150e6a",
+  "runner_sha256": "2acc58b94aa60e764073229a79b950e4a4f74d7035bafcbccfb93a0d099d7836"
+}
