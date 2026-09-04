@@ -1,0 +1,12 @@
+{
+  "status": "QA_A3_RAW_COMPLETE_NO_GOLD",
+  "arm": "A3",
+  "rows": 320,
+  "raw_sha256": "314060379631418d5d292b12e4cd65c48b81403324dd56f34dacbeadc2f256a5",
+  "retrieval_raw_sha256": "5013a3c6af60716b702f0c833179e3ee29a5db465792c29cda47895d2d029ab4",
+  "Qwen_calls": 320,
+  "external_calls": 0,
+  "gold_loaded": false,
+  "mean_generation_ms": 5730.19815625,
+  "created_utc": "2026-09-04T10:11:22.313667+00:00"
+}
