@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_CONCURRENCY_PROBE",
+  "purpose": "ENGINEERING_ONLY_NO_QUALITY_EVALUATION",
+  "concurrency": 2,
+  "maximum_requests": 20,
+  "pair_policy": "TEN_SEQUENTIAL_PAIRS_TWO_SIMULTANEOUS_REQUESTS_PER_PAIR",
+  "worker_policy": "ONE_SHARED_WARM_QWEN_MODEL_TWO_THREADS",
+  "input_policy": "FIRST_TWENTY_ROWS_OF_FROZEN_HARDWARE_SUBSET",
+  "stop_on_first_failure": true,
+  "failure_conditions": [
+    "OOM",
+    "allocator_failure",
+    "generation_exception",
+    "corrupted_generation"
+  ],
+  "reader_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "max_new_tokens": 64,
+  "do_sample": false,
+  "gold_loaded": false,
+  "external_calls": 0,
+  "quality_evaluation": false,
+  "runner_sha256": "be4db6de12f63f31698ace3b6f337c0ee50625599712555f30c54623c0b3c830"
+}
