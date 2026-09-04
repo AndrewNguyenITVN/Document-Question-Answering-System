@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_FIRST_EXTERNAL_EVALUATOR_REQUEST",
+  "scope": "A3_V2_FULL1091_EXTRACTION_ONLY_NO_GOLD",
+  "model": "gpt-4o-2024-08-06",
+  "temperature": 0.0,
+  "top_p": 1,
+  "max_tokens": 256,
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "maximum_attempts": 5,
+  "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "raw_prediction_sha256": "82b74150ece2cf0262fffe7fe1ed2795e65379fa5749994142cb8487f889470a",
+  "payload_fields": [
+    "frozen extraction prompt",
+    "question",
+    "raw Qwen3 A3-V2 output"
+  ],
+  "gold_loaded_during_extraction": false,
+  "reference_sent": false,
+  "pdf_sent": false,
+  "images_sent": false,
+  "document_text_sent": false,
+  "evidence_sent": false,
+  "transport_retry_only": true,
+  "quality_retry": false,
+  "runner_sha256": "6f549218df4c0fa1c9201073a36ed0af1f5dba088124de33f54683de17d80c41"
+}
