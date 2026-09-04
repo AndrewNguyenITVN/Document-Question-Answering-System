@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "CURRENT_HARDWARE_ENVIRONMENT_RECORDED",
+  "target": "NVIDIA RTX 3060 12 GB",
+  "gpu": {
+    "model": "NVIDIA GeForce RTX 3060",
+    "vram_mib": 12288,
+    "driver_version": "560.94"
+  },
+  "software": {
+    "python": "3.10.8",
+    "pytorch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "flash_attn": null,
+    "attention_backend": "sdpa"
+  },
+  "os": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "windows_release": "10",
+    "windows_version": "10.0.26200"
+  },
+  "cpu": {
+    "model": "Intel(R) Core(TM) i5-14600KF",
+    "physical_cores": 14,
+    "logical_processors": 20
+  },
+  "system_ram": {
+    "bytes": 68542066688,
+    "gib": 63.835
+  },
+  "frozen_reader_environment": {
+    "python": "3.10.8",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.6.0+cu126",
+    "cuda_runtime": "12.6",
+    "transformers": "4.57.6",
+    "bitsandbytes": "0.45.3",
+    "accelerate": "1.4.0",
+    "gpu": "NVIDIA GeForce RTX 3060",
+    "parameter_devices": [
+      "cuda:0"
+    ],
+    "hf_device_map": {
+      "": "0"
+    },
+    "cpu_offload": false,
+    "attention_backend": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "chat_template_sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+  }
+}
