@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "AUTHORIZED_BEFORE_FIRST_EXTERNAL_EVALUATOR_REQUEST",
+  "authorized": true,
+  "authorized_unique_payloads": 1091,
+  "scope": "FINAL_MMLONGBENCH_A3_V2_FULL1091_EXTERNAL_EXTRACTION_ONLY",
+  "authorization_source": "Explicit user consent in conversation on 2026-09-05 Asia/Bangkok",
+  "authorization_text": "Tôi đồng ý gửi đúng 1.091 payload gồm frozen extraction prompt, câu hỏi và raw Qwen3 A3-V2 output tới OpenAI API bằng model gpt-4o-2024-08-06. Không gửi gold/reference, PDF, hình ảnh, document text, evidence hoặc metadata. Cho phép tối đa 5 transport attempts với payload và cấu hình giống hệt khi có lỗi hạ tầng.",
+  "branch": "final-mmlongbench-a3v2-robustness-deployment",
+  "raw_lock_commit": "f30d1d5dd48c7d23e139cb7c7d7c3410ca4b332b",
+  "raw_prediction_sha256": "82b74150ece2cf0262fffe7fe1ed2795e65379fa5749994142cb8487f889470a",
+  "raw_lock_sha256": "289fb0e55fdbcc647aa0a8ae3536833e61196389f770c96a6c164eb58fe66a01",
+  "preconsent_spec_sha256": "8c194ca6571e906b65c97fa8195283d8e945b712be8465d2194d6067ed38901d",
+  "model": "gpt-4o-2024-08-06",
+  "prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3",
+  "score_answer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "request_config": {
+    "temperature": 0.0,
+    "top_p": 1,
+    "max_tokens": 256,
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "maximum_attempts": 5
+  },
+  "data_minimization": {
+    "sent_fields": [
+      "frozen extraction prompt",
+      "question",
+      "raw Qwen3 A3-V2 output"
+    ],
+    "sample_id": false,
+    "document_id": false,
+    "gold_or_reference": false,
+    "pdf": false,
+    "images": false,
+    "document_text": false,
+    "retrieved_evidence": false,
+    "evidence_metadata": false,
+    "embeddings_or_caches": false
+  },
+  "transport_retry_policy": "Identical payload/config retry only for retryable infrastructure errors; no quality retry and no second opinion after a valid response.",
+  "maximum_theoretical_requests": 5455,
+  "external_requests_before_authorization": 0
+}
