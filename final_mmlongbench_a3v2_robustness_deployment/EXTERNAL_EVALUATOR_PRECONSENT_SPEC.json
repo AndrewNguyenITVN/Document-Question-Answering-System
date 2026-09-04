@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "status": "STOPPED_BEFORE_FIRST_EXTERNAL_CALL_AWAITING_EXPLICIT_CONSENT",
+  "external_evaluation_required_for_official_acc_f1": true,
+  "scope": "NEW_A3_V2_FULL1091_ONLY",
+  "historical_a0_a3_policy": "REUSE_EXISTING_LOCKED_EVALUATIONS_ZERO_NEW_CALLS",
+  "unique_predictions": 1091,
+  "unique_payloads": 1091,
+  "raw_prediction_file": "final_mmlongbench_a3v2_robustness_deployment/A3_V2_FULL1091_QA_RAW.jsonl",
+  "raw_prediction_sha256": "82b74150ece2cf0262fffe7fe1ed2795e65379fa5749994142cb8487f889470a",
+  "raw_lock_commit": "f30d1d5",
+  "endpoint_contract": "OpenAI Chat Completions",
+  "model": "gpt-4o-2024-08-06",
+  "request_config": {
+    "temperature": 0.0,
+    "top_p": 1,
+    "max_tokens": 256,
+    "frequency_penalty": 0,
+    "presence_penalty": 0
+  },
+  "message_serialization": [
+    {
+      "role": "user",
+      "content": "EXACT_CONTENT_OF_FROZEN_EXTRACTION_PROMPT"
+    },
+    {
+      "role": "assistant",
+      "content_template": "\n\nQuestion:{question}\nAnalysis:{raw_qwen_output}\n"
+    }
+  ],
+  "transmitted_fields": {
+    "frozen_extraction_prompt": true,
+    "question": true,
+    "raw_qwen3_a3_v2_output": true,
+    "sample_id": false,
+    "document_id": false,
+    "reference_or_gold_answer": false,
+    "answer_format": false,
+    "pdf": false,
+    "page_images": false,
+    "document_text": false,
+    "retrieved_evidence_text": false,
+    "evidence_metadata": false,
+    "embeddings_or_caches": false
+  },
+  "evaluator_prompt": {
+    "path": "b1_m3docrag_test/eval/prompt_for_answer_extraction.md",
+    "sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+  },
+  "local_scorer": {
+    "path": "b1_m3docrag_test/src/b1_m3docrag/answer_eval.py",
+    "sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "runs_locally_after_extraction": true,
+    "gold_reference_sent_to_external_api": false
+  },
+  "retry_policy": {
+    "maximum_attempts_per_unique_payload": 5,
+    "allowed": "IDENTICAL_PAYLOAD_AND_CONFIG_TRANSPORT_RETRY_ONLY",
+    "quality_retry": false,
+    "second_opinion_after_valid_response": false
+  },
+  "estimated_requests": {
+    "normal_success_path": 1091,
+    "maximum_theoretical_with_all_transport_attempts": 5455
+  },
+  "authorization": {
+    "authorized_now": false,
+    "external_calls_so_far": 0,
+    "this_milestone_prompt_is_consent": false
+  }
+}
