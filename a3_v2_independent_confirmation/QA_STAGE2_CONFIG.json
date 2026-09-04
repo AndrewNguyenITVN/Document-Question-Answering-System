@@ -14,7 +14,7 @@
     "A3_C3_PLUS_FROZEN_FLAT_BGE_TEXT",
     "A3_V2_C3_PLUS_FROZEN_SPAN_CE_TEXT"
   ],
-  "runner_sha256": "ae86b5f2951d93df6927f0202811bdeaf677dce73e9f72a0a92117cc1b74a40b",
+  "runner_sha256": "931d52be0cd47b0edf80bdb35aeb25f9428d967fb4f2ca79c14d190328416a54",
   "reader": {
     "model": "Qwen/Qwen3-VL-8B-Instruct",
     "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",

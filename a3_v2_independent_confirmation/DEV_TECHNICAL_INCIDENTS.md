@@ -19,3 +19,12 @@ DEV metric had been exposed before this correction.
 
 Both incidents are technical pre-evaluation corrections and are not scientific
 retries or protocol violations.
+
+## 2026-09-04 — QA frozen-input join
+
+The first A0 invocation loaded Qwen but stopped before its first generation
+call because C3 image paths and hashes reside in the committed ColPali raw file,
+not the committed packed-retrieval raw file. The QA runner was corrected to
+join those two frozen inputs in their committed order and to require matching
+sample IDs and C3 page lists. No Qwen output was produced, and no scientific
+input, prompt, model setting, or outcome was changed.

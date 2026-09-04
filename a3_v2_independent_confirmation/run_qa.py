@@ -64,9 +64,15 @@ def verify() -> tuple[list[dict], list[dict]]:
         raise RuntimeError("Retrieval gate is not PASS")
     manifest = read_json(HERE / "test_manifest.json")
     retrieval = read_jsonl(HERE / "test_retrieval_raw.jsonl")
+    colpali = read_jsonl(HERE / "test_colpali_raw.jsonl")
     lock = read_json(HERE / "test_RETRIEVAL_RAW_LOCK.json")
-    if len(manifest["samples"]) != 320 or len(retrieval) != 320 or sha_file(HERE / "test_retrieval_raw.jsonl") != lock["raw_sha256"]:
+    if len(manifest["samples"]) != 320 or len(retrieval) != 320 or len(colpali) != 320 or sha_file(HERE / "test_retrieval_raw.jsonl") != lock["raw_sha256"]:
         raise RuntimeError("Frozen TEST input failure")
+    for packed, visual in zip(retrieval, colpali):
+        if packed["sample_id"] != visual["sample_id"] or packed["c3_pages"] != visual["c3_pages"]:
+            raise RuntimeError("Frozen ColPali/retrieval alignment failure")
+        packed["c3_image_paths"] = visual["c3_image_paths"]
+        packed["c3_image_sha256"] = visual["c3_image_sha256"]
     if not QWEN_SNAPSHOT.is_dir():
         raise RuntimeError("Missing pinned Qwen snapshot")
     return manifest["samples"], retrieval
