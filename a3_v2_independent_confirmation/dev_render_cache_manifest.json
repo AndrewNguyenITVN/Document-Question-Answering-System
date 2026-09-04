@@ -1,0 +1,105 @@
+{
+  "status": "RENDER_COMPLETE_NO_QUERIES",
+  "split": "dev",
+  "dpi": 144,
+  "documents": [
+    {
+      "doc_id": "2408.14349",
+      "pages": 19,
+      "source_sha256": "8a0f6d7436c9b5706f6c3bb59e1939544e3b99b3ecac66b62d319daa0d13e2d6",
+      "render_seconds": 0.9732814999988477
+    },
+    {
+      "doc_id": "2501.03254",
+      "pages": 34,
+      "source_sha256": "90d333e67c1f9007424ddda477d628997bb86d99c94058440bfcec4ad68268da",
+      "render_seconds": 1.6780311000002257
+    },
+    {
+      "doc_id": "2406.05299",
+      "pages": 21,
+      "source_sha256": "b4871ac2f488b9e3e1ac388506ecd92450c96805dfc0dd256ceefdd1d5a10330",
+      "render_seconds": 0.9376950999976543
+    },
+    {
+      "doc_id": "2412.19024",
+      "pages": 16,
+      "source_sha256": "9298dda509e3ae6b6ae60d3ee1925e43a98fdfde7b4028cfe099319e01c09c04",
+      "render_seconds": 0.9134334000009403
+    },
+    {
+      "doc_id": "2412.13786",
+      "pages": 10,
+      "source_sha256": "5b42506d300b4e94cb8e133e392395ab82550623947aa0d72fb2914650e64765",
+      "render_seconds": 0.6576620000014373
+    },
+    {
+      "doc_id": "2412.20805",
+      "pages": 5,
+      "source_sha256": "936841e5843e33322691b018e3c3254e628e296492f31f64bcc7db7fbc3b869f",
+      "render_seconds": 0.33310720000008587
+    },
+    {
+      "doc_id": "2412.12319",
+      "pages": 44,
+      "source_sha256": "1f95abc9dc17dd97ab21ac4e20bfaac5fd5e5c035d154c77476e6ee3eafe8363",
+      "render_seconds": 1.9006435000010242
+    },
+    {
+      "doc_id": "2412.12372",
+      "pages": 18,
+      "source_sha256": "ec7ce931a8c50ce693ef1862686e98f26b8dc46ce18a7a08ff8f8daef4d43f63",
+      "render_seconds": 0.7672837999998592
+    },
+    {
+      "doc_id": "2411.15169",
+      "pages": 14,
+      "source_sha256": "d7197c74e62145c6b864955f980a0278c09636564ce9b036ab3f023c78acd389",
+      "render_seconds": 0.7046680999992532
+    },
+    {
+      "doc_id": "2412.14319",
+      "pages": 13,
+      "source_sha256": "a5b67fca04d5f1f813614534725d0eca6124eb7107e982285ac5febe3f9f438d",
+      "render_seconds": 0.6152463999969768
+    },
+    {
+      "doc_id": "2411.12087",
+      "pages": 27,
+      "source_sha256": "0cb59bac4eff7ba97714043cd7a85a9e8ab67becbc4ddc38be98b1beded97119",
+      "render_seconds": 1.4279075999984343
+    },
+    {
+      "doc_id": "2412.15227",
+      "pages": 13,
+      "source_sha256": "d7f049bd72253dc4bd672c51d9fbc154d7803e4aee3fa871a0eaac888d2428dc",
+      "render_seconds": 0.6498824000009336
+    },
+    {
+      "doc_id": "2411.08145",
+      "pages": 30,
+      "source_sha256": "77b7801e7b1c12480f520ef54c481f9e4a8b607b73f825a6602c9d8613675c8b",
+      "render_seconds": 1.920030699999188
+    },
+    {
+      "doc_id": "2412.13101",
+      "pages": 33,
+      "source_sha256": "d28229c1a35d94475fe09b5295309c37795e923f0bea70fe8dd4514894449ae2",
+      "render_seconds": 1.4358811999991303
+    },
+    {
+      "doc_id": "2405.20601",
+      "pages": 49,
+      "source_sha256": "2da13e104135996166b129d201e87a790f91a572eb0638d6a14d4c32f450634c",
+      "render_seconds": 2.505789700000605
+    },
+    {
+      "doc_id": "2410.12930",
+      "pages": 48,
+      "source_sha256": "ab722fe85f0dd115f17f6f24b695f713ad444bc4efd02c77a92c9217f56c69b5",
+      "render_seconds": 2.1932018999978027
+    }
+  ],
+  "gold_loaded": false,
+  "external_calls": 0
+}

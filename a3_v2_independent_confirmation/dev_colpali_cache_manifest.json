@@ -1,0 +1,106 @@
+{
+  "status": "COLPALI_INDEX_COMPLETE_NO_QUERIES",
+  "split": "dev",
+  "documents": [
+    {
+      "doc_id": "2408.14349",
+      "pages": 19,
+      "cache_reused": false,
+      "embedding_sha256": "d8ac4c8c15267697e78ee3087bbb0c4ae77bc873241f3c1a0e1e90af93ae9328"
+    },
+    {
+      "doc_id": "2501.03254",
+      "pages": 34,
+      "cache_reused": false,
+      "embedding_sha256": "5fa915d97982ac06057c96910d4dcbaf9f0ac734b82ea762ee9467175836c745"
+    },
+    {
+      "doc_id": "2406.05299",
+      "pages": 21,
+      "cache_reused": false,
+      "embedding_sha256": "0f0908b55fa610a2e80ed79a95e41bf445b19d12ad42e5db1651d267351a5e5f"
+    },
+    {
+      "doc_id": "2412.19024",
+      "pages": 16,
+      "cache_reused": false,
+      "embedding_sha256": "57cc384415ad79382e90e4a4a8a0ef79ed120a55f0fdd4ec58d579b25b8ab210"
+    },
+    {
+      "doc_id": "2412.13786",
+      "pages": 10,
+      "cache_reused": false,
+      "embedding_sha256": "bc514cc3929340213260ccd1c4106850b847592d41c414db19ded34cf066d1e8"
+    },
+    {
+      "doc_id": "2412.20805",
+      "pages": 5,
+      "cache_reused": false,
+      "embedding_sha256": "dcff7584d64f4a367dd3f58179462bed404329951c2a0290fe12f94fb1b5fa0f"
+    },
+    {
+      "doc_id": "2412.12319",
+      "pages": 44,
+      "cache_reused": false,
+      "embedding_sha256": "e4cf9a4c796a5a91adeeb7b0679fd0f648077bfb607f88d12361760c0f445b88"
+    },
+    {
+      "doc_id": "2412.12372",
+      "pages": 18,
+      "cache_reused": false,
+      "embedding_sha256": "d49ac7e282d5c681bb01c937d433b8a9a0cfb1021ed62effa1623b44e4ea969b"
+    },
+    {
+      "doc_id": "2411.15169",
+      "pages": 14,
+      "cache_reused": false,
+      "embedding_sha256": "fda8f3aec724843c607289217d9d79e70a84d66bf9504bc67cb2bb041fe855ce"
+    },
+    {
+      "doc_id": "2412.14319",
+      "pages": 13,
+      "cache_reused": false,
+      "embedding_sha256": "50d7f569bbea03f6f3b82b7662003b15014b3f26c06f96fd19a5abed2f70edce"
+    },
+    {
+      "doc_id": "2411.12087",
+      "pages": 27,
+      "cache_reused": false,
+      "embedding_sha256": "ffdc368ff6f14c4e5f191fe11157525f0b31805efd46678944d2b829a464343b"
+    },
+    {
+      "doc_id": "2412.15227",
+      "pages": 13,
+      "cache_reused": false,
+      "embedding_sha256": "6bde8176b0a1bc334f41d27d5fccae0c8e6f2d478c26c26f657c3edcc16039e7"
+    },
+    {
+      "doc_id": "2411.08145",
+      "pages": 30,
+      "cache_reused": false,
+      "embedding_sha256": "5e143dd935f2a6cb1e3e666a2d9fb280eef5cbd2d1843a9dda410ab6a55d5244"
+    },
+    {
+      "doc_id": "2412.13101",
+      "pages": 33,
+      "cache_reused": false,
+      "embedding_sha256": "ef1c3b68c8b25193b7e8194ea46e96fe84ffbf2ccd56ea7c27de3b6301783ae8"
+    },
+    {
+      "doc_id": "2405.20601",
+      "pages": 49,
+      "cache_reused": false,
+      "embedding_sha256": "79bcbab9bf99600fbe1c2002fb783862699e5eb45edd9c39213cfcf618429a35"
+    },
+    {
+      "doc_id": "2410.12930",
+      "pages": 48,
+      "cache_reused": false,
+      "embedding_sha256": "a4ea54259d3b5bc52f7e7f97b748ec535b736451591beaceb430dcbb3014c447"
+    }
+  ],
+  "peak_cuda_allocated_mb": 6285.75830078125,
+  "peak_cuda_reserved_mb": 6546.0,
+  "gold_loaded": false,
+  "external_calls": 0
+}

@@ -1,0 +1,8 @@
+{
+  "queries": 80,
+  "model_load_ms": 1670.54989999815,
+  "mean_ms": 26.315139999815074,
+  "p95_ms": 38.39040000093519,
+  "gold_loaded": false,
+  "external_calls": 0
+}
