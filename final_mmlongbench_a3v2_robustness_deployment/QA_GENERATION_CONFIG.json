@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_FULL1091_QWEN",
+  "scope": "POST_CONFIRMATORY_RETROSPECTIVE_FULL_CORPUS_ROBUSTNESS",
+  "method": "FROZEN_A3_V2",
+  "population": {
+    "qa": 1091,
+    "documents": 135,
+    "answerable": 847,
+    "unanswerable": 244
+  },
+  "population_manifest_sha256": "ab93582bc9a5566f9dc737589dd4e520246626b343482456ef73a3dcdc51ff19",
+  "execution_config_sha256": "0806dd33cfb49fb7cb5f3234543185739ccf28b5f1a46c0eb81fec7bc8eda32f",
+  "retrieval": {
+    "raw_sha256": "96f099934d4b704fc0b72630ea1af48c737e8aae8997e70d694d4f1b41583f74",
+    "lock_sha256": "49b1eaae01ab9ab8e2da3b5923ca66f6117838ce2868efc1548eae50d1c3df0d",
+    "lock_commit": "6ce98eb0fc52f0fb5f6305a1f8f14f183366eb92",
+    "gold_fields_present": false
+  },
+  "runner_sha256": "6c48b2bf7b3bb91833f8d7929a6eb652f7e2b050c7962c9e64390f9da24d48bc",
+  "frozen_qa_implementation_sha256": "931d52be0cd47b0edf80bdb35aeb25f9428d967fb4f2ca79c14d190328416a54",
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "device_map": "auto",
+    "cpu_offload_allowed": false,
+    "attn_implementation": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "batch_size": 1,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "calls_per_query": 1
+  },
+  "input": {
+    "images": "exact frozen C3 image paths/order/hashes",
+    "text": "exact frozen A3-V2 accepted spans",
+    "text_content_token_cap": 1024,
+    "semantic_tail": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}"
+  },
+  "checkpoint_policy": {
+    "append_after_success": true,
+    "resume_existing_valid_prefix_only": true,
+    "quality_retry": false,
+    "infrastructure_retry_identical_input_only": true
+  },
+  "firewall": {
+    "gold_answers_loaded": false,
+    "gold_evidence_loaded": false,
+    "external_evaluator_authorized": false,
+    "external_calls": 0
+  },
+  "QUALITY_RESEARCH": "STOP",
+  "NO_POST_HOC_TUNING": true
+}
