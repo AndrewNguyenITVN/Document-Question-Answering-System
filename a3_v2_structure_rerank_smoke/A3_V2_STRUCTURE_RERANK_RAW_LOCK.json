@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "A3_V2_STRUCTURE_RERANK_RAW_LOCKED_NO_GOLD",
+  "created_utc": "2026-09-04T05:13:09.240850+00:00",
+  "scientific_status": [
+    "EXPLORATORY_SMOKE_ONLY",
+    "REUSED_EXPOSED_POPULATION",
+    "NO_NEW_SCIENTIFIC_CLAIM"
+  ],
+  "prereg_commit": "f90f8d7d00c23e6cbc9928e433159189bd0c1052",
+  "population_manifest_sha256": "54bfa3e67d9d78e02ee2568edf7b5441d1bb728dfdc289f49bf60a00818f1c71",
+  "config_manifest_sha256": "24f6a5b44f70de23087ca5b8b2e6c167e59e19f3cb0bdbc0cc35cd1e6828601b",
+  "raw_path": "a3_v2_structure_rerank_smoke/raw_rerank_results.jsonl",
+  "raw_sha256": "2ddab3e351de39f963c49aaa0ccd006aa3e24cfdc85cf899905470966b8c2b76",
+  "rows": 120,
+  "unique_samples": 120,
+  "unique_documents": 120,
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "device": "cuda:0",
+    "dtype": "torch.float16",
+    "model_load_ms": 2572.9811000001064
+  },
+  "latency_ms": {
+    "span_build": {
+      "n": 120,
+      "mean": 23.21731833330129,
+      "P50": 24.66309999999794,
+      "P95_nearest_rank": 48.99629999999888,
+      "max": 58.667399999649206
+    },
+    "reranker_scoring": {
+      "n": 120,
+      "mean": 420.24418666667316,
+      "P50": 505.5013999995026,
+      "P95_nearest_rank": 765.4756000001726,
+      "max": 893.9221999999063
+    },
+    "packing": {
+      "n": 120,
+      "mean": 3.7090958333616677,
+      "P50": 4.5639999998456915,
+      "P95_nearest_rank": 6.095499999901222,
+      "max": 6.824400000368769
+    },
+    "total_query_side": {
+      "n": 120,
+      "mean": 447.20829833334693,
+      "P50": 546.1357000003773,
+      "P95_nearest_rank": 799.2019000002983,
+      "max": 933.1204000000071
+    }
+  },
+  "memory": {
+    "CUDA_peak_allocated_mb": 1181.46728515625,
+    "CUDA_peak_reserved_mb": 1278.0,
+    "CPU_RSS_mb_at_end": 3289.72265625,
+    "OOM": 0,
+    "CPU_offload": false
+  },
+  "call_accounting": {
+    "Qwen3": 0,
+    "OpenAI_GPT_external": 0,
+    "ColPali": 0,
+    "BGE_retrieval": 0,
+    "OCR": 0,
+    "PDF_render": 0,
+    "cross_encoder_query_batches": 757
+  },
+  "gold_labels_loaded": false,
+  "ACC_F1_calculated": false,
+  "quality_retry": 0
+}
