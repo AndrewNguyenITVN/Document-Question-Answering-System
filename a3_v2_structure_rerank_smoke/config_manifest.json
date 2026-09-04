@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_RERANK",
+  "created_utc": "2026-09-04T05:11:05.198229+00:00",
+  "branch": "a3-v2-structure-rerank-smoke",
+  "starting_commit": "eb0e7b16b73011230ab7ba4d98fac2bde32860c8",
+  "starting_tag": "hybrid-v2-text-p1e-ocr-rank-pre-headroom-audit-v1",
+  "scientific_status": [
+    "EXPLORATORY_SMOKE_ONLY",
+    "REUSED_EXPOSED_POPULATION",
+    "NO_NEW_SCIENTIFIC_CLAIM"
+  ],
+  "population": {
+    "n": 120,
+    "documents": 120,
+    "seed": 20260904,
+    "manifest_sha256": "54bfa3e67d9d78e02ee2568edf7b5441d1bb728dfdc289f49bf60a00818f1c71"
+  },
+  "frozen_inputs": {
+    "hybrid_v2_text_p1c/outputs/hybrid_v2_text_p1c_candidate_manifest.json": "62fd53ca302fbaf77260e0bee1dda8fef887b31f6db57b31830efc1cd4bdea33",
+    "hybrid_v1_p1/outputs/hybrid_v1_prepared_evidence.jsonl": "0520083b7ff3552c3b81800b5e303e25d73be8f0df053865818df68828a0b6d9",
+    "bfull_c3_full_v1/outputs/bfull_c3_page_inputs.jsonl": "d8c8688f878d842568e6102a2fe4cd115c54406434195e1b28a03461bb468389",
+    "hybrid_v2_text_p0/outputs/hybrid_v2_text_p0_audited_population.json": "72740fce0ee9355d91f5d4227b899b84f6b1ebeb03a8dbbfa756c777a7105b3b",
+    "hybrid_v1_p1/outputs/hybrid_v1_bge_cache_manifest.json": "ea9ffe0b78dffa4ebb7de953f58b611ddd6f2cb41c8588e58ce642549b213b25",
+    "b1_m3docrag_test/data/MMLongBench-Doc/samples.json": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876"
+  },
+  "cache_fingerprints": {
+    "native_text": {
+      "files": 270,
+      "bytes": 16946575,
+      "aggregate_sha256": "e480680c721565a29383fcc1e386ee2ac8e3d037874936b76d32e62a336dd876"
+    },
+    "chunks": {
+      "files": 270,
+      "bytes": 13673522,
+      "aggregate_sha256": "18891f8154941372b2eafce981f085898d8eec962e4ea6f4b55e27a04dc42ae0"
+    }
+  },
+  "span_construction": {
+    "blank_line_blocks": true,
+    "types": [
+      "heading_plus_paragraph",
+      "plain_paragraph",
+      "table_like_block",
+      "list_block",
+      "caption_plus_nearby"
+    ],
+    "heading_gap_chars": 400,
+    "caption_gap_chars": 250,
+    "max_block_chars": 1800,
+    "side_context_chars": 240,
+    "max_blocks_per_candidate_chunk": 4,
+    "fallback": "exact frozen chunk text"
+  },
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "snapshot": "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--BAAI--bge-reranker-v2-m3\\snapshots\\953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "snapshot_fingerprint": {
+      "files": 6,
+      "bytes": 2293242108,
+      "aggregate_sha256": "77b86c362f174b467f53c755c4fcc394f42fbc2569352e99ac53ae550b9d41e4"
+    },
+    "fine_tuned": false,
+    "max_length": 512,
+    "batch_size": 8,
+    "score": "single sequence-classification logit",
+    "cuda_dtype": "float16",
+    "cpu_dtype": "float32"
+  },
+  "packing": {
+    "qwen_tokenizer_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "max_content_tokens": 1024,
+    "exact_dedup": true,
+    "same_page_near_duplicate_word_jaccard": 0.9,
+    "same_page_containment_ratio": 0.9,
+    "last_span_prefix_truncation": true
+  },
+  "firewall": {
+    "Qwen_calls": 0,
+    "OpenAI_GPT_external_calls": 0,
+    "ColPali_reruns": 0,
+    "BGE_retrieval_reruns": 0,
+    "OCR_calls": 0,
+    "PDF_renders": 0,
+    "gold_available_before_raw_lock": false
+  },
+  "environment": {
+    "python": "3.10.8 (tags/v3.10.8:aaaf517, Oct 11 2022, 16:50:30) [MSC v.1933 64 bit (AMD64)]",
+    "torch": "2.12.0+cu126",
+    "transformers": "5.8.1",
+    "sentence_transformers": "5.5.0"
+  },
+  "script_sha256": "c3c0379dcc644018a6c6433e04df613f404667c2da26c0d66c1b31d3e5c668c3",
+  "prereg_sha256": "17dc99ff0c3448cc5e7b1b389f2f6853ec08dd5b047cb768e4e8c79dd8d08ee9"
+}
