@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "INDEPENDENT_RETRIEVAL_GATE_PASS",
+  "created_utc": "2026-09-04T09:17:58.712001+00:00",
+  "checks": {
+    "union_recall_delta_at_least_2pp": true,
+    "union_all_recall_delta_at_least_2pp": true,
+    "union_hit_delta_at_least_minus_0_5pp": true,
+    "union_hit_rescues_greater_than_regressions": true,
+    "hashes_pass": true,
+    "protocol_violation_absent": true
+  },
+  "metrics_sha256": "b0bdb39db58381e582f59fb58294abd34d4610d8ac4472b728d5010562f839f4",
+  "raw_sha256": "5013a3c6af60716b702f0c833179e3ee29a5db465792c29cda47895d2d029ab4",
+  "gold_loaded_only_after_raw_commit": true,
+  "Qwen_calls": 0,
+  "external_calls": 0
+}
