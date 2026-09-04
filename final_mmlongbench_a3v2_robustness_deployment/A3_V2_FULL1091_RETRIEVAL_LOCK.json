@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "A3_V2_FULL1091_RETRIEVAL_RAW_LOCKED_NO_GOLD",
+  "created_utc": "2026-09-04T15:06:56.868664+00:00",
+  "rows": 1091,
+  "unique_samples": 1091,
+  "documents": 135,
+  "answerable": 847,
+  "unanswerable": 244,
+  "raw_sha256": "96f099934d4b704fc0b72630ea1af48c737e8aae8997e70d694d4f1b41583f74",
+  "telemetry_sha256": "5108665d3fca99ddeabfee7796074cc757718e48275a2075af9868696f534cc2",
+  "population_manifest_sha256": "ab93582bc9a5566f9dc737589dd4e520246626b343482456ef73a3dcdc51ff19",
+  "execution_config_sha256": "0806dd33cfb49fb7cb5f3234543185739ccf28b5f1a46c0eb81fec7bc8eda32f",
+  "retrieval_adapter_sha256": "40fd1c4ef28d85f84ade6646aa3ffc7b6196ebfecfebc2d84cf1be7033f9f8ab",
+  "frozen_span_implementation_sha256": "c3c0379dcc644018a6c6433e04df613f404667c2da26c0d66c1b31d3e5c668c3",
+  "frozen_scoring_implementation_sha256": "618ee94c1306ff2e9e35b6f8dbd7b92ea2e764aafc9e16a0b2eb628f5bac2f06",
+  "token_cap_pass": true,
+  "gold_loaded": false,
+  "Qwen_calls": 0,
+  "external_calls": 0,
+  "protocol_violation": false
+}

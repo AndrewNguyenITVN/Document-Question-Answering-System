@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "FULL1091_RETRIEVAL_TELEMETRY_COMPLETE_NO_GOLD",
+  "rows": 1091,
+  "model_load_ms": 3087.0384000008926,
+  "device": "cuda:0",
+  "dtype": "torch.float16",
+  "latency_ms": {
+    "total_mean": 453.65786351970667,
+    "total_p50": 560.2151,
+    "total_p95": 829.9493,
+    "cross_encoder_mean": 419.73930925756184,
+    "cross_encoder_p50": 511.8539,
+    "cross_encoder_p95": 778.7219
+  },
+  "packing": {
+    "tokens_mean": 762.4051329055912,
+    "tokens_p50": 1024,
+    "tokens_p95": 1024.0,
+    "tokens_max": 1024,
+    "spans_mean": 5.971585701191567,
+    "pages_mean": 4.2639780018331805,
+    "exact_or_near_duplicates_removed": 70
+  },
+  "memory": {
+    "peak_cuda_allocated_mb": 1181.22216796875,
+    "peak_cuda_reserved_mb": 1450.0,
+    "oom": 0,
+    "cpu_offload": false
+  },
+  "gold_loaded": false,
+  "Qwen_calls": 0,
+  "external_calls": 0
+}
