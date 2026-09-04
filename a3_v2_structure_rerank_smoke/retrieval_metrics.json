@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETE_RETRIEVAL_ONLY",
+  "scientific_status": [
+    "EXPLORATORY_SMOKE_ONLY",
+    "REUSED_EXPOSED_POPULATION",
+    "NO_NEW_SCIENTIFIC_CLAIM"
+  ],
+  "population_n": 120,
+  "frozen_C3": {
+    "n": 120,
+    "EvidenceHit": 0.825,
+    "EvidenceRecall": 0.68625,
+    "AllEvidenceRecall": 0.5666666666666667,
+    "hit_count": 99,
+    "recall_sum": 82.35000000000001,
+    "all_count": 68
+  },
+  "A3_TEXT_FROZEN": {
+    "text": {
+      "n": 120,
+      "EvidenceHit": 0.4583333333333333,
+      "EvidenceRecall": 0.37847222222222227,
+      "AllEvidenceRecall": 0.30833333333333335,
+      "hit_count": 55,
+      "recall_sum": 45.41666666666667,
+      "all_count": 37
+    },
+    "C3_union": {
+      "n": 120,
+      "EvidenceHit": 0.8416666666666667,
+      "EvidenceRecall": 0.718888888888889,
+      "AllEvidenceRecall": 0.6083333333333333,
+      "hit_count": 101,
+      "recall_sum": 86.26666666666668,
+      "all_count": 73
+    },
+    "packed_tokens": {
+      "n": 120,
+      "mean": 687.8916666666667,
+      "P50": 954.0,
+      "P95_nearest_rank": 1024,
+      "max": 1024
+    }
+  },
+  "A3_V2_RERANK": {
+    "text": {
+      "n": 120,
+      "EvidenceHit": 0.5666666666666667,
+      "EvidenceRecall": 0.4986111111111111,
+      "AllEvidenceRecall": 0.44166666666666665,
+      "hit_count": 68,
+      "recall_sum": 59.833333333333336,
+      "all_count": 53
+    },
+    "C3_union": {
+      "n": 120,
+      "EvidenceHit": 0.875,
+      "EvidenceRecall": 0.7654166666666669,
+      "AllEvidenceRecall": 0.6666666666666666,
+      "hit_count": 105,
+      "recall_sum": 91.85000000000002,
+      "all_count": 80
+    },
+    "packed_tokens": {
+      "n": 120,
+      "mean": 770.6833333333333,
+      "P50": 1024.0,
+      "P95_nearest_rank": 1024,
+      "max": 1024
+    }
+  },
+  "delta_candidate_minus_baseline": {
+    "text": {
+      "EvidenceHit": 0.10833333333333334,
+      "EvidenceRecall": 0.12013888888888885,
+      "AllEvidenceRecall": 0.1333333333333333
+    },
+    "C3_union": {
+      "EvidenceHit": 0.033333333333333326,
+      "EvidenceRecall": 0.046527777777777835,
+      "AllEvidenceRecall": 0.05833333333333335
+    }
+  },
+  "paired_EvidenceHit": {
+    "text": {
+      "rescues": 14,
+      "regressions": 1,
+      "net_rescues": 13
+    },
+    "C3_union": {
+      "rescues": 4,
+      "regressions": 0,
+      "net_rescues": 4
+    }
+  },
+  "changed_packed_evidence": {
+    "count": 93,
+    "rate": 0.775
+  },
+  "engineering": {
+    "latency_ms": {
+      "span_build": {
+        "n": 120,
+        "mean": 23.21731833330129,
+        "P50": 24.66309999999794,
+        "P95_nearest_rank": 48.99629999999888,
+        "max": 58.667399999649206
+      },
+      "reranker_scoring": {
+        "n": 120,
+        "mean": 420.24418666667316,
+        "P50": 505.5013999995026,
+        "P95_nearest_rank": 765.4756000001726,
+        "max": 893.9221999999063
+      },
+      "packing": {
+        "n": 120,
+        "mean": 3.7090958333616677,
+        "P50": 4.5639999998456915,
+        "P95_nearest_rank": 6.095499999901222,
+        "max": 6.824400000368769
+      },
+      "total_query_side": {
+        "n": 120,
+        "mean": 447.20829833334693,
+        "P50": 546.1357000003773,
+        "P95_nearest_rank": 799.2019000002983,
+        "max": 933.1204000000071
+      }
+    },
+    "reranker": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "device": "cuda:0",
+      "dtype": "torch.float16",
+      "model_load_ms": 2572.9811000001064
+    },
+    "memory": {
+      "CUDA_peak_allocated_mb": 1181.46728515625,
+      "CUDA_peak_reserved_mb": 1278.0,
+      "CPU_RSS_mb_at_end": 3289.72265625,
+      "OOM": 0,
+      "CPU_offload": false
+    }
+  },
+  "decision": "STRONG_SIGNAL_OPEN_INDEPENDENT_A3_V2_MILESTONE"
+}

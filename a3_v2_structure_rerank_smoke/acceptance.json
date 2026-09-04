@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "passed": 11,
+  "total": 11,
+  "checks": {
+    "exploratory_labels_present": true,
+    "population_120_documents_120": true,
+    "raw_committed_before_evaluation": true,
+    "raw_sha_matches_lock": true,
+    "token_cap_respected": true,
+    "Qwen_calls_zero": true,
+    "external_calls_zero": true,
+    "BGE_retrieval_reruns_zero": true,
+    "OCR_and_render_zero": true,
+    "metrics_retrieval_only": true,
+    "decision_allowed": true
+  }
+}

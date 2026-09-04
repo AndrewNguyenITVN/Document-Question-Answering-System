@@ -1,0 +1,3669 @@
+{
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_ONLY_NO_TUNING",
+  "baseline_text_miss_to_V2_hit": 14,
+  "baseline_text_hit_to_V2_miss": 1,
+  "C3_miss_to_union_V2_rescue": 4,
+  "C3_hit_incomplete_to_V2_union_complete": 6,
+  "category_counts": {
+    "C3_UNION_RESCUE": 4,
+    "NO_HIT_STATE_CHANGE": 105,
+    "TEXT_REGRESSION_NO_UNION_CHANGE": 1,
+    "TEXT_RESCUE_NO_UNION_CHANGE": 10
+  },
+  "representative_examples_deterministic": {
+    "C3_UNION_RESCUE": [
+      {
+        "sample_id": "mmlb-0241-1b2f081b45",
+        "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+        "category": "C3_UNION_RESCUE",
+        "gold_pages_display": [
+          12,
+          15,
+          17
+        ],
+        "C3_pages_display": [
+          3,
+          7,
+          9
+        ],
+        "baseline_text_pages_display": [
+          5,
+          7,
+          8
+        ],
+        "candidate_text_pages_display": [
+          7,
+          8,
+          9,
+          17,
+          18,
+          20
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": false,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0336-896138e1af",
+        "doc_id": "welcome-to-nus.pdf",
+        "category": "C3_UNION_RESCUE",
+        "gold_pages_display": [
+          9
+        ],
+        "C3_pages_display": [
+          3,
+          10,
+          16
+        ],
+        "baseline_text_pages_display": [
+          2,
+          14,
+          24
+        ],
+        "candidate_text_pages_display": [
+          2,
+          3,
+          5,
+          9,
+          10,
+          21,
+          22
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": false,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0805-5790c05f1d",
+        "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+        "category": "C3_UNION_RESCUE",
+        "gold_pages_display": [
+          10
+        ],
+        "C3_pages_display": [
+          6,
+          11,
+          12
+        ],
+        "baseline_text_pages_display": [
+          5,
+          9,
+          17
+        ],
+        "candidate_text_pages_display": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": false,
+        "candidate_union_hit": true
+      }
+    ],
+    "NO_HIT_STATE_CHANGE": [
+      {
+        "sample_id": "mmlb-0000-6aeab63d84",
+        "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+        "category": "NO_HIT_STATE_CHANGE",
+        "gold_pages_display": [
+          5
+        ],
+        "C3_pages_display": [
+          3,
+          5,
+          17
+        ],
+        "baseline_text_pages_display": [
+          5,
+          13
+        ],
+        "candidate_text_pages_display": [
+          3,
+          5,
+          13,
+          16,
+          17
+        ],
+        "baseline_text_hit": true,
+        "candidate_text_hit": true,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0015-ab3ed71984",
+        "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+        "category": "NO_HIT_STATE_CHANGE",
+        "gold_pages_display": [
+          10
+        ],
+        "C3_pages_display": [
+          6,
+          9,
+          10
+        ],
+        "baseline_text_pages_display": [
+          1,
+          2,
+          3
+        ],
+        "candidate_text_pages_display": [
+          1,
+          2,
+          3,
+          8,
+          11
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": false,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0023-abbc0ded3c",
+        "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+        "category": "NO_HIT_STATE_CHANGE",
+        "gold_pages_display": [
+          19
+        ],
+        "C3_pages_display": [
+          9,
+          18,
+          19
+        ],
+        "baseline_text_pages_display": [
+          13,
+          16,
+          19
+        ],
+        "candidate_text_pages_display": [
+          1,
+          2,
+          8,
+          9,
+          12,
+          15,
+          18,
+          19
+        ],
+        "baseline_text_hit": true,
+        "candidate_text_hit": true,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      }
+    ],
+    "TEXT_REGRESSION_NO_UNION_CHANGE": [
+      {
+        "sample_id": "mmlb-0580-afb2cd3e25",
+        "doc_id": "e639029d16094ea71d964e2fb953952b.pdf",
+        "category": "TEXT_REGRESSION_NO_UNION_CHANGE",
+        "gold_pages_display": [
+          1
+        ],
+        "C3_pages_display": [
+          1,
+          2,
+          3
+        ],
+        "baseline_text_pages_display": [
+          1,
+          3,
+          12
+        ],
+        "candidate_text_pages_display": [
+          3,
+          6,
+          10,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          19,
+          20
+        ],
+        "baseline_text_hit": true,
+        "candidate_text_hit": false,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      }
+    ],
+    "TEXT_RESCUE_NO_UNION_CHANGE": [
+      {
+        "sample_id": "mmlb-0011-649b166c3b",
+        "doc_id": "Independents-Report.pdf",
+        "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+        "gold_pages_display": [
+          8,
+          12
+        ],
+        "C3_pages_display": [
+          8,
+          12,
+          19
+        ],
+        "baseline_text_pages_display": [
+          4,
+          17,
+          22
+        ],
+        "candidate_text_pages_display": [
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          15,
+          17,
+          19,
+          22
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0148-70e3ba6d3e",
+        "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+        "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+        "gold_pages_display": [
+          5
+        ],
+        "C3_pages_display": [
+          5,
+          11,
+          13
+        ],
+        "baseline_text_pages_display": [
+          2,
+          7,
+          19
+        ],
+        "candidate_text_pages_display": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          19,
+          20
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      },
+      {
+        "sample_id": "mmlb-0295-b9702bb987",
+        "doc_id": "2303.05039v2.pdf",
+        "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+        "gold_pages_display": [
+          6,
+          8
+        ],
+        "C3_pages_display": [
+          5,
+          6,
+          8
+        ],
+        "baseline_text_pages_display": [
+          2,
+          7
+        ],
+        "candidate_text_pages_display": [
+          6,
+          7,
+          8
+        ],
+        "baseline_text_hit": false,
+        "candidate_text_hit": true,
+        "baseline_union_hit": true,
+        "candidate_union_hit": true
+      }
+    ]
+  },
+  "per_sample": [
+    {
+      "sample_id": "mmlb-0242-99685eafdd",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8
+      ],
+      "C3_pages_display": [
+        3,
+        4,
+        8
+      ],
+      "baseline_text_pages_display": [
+        3,
+        8
+      ],
+      "candidate_text_pages_display": [
+        3,
+        8,
+        14
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0980-1262322878",
+      "doc_id": "2312.04350v3.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8
+      ],
+      "C3_pages_display": [
+        2,
+        8,
+        24
+      ],
+      "baseline_text_pages_display": [
+        8,
+        25
+      ],
+      "candidate_text_pages_display": [
+        8,
+        25
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0345-f2db741463",
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7
+      ],
+      "C3_pages_display": [
+        4,
+        7,
+        8
+      ],
+      "baseline_text_pages_display": [
+        4,
+        7,
+        8
+      ],
+      "candidate_text_pages_display": [
+        4,
+        7,
+        8,
+        9,
+        16
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0080-821018239d",
+      "doc_id": "2312.10997v5.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        13
+      ],
+      "C3_pages_display": [
+        6,
+        13,
+        14
+      ],
+      "baseline_text_pages_display": [
+        6,
+        13
+      ],
+      "candidate_text_pages_display": [
+        5,
+        6,
+        13
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0922-c537307aed",
+      "doc_id": "PP_2021.04.22_voting-access_REPORT.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6
+      ],
+      "C3_pages_display": [
+        5,
+        6,
+        10
+      ],
+      "baseline_text_pages_display": [
+        4,
+        6,
+        10
+      ],
+      "candidate_text_pages_display": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        14
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0454-e6cbde1e16",
+      "doc_id": "STEPBACK.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        1,
+        5,
+        6
+      ],
+      "baseline_text_pages_display": [
+        3,
+        4,
+        5
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0462-7b9c4149d9",
+      "doc_id": "t480_ug_en.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        37,
+        38
+      ],
+      "C3_pages_display": [
+        3,
+        38,
+        43
+      ],
+      "baseline_text_pages_display": [
+        40,
+        42,
+        43
+      ],
+      "candidate_text_pages_display": [
+        3,
+        40,
+        42,
+        43
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0059-91681e3f7e",
+      "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7,
+        15
+      ],
+      "C3_pages_display": [
+        7,
+        15,
+        16
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0739-17e23ae2f5",
+      "doc_id": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11,
+        13
+      ],
+      "C3_pages_display": [
+        8,
+        11,
+        13
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0676-71acbc0278",
+      "doc_id": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        5,
+        6
+      ],
+      "C3_pages_display": [
+        5,
+        6,
+        15
+      ],
+      "baseline_text_pages_display": [
+        14,
+        15,
+        16
+      ],
+      "candidate_text_pages_display": [
+        5,
+        6,
+        14,
+        15,
+        16,
+        27
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0779-e74f6a63d3",
+      "doc_id": "Sinopolis-Chengdu.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4
+      ],
+      "C3_pages_display": [
+        26,
+        42,
+        43
+      ],
+      "baseline_text_pages_display": [
+        6,
+        42,
+        93
+      ],
+      "candidate_text_pages_display": [
+        16,
+        33,
+        66
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0603-c211b0d98e",
+      "doc_id": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        42,
+        43
+      ],
+      "C3_pages_display": [
+        25,
+        41,
+        43
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0947-eeebedd1ce",
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6,
+        7
+      ],
+      "C3_pages_display": [
+        6,
+        7,
+        8
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7
+      ],
+      "candidate_text_pages_display": [
+        4,
+        5,
+        6,
+        7,
+        12
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0422-571ec5dc38",
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        21,
+        22
+      ],
+      "C3_pages_display": [
+        21,
+        22,
+        25
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0487-315e753786",
+      "doc_id": "camry_ebrochure.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        3,
+        4
+      ],
+      "C3_pages_display": [
+        4,
+        9,
+        10
+      ],
+      "baseline_text_pages_display": [
+        17,
+        24
+      ],
+      "candidate_text_pages_display": [
+        17,
+        19,
+        20,
+        24
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0778-7595d5f4cb",
+      "doc_id": "2405.09818v1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6
+      ],
+      "C3_pages_display": [
+        6,
+        7,
+        22
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7
+      ],
+      "candidate_text_pages_display": [
+        6,
+        7
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0818-7eee2d4196",
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        13
+      ],
+      "C3_pages_display": [
+        10,
+        11,
+        13
+      ],
+      "baseline_text_pages_display": [
+        11,
+        12
+      ],
+      "candidate_text_pages_display": [
+        5,
+        7,
+        11,
+        12,
+        14,
+        19
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0230-73915334d6",
+      "doc_id": "0b85477387a9d0cc33fca0f4becaa0e5.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        2
+      ],
+      "C3_pages_display": [
+        1,
+        2,
+        12
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7,
+        12
+      ],
+      "candidate_text_pages_display": [
+        1,
+        7,
+        12
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0336-896138e1af",
+      "doc_id": "welcome-to-nus.pdf",
+      "category": "C3_UNION_RESCUE",
+      "gold_pages_display": [
+        9
+      ],
+      "C3_pages_display": [
+        3,
+        10,
+        16
+      ],
+      "baseline_text_pages_display": [
+        2,
+        14,
+        24
+      ],
+      "candidate_text_pages_display": [
+        2,
+        3,
+        5,
+        9,
+        10,
+        21,
+        22
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": false,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0431-e35273bf53",
+      "doc_id": "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        29,
+        30,
+        32
+      ],
+      "C3_pages_display": [
+        29,
+        30,
+        32
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0275-da31714393",
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        3,
+        36,
+        99
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0832-63039d365e",
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "category": "C3_UNION_RESCUE",
+      "gold_pages_display": [
+        1,
+        2
+      ],
+      "C3_pages_display": [
+        5,
+        7,
+        15
+      ],
+      "baseline_text_pages_display": [
+        3,
+        7
+      ],
+      "candidate_text_pages_display": [
+        2,
+        3,
+        15
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": false,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0093-1ac1919306",
+      "doc_id": "nova_y70.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11,
+        12
+      ],
+      "C3_pages_display": [
+        11,
+        12,
+        23
+      ],
+      "baseline_text_pages_display": [
+        11,
+        12,
+        24
+      ],
+      "candidate_text_pages_display": [
+        11,
+        12,
+        19,
+        23,
+        24,
+        25
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0241-1b2f081b45",
+      "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "category": "C3_UNION_RESCUE",
+      "gold_pages_display": [
+        12,
+        15,
+        17
+      ],
+      "C3_pages_display": [
+        3,
+        7,
+        9
+      ],
+      "baseline_text_pages_display": [
+        5,
+        7,
+        8
+      ],
+      "candidate_text_pages_display": [
+        7,
+        8,
+        9,
+        17,
+        18,
+        20
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": false,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0879-9b610a6f2c",
+      "doc_id": "2307.09288v2.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        49
+      ],
+      "C3_pages_display": [
+        49,
+        51,
+        52
+      ],
+      "baseline_text_pages_display": [
+        50,
+        54
+      ],
+      "candidate_text_pages_display": [
+        8,
+        50,
+        52,
+        53
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1039-5ec1f7d33f",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        19
+      ],
+      "C3_pages_display": [
+        18,
+        19,
+        23
+      ],
+      "baseline_text_pages_display": [
+        21,
+        22
+      ],
+      "candidate_text_pages_display": [
+        19,
+        21,
+        22,
+        23
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0613-490cc48e01",
+      "doc_id": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        19
+      ],
+      "C3_pages_display": [
+        8,
+        19,
+        55
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0853-e59558c7cf",
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        48,
+        49
+      ],
+      "C3_pages_display": [
+        9,
+        67,
+        126
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0011-649b166c3b",
+      "doc_id": "Independents-Report.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        8,
+        12
+      ],
+      "C3_pages_display": [
+        8,
+        12,
+        19
+      ],
+      "baseline_text_pages_display": [
+        4,
+        17,
+        22
+      ],
+      "candidate_text_pages_display": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        15,
+        17,
+        19,
+        22
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0522-d865bc0997",
+      "doc_id": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        10,
+        11
+      ],
+      "C3_pages_display": [
+        10,
+        11,
+        20
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0651-f998385533",
+      "doc_id": "NUS-FASS-Graduate-Guidebook-2021-small.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6
+      ],
+      "C3_pages_display": [
+        2,
+        4,
+        16
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0632-8be8533249",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        3,
+        5
+      ],
+      "C3_pages_display": [
+        1,
+        3,
+        9
+      ],
+      "baseline_text_pages_display": [
+        1,
+        2,
+        5
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        9
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0023-abbc0ded3c",
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        19
+      ],
+      "C3_pages_display": [
+        9,
+        18,
+        19
+      ],
+      "baseline_text_pages_display": [
+        13,
+        16,
+        19
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        8,
+        9,
+        12,
+        15,
+        18,
+        19
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0558-fb24189ac5",
+      "doc_id": "mmdetection-readthedocs-io-en-v2.18.0.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        336
+      ],
+      "C3_pages_display": [
+        331,
+        336,
+        337
+      ],
+      "baseline_text_pages_display": [
+        336,
+        354,
+        453
+      ],
+      "candidate_text_pages_display": [
+        331,
+        336,
+        459,
+        468
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1016-87749764e9",
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        38,
+        53
+      ],
+      "C3_pages_display": [
+        3,
+        38,
+        40
+      ],
+      "baseline_text_pages_display": [
+        3,
+        38
+      ],
+      "candidate_text_pages_display": [
+        3,
+        37,
+        38,
+        39,
+        40,
+        41,
+        47,
+        51
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0585-a7c9abac2c",
+      "doc_id": "a5879805d70c854ea4361e43a84e3bb2.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        14
+      ],
+      "C3_pages_display": [
+        13,
+        14,
+        15
+      ],
+      "baseline_text_pages_display": [
+        3,
+        4,
+        14
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        10,
+        14,
+        15
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0507-e981695bd5",
+      "doc_id": "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8
+      ],
+      "C3_pages_display": [
+        7,
+        8,
+        9
+      ],
+      "baseline_text_pages_display": [
+        3,
+        6
+      ],
+      "candidate_text_pages_display": [
+        3,
+        4,
+        6,
+        7,
+        10
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0192-5a0d396454",
+      "doc_id": "2303.08559v2.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8,
+        9
+      ],
+      "C3_pages_display": [
+        8,
+        9,
+        15
+      ],
+      "baseline_text_pages_display": [
+        9
+      ],
+      "candidate_text_pages_display": [
+        8,
+        9
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0083-e73f9774a4",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        39,
+        40,
+        41
+      ],
+      "C3_pages_display": [
+        38,
+        39,
+        41
+      ],
+      "baseline_text_pages_display": [
+        13,
+        38,
+        41
+      ],
+      "candidate_text_pages_display": [
+        3,
+        5,
+        13,
+        14,
+        35,
+        38,
+        41
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0113-bbeeb959ee",
+      "doc_id": "PG_2021.03.04_US-Views-on-China_FINAL.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6,
+        7,
+        14,
+        21,
+        25,
+        31
+      ],
+      "C3_pages_display": [
+        13,
+        17,
+        31
+      ],
+      "baseline_text_pages_display": [
+        3,
+        38,
+        40
+      ],
+      "candidate_text_pages_display": [
+        13,
+        32
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1007-ba9150b20d",
+      "doc_id": "2021-Apple-Catalog.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11,
+        28
+      ],
+      "C3_pages_display": [
+        28,
+        29,
+        30
+      ],
+      "baseline_text_pages_display": [
+        28,
+        29,
+        30
+      ],
+      "candidate_text_pages_display": [
+        2,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        50,
+        51
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0568-3005b120e8",
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        44
+      ],
+      "C3_pages_display": [
+        6,
+        44,
+        61
+      ],
+      "baseline_text_pages_display": [
+        18,
+        44
+      ],
+      "candidate_text_pages_display": [
+        31,
+        32,
+        44,
+        57,
+        59
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0267-68dc1d4ca3",
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        19,
+        21,
+        23
+      ],
+      "C3_pages_display": [
+        7,
+        22,
+        23
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0767-a1176a785f",
+      "doc_id": "2210.02442v1.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        14,
+        15
+      ],
+      "C3_pages_display": [
+        3,
+        8,
+        14
+      ],
+      "baseline_text_pages_display": [
+        6,
+        13
+      ],
+      "candidate_text_pages_display": [
+        4,
+        6,
+        14,
+        15
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0800-f1165e7184",
+      "doc_id": "BRO-GL-MMONEY.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        10
+      ],
+      "C3_pages_display": [
+        7,
+        9,
+        10
+      ],
+      "baseline_text_pages_display": [
+        9,
+        10,
+        15
+      ],
+      "candidate_text_pages_display": [
+        6,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0533-a4a1aef7fa",
+      "doc_id": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        16
+      ],
+      "C3_pages_display": [
+        15,
+        16,
+        17
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0916-d02e2e139c",
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7
+      ],
+      "C3_pages_display": [
+        7,
+        9,
+        17
+      ],
+      "baseline_text_pages_display": [
+        7,
+        9,
+        15
+      ],
+      "candidate_text_pages_display": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0258-d687253f6a",
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        9,
+        10
+      ],
+      "C3_pages_display": [
+        8,
+        9,
+        10
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0201-e79dc2c386",
+      "doc_id": "Macbook_air.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        30
+      ],
+      "C3_pages_display": [
+        5,
+        30,
+        31
+      ],
+      "baseline_text_pages_display": [
+        8,
+        30,
+        31
+      ],
+      "candidate_text_pages_display": [
+        5,
+        10,
+        15,
+        19,
+        25,
+        26,
+        28,
+        30,
+        31,
+        59,
+        61
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0158-58e626b11d",
+      "doc_id": "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        1
+      ],
+      "C3_pages_display": [
+        1,
+        19,
+        26
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0826-614dab0cb5",
+      "doc_id": "c31e6580d0175ab3f9d99d1ff0bfa000.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6,
+        7
+      ],
+      "C3_pages_display": [
+        4,
+        6,
+        20
+      ],
+      "baseline_text_pages_display": [
+        2,
+        4,
+        6
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0036-b5c22ad487",
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        14,
+        19,
+        20,
+        33,
+        37
+      ],
+      "C3_pages_display": [
+        14,
+        20,
+        34
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0724-a3948202fc",
+      "doc_id": "formwork-150318073913-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        50,
+        51,
+        52
+      ],
+      "C3_pages_display": [
+        5,
+        50,
+        51
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0000-6aeab63d84",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        3,
+        5,
+        17
+      ],
+      "baseline_text_pages_display": [
+        5,
+        13
+      ],
+      "candidate_text_pages_display": [
+        3,
+        5,
+        13,
+        16,
+        17
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0148-70e3ba6d3e",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        5,
+        11,
+        13
+      ],
+      "baseline_text_pages_display": [
+        2,
+        7,
+        19
+      ],
+      "candidate_text_pages_display": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0545-23af7159da",
+      "doc_id": "2005.12872v3.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        26
+      ],
+      "C3_pages_display": [
+        6,
+        25,
+        26
+      ],
+      "baseline_text_pages_display": [
+        6,
+        25,
+        26
+      ],
+      "candidate_text_pages_display": [
+        6,
+        8,
+        26
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0164-e9fc9e03f6",
+      "doc_id": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        12
+      ],
+      "C3_pages_display": [
+        9,
+        10,
+        12
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0621-77d250ea80",
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4,
+        5
+      ],
+      "C3_pages_display": [
+        4,
+        5,
+        6
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0788-78210895e8",
+      "doc_id": "san-francisco-11-contents.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        3
+      ],
+      "C3_pages_display": [
+        7,
+        8,
+        18
+      ],
+      "baseline_text_pages_display": [
+        2,
+        6,
+        16
+      ],
+      "candidate_text_pages_display": [
+        8,
+        16,
+        36
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0304-a26fb710ed",
+      "doc_id": "2305.13186v3.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "C3_pages_display": [
+        2,
+        5,
+        8
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7
+      ],
+      "candidate_text_pages_display": [
+        2,
+        5,
+        13
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-1088-252d5fb69c",
+      "doc_id": "3M_2018_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4,
+        5
+      ],
+      "C3_pages_display": [
+        4,
+        5,
+        15
+      ],
+      "baseline_text_pages_display": [
+        4,
+        28,
+        125
+      ],
+      "candidate_text_pages_display": [
+        4,
+        5,
+        15,
+        28,
+        32,
+        35,
+        41
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0064-aaddde6b23",
+      "doc_id": "2310.05634v2.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7,
+        9
+      ],
+      "C3_pages_display": [
+        2,
+        7,
+        8
+      ],
+      "baseline_text_pages_display": [
+        7
+      ],
+      "candidate_text_pages_display": [
+        7
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0177-5dd5a4a8bd",
+      "doc_id": "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11,
+        19,
+        20,
+        25,
+        37
+      ],
+      "C3_pages_display": [
+        8,
+        43,
+        44
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0564-4dba66b366",
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        15,
+        16
+      ],
+      "C3_pages_display": [
+        2,
+        15,
+        16
+      ],
+      "baseline_text_pages_display": [
+        10,
+        15,
+        16
+      ],
+      "candidate_text_pages_display": [
+        2,
+        9,
+        10,
+        15,
+        16
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0955-51dea386cf",
+      "doc_id": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "C3_pages_display": [
+        20,
+        37,
+        53
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0396-6b23c66824",
+      "doc_id": "e79deb02a0c0e87511080836c5d4347b.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        13,
+        14
+      ],
+      "C3_pages_display": [
+        7,
+        11,
+        13
+      ],
+      "baseline_text_pages_display": [
+        3,
+        13,
+        17
+      ],
+      "candidate_text_pages_display": [
+        3,
+        11,
+        13,
+        17
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0152-a812221bb9",
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "C3_pages_display": [
+        3,
+        8,
+        11
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0407-2203a3e529",
+      "doc_id": "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        38,
+        46
+      ],
+      "C3_pages_display": [
+        28,
+        38,
+        39
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0094-7ff9edb06d",
+      "doc_id": "watch_d.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        15
+      ],
+      "C3_pages_display": [
+        13,
+        14,
+        15
+      ],
+      "baseline_text_pages_display": [
+        15,
+        16,
+        17
+      ],
+      "candidate_text_pages_display": [
+        12,
+        13,
+        14,
+        15,
+        17
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0892-0db04749fb",
+      "doc_id": "mi_phone.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4,
+        5
+      ],
+      "C3_pages_display": [
+        4,
+        12,
+        32
+      ],
+      "baseline_text_pages_display": [
+        4,
+        13,
+        32
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        18,
+        25,
+        32,
+        33,
+        37
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0438-d449e9335a",
+      "doc_id": "SnapNTell.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6
+      ],
+      "C3_pages_display": [
+        1,
+        6,
+        15
+      ],
+      "baseline_text_pages_display": [
+        2,
+        6,
+        15
+      ],
+      "candidate_text_pages_display": [
+        5,
+        6,
+        7,
+        15
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0551-2927e5a969",
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        43
+      ],
+      "C3_pages_display": [
+        12,
+        21,
+        43
+      ],
+      "baseline_text_pages_display": [
+        17,
+        20,
+        43
+      ],
+      "candidate_text_pages_display": [
+        13,
+        17,
+        25,
+        43
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0964-19ce752a64",
+      "doc_id": "disciplined-agile-business-analysis-160218012713_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        2,
+        3,
+        38
+      ],
+      "C3_pages_display": [
+        2,
+        3,
+        38
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0682-6f1ec7a66c",
+      "doc_id": "ISEP_student_handbook_2020.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        13
+      ],
+      "C3_pages_display": [
+        4,
+        12,
+        13
+      ],
+      "baseline_text_pages_display": [
+        12,
+        13
+      ],
+      "candidate_text_pages_display": [
+        5,
+        7,
+        13,
+        14
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0355-51448df754",
+      "doc_id": "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        19
+      ],
+      "C3_pages_display": [
+        8,
+        19,
+        20
+      ],
+      "baseline_text_pages_display": [
+        19,
+        20,
+        21
+      ],
+      "candidate_text_pages_display": [
+        7,
+        19,
+        20,
+        21
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0312-cc2fd0a2d3",
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        31,
+        32
+      ],
+      "C3_pages_display": [
+        3,
+        35,
+        37
+      ],
+      "baseline_text_pages_display": [
+        16,
+        31,
+        37
+      ],
+      "candidate_text_pages_display": [
+        3,
+        10,
+        29,
+        31,
+        34,
+        37
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0658-6feebc4ef9",
+      "doc_id": "DSA-278777.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        3
+      ],
+      "C3_pages_display": [
+        3,
+        5,
+        6
+      ],
+      "baseline_text_pages_display": [
+        3,
+        6,
+        19
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        9,
+        14
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0378-593e38ba91",
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        2,
+        3,
+        4,
+        13
+      ],
+      "C3_pages_display": [
+        4,
+        12,
+        16
+      ],
+      "baseline_text_pages_display": [
+        8,
+        17,
+        18
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        13
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0668-ba31e4b453",
+      "doc_id": "owners-manual-2170416.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        17
+      ],
+      "C3_pages_display": [
+        8,
+        17,
+        28
+      ],
+      "baseline_text_pages_display": [
+        8,
+        13,
+        17
+      ],
+      "candidate_text_pages_display": [
+        2,
+        8,
+        17,
+        23,
+        28
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0488-fccd008982",
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        4,
+        5,
+        23
+      ],
+      "baseline_text_pages_display": [
+        1,
+        5,
+        26
+      ],
+      "candidate_text_pages_display": [
+        2,
+        5,
+        11,
+        12,
+        13,
+        24,
+        26
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0704-4d142faf96",
+      "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        1
+      ],
+      "C3_pages_display": [
+        3,
+        11,
+        14
+      ],
+      "baseline_text_pages_display": [
+        1,
+        5,
+        10
+      ],
+      "candidate_text_pages_display": [
+        1,
+        10,
+        11
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1084-0894a70fc8",
+      "doc_id": "BESTBUY_2023_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        40
+      ],
+      "C3_pages_display": [
+        31,
+        33,
+        50
+      ],
+      "baseline_text_pages_display": [
+        33,
+        55,
+        61
+      ],
+      "candidate_text_pages_display": [
+        25,
+        28,
+        31,
+        56
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0327-4201c6d38d",
+      "doc_id": "obs-productdesc-en.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "C3_pages_display": [
+        39,
+        40,
+        41
+      ],
+      "baseline_text_pages_display": [
+        24,
+        40,
+        41
+      ],
+      "candidate_text_pages_display": [
+        24,
+        25,
+        30,
+        40,
+        41,
+        49,
+        56
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0313-60413fcc1f",
+      "doc_id": "bdf54dxa.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11
+      ],
+      "C3_pages_display": [
+        9,
+        10,
+        11
+      ],
+      "baseline_text_pages_display": [
+        54
+      ],
+      "candidate_text_pages_display": [
+        54
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1044-6bb9298ec5",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        61
+      ],
+      "C3_pages_display": [
+        30,
+        31,
+        59
+      ],
+      "baseline_text_pages_display": [
+        39,
+        40
+      ],
+      "candidate_text_pages_display": [
+        35,
+        38
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0015-ab3ed71984",
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        10
+      ],
+      "C3_pages_display": [
+        6,
+        9,
+        10
+      ],
+      "baseline_text_pages_display": [
+        1,
+        2,
+        3
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        3,
+        8,
+        11
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0959-c17fd0ca50",
+      "doc_id": "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        17,
+        18
+      ],
+      "C3_pages_display": [
+        12,
+        17,
+        18
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0636-a95f793921",
+      "doc_id": "2023.acl-long.386.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4
+      ],
+      "C3_pages_display": [
+        5,
+        8,
+        15
+      ],
+      "baseline_text_pages_display": [
+        8,
+        15
+      ],
+      "candidate_text_pages_display": [
+        8,
+        14,
+        15
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0950-e84a06b38c",
+      "doc_id": "a4f3ced0696009fec3179f493e4f28c4.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        1
+      ],
+      "C3_pages_display": [
+        1,
+        2,
+        4
+      ],
+      "baseline_text_pages_display": [
+        4,
+        10,
+        15
+      ],
+      "candidate_text_pages_display": [
+        3,
+        9,
+        15
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0929-45c7953cf3",
+      "doc_id": "PG_20.07.30_U.S.-Views-China_final.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        5,
+        11,
+        20
+      ],
+      "baseline_text_pages_display": [
+        5,
+        11,
+        13
+      ],
+      "candidate_text_pages_display": [
+        5,
+        11,
+        12,
+        13,
+        20
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0506-f703f7216d",
+      "doc_id": "PRE_2022.09.29_NSL-politics_REPORT.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        86
+      ],
+      "C3_pages_display": [
+        84,
+        85,
+        86
+      ],
+      "baseline_text_pages_display": [
+        84,
+        85,
+        86
+      ],
+      "candidate_text_pages_display": [
+        18,
+        77,
+        84,
+        85,
+        86
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0544-7f4c48d084",
+      "doc_id": "2309.17421v2.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        118
+      ],
+      "C3_pages_display": [
+        116,
+        117,
+        118
+      ],
+      "baseline_text_pages_display": [
+        35,
+        117
+      ],
+      "candidate_text_pages_display": [
+        35,
+        68,
+        116,
+        117,
+        118
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0756-dcad811af7",
+      "doc_id": "2306.05425v1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        5
+      ],
+      "C3_pages_display": [
+        4,
+        5,
+        11
+      ],
+      "baseline_text_pages_display": [
+        5,
+        11
+      ],
+      "candidate_text_pages_display": [
+        5
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0805-5790c05f1d",
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "category": "C3_UNION_RESCUE",
+      "gold_pages_display": [
+        10
+      ],
+      "C3_pages_display": [
+        6,
+        11,
+        12
+      ],
+      "baseline_text_pages_display": [
+        5,
+        9,
+        17
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": false,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0903-1444437209",
+      "doc_id": "stereo_headset.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        51,
+        52
+      ],
+      "C3_pages_display": [
+        2,
+        51,
+        105
+      ],
+      "baseline_text_pages_display": [
+        51,
+        52,
+        61
+      ],
+      "candidate_text_pages_display": [
+        38,
+        43,
+        47,
+        51,
+        52,
+        64,
+        140
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0135-b043be48be",
+      "doc_id": "379f44022bb27aa53efd5d322c7b57bf.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        1,
+        5
+      ],
+      "C3_pages_display": [
+        2,
+        3,
+        9
+      ],
+      "baseline_text_pages_display": [
+        2,
+        4,
+        16
+      ],
+      "candidate_text_pages_display": [
+        2,
+        9,
+        12,
+        13
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0865-29cbe6fc97",
+      "doc_id": "2311.16502v3.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        1
+      ],
+      "C3_pages_display": [
+        1,
+        2,
+        3
+      ],
+      "baseline_text_pages_display": [
+        110,
+        112
+      ],
+      "candidate_text_pages_display": [
+        1,
+        110,
+        112
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0330-00a6256fc7",
+      "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        10
+      ],
+      "C3_pages_display": [
+        9,
+        10,
+        15
+      ],
+      "baseline_text_pages_display": [
+        5,
+        9,
+        17
+      ],
+      "candidate_text_pages_display": [
+        2,
+        5,
+        8,
+        9,
+        10,
+        11,
+        14
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0750-099dd71657",
+      "doc_id": "efis-140411041451-phpapp01_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        14,
+        32
+      ],
+      "C3_pages_display": [
+        14,
+        15,
+        32
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0718-2bc58c429d",
+      "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        12,
+        13
+      ],
+      "C3_pages_display": [
+        11,
+        13,
+        14
+      ],
+      "baseline_text_pages_display": [
+        6,
+        11,
+        13
+      ],
+      "candidate_text_pages_display": [
+        5,
+        12,
+        13,
+        14
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0225-dd85ce4834",
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        4,
+        16
+      ],
+      "C3_pages_display": [
+        4,
+        6,
+        10
+      ],
+      "baseline_text_pages_display": [
+        4,
+        16,
+        22
+      ],
+      "candidate_text_pages_display": [
+        3,
+        4,
+        6,
+        10,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0072-7d3271407f",
+      "doc_id": "2401.18059v1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        2
+      ],
+      "C3_pages_display": [
+        2,
+        5,
+        22
+      ],
+      "baseline_text_pages_display": [
+        9,
+        16,
+        17
+      ],
+      "candidate_text_pages_display": [
+        1,
+        3,
+        7,
+        8,
+        9
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0045-41ffd38061",
+      "doc_id": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7,
+        8,
+        9,
+        16
+      ],
+      "C3_pages_display": [
+        7,
+        8,
+        9
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0122-a5bcae8f9f",
+      "doc_id": "PG_2020.03.09_US-Germany_FINAL.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8,
+        12,
+        14,
+        18
+      ],
+      "C3_pages_display": [
+        4,
+        11,
+        12
+      ],
+      "baseline_text_pages_display": [
+        4,
+        12,
+        14
+      ],
+      "candidate_text_pages_display": [
+        4,
+        6,
+        14,
+        17
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0988-a0b8d501ee",
+      "doc_id": "SAO-StudentSupport_Guidebook-Content.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        13
+      ],
+      "C3_pages_display": [
+        9,
+        11,
+        13
+      ],
+      "baseline_text_pages_display": [
+        6,
+        9,
+        13
+      ],
+      "candidate_text_pages_display": [
+        6,
+        13,
+        22
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0295-b9702bb987",
+      "doc_id": "2303.05039v2.pdf",
+      "category": "TEXT_RESCUE_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        6,
+        8
+      ],
+      "C3_pages_display": [
+        5,
+        6,
+        8
+      ],
+      "baseline_text_pages_display": [
+        2,
+        7
+      ],
+      "candidate_text_pages_display": [
+        6,
+        7,
+        8
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0861-8b5d87ecd5",
+      "doc_id": "bigdatatrends-120723191058-phpapp02_95.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        20
+      ],
+      "C3_pages_display": [
+        20,
+        34,
+        35
+      ],
+      "baseline_text_pages_display": [],
+      "candidate_text_pages_display": [],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0696-0c2710a890",
+      "doc_id": "PP_2020.08.06_COVID-19-Restrictions_FINAL-1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        6,
+        7
+      ],
+      "C3_pages_display": [
+        6,
+        7,
+        10
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7,
+        10
+      ],
+      "candidate_text_pages_display": [
+        6,
+        7,
+        10,
+        15
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1066-796a863da4",
+      "doc_id": "ADOBE_2015_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        59,
+        63
+      ],
+      "C3_pages_display": [
+        29,
+        39,
+        86
+      ],
+      "baseline_text_pages_display": [
+        40,
+        102
+      ],
+      "candidate_text_pages_display": [
+        40,
+        42,
+        86,
+        116
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-0141-9b5b8aca10",
+      "doc_id": "efd88e41c5f2606c57929cac6c1c0605.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        14,
+        15
+      ],
+      "C3_pages_display": [
+        14,
+        15,
+        17
+      ],
+      "baseline_text_pages_display": [
+        4,
+        14
+      ],
+      "candidate_text_pages_display": [
+        8,
+        9,
+        12,
+        15,
+        17
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-1060-b55e3dde54",
+      "doc_id": "AMAZON_2017_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        44
+      ],
+      "C3_pages_display": [
+        27,
+        44,
+        63
+      ],
+      "baseline_text_pages_display": [
+        25,
+        28
+      ],
+      "candidate_text_pages_display": [
+        27,
+        28,
+        49,
+        68
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0197-8a00f0c4c8",
+      "doc_id": "guojixueshengshenghuozhinanyingwen9.1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        23,
+        25,
+        26
+      ],
+      "C3_pages_display": [
+        2,
+        23,
+        25
+      ],
+      "baseline_text_pages_display": [
+        12,
+        23,
+        37
+      ],
+      "candidate_text_pages_display": [
+        1,
+        2,
+        5,
+        19,
+        23,
+        25
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0886-eb09317d60",
+      "doc_id": "2312.09390v1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        8
+      ],
+      "C3_pages_display": [
+        31,
+        43,
+        45
+      ],
+      "baseline_text_pages_display": [
+        28,
+        31
+      ],
+      "candidate_text_pages_display": [
+        31,
+        38,
+        42
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-1010-20dc6cae27",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        47,
+        69
+      ],
+      "C3_pages_display": [
+        9,
+        70,
+        78
+      ],
+      "baseline_text_pages_display": [
+        52,
+        92
+      ],
+      "candidate_text_pages_display": [
+        29,
+        92,
+        174
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    },
+    {
+      "sample_id": "mmlb-1000-a1d2bd1cbb",
+      "doc_id": "NUS-Business-School-BBA-Brochure-2024.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7,
+        8
+      ],
+      "C3_pages_display": [
+        7,
+        11,
+        20
+      ],
+      "baseline_text_pages_display": [
+        6,
+        7,
+        9
+      ],
+      "candidate_text_pages_display": [
+        2,
+        3,
+        4,
+        7,
+        8,
+        9
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0969-99693cba28",
+      "doc_id": "2310.09158v1.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        1,
+        2,
+        3
+      ],
+      "C3_pages_display": [
+        2,
+        3,
+        11
+      ],
+      "baseline_text_pages_display": [
+        4,
+        5
+      ],
+      "candidate_text_pages_display": [
+        6
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0580-afb2cd3e25",
+      "doc_id": "e639029d16094ea71d964e2fb953952b.pdf",
+      "category": "TEXT_REGRESSION_NO_UNION_CHANGE",
+      "gold_pages_display": [
+        1
+      ],
+      "C3_pages_display": [
+        1,
+        2,
+        3
+      ],
+      "baseline_text_pages_display": [
+        1,
+        3,
+        12
+      ],
+      "candidate_text_pages_display": [
+        3,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": false,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0210-4d4960f6f6",
+      "doc_id": "05-03-18-political-release.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        11,
+        13
+      ],
+      "C3_pages_display": [
+        4,
+        11,
+        12
+      ],
+      "baseline_text_pages_display": [
+        4,
+        11,
+        13
+      ],
+      "candidate_text_pages_display": [
+        4,
+        9,
+        12,
+        13
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0994-cfc93b8392",
+      "doc_id": "Guide-for-international-students-web.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        3,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "C3_pages_display": [
+        3,
+        66,
+        67
+      ],
+      "baseline_text_pages_display": [
+        3,
+        64,
+        66
+      ],
+      "candidate_text_pages_display": [
+        3,
+        5,
+        11,
+        12,
+        16,
+        24,
+        65,
+        66,
+        68
+      ],
+      "baseline_text_hit": true,
+      "candidate_text_hit": true,
+      "baseline_union_hit": true,
+      "candidate_union_hit": true
+    },
+    {
+      "sample_id": "mmlb-0448-c4efe88841",
+      "doc_id": "RAR.pdf",
+      "category": "NO_HIT_STATE_CHANGE",
+      "gold_pages_display": [
+        7
+      ],
+      "C3_pages_display": [
+        1,
+        20,
+        21
+      ],
+      "baseline_text_pages_display": [
+        11,
+        12
+      ],
+      "candidate_text_pages_display": [
+        3,
+        12,
+        21
+      ],
+      "baseline_text_hit": false,
+      "candidate_text_hit": false,
+      "baseline_union_hit": false,
+      "candidate_union_hit": false
+    }
+  ]
+}

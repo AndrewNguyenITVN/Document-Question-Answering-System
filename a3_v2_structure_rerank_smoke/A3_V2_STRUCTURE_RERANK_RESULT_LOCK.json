@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "A3_V2_STRUCTURE_RERANK_SMOKE_LOCKED_STOP",
+  "scientific_status": [
+    "EXPLORATORY_SMOKE_ONLY",
+    "REUSED_EXPOSED_POPULATION",
+    "NO_NEW_SCIENTIFIC_CLAIM"
+  ],
+  "decision": "STRONG_SIGNAL_OPEN_INDEPENDENT_A3_V2_MILESTONE",
+  "raw_commit": "a90e8ae114622df51c6e2b1066502488c6b2e7f1",
+  "artifacts": {
+    "population_manifest.json": "54bfa3e67d9d78e02ee2568edf7b5441d1bb728dfdc289f49bf60a00818f1c71",
+    "config_manifest.json": "24f6a5b44f70de23087ca5b8b2e6c167e59e19f3cb0bdbc0cc35cd1e6828601b",
+    "raw_rerank_results.jsonl": "2ddab3e351de39f963c49aaa0ccd006aa3e24cfdc85cf899905470966b8c2b76",
+    "A3_V2_STRUCTURE_RERANK_RAW_LOCK.json": "516c7caaf3b4a40b9d7f5c67cf371ede7a135e7f518df9a29cdc5f4de474cb7a",
+    "retrieval_metrics.json": "285d3730a1f9fb50099dba6932e24cb8b5f9d80f858a375e7a88e7a297f43dd1",
+    "retrieval_diagnostics.json": "35c8a5dcf281c5cc1890499e1e676e559d1b19048a72093d58f37ea580277539",
+    "A3_V2_STRUCTURE_RERANK_SMOKE_REPORT.md": "9a5d43268df9e8acd438c1e9f2769e0a32bd0a21eb897fa996fe245b951481be",
+    "acceptance.json": "c23d70b3b521808fa15adc9ddf75626707139f802ad974a95a9f64e12ee0e6a2"
+  },
+  "call_accounting": {
+    "Qwen3": 0,
+    "OpenAI_GPT_external": 0,
+    "ColPali": 0,
+    "BGE_retrieval": 0,
+    "OCR": 0,
+    "PDF_render": 0,
+    "cross_encoder_query_batches": 757
+  },
+  "QA_stage_authorized": false,
+  "STOP": true
+}
