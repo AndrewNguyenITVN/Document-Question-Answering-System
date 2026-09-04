@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_AFTER_RETRIEVAL_PASS_BEFORE_QWEN",
+  "retrieval_gate_commit": "fff7e43",
+  "retrieval_gate_status": "INDEPENDENT_RETRIEVAL_GATE_PASS",
+  "population": {
+    "qa": 320,
+    "documents": 64,
+    "manifest_sha256": "a1f9ac736b4a3d2e8e7d40d33913b5d360aac6f3d53dafc5ee34377eb42cf572",
+    "retrieval_raw_sha256": "5013a3c6af60716b702f0c833179e3ee29a5db465792c29cda47895d2d029ab4"
+  },
+  "arms_in_fixed_order": [
+    "A0_C3_IMAGES",
+    "A3_C3_PLUS_FROZEN_FLAT_BGE_TEXT",
+    "A3_V2_C3_PLUS_FROZEN_SPAN_CE_TEXT"
+  ],
+  "runner_sha256": "ae86b5f2951d93df6927f0202811bdeaf677dce73e9f72a0a92117cc1b74a40b",
+  "reader": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "bfloat16",
+    "attention": "sdpa",
+    "processor_min_pixels": 200704,
+    "processor_max_pixels": 401408,
+    "batch_size": 1,
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "calls_per_arm_query": 1,
+    "runtime": "qwen3_reader_upgrade/.venv"
+  },
+  "semantic_tail": "Answer the question briefly using only the retrieved pages. If the answer is absent, say Not answerable.\nQuestion: {question}",
+  "text_budget_tokens": 1024,
+  "checkpoint_resume_only": true,
+  "quality_retry": false,
+  "gold_loaded_by_generation": false,
+  "external_calls": 0
+}
