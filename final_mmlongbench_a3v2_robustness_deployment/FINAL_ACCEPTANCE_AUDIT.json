@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "FINAL_ACCEPTANCE_AUDIT_PASS",
-  "created_utc": "2026-09-05T00:16:46.870867+00:00",
+  "created_utc": "2026-09-05T00:19:26.290140+00:00",
   "checks": {
     "quality_artifacts_match_commit": true,
     "evaluated_rows_1091": true,
@@ -26,7 +26,7 @@
     "report_hash_locked": true
   },
   "quality_commit": "c5d491f600f197b25c74c4cde1b33c66b4a4481c",
-  "final_lock_sha256": "5aa89b2235c43a00c51d6251d81a3178787510ea69f30690bdd2a2131784268c",
+  "final_lock_sha256": "6b3a8745bcb0a090b00419ddd0c3cf1612275f25281c137ca5f4740bcd383d07",
   "final_report_sha256": "43405069744861a1bc79e75096ebce142a37c5d15bbc9665c6d250682f5382b8",
   "expected_final_tag": "thesis-a3v2-final-robustness-deployment-v1",
   "commit_and_tag_resolution": "Verify exact committed bytes and annotated tag after creating the final artifact commit."
