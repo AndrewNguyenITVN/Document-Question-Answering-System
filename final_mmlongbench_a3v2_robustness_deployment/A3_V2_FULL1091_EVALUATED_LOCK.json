@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "A3_V2_FULL1091_EVALUATION_AND_ANALYSIS_LOCKED",
+  "created_utc": "2026-09-05T00:12:34.036526+00:00",
+  "scientific_scope": [
+    "POST_CONFIRMATORY_RETROSPECTIVE_FULL_CORPUS_ROBUSTNESS",
+    "RETROSPECTIVE_ROBUSTNESS_ANALYSIS_ON_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING"
+  ],
+  "rows": 1091,
+  "unique_samples": 1091,
+  "answerable": 847,
+  "unanswerable": 244,
+  "documents": 135,
+  "parser_failures": 0,
+  "manual_edits": 0,
+  "quality_retries": 0,
+  "raw_evaluator_lock_commit": "354c22c3698a5e86b75e259a388bf6907fc399e4",
+  "raw_evaluator_lock_sha256": "3e419828092c9c29f6aa64b25acb22f9cd3386e2d30be56d40c0fc6dd5348a12",
+  "evaluated_sha256": "b9b3c8275ddab4ef01ff56a4d62fbc16c8a733dd9e9fe1b7426277f9312cbd7b",
+  "metrics_sha256": "d24c21bf7d37eaca3076ed713448761fd09f13f909ec884116d72bcb66f89996",
+  "scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+  "quality_analysis_script_sha256": "81c28faeb43f02f5d1395c7f1305b7f4072370090b4039a52915d2fb95cac19a",
+  "gold_loaded_after_raw_lock": true,
+  "raw_predictions_locked_before_scoring": true,
+  "interpretation_calculated_before_lock": true,
+  "lock_semantics": "Evaluated rows and deterministic retrospective analysis are locked together; the external-evaluator raw artifact was committed before any local gold scoring."
+}
