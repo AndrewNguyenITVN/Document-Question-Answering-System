@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN_BEFORE_LOCAL_GOLD_SCORING",
+  "scientific_scope": [
+    "POST_CONFIRMATORY_RETROSPECTIVE_FULL_CORPUS_ROBUSTNESS",
+    "RETROSPECTIVE_ROBUSTNESS_ANALYSIS_ON_REUSED_POPULATION",
+    "NOT_INDEPENDENT_CONFIRMATION",
+    "NO_TUNING"
+  ],
+  "raw_evaluator_lock_commit": "354c22c3698a5e86b75e259a388bf6907fc399e4",
+  "population": {
+    "rows": 1091,
+    "answerable": 847,
+    "unanswerable": 244,
+    "documents": 135,
+    "samples_json_sha256": "764560ad7757d20e5d6cc1662cccc23cf6e1f83b4585d027bb335b3a007b4876",
+    "full1091_population_manifest_sha256": "ab93582bc9a5566f9dc737589dd4e520246626b343482456ef73a3dcdc51ff19",
+    "historical_population_manifest_sha256": "897a5d0ba1590121726d362c1f9d83d9cb29e5d804e53274aa3643020d022409"
+  },
+  "frozen_inputs": {
+    "a3_v2_qwen_raw_sha256": "82b74150ece2cf0262fffe7fe1ed2795e65379fa5749994142cb8487f889470a",
+    "a3_v2_evaluator_raw_sha256": "3055a294e03f494c6cdf6c717156431e9901b1567cbad18b59e780631e021bc4",
+    "a3_v2_evaluator_transport_sha256": "c7a46fa8bf6ec836f3b45f42c3349927b765405686e330321f5b9fd2d70cb5ef",
+    "a0_evaluated_sha256": "308ac58b7acddd4f470706d40eebc960090a16d0a63974eb47c613dbe121d64b",
+    "a3_evaluated_sha256": "0025b45f18656764732923769fce706689dad8a15e4c5757e2b0d46c93fa7967",
+    "answer_scorer_sha256": "a6bcf5d6f2a8e8ecfb6b30a0cfb15fb08d670ac0797eab304281202e9845ae5e",
+    "extraction_prompt_sha256": "ceff04362f04f4d79fd34df36951da22f46eff07c1caf60e3708161e3f2197b3"
+  },
+  "metrics": {
+    "acc": "mean frozen official per-row score",
+    "f1": "historical MMLongBench aggregate F1",
+    "correct_for_mcnemar": "frozen official per-row score > 0",
+    "primary_population": "answerable847",
+    "secondary_population": "full1091",
+    "diagnostic_population": "unanswerable244"
+  },
+  "comparators": [
+    "A0_C3_QWEN3",
+    "A3_FLAT_TEXT_HYBRID"
+  ],
+  "statistics": {
+    "bootstrap_draws": 10000,
+    "ci": 0.95,
+    "seeds": {
+      "a0_answerable_paired": 20260920,
+      "a0_answerable_document_cluster": 20260921,
+      "a3_answerable_paired": 20260922,
+      "a3_answerable_document_cluster": 20260923,
+      "a0_full_paired": 20260924,
+      "a0_full_document_cluster": 20260925,
+      "a3_full_paired": 20260926,
+      "a3_full_document_cluster": 20260927
+    },
+    "mcnemar": "exact two-sided binomial",
+    "cluster": "doc_id"
+  },
+  "subgroups": [
+    "single_page",
+    "cross_page",
+    "text_layout",
+    "table",
+    "chart_figure"
+  ],
+  "classification": {
+    "RETROSPECTIVE_GAIN_STRONG": "both answerable deltas > 0; paired and document-cluster ACC/F1 CI lower bounds > 0; rescues > regressions",
+    "RETROSPECTIVE_GAIN_DIRECTIONAL": "both answerable deltas > 0 but strong criteria are not all met",
+    "RETROSPECTIVE_MIXED": "answerable ACC and F1 directions disagree",
+    "RETROSPECTIVE_NO_GAIN": "both answerable deltas <= 0"
+  },
+  "quality_research": "STOP",
+  "no_new_model_calls": true
+}
