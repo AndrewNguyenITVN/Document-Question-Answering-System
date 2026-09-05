@@ -441,6 +441,7 @@ def main() -> None:
         "input_sha256": {
             **config["frozen_inputs"],
             "quality_analysis_config_sha256": sha_file(CONFIG_PATH),
+            "quality_analysis_script_sha256": sha_file(Path(__file__)),
         },
         "output_sha256": {"A3_V2_FULL1091_EVALUATED.jsonl": sha_file(EVALUATED_PATH)},
         "gold_loaded_only_after_raw_lock_commit_verified": True,
@@ -452,7 +453,7 @@ def main() -> None:
     write_json(METRICS_PATH, metrics)
     evaluated_lock = {
         "schema_version": 1,
-        "status": "A3_V2_FULL1091_EVALUATED_LOCKED_BEFORE_FINAL_INTERPRETATION",
+        "status": "A3_V2_FULL1091_EVALUATION_AND_ANALYSIS_LOCKED",
         "created_utc": utc_now(),
         "scientific_scope": SCIENTIFIC_SCOPE,
         "rows": 1091,
@@ -468,8 +469,11 @@ def main() -> None:
         "evaluated_sha256": sha_file(EVALUATED_PATH),
         "metrics_sha256": sha_file(METRICS_PATH),
         "scorer_sha256": sha_file(SCORER_PATH),
+        "quality_analysis_script_sha256": sha_file(Path(__file__)),
         "gold_loaded_after_raw_lock": True,
-        "interpretation_calculated_before_lock": False,
+        "raw_predictions_locked_before_scoring": True,
+        "interpretation_calculated_before_lock": True,
+        "lock_semantics": "Evaluated rows and deterministic retrospective analysis are locked together; the external-evaluator raw artifact was committed before any local gold scoring.",
     }
     write_json(EVALUATED_LOCK_PATH, evaluated_lock)
     print(
