@@ -239,7 +239,7 @@ def main() -> None:
         "final_system": {
             "name": "A3-V2 structure-aware hybrid",
             "architecture": "frozen ColPali C3 images + BGE-M3 dense top-20 + BGE-reranker-v2-m3 structure-aware text packing + one Qwen3-VL-8B-Instruct NF4 call",
-            "scientific_selection_reason": "Only hybrid update independently confirmed on SciEGQA; reused MMLongBench shows statistical equivalence to A3 rather than a new gain.",
+            "scientific_selection_reason": "Only hybrid update independently confirmed on SciEGQA; reused MMLongBench shows no statistically distinguishable QA difference from A3 and no demonstrated new gain.",
             "new_models_relative_to_A3": 1,
             "new_generation_calls_per_query": 0,
             "qwen_calls_per_query": 1,
