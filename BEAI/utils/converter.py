@@ -109,6 +109,100 @@ class Paragraph:
         self.brk: bool = brk  
 
 
+def visual_block_order(paragraphs: list[Paragraph]) -> list[int]:
+    """Return a stable top-to-bottom order independent of PDF stream order."""
+    return sorted(
+        range(len(paragraphs)),
+        key=lambda paragraph_id: (
+            -paragraphs[paragraph_id].y1,
+            paragraphs[paragraph_id].x0,
+            paragraph_id,
+        ),
+    )
+
+
+def detect_page_title_id(
+    paragraphs: list[Paragraph],
+    page_width: float,
+    page_height: float,
+) -> int | None:
+    """Identify the main title near the top without relying on line count."""
+    candidates: list[int] = []
+    for paragraph_id, paragraph in enumerate(paragraphs):
+        width = paragraph.x1 - paragraph.x0
+        height = paragraph.y1 - paragraph.y0
+        block_center = (paragraph.x0 + paragraph.x1) / 2
+        if width < 0.25 * page_width:
+            continue
+        if height > 0.16 * page_height:
+            continue
+        if paragraph.y1 < 0.72 * page_height:
+            continue
+        if abs(block_center - page_width / 2) > max(
+            2 * paragraph.size,
+            0.08 * page_width,
+        ):
+            continue
+        candidates.append(paragraph_id)
+
+    if not candidates:
+        return None
+    return max(
+        candidates,
+        key=lambda paragraph_id: (
+            paragraphs[paragraph_id].size,
+            paragraphs[paragraph_id].x1 - paragraphs[paragraph_id].x0,
+            paragraphs[paragraph_id].y1,
+        ),
+    )
+
+
+def horizontal_overlap_ratio(
+    left_x0: float,
+    left_x1: float,
+    right_x0: float,
+    right_x1: float,
+) -> float:
+    """Measure overlap against the narrower block, as a value from zero to one."""
+    left_width = max(left_x1 - left_x0, 1.0)
+    right_width = max(right_x1 - right_x0, 1.0)
+    overlap = max(0.0, min(left_x1, right_x1) - max(left_x0, right_x0))
+    return overlap / min(left_width, right_width)
+
+
+def collision_avoidance_shift(
+    x0: float,
+    x1: float,
+    baseline_y: float,
+    font_size: float,
+    source_top_y: float,
+    rendered_regions: list[tuple[float, float, float, float, float]],
+) -> float:
+    """Return the downward shift needed to clear already-rendered blocks above."""
+    current_top = baseline_y + 0.25 * font_size
+    required_shift = 0.0
+    for (
+        region_x0,
+        region_x1,
+        region_bottom,
+        region_font_size,
+        region_source_bottom,
+    ) in rendered_regions:
+        # Side notes, rotated labels and other tall regions can have a high y1
+        # while extending below the current block. They are not blocks "above"
+        # and must not push an entire column toward the page footer.
+        if region_source_bottom < source_top_y - 0.25 * font_size:
+            continue
+        if horizontal_overlap_ratio(x0, x1, region_x0, region_x1) < 0.3:
+            continue
+        gap = max(1.5, 0.15 * min(font_size, region_font_size))
+        required_shift = max(
+            required_shift,
+            current_top - (region_bottom - gap),
+        )
+    return max(0.0, required_shift)
+
+
 # fmt: off
 class TranslateConverter(PDFConverterEx):
     def __init__(
@@ -279,9 +373,12 @@ class TranslateConverter(PDFConverterEx):
             log.debug(f'< {l:.1f} {v[0].x0:.1f} {v[0].y0:.1f} {v[0].cid} {v[0].fontname} {len(varl[id])} > v{id} = {"".join([ch.get_text() for ch in v])}')
             vlen.append(l)
 
-        # Physical PDF lines are not always semantic lines. Keep line breaks for
-        # short, page-centered blocks (title/author metadata); reflow body text
-        # and undo source-line hyphenation before sending it to translation.
+        page_title_id = detect_page_title_id(pstk, ltpage.width, ltpage.height)
+
+        # Physical PDF lines are not always semantic lines. A title split across
+        # source lines is still one sentence; joining it with spaces prevents
+        # translation engines from silently concatenating the line-ending and
+        # line-start words. Preserve line breaks only for author metadata.
         for paragraph_id, source_text in enumerate(sstk):
             paragraph = pstk[paragraph_id]
             block_center = (paragraph.x0 + paragraph.x1) / 2
@@ -289,7 +386,7 @@ class TranslateConverter(PDFConverterEx):
                 paragraph.size,
                 5.0,
             )
-            if not centered_block:
+            if paragraph_id == page_title_id or not centered_block:
                 source_text = re.sub(r"-\s*\n\s*", "", source_text)
                 source_text = re.sub(r"\s*\n\s*", " ", source_text)
             sstk[paragraph_id] = source_text
@@ -309,10 +406,14 @@ class TranslateConverter(PDFConverterEx):
                 raise e
         # Author/affiliation blocks should remain verbatim. Translating a name or
         # email both corrupts the metadata and commonly destroys its line layout.
+        # A multi-line page title is deliberately excluded: older logic treated
+        # every short centered multi-line block as metadata and skipped its
+        # translation entirely.
         metadata_ids = {
             paragraph_id
             for paragraph_id, source_text in enumerate(sstk)
-            if "\n" in source_text
+            if paragraph_id != page_title_id
+            and "\n" in source_text
             and (
                 re.search(r"\b[^\s@]+@[^\s@]+\.[^\s@]+\b", source_text)
                 or (
@@ -362,27 +463,7 @@ class TranslateConverter(PDFConverterEx):
         is_cjk_language = output_language.split("-", 1)[0] in {"zh", "ja", "ko"}
         _x, _y = 0, 0
         ops_list = []
-        pending_top_shifts: dict[int, float] = {}
-
-        def next_block_below(paragraph_id: int) -> int | None:
-            current = pstk[paragraph_id]
-            current_width = max(current.x1 - current.x0, 1.0)
-            candidates: list[tuple[float, int]] = []
-            for candidate_id in range(paragraph_id + 1, len(pstk)):
-                candidate = pstk[candidate_id]
-                candidate_width = max(candidate.x1 - candidate.x0, 1.0)
-                overlap = max(
-                    0.0,
-                    min(current.x1, candidate.x1) - max(current.x0, candidate.x0),
-                )
-                if overlap < 0.3 * min(current_width, candidate_width):
-                    continue
-                if candidate.y1 > current.y0:
-                    continue
-                candidates.append((candidate.y1, candidate_id))
-            if not candidates:
-                return None
-            return max(candidates)[1]
+        rendered_regions: list[tuple[float, float, float, float, float]] = []
 
         def column_right_edge(paragraph_id: int) -> float:
             current = pstk[paragraph_id]
@@ -398,7 +479,10 @@ class TranslateConverter(PDFConverterEx):
                         candidates.append(paragraph.x1)
                 elif paragraph.x0 >= midpoint - 10:
                     candidates.append(paragraph.x1)
-            return max(candidates, default=current.x1)
+            edge = max(candidates, default=current.x1)
+            if in_left_column:
+                edge = min(edge, midpoint - max(6.0, 0.01 * ltpage.width))
+            return edge
 
         def has_visual_block_below(paragraph_id: int) -> bool:
             current = pstk[paragraph_id]
@@ -491,16 +575,17 @@ class TranslateConverter(PDFConverterEx):
                         used_width %= width
             return max(line_count, 1)
 
-        for id, new in enumerate(news):
+        # PDF content streams are not guaranteed to list blocks in visual order.
+        # Rendering top-to-bottom lets every expanded block reserve space before
+        # blocks below it are positioned, even when their source IDs are reversed.
+        for id in visual_block_order(pstk):
+            new = news[id]
             x: float = pstk[id].x
             y: float = pstk[id].y
             x0: float = pstk[id].x0
             x1: float = pstk[id].x1
             height: float = pstk[id].y1 - pstk[id].y0
             size: float = pstk[id].size
-            top_shift = pending_top_shifts.pop(id, 0.0)
-            if top_shift > 0:
-                y -= top_shift
             brk: bool = pstk[id].brk
             cstk: str = ""
             fcur: str = None
@@ -511,7 +596,7 @@ class TranslateConverter(PDFConverterEx):
             block_center = (x0 + x1) / 2
             centered = abs(block_center - ltpage.width / 2) <= max(size, 5.0)
             source_text = sstk[id].strip()
-            is_heading = bool(
+            is_heading = id == page_title_id or bool(
                 re.match(
                     r"^(?:\d+(?:\.\d+)*\s+\S|Abstract\b|References\b|Acknowledg(?:e)?ments?\b)",
                     source_text,
@@ -532,6 +617,24 @@ class TranslateConverter(PDFConverterEx):
                         expanded_x1 - x0,
                     )
                     x1 = expanded_x1
+            page_margin = max(3.0, 0.005 * ltpage.width)
+            x0 = max(page_margin, x0)
+            x1 = min(ltpage.width - page_margin, max(x0 + 1.0, x1))
+            top_shift = collision_avoidance_shift(
+                x0,
+                x1,
+                y,
+                size,
+                pstk[id].y1,
+                rendered_regions,
+            )
+            if top_shift > 0:
+                y -= top_shift
+                log.info(
+                    "PDF_TEXT_COLLISION_SHIFT block=%s shift=%.2f",
+                    id,
+                    top_shift,
+                )
             is_terminal_body = (
                 not is_heading
                 and not centered
@@ -573,30 +676,6 @@ class TranslateConverter(PDFConverterEx):
                         pstk[id].y1 - pstk[id].y0,
                         height,
                     )
-            if top_shift > 0:
-                should_propagate_shift = (
-                    is_heading
-                    or (
-                        not centered
-                        and not is_terminal_body
-                        and height < 6 * size * default_line_height
-                    )
-                )
-                if should_propagate_shift:
-                    following_id = next_block_below(id)
-                    if following_id is not None:
-                        pending_top_shifts[following_id] = (
-                            pending_top_shifts.get(following_id, 0.0) + top_shift
-                        )
-                elif not is_terminal_body:
-                    height = max(size, height - top_shift)
-                log.info(
-                    "PDF_TEXT_REFLOW_SHIFT block=%s shift=%.2f height=%.2f propagate=%s",
-                    id,
-                    top_shift,
-                    height,
-                    should_propagate_shift,
-                )
             log.debug(f"< {y} {x} {x0} {x1} {size} {brk} > {sstk[id]} | {new}")
 
             # Titles and section headings are often a single line in the source.
@@ -816,24 +895,14 @@ class TranslateConverter(PDFConverterEx):
                     min(1.0, 2 * size * line_height / required_heading_height),
                 )
                 rendered_heading_height = required_heading_height * readable_scale
-                following_id = next_block_below(id)
-                if following_id is not None:
-                    available_height = max(
-                        height,
-                        y - pstk[following_id].y1 - 0.2 * size,
-                    )
-                    takeover = max(0.0, rendered_heading_height - available_height)
-                    if takeover > 0:
-                        pending_top_shifts[following_id] = (
-                            pending_top_shifts.get(following_id, 0.0) + takeover
-                        )
-                        log.info(
-                            "PDF_HEADING_REFLOW block=%s next=%s takeover=%.2f",
-                            id,
-                            following_id,
-                            takeover,
-                        )
                 fit_height = max(height, rendered_heading_height)
+
+            # Never let a translated block cross the printable bottom edge.
+            # If a chain of expanded headings consumes space, the affected body
+            # block is scaled vertically inside the remaining page area.
+            bottom_guard = max(18.0, 0.025 * ltpage.height)
+            available_page_height = max(0.65 * size, y - bottom_guard)
+            fit_height = min(fit_height, available_page_height)
 
             while line_count * size * line_height > fit_height and line_height >= 1:
                 line_height -= 0.05
@@ -848,6 +917,19 @@ class TranslateConverter(PDFConverterEx):
                     vertical_scale,
                     fit_height,
                     required_height,
+                )
+
+            if ops_vals:
+                rendered_height = required_height * vertical_scale
+                rendered_bottom = y - rendered_height + 0.2 * size * vertical_scale
+                rendered_regions.append(
+                    (
+                        x0,
+                        x1,
+                        rendered_bottom,
+                        size * vertical_scale,
+                        pstk[id].y0,
+                    )
                 )
 
             line_gap_counts: dict[int, int] = {}
