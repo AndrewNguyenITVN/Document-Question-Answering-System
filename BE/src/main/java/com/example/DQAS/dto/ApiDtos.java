@@ -47,10 +47,12 @@ public final class ApiDtos {
     }
     public record SetDocumentTagsRequest(List<Long> tagIds) {}
 
-    public record CreateChatSessionRequest(@NotBlank String title, List<Long> documentIds) {}
+    public record CreateChatSessionRequest(@Size(max = 255) String title, List<Long> documentIds) {}
     public record UpdateChatSessionRequest(@NotBlank String title) {}
-    public record ChatSessionResponse(Long id, String title, Instant createdAt, Instant updatedAt) {
-        public static ChatSessionResponse from(ChatSession s) { return new ChatSessionResponse(s.id, s.title, s.createdAt, s.updatedAt); }
+    public record ChatSessionResponse(Long id, String title, Boolean autoTitlePending, Instant createdAt, Instant updatedAt) {
+        public static ChatSessionResponse from(ChatSession s) {
+            return new ChatSessionResponse(s.id, s.title, Boolean.TRUE.equals(s.autoTitlePending), s.createdAt, s.updatedAt);
+        }
     }
     public record ChatImageRequest(String name, String contentType, String data) {}
     public record AskRequest(String question, List<Long> documentIds, Integer topK, Boolean thinking, List<ChatImageRequest> images) {}

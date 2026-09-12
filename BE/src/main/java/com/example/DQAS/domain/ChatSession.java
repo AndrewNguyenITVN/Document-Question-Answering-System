@@ -12,6 +12,7 @@ public class ChatSession {
     public User owner;
     @Column(nullable = false)
     public String title;
+    public Boolean autoTitlePending = false;
     @Column(nullable = false, updatable = false)
     public Instant createdAt = Instant.now();
     public Instant updatedAt = Instant.now();

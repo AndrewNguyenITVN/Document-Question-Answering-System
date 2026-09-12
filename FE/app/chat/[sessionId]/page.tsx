@@ -98,7 +98,7 @@ export default function ChatSessionPage() {
   async function ask() {
     if ((!question.trim() && images.length === 0) || busy) return;
     const text = question.trim() || "Describe the attached image.";
-    if (messages.length === 0) {
+    if (messages.length === 0 && currentSession?.autoTitlePending) {
       const autoTitle = titleFromQuestion(text);
       setSessions((prev) => prev.map((session) => (
         session.id === sessionId ? { ...session, title: autoTitle, updatedAt: new Date().toISOString() } : session

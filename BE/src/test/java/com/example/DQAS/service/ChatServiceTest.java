@@ -6,6 +6,11 @@ import org.junit.jupiter.api.Test;
 
 class ChatServiceTest {
     @Test
+    void untitledChatUsesAStablePlaceholder() {
+        assertEquals("Cuộc trò chuyện mới", ChatService.UNTITLED_CHAT_TITLE);
+    }
+
+    @Test
     void titleFromQuestionNormalizesWhitespace() {
         assertEquals("Đây là câu hỏi đầu tiên", ChatService.titleFromQuestion("  Đây  là\n câu hỏi đầu tiên  "));
     }

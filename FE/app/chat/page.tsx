@@ -7,6 +7,7 @@ import { MessageSquarePlus, Pencil, Trash2 } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
@@ -17,6 +18,7 @@ export default function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [selected, setSelected] = useState<number[]>([]);
+  const [title, setTitle] = useState("");
 
   useEffect(() => {
     endpoints.chats().then((res) => setSessions(res.data));
@@ -24,7 +26,7 @@ export default function ChatPage() {
   }, []);
 
   async function create() {
-    const res = await endpoints.createChat({ title: "Cuộc trò chuyện mới", documentIds: selected });
+    const res = await endpoints.createChat({ title: title.trim(), documentIds: selected });
     router.push(`/chat/${res.data.id}`);
   }
 
@@ -52,7 +54,15 @@ export default function ChatPage() {
           <Card>
             <CardHeader><CardTitle>New session</CardTitle></CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground">Tên đoạn chat sẽ được tạo tự động từ câu hỏi đầu tiên.</p>
+              <div className="space-y-2">
+                <Input
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  placeholder="Tên đoạn chat (không bắt buộc)"
+                  maxLength={255}
+                />
+                <p className="text-xs text-muted-foreground">Nếu để trống, tên sẽ được tạo tự động từ câu hỏi đầu tiên.</p>
+              </div>
               <div className="max-h-80 space-y-2 overflow-auto">
                 {documents.map((doc) => (
                   <label key={doc.id} className="flex items-start gap-3 rounded-md border p-3 text-sm">

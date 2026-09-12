@@ -21,6 +21,7 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 @Transactional(readOnly = true)
 public class ChatService {
     static final int AUTO_TITLE_MAX_CODE_POINTS = 50;
+    static final String UNTITLED_CHAT_TITLE = "Cuộc trò chuyện mới";
 
     private final ChatSessionRepository sessions;
     private final ChatSessionDocumentRepository sessionDocuments;
@@ -64,6 +65,7 @@ public class ChatService {
     public ChatSessionResponse update(Long sessionId, UpdateChatSessionRequest request, User user) {
         ChatSession session = access.session(sessionId, user);
         session.title = request.title().trim();
+        session.autoTitlePending = false;
         return ChatSessionResponse.from(session);
     }
 
@@ -71,7 +73,9 @@ public class ChatService {
     public ChatSessionResponse create(CreateChatSessionRequest request, User user) {
         ChatSession s = new ChatSession();
         s.owner = user;
-        s.title = request.title();
+        String requestedTitle = request.title() == null ? "" : request.title().trim();
+        s.autoTitlePending = requestedTitle.isEmpty();
+        s.title = s.autoTitlePending ? UNTITLED_CHAT_TITLE : requestedTitle;
         sessions.save(s);
         if (request.documentIds() != null) {
             for (Long id : request.documentIds()) {
@@ -275,10 +279,11 @@ public class ChatService {
     }
 
     private void applyFirstQuestionTitle(ChatSession session, String question) {
-        if (messages.existsByChatSessionId(session.id)) {
+        if (!Boolean.TRUE.equals(session.autoTitlePending) || messages.existsByChatSessionId(session.id)) {
             return;
         }
         session.title = titleFromQuestion(question);
+        session.autoTitlePending = false;
         session.updatedAt = java.time.Instant.now();
         sessions.save(session);
     }

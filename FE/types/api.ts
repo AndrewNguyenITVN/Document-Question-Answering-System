@@ -76,6 +76,7 @@ export interface Chunk {
 export interface ChatSession {
   id: number;
   title: string;
+  autoTitlePending?: boolean;
   createdAt: string;
   updatedAt: string;
 }
