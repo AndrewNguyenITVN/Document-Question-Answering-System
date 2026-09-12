@@ -61,7 +61,6 @@ export default function ChatPage() {
                   placeholder="Tên đoạn chat (không bắt buộc)"
                   maxLength={255}
                 />
-                <p className="text-xs text-muted-foreground">Nếu để trống, tên sẽ được tạo tự động từ câu hỏi đầu tiên.</p>
               </div>
               <div className="max-h-80 space-y-2 overflow-auto">
                 {documents.map((doc) => (
