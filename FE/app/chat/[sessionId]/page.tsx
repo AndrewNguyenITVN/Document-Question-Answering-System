@@ -98,6 +98,12 @@ export default function ChatSessionPage() {
   async function ask() {
     if ((!question.trim() && images.length === 0) || busy) return;
     const text = question.trim() || "Describe the attached image.";
+    if (messages.length === 0) {
+      const autoTitle = titleFromQuestion(text);
+      setSessions((prev) => prev.map((session) => (
+        session.id === sessionId ? { ...session, title: autoTitle, updatedAt: new Date().toISOString() } : session
+      )));
+    }
     const outgoingImages = images;
     const userId = Date.now();
     const assistantId = userId + 1;
@@ -128,7 +134,9 @@ export default function ChatSessionPage() {
         } else if (event.type === "warning") {
           setMessageWarnings((prev) => ({ ...prev, [assistantId]: event.message }));
         } else if (event.type === "sources") {
-          return;
+          setMessages((prev) => prev.map((msg) => (
+            msg.id === assistantId ? { ...msg, sources: event.sources } : msg
+          )));
         } else if (event.type === "message") {
           setMessageWarnings((prev) => {
             const warning = prev[assistantId];
@@ -139,7 +147,7 @@ export default function ChatSessionPage() {
             return next;
           });
           setMessages((prev) => prev.map((msg) => (
-            msg.id === assistantId ? { ...event.message, sources: [] } : msg
+            msg.id === assistantId ? event.message : msg
           )));
         } else if (event.type === "error") {
           throw new Error(event.error);
@@ -167,6 +175,7 @@ export default function ChatSessionPage() {
       setBusy(false);
       setStreamingMessageId(null);
       setStreamStatus("");
+      endpoints.chats().then((res) => setSessions(res.data)).catch(() => undefined);
     }
   }
 
@@ -242,7 +251,7 @@ export default function ChatSessionPage() {
                     </div>
                   )}
                   {msg.role === "ASSISTANT" ? (
-                    <ChatMessageContent content={msg.content} />
+                    <ChatMessageContent content={msg.content} sources={msg.sources} />
                   ) : (
                     <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
                   )}
@@ -366,4 +375,10 @@ function statusText(status: string, fallback?: string) {
     generating: "LLM dang tra loi"
   };
   return labels[status] || fallback || "Dang xu ly";
+}
+
+function titleFromQuestion(question: string): string {
+  const normalized = question.trim().replace(/\s+/g, " ");
+  const characters = Array.from(normalized);
+  return characters.length > 50 ? `${characters.slice(0, 50).join("").trimEnd()}…` : normalized;
 }

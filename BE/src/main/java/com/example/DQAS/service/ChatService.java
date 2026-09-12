@@ -20,6 +20,8 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 @Service
 @Transactional(readOnly = true)
 public class ChatService {
+    static final int AUTO_TITLE_MAX_CODE_POINTS = 50;
+
     private final ChatSessionRepository sessions;
     private final ChatSessionDocumentRepository sessionDocuments;
     private final ChatMessageRepository messages;
@@ -94,6 +96,7 @@ public class ChatService {
     public ChatMessageResponse ask(Long sessionId, AskRequest request, User user) {
         ChatSession session = access.session(sessionId, user);
         String question = normalizeQuestion(request.question());
+        applyFirstQuestionTitle(session, question);
         ChatMessage userMessage = new ChatMessage();
         userMessage.chatSession = session;
         userMessage.role = MessageRole.USER;
@@ -157,6 +160,7 @@ public class ChatService {
     public StreamingResponseBody askStream(Long sessionId, AskRequest request, User user) {
         ChatSession session = access.session(sessionId, user);
         String question = normalizeQuestion(request.question());
+        applyFirstQuestionTitle(session, question);
         ChatMessage userMessage = new ChatMessage();
         userMessage.chatSession = session;
         userMessage.role = MessageRole.USER;
@@ -268,6 +272,28 @@ public class ChatService {
             return "Describe the attached image.";
         }
         return question.trim();
+    }
+
+    private void applyFirstQuestionTitle(ChatSession session, String question) {
+        if (messages.existsByChatSessionId(session.id)) {
+            return;
+        }
+        session.title = titleFromQuestion(question);
+        session.updatedAt = java.time.Instant.now();
+        sessions.save(session);
+    }
+
+    static String titleFromQuestion(String question) {
+        String normalized = question == null ? "" : question.trim().replaceAll("\\s+", " ");
+        if (normalized.isEmpty()) {
+            return "New conversation";
+        }
+        int codePointCount = normalized.codePointCount(0, normalized.length());
+        if (codePointCount <= AUTO_TITLE_MAX_CODE_POINTS) {
+            return normalized;
+        }
+        int endIndex = normalized.offsetByCodePoints(0, AUTO_TITLE_MAX_CODE_POINTS);
+        return normalized.substring(0, endIndex).stripTrailing() + "…";
     }
 
     private void handleAiStreamLine(

@@ -83,6 +83,8 @@ export interface ChatSession {
 export interface ChatSource {
   id: number;
   documentId?: number;
+  documentTitle?: string;
+  originalFilename?: string;
   chunkId?: number;
   pageNumber?: number;
   chunkIndex?: number;

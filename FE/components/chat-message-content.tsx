@@ -2,6 +2,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import type { ChatSource } from "@/types/api";
 
 const citationPattern = /\[([^\]\n]+?\.(?:pdf|md|markdown)(?:,\s*page\s*\d+)?)\]/gi;
 const protectedMathPattern = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
@@ -10,7 +11,8 @@ const assignmentPattern =
   /(^|[\s:])([A-Za-z][A-Za-z0-9_{}\\^]*(?:\([^)\n]*\))?\s*=\s*(?=[^.\n]{0,260}(?:\\|_|[A-Za-z]\())(?:\\text\{[^}]+\}|\\[A-Za-z]+|[A-Za-z0-9_{}()[\]+\-*/\\\s.]){1,260}?)(?=\s+(?:và|sau|thì|là|\.|,|\[)|$)/g;
 const functionPattern = /\\(?:psi|theta|sigma|Sigma|arg|max|text)\{?[^,\.;\]\n]{0,180}/g;
 
-const markdownComponents = {
+function markdownComponents(sources: ChatSource[]) {
+  return {
   p({ children }) {
     return <p className="break-words leading-7">{children}</p>;
   },
@@ -30,7 +32,7 @@ const markdownComponents = {
     if (href?.startsWith("#citation-")) {
       return (
         <span className="mx-1 inline-flex max-w-full items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground align-baseline">
-          {children}
+          {displayCitationLabel(String(children ?? ""), sources)}
         </span>
       );
     }
@@ -44,16 +46,30 @@ const markdownComponents = {
   code({ children }) {
     return <code className="rounded bg-muted px-1 py-0.5 font-mono text-[0.92em] text-foreground">{children}</code>;
   },
-} satisfies Components;
+  } satisfies Components;
+}
 
-export default function ChatMessageContent({ content }: { content: string }) {
+export default function ChatMessageContent({ content, sources = [] }: { content: string; sources?: ChatSource[] }) {
   return (
     <div className="chat-message-markdown space-y-4 text-sm leading-7 text-foreground [&_.katex-display]:my-3 [&_.katex-display]:overflow-x-auto [&_.katex]:text-[1.04em]">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={markdownComponents}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={markdownComponents(sources)}>
         {prepareMarkdown(content)}
       </ReactMarkdown>
     </div>
   );
+}
+
+function displayCitationLabel(label: string, sources: ChatSource[]): string {
+  const match = label.match(/^(.*?)(,\s*page\s*\d+)?$/i);
+  if (!match) return label;
+
+  const citedName = match[1].trim().toLocaleLowerCase();
+  const source = sources.find((item) =>
+    item.originalFilename?.trim().toLocaleLowerCase() === citedName
+    || item.documentTitle?.trim().toLocaleLowerCase() === citedName
+  );
+  const displayName = source?.documentTitle?.trim();
+  return displayName ? `${displayName}${match[2] || ""}` : label;
 }
 
 function prepareMarkdown(content: string): string {

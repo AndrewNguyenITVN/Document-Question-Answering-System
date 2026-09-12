@@ -59,11 +59,14 @@ public final class ApiDtos {
             return new ChatMessageResponse(m.id, m.role, m.content, m.createdAt, sources);
         }
     }
-    public record ChatSourceResponse(Long id, Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
-                                     Double score, String quote) {
+    public record ChatSourceResponse(Long id, Long documentId, String documentTitle, String originalFilename,
+                                     Long chunkId, Integer pageNumber, Integer chunkIndex, Double score, String quote) {
         public static ChatSourceResponse from(ChatSource s) {
-            return new ChatSourceResponse(s.id, s.document == null ? null : s.document.id, s.chunk == null ? null : s.chunk.id,
-                    s.pageNumber, s.chunkIndex, s.score, s.quote);
+            Document document = s.document != null ? s.document : s.chunk == null ? null : s.chunk.document;
+            return new ChatSourceResponse(s.id, document == null ? null : document.id,
+                    document == null ? null : document.title,
+                    document == null ? null : document.originalFilename,
+                    s.chunk == null ? null : s.chunk.id, s.pageNumber, s.chunkIndex, s.score, s.quote);
         }
     }
 
