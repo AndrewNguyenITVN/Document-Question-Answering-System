@@ -111,7 +111,7 @@ export default function ChatSessionPage() {
     setImages([]);
     setBusy(true);
     setStreamingMessageId(assistantId);
-    setStreamStatus("Da nhan cau hoi");
+    setStreamStatus("Question received");
     setMessages((prev) => [
       ...prev,
       { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [], attachments: outgoingImages },
@@ -127,7 +127,7 @@ export default function ChatSessionPage() {
           setStreamStatus(statusText(event.status, event.message));
         } else if (event.type === "token") {
           if (event.text) receivedAnswer = true;
-          setStreamStatus("LLM dang tra loi");
+          setStreamStatus("Generating answer");
           setMessages((prev) => prev.map((msg) => (
             msg.id === assistantId ? { ...msg, content: msg.content + event.text } : msg
           )));
@@ -166,7 +166,7 @@ export default function ChatSessionPage() {
         {
           id: assistantId,
           role: "ASSISTANT",
-          content: "Khong the ket noi AI service. Vui long kiem tra backend va BEAI roi thu lai.",
+          content: "Unable to connect to the AI service. Please check the backend and BEAI services, then try again.",
           createdAt: new Date().toISOString(),
           sources: []
         }
@@ -315,7 +315,7 @@ export default function ChatSessionPage() {
                         ask();
                       }
                     }}
-                    placeholder="Nhap cau hoi..."
+                    placeholder="Ask a question..."
                   />
                   <Button onClick={ask} disabled={busy || (!question.trim() && images.length === 0)}><Send className="h-4 w-4" /></Button>
                 </div>
@@ -368,13 +368,13 @@ async function readChatStream(body: ReadableStream<Uint8Array>, onEvent: (event:
 
 function statusText(status: string, fallback?: string) {
   const labels: Record<string, string> = {
-    queued: "Da nhan cau hoi",
-    embedding: "Dang ma hoa cau hoi",
-    searching: "Dang tim doan tai lieu lien quan",
-    reranking: "Dang xep hang bang chung",
-    generating: "LLM dang tra loi"
+    queued: "Question received",
+    embedding: "Encoding question",
+    searching: "Searching relevant document passages",
+    reranking: "Ranking evidence",
+    generating: "Generating answer"
   };
-  return labels[status] || fallback || "Dang xu ly";
+  return labels[status] || fallback || "Processing";
 }
 
 function titleFromQuestion(question: string): string {

@@ -58,7 +58,7 @@ export default function ChatPage() {
                 <Input
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="Tên đoạn chat (không bắt buộc)"
+                  placeholder="Chat name (optional)"
                   maxLength={255}
                 />
               </div>

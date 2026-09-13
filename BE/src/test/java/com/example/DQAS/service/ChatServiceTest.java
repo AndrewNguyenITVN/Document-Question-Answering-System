@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class ChatServiceTest {
     @Test
     void untitledChatUsesAStablePlaceholder() {
-        assertEquals("Cuộc trò chuyện mới", ChatService.UNTITLED_CHAT_TITLE);
+        assertEquals("New conversation", ChatService.UNTITLED_CHAT_TITLE);
     }
 
     @Test

@@ -21,7 +21,7 @@ import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBo
 @Transactional(readOnly = true)
 public class ChatService {
     static final int AUTO_TITLE_MAX_CODE_POINTS = 50;
-    static final String UNTITLED_CHAT_TITLE = "Cuộc trò chuyện mới";
+    static final String UNTITLED_CHAT_TITLE = "New conversation";
 
     private final ChatSessionRepository sessions;
     private final ChatSessionDocumentRepository sessionDocuments;

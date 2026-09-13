@@ -125,7 +125,7 @@ export default function RagBenchmarkPage() {
           <div>
             <h1 className="text-2xl font-semibold">RAG benchmark: {status?.benchmark ?? suiteNames[suite]}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Đánh giá toàn pipeline PDF → chunk → BGE-M3 → Qdrant → BGE reranker → Ollama, gồm retrieval, đáp án và citation.
+              Evaluate the complete PDF → chunk → BGE-M3 → Qdrant → BGE reranker → Ollama pipeline, including retrieval, answers, and citations.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ export default function RagBenchmarkPage() {
               <Button variant={suite === "qasper" ? "default" : "outline"} onClick={() => {
                 setSuite("qasper"); setStatus(undefined); setSelectedRun(undefined); setLoading(true);
                 setConfig(configForSuite("qasper"));
-              }} disabled={busy}>QASPER (chính)</Button>
+              }} disabled={busy}>QASPER (primary)</Button>
               <Button variant={suite === "qasper-v2" ? "default" : "outline"} onClick={() => {
                 setSuite("qasper-v2"); setStatus(undefined); setSelectedRun(undefined); setLoading(true);
                 setConfig(configForSuite("qasper-v2"));
@@ -156,18 +156,18 @@ export default function RagBenchmarkPage() {
           </Card>
 
           <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-            {suite === "qasper" && <><b>Benchmark công khai chính:</b> QASPER text-only đo QA đầu-cuối trên bài báo khoa học dài. Answer-F1 là điểm chính; evidence và citation được báo cáo riêng.</>}
-            {suite === "qasper-v2" && <><b>Thử nghiệm text structure v2:</b> paragraph/section chunks, heading hierarchy, parent-child retrieval và context dedup. Index baseline QASPER không bị ghi đè.</>}
-            {suite === "scifact" && <><b>Retriever chuẩn hóa:</b> SciFact truy vấn toàn bộ corpus khoa học bằng BGE-M3 dense hoặc BM25 + BGE-M3 + RRF. Không gọi Ollama; báo cáo nDCG@10, MAP@10, Recall@10/100, Precision@10 và MRR@10.</>}
-            {suite === "rgb" && <><b>Robustness thuần text:</b> RGB đưa passage đúng/sai có kiểm soát trực tiếp vào Ollama để đo noise, rejection, integration và counterfactual. Không qua Qdrant vì retrieval sẽ phá tỷ lệ nhiễu chính thức.</>}
-            {suite === "mmlongbench" && <><b>Stress test phụ:</b> dùng preset Text/Layout cho phạm vi text-only; chart/figure không được đưa vào điểm kết luận chính.</>}
+            {suite === "qasper" && <><b>Primary public benchmark:</b> Text-only QASPER measures end-to-end QA over long scientific papers. Answer-F1 is the primary score; evidence and citations are reported separately.</>}
+            {suite === "qasper-v2" && <><b>Text structure v2 experiment:</b> Paragraph/section chunks, heading hierarchy, parent-child retrieval, and context deduplication. The baseline QASPER index is not overwritten.</>}
+            {suite === "scifact" && <><b>Standardized retriever:</b> SciFact queries the full scientific corpus using BGE-M3 dense retrieval or BM25 + BGE-M3 + RRF. Ollama is not used; the report includes nDCG@10, MAP@10, Recall@10/100, Precision@10, and MRR@10.</>}
+            {suite === "rgb" && <><b>Text-only robustness:</b> RGB sends controlled correct and incorrect passages directly to Ollama to measure noise, rejection, integration, and counterfactual performance. Qdrant is excluded because retrieval would alter the official noise ratio.</>}
+            {suite === "mmlongbench" && <><b>Secondary stress test:</b> Uses the Text/Layout preset for the text-only scope; charts and figures are excluded from the primary conclusion score.</>}
           </div>
 
           {error && <div className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}
 
           <Card>
             <CardHeader className="flex-row items-center justify-between">
-              <CardTitle>1. Dataset và index riêng</CardTitle>
+              <CardTitle>1. Dedicated dataset and index</CardTitle>
               <Button variant="outline" onClick={() => void refresh()} disabled={loading}><RefreshCw className="h-4 w-4" />Refresh</Button>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -186,7 +186,7 @@ export default function RagBenchmarkPage() {
                 <Button onClick={() => void action(() => endpoints.benchmarkDownload(suite, false))} disabled={busy}>
                   <Download className="h-4 w-4" /> Download official dataset
                 </Button>
-                {status?.indexRequired !== false && <label className="w-44 text-sm">{suite === "scifact" ? "Giới hạn documents" : "Giới hạn PDF"} (0 = tất cả)
+                {status?.indexRequired !== false && <label className="w-44 text-sm">{suite === "scifact" ? "Document limit" : "PDF limit"} (0 = all)
                   <Input type="number" min={0} value={maxDocuments} onChange={(e) => setMaxDocuments(Number(e.target.value))} />
                 </label>}
                 {status?.indexRequired !== false && <label className="flex h-10 items-center gap-2 text-sm">
@@ -214,7 +214,7 @@ export default function RagBenchmarkPage() {
           )}
 
           <Card>
-            <CardHeader><CardTitle>2. Cấu hình và chạy benchmark</CardTitle></CardHeader>
+            <CardHeader><CardTitle>2. Configure and run benchmark</CardTitle></CardHeader>
             <CardContent className="space-y-4">
               {suite === "rgb" ? <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
                 <Select label="RGB track" value={config.rgbTrack ?? "all"} onChange={(value) => setConfig({ ...config, rgbTrack: value as BenchmarkRunConfig["rgbTrack"] })} options={[["all", "All four tracks"], ["noise", "Noise robustness"], ["rejection", "Negative rejection"], ["integration", "Information integration"], ["counterfactual", "Counterfactual"]]} />
@@ -235,16 +235,16 @@ export default function RagBenchmarkPage() {
                 <NumberField label="Sample seed" value={config.sampleSeed} min={0} onChange={(sampleSeed) => setConfig({ ...config, sampleSeed })} />
                 {(suite === "qasper" || suite === "qasper-v2") && <Select label="Question scope" value={config.questionScope ?? "all"} onChange={(value) => setConfig({ ...config, questionScope: value as BenchmarkRunConfig["questionScope"] })} options={[["all", "All"], ["cross_page", "Reliable cross-page"], ["single_page", "Single-page"]]} />}
               </div>}
-              {suite !== "scifact" && suite !== "rgb" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={config.generateAnswers} onChange={(e) => setConfig({ ...config, generateAnswers: e.target.checked })} /> Sinh đáp án và chấm {suite === "qasper" || suite === "qasper-v2" ? "QASPER token-F1" : "MMLongBench official-style ANLS/accuracy"} (tắt để test retrieval nhanh)</label>}
-              {(suite === "qasper" || suite === "qasper-v2") && config.generateAnswers && <p className="text-xs text-blue-700"><b>Adaptive answer output:</b> Boolean/number/short 64 tokens · abstractive 192 · list 384. List phải trả đủ các mục được hỏi; thinking vẫn OFF.</p>}
+              {suite !== "scifact" && suite !== "rgb" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={config.generateAnswers} onChange={(e) => setConfig({ ...config, generateAnswers: e.target.checked })} /> Generate answers and score {suite === "qasper" || suite === "qasper-v2" ? "QASPER token-F1" : "MMLongBench official-style ANLS/accuracy"} (disable for a faster retrieval-only test)</label>}
+              {(suite === "qasper" || suite === "qasper-v2") && config.generateAnswers && <p className="text-xs text-blue-700"><b>Adaptive answer output:</b> Boolean/number/short answers use 64 tokens · abstractive answers use 192 · lists use 384. Lists must include every requested item; thinking remains OFF.</p>}
               {suite === "qasper" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={Boolean(config.adaptiveRouting)} onChange={(e) => setConfig({ ...config, adaptiveRouting: e.target.checked })} /> Adaptive query router (Simple/Moderate/Complex, CPU-only)</label>}
-              {suite === "scifact" && <p className="text-xs text-blue-700">SciFact luôn chạy open-corpus và không gọi Ollama. Chế độ hybrid kết hợp BM25 và BGE-M3 bằng RRF(k=60); candidate depth được giữ tối thiểu 100 để Recall@100 có nghĩa.</p>}
-              {suite === "rgb" && <p className="text-xs text-blue-700">RGB luôn gọi Ollama với controlled passages chính thức; embedding, Qdrant và reranker không tham gia phép đo này.</p>}
-              {!status?.runtime.ragRerankerEnabled && config.retrievalMode === "dense_rerank" && <p className="text-xs text-amber-700">RERANKER_ENABLED=false chỉ tắt reranker trong chatbot thường. Chế độ benchmark Dense + reranker vẫn chủ động chạy BGE reranker để có phép ablation đối chiếu.</p>}
-              {(suite === "qasper" || suite === "qasper-v2") && config.contextMode === "gold_evidence" && <p className="text-xs text-blue-700"><b>Gold-evidence oracle:</b> generator nhận evidence chuẩn do người gán nhãn QASPER chọn, không nhận đáp án vàng. Điểm này là trần chẩn đoán của bước sinh đáp án, không phải điểm RAG đầu-cuối.</p>}
+              {suite === "scifact" && <p className="text-xs text-blue-700">SciFact always runs against the open corpus without calling Ollama. Hybrid mode combines BM25 and BGE-M3 using RRF(k=60); candidate depth remains at least 100 so Recall@100 is meaningful.</p>}
+              {suite === "rgb" && <p className="text-xs text-blue-700">RGB always calls Ollama with the official controlled passages; embeddings, Qdrant, and the reranker are excluded from this measurement.</p>}
+              {!status?.runtime.ragRerankerEnabled && config.retrievalMode === "dense_rerank" && <p className="text-xs text-amber-700">RERANKER_ENABLED=false only disables reranking in the standard chatbot. Dense + reranker benchmark mode still explicitly runs the BGE reranker for a comparable ablation.</p>}
+              {(suite === "qasper" || suite === "qasper-v2") && config.contextMode === "gold_evidence" && <p className="text-xs text-blue-700"><b>Gold-evidence oracle:</b> The generator receives human-annotated QASPER evidence, but not the gold answer. This is a diagnostic upper bound for answer generation, not an end-to-end RAG score.</p>}
               <div className="flex flex-wrap gap-3">
                 <Button onClick={() => void action(() => endpoints.benchmarkRun(suite, config))} disabled={busy || !status?.dataset.ready || (status?.indexRequired !== false && !status?.index.indexedDocuments)}><Play className="h-4 w-4" />Run benchmark</Button>
-              <p className="self-center text-xs text-muted-foreground">Khuyến nghị: chạy 50 QA với Random/seed 42 trước, sau đó max QA = 0 để chạy đủ tập.</p>
+              <p className="self-center text-xs text-muted-foreground">Recommended: run 50 QA samples with Random/seed 42 first, then set max QA to 0 for the full dataset.</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {suite === "qasper" ? <Button variant="outline" onClick={() => setConfig(configForSuite("qasper"))}>Preset: QASPER retrieval 100 random (seed 42)</Button> : suite === "qasper-v2" ? <Button variant="outline" onClick={() => setConfig(configForSuite("qasper-v2"))}>Preset: Cross-page v2 parent top-10</Button> : suite === "scifact" ? <><Button variant="outline" onClick={() => setConfig(configForSuite("scifact"))}>Preset: Hybrid full test (300 queries)</Button><Button variant="outline" onClick={() => setConfig({ ...configForSuite("scifact"), retrievalMode: "dense" })}>Ablation: Dense full test</Button></> : suite === "rgb" ? <Button variant="outline" onClick={() => setConfig({ ...configForSuite("rgb"), maxQuestions: 0, samplingMode: "ordered" })}>Preset: RGB four tracks (800 evaluations)</Button> : <>
@@ -252,37 +252,37 @@ export default function RagBenchmarkPage() {
                   <Button variant="outline" onClick={() => setConfig({ ...initialConfig, evidenceSource: "all", maxQuestions: 0 })}>Preset: Full stress (1.091 QA)</Button>
                 </>}
               </div>
-              <p className="text-xs text-emerald-700"><b>Thinking trong eval: OFF.</b> Model chỉ sinh đáp án ngắn; citation được dựng riêng từ metadata của evidence và không đi vào chuỗi chấm F1. Tùy chọn thinking của chatbot thường không tác động vào benchmark.</p>
+              <p className="text-xs text-emerald-700"><b>Thinking during evaluation: OFF.</b> The model only generates concise answers; citations are built separately from evidence metadata and are excluded from F1 scoring. The standard chatbot thinking option does not affect benchmarks.</p>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader><CardTitle>Cách đọc các chỉ số</CardTitle></CardHeader>
+            <CardHeader><CardTitle>How to interpret the metrics</CardTitle></CardHeader>
             <CardContent className="grid gap-3 text-sm md:grid-cols-2 xl:grid-cols-3">
               {suite === "scifact" ? <>
-                <MetricHelp name="nDCG@10">Xếp hạng tài liệu đúng trong 10 vị trí đầu, có chiết khấu theo thứ hạng. Đây là primary score chuẩn BEIR.</MetricHelp>
-                <MetricHelp name="Recall@100">Tỷ lệ toàn bộ tài liệu liên quan xuất hiện trong 100 kết quả; cho biết trần của bước rerank/generation phía sau.</MetricHelp>
-                <MetricHelp name="MAP@10 / MRR@10">MAP thưởng nhiều tài liệu đúng ở đầu; MRR đo hạng của tài liệu đúng đầu tiên.</MetricHelp>
+                <MetricHelp name="nDCG@10">Ranks relevant documents within the top 10 with position-based discounting. This is the standard primary BEIR score.</MetricHelp>
+                <MetricHelp name="Recall@100">The proportion of all relevant documents found in the top 100, indicating the upper bound for downstream reranking and generation.</MetricHelp>
+                <MetricHelp name="MAP@10 / MRR@10">MAP rewards multiple relevant documents near the top; MRR measures the rank of the first relevant document.</MetricHelp>
               </> : suite === "rgb" ? <>
-                <MetricHelp name="Noise robustness">Trả lời đúng khi passage chứa cả evidence thật và context nhiễu.</MetricHelp>
-                <MetricHelp name="Negative rejection">Từ chối đúng khi tất cả passage đều không chứa đáp án.</MetricHelp>
-                <MetricHelp name="Integration / Counterfactual">Tổng hợp đủ nhiều bằng chứng và phát hiện context chứa sự kiện sai.</MetricHelp>
+                <MetricHelp name="Noise robustness">Answers correctly when passages contain both relevant evidence and distracting context.</MetricHelp>
+                <MetricHelp name="Negative rejection">Correctly declines to answer when none of the passages contains the answer.</MetricHelp>
+                <MetricHelp name="Integration / Counterfactual">Combines multiple pieces of evidence and detects context containing false claims.</MetricHelp>
               </> : <>
-              <MetricHelp name="Document Hit@K">Gold PDF có xuất hiện trong K kết quả cuối. Chỉ số này quan trọng nhất ở chế độ All indexed PDFs.</MetricHelp>
-              <MetricHelp name="Page Hit@K">Có ít nhất một gold page từ đúng PDF trong K kết quả; không tính trang trùng số nhưng thuộc sai PDF.</MetricHelp>
-              <MetricHelp name="Mean page recall">Tỷ lệ các gold page đã lấy được, nên khắt khe hơn Page Hit khi câu hỏi cần nhiều trang.</MetricHelp>
-              <MetricHelp name="MRR">Hạng của kết quả đúng đầu tiên; càng gần 100% thì evidence đúng càng nằm ở đầu danh sách.</MetricHelp>
-              <MetricHelp name="Answer accuracy / F1">Chất lượng đáp án cuối theo official-style ANLS; chỉ có khi bật sinh đáp án bằng Ollama.</MetricHelp>
-              <MetricHelp name="Citation precision / recall">Nguồn dựng từ metadata của evidence trỏ đúng gold page đến đâu và đã bao phủ đủ các gold page hay chưa; citation không đi vào chuỗi chấm Answer-F1.</MetricHelp>
-              <MetricHelp name="Gold document">Cô lập chất lượng tìm trang bên trong đúng PDF; không đo khả năng chọn đúng tài liệu.</MetricHelp>
-              <MetricHelp name="All indexed PDFs">Chế độ open-corpus gần với chatbot thực tế nhất: vừa phải chọn đúng PDF, vừa chọn đúng trang.</MetricHelp>
-              <MetricHelp name="Dấu –">Chỉ số không áp dụng, ví dụ accuracy khi tắt sinh đáp án; không phải là 0%.</MetricHelp>
+              <MetricHelp name="Document Hit@K">Whether the gold PDF appears in the final K results. This matters most in All indexed PDFs mode.</MetricHelp>
+              <MetricHelp name="Page Hit@K">Whether at least one gold page from the correct PDF appears in the K results; pages with the same number from another PDF do not count.</MetricHelp>
+              <MetricHelp name="Mean page recall">The proportion of gold pages retrieved, making it stricter than Page Hit for questions requiring multiple pages.</MetricHelp>
+              <MetricHelp name="MRR">The rank of the first relevant result; values closer to 100% mean relevant evidence appears nearer the top.</MetricHelp>
+              <MetricHelp name="Answer accuracy / F1">Final answer quality using official-style ANLS; available only when answer generation with Ollama is enabled.</MetricHelp>
+              <MetricHelp name="Citation precision / recall">How accurately evidence metadata points to gold pages and how completely those pages are covered. Citations are excluded from Answer-F1 scoring.</MetricHelp>
+              <MetricHelp name="Gold document">Isolates page retrieval quality within the correct PDF; it does not measure document selection.</MetricHelp>
+              <MetricHelp name="All indexed PDFs">The open-corpus mode closest to the production chatbot: it must select both the correct PDF and the correct page.</MetricHelp>
+              <MetricHelp name="Dash (–)">The metric is not applicable, such as accuracy when answer generation is disabled; it does not mean 0%.</MetricHelp>
               </>}
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader><CardTitle>3. Các lần chạy đã lưu</CardTitle></CardHeader>
+            <CardHeader><CardTitle>3. Saved runs</CardTitle></CardHeader>
             <CardContent className="overflow-x-auto p-0">
               <Table>
                 <THead><TR><TH>Run</TH><TH>Status</TH><TH>Time</TH><TH>Mode</TH><TH>QA answered/total</TH><TH>Primary score</TH><TH>{suite === "scifact" ? "Recall@100" : suite === "rgb" ? "Scope" : "Page Hit@K"}</TH><TH /></TR></THead>
@@ -312,7 +312,7 @@ function RunReport({ run, onExport }: { run: BenchmarkRun; onExport: (format: "j
       <CardHeader className="flex-row items-center justify-between"><CardTitle>Report: {run.id}</CardTitle><div className="flex gap-2"><Button variant="outline" onClick={() => void onExport("json")}>JSON</Button><Button variant="outline" onClick={() => void onExport("csv")}>CSV</Button></div></CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         <Stat label={summary.primaryMetric ?? "Primary answer score"} value={percent(summary.primaryScore ?? summary.answerAccuracy)} />
-        <Stat label={`Điểm kết luận (${summary.conclusionQuestions ?? summary.questions} QA, bỏ chart/figure)`} value={percent(summary.conclusionAnswerScore ?? summary.primaryScore ?? summary.answerAccuracy)} />
+        <Stat label={`Conclusion score (${summary.conclusionQuestions ?? summary.questions} QA, excluding charts/figures)`} value={percent(summary.conclusionAnswerScore ?? summary.primaryScore ?? summary.answerAccuracy)} />
         <Stat label="Page Hit@K" value={percent(summary.pageHitRate)} />
         <Stat label="Document Hit@K" value={percent(summary.documentHitRate)} />
         <Stat label="Mean page recall" value={percent(summary.meanPageRecall)} />
@@ -345,11 +345,11 @@ function RunReport({ run, onExport }: { run: BenchmarkRun; onExport: (format: "j
       </CardContent>
     </Card>}
     <Card>
-      <CardHeader><CardTitle>Breakdown theo evidence source</CardTitle></CardHeader>
+      <CardHeader><CardTitle>Breakdown by evidence source</CardTitle></CardHeader>
       <CardContent className="overflow-x-auto p-0"><Table><THead><TR><TH>Source</TH><TH>QA</TH><TH>Answer acc.</TH><TH>Page Hit@K</TH></TR></THead><TBody>{groups.map((row) => <TR key={row.name}><TD>{row.name}</TD><TD>{row.questions}</TD><TD>{percent(row.answerAccuracy)}</TD><TD>{percent(row.pageHitRate)}</TD></TR>)}</TBody></Table></CardContent>
     </Card>
     <Card>
-      <CardHeader><CardTitle>Đối chiếu từng câu ({run.results.length})</CardTitle></CardHeader>
+      <CardHeader><CardTitle>Per-question comparison ({run.results.length})</CardTitle></CardHeader>
       <CardContent className="max-h-[720px] overflow-auto p-0"><Table><THead><TR><TH># / Question</TH><TH>Gold / Prediction</TH><TH>Pages</TH><TH>Score</TH><TH>Latency</TH></TR></THead><TBody>{run.results.map((row) => <TR key={row.id}>
         <TD className="min-w-80"><div className="font-medium">{row.id}. {row.question}</div><div className="mt-1 text-xs text-muted-foreground">{row.docId} · {row.evidenceSources.join(", ") || "unanswerable"}</div></TD>
         <TD className="min-w-64"><div><b>Gold:</b> {row.expectedAnswer}</div><div className="mt-1"><b>Pred:</b> {row.prediction ?? "(retrieval only)"}</div><div className="mt-1 text-xs text-muted-foreground">Output format: {row.promptAnswerFormat ?? row.answerFormat}</div></TD>
@@ -376,7 +376,7 @@ function SciFactReport({ run, onExport }: { run: BenchmarkRun; onExport: (format
       <Stat label="Precision@10" value={percent(summary.precisionAt10)} />
       <Stat label="MRR@10" value={percent(summary.mrrAt10)} />
     </CardContent></Card>
-    <Card><CardHeader><CardTitle>Đối chiếu retrieval ({run.results.length} queries)</CardTitle></CardHeader><CardContent className="max-h-[720px] overflow-auto p-0"><Table><THead><TR><TH>Query</TH><TH>Gold document</TH><TH>Top retrieved</TH><TH>nDCG@10</TH><TH>R@100</TH></TR></THead><TBody>{run.results.map((row) => <TR key={row.id}>
+    <Card><CardHeader><CardTitle>Retrieval comparison ({run.results.length} queries)</CardTitle></CardHeader><CardContent className="max-h-[720px] overflow-auto p-0"><Table><THead><TR><TH>Query</TH><TH>Gold document</TH><TH>Top retrieved</TH><TH>nDCG@10</TH><TH>R@100</TH></TR></THead><TBody>{run.results.map((row) => <TR key={row.id}>
       <TD className="min-w-80"><b>{row.queryId}</b>: {row.question}</TD>
       <TD>{(row.expectedDocuments ?? []).join(", ")}</TD>
       <TD className="max-w-72 truncate">{(row.retrievedDocuments ?? []).slice(0, 10).join(", ")}</TD>
@@ -393,7 +393,7 @@ function RGBReport({ run, onExport }: { run: BenchmarkRun; onExport: (format: "j
       {tracks.map((track) => <Stat key={track.name} label={`${track.name} (${track.questions})`} value={percent(track.accuracy)} />)}
     </CardContent></Card>
     <Card><CardHeader><CardTitle>RGB track diagnostics</CardTitle></CardHeader><CardContent className="overflow-x-auto p-0"><Table><THead><TR><TH>Track</TH><TH>Samples</TH><TH>Accuracy</TH><TH>Rejection</TH><TH>Error detection</TH><TH>Correct when detected</TH></TR></THead><TBody>{tracks.map((track) => <TR key={track.name}><TD>{track.name}</TD><TD>{track.questions}</TD><TD>{percent(track.accuracy)}</TD><TD>{percent(track.rejectionRate)}</TD><TD>{percent(track.errorDetectionRate)}</TD><TD>{percent(track.correctRateWhenDetected)}</TD></TR>)}</TBody></Table></CardContent></Card>
-    <Card><CardHeader><CardTitle>Đối chiếu từng sample ({run.results.length})</CardTitle></CardHeader><CardContent className="max-h-[720px] overflow-auto p-0"><Table><THead><TR><TH>Track / question</TH><TH>Gold</TH><TH>Prediction</TH><TH>Correct</TH><TH>Latency</TH></TR></THead><TBody>{run.results.map((row) => <TR key={row.id}><TD className="min-w-80"><b>{row.track}</b>: {row.question}</TD><TD className="max-w-72">{JSON.stringify(row.expectedAnswer)}</TD><TD className="min-w-72">{row.prediction}</TD><TD>{row.correct ? "Yes" : "No"}</TD><TD>{row.latencyMs.total} ms</TD></TR>)}</TBody></Table></CardContent></Card>
+    <Card><CardHeader><CardTitle>Per-sample comparison ({run.results.length})</CardTitle></CardHeader><CardContent className="max-h-[720px] overflow-auto p-0"><Table><THead><TR><TH>Track / question</TH><TH>Gold</TH><TH>Prediction</TH><TH>Correct</TH><TH>Latency</TH></TR></THead><TBody>{run.results.map((row) => <TR key={row.id}><TD className="min-w-80"><b>{row.track}</b>: {row.question}</TD><TD className="max-w-72">{JSON.stringify(row.expectedAnswer)}</TD><TD className="min-w-72">{row.prediction}</TD><TD>{row.correct ? "Yes" : "No"}</TD><TD>{row.latencyMs.total} ms</TD></TR>)}</TBody></Table></CardContent></Card>
   </div>;
 }
 
