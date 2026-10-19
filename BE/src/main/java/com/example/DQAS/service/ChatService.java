@@ -10,6 +10,7 @@ import com.example.DQAS.repository.*;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -91,8 +92,9 @@ public class ChatService {
 
     public List<ChatMessageResponse> messages(Long sessionId, User user) {
         access.session(sessionId, user);
+        Map<String, List<DocumentChunk>> pageChunks = new HashMap<>();
         return messages.findByChatSessionIdOrderByCreatedAtAsc(sessionId).stream()
-                .map(m -> ChatMessageResponse.from(m, sources.findByMessageId(m.id).stream().map(ChatSourceResponse::from).toList()))
+                .map(m -> ChatMessageResponse.from(m, sourceResponses(m.id, pageChunks)))
                 .toList();
     }
 
@@ -145,7 +147,7 @@ public class ChatService {
             session.updatedAt = java.time.Instant.now();
             log.status = AiLogStatus.SUCCESS;
             log.responsePayload = answer.content;
-            return ChatMessageResponse.from(answer, sources.findByMessageId(answer.id).stream().map(ChatSourceResponse::from).toList());
+            return ChatMessageResponse.from(answer, sourceResponses(answer.id, new HashMap<>()));
         } catch (ApiException e) {
             log.status = AiLogStatus.FAILED;
             log.errorMessage = e.getMessage();
@@ -232,7 +234,7 @@ public class ChatService {
                 ChatMessage saved = saveAssistantMessage(sessionId, answer.toString(), aiSources);
                 ChatMessageResponse message = ChatMessageResponse.from(
                         saved,
-                        sources.findByMessageId(saved.id).stream().map(ChatSourceResponse::from).toList()
+                        sourceResponses(saved.id, new HashMap<>())
                 );
                 writeEvent(output, Map.of("type", "message", "message", message));
                 writeEvent(output, Map.of("type", "done"));
@@ -265,10 +267,42 @@ public class ChatService {
         if (source.chunkId() != null) {
             return chunks.findById(source.chunkId()).orElse(null);
         }
+        // The AI service numbers chunks differently from the stored chunks, so match its quote on the cited page first.
+        String head = SourceEvidence.quoteHead(source.quote() == null ? source.excerpt() : source.quote());
+        if (head != null && source.documentId() != null && source.pageNumber() != null) {
+            var match = SourceEvidence.firstContaining(
+                    chunks.findByDocumentIdAndPageNumberOrderByChunkIndexAsc(source.documentId(), source.pageNumber()), head);
+            if (match.isPresent()) {
+                return match.get();
+            }
+        }
         if (source.documentId() != null && source.chunkIndex() != null) {
             return chunks.findByDocumentIdAndChunkIndex(source.documentId(), source.chunkIndex()).orElse(null);
         }
         return null;
+    }
+
+    private List<ChatSourceResponse> sourceResponses(Long messageId, Map<String, List<DocumentChunk>> pageChunks) {
+        return sources.findByMessageId(messageId).stream().map(source -> toSourceResponse(source, pageChunks)).toList();
+    }
+
+    /**
+     * Resolves the stored text behind a source from its quote. Sources saved before quote matching may link a
+     * neighbouring chunk, so the link is verified and, if needed, re-resolved on the cited page without rewriting data.
+     */
+    private ChatSourceResponse toSourceResponse(ChatSource source, Map<String, List<DocumentChunk>> pageChunks) {
+        String head = SourceEvidence.quoteHead(source.quote);
+        Document document = source.document != null ? source.document : source.chunk == null ? null : source.chunk.document;
+        if (head == null || document == null || source.pageNumber == null) {
+            DocumentChunk linked = head == null || SourceEvidence.contains(source.chunk, head) ? source.chunk : null;
+            return ChatSourceResponse.from(source, linked, null);
+        }
+        List<DocumentChunk> page = pageChunks.computeIfAbsent(document.getId() + ":" + source.pageNumber,
+                key -> chunks.findByDocumentIdAndPageNumberOrderByChunkIndexAsc(document.getId(), source.pageNumber));
+        DocumentChunk evidence = SourceEvidence.contains(source.chunk, head)
+                ? source.chunk
+                : SourceEvidence.firstContaining(page, head).orElse(null);
+        return ChatSourceResponse.from(source, evidence, evidence == null ? null : SourceEvidence.contextFrom(page, evidence));
     }
 
     private String normalizeQuestion(String question) {

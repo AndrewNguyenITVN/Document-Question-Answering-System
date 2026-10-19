@@ -61,14 +61,19 @@ public final class ApiDtos {
             return new ChatMessageResponse(m.id, m.role, m.content, m.createdAt, sources);
         }
     }
+    /**
+     * {@code chunkId} is the stored chunk containing the quote supplied to the reader and {@code context} the page text
+     * from that chunk onward; both are null when the evidence cannot be identified.
+     */
     public record ChatSourceResponse(Long id, Long documentId, String documentTitle, String originalFilename,
-                                     Long chunkId, Integer pageNumber, Integer chunkIndex, Double score, String quote) {
-        public static ChatSourceResponse from(ChatSource s) {
+                                     Long chunkId, Integer pageNumber, Integer chunkIndex, Double score, String quote,
+                                     String context) {
+        public static ChatSourceResponse from(ChatSource s, DocumentChunk evidence, String context) {
             Document document = s.document != null ? s.document : s.chunk == null ? null : s.chunk.document;
-            return new ChatSourceResponse(s.id, document == null ? null : document.id,
+            return new ChatSourceResponse(s.id, document == null ? null : document.getId(),
                     document == null ? null : document.title,
                     document == null ? null : document.originalFilename,
-                    s.chunk == null ? null : s.chunk.id, s.pageNumber, s.chunkIndex, s.score, s.quote);
+                    evidence == null ? null : evidence.id, s.pageNumber, s.chunkIndex, s.score, s.quote, context);
         }
     }
 
