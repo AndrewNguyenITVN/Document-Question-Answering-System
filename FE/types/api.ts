@@ -92,6 +92,8 @@ export interface ChatSource {
   chunkIndex?: number;
   score?: number;
   quote?: string;
+  /** Page text starting at the stored chunk that contains the quote supplied to the reader. */
+  context?: string | null;
 }
 
 export interface ChatMessage {

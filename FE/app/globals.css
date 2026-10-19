@@ -40,3 +40,15 @@ select {
 .scrollbar-thin {
   scrollbar-width: thin;
 }
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

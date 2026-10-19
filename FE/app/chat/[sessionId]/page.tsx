@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { AlertTriangle, Brain, ImagePlus, Loader2, Pencil, Send, Trash2, X, Zap } from "lucide-react";
+import { AlertTriangle, Brain, FileDown, ImagePlus, Loader2, Pencil, Printer, Send, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import ChatMessageContent from "@/components/chat-message-content";
 import FeedbackControls from "@/components/feedback-controls";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
+import { buildChatExport, chatExportToMarkdown, exportFileName } from "@/lib/chat-export";
 import { Protected } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
 import type { ChatImageAttachment, ChatMessage, ChatSession, ChatStreamEvent, Feedback } from "@/types/api";
@@ -41,6 +42,7 @@ export default function ChatSessionPage() {
   const [streamStatus, setStreamStatus] = useState("");
   const [messageWarnings, setMessageWarnings] = useState<Record<number, string>>({});
   const [feedbackByMessage, setFeedbackByMessage] = useState<Record<number, Feedback>>({});
+  const [exporting, setExporting] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -70,6 +72,30 @@ export default function ChatSessionPage() {
     await endpoints.deleteChat(id);
     setSessions((prev) => prev.filter((session) => session.id !== id));
     if (id === sessionId) router.push("/chat");
+  }
+
+  async function exportMarkdown() {
+    setExporting(true);
+    try {
+      // Export what is persisted on the server, including source records, rather than transient UI state.
+      const res = await endpoints.messages(sessionId);
+      const title = currentSession?.title ?? "Conversation";
+      const markdown = chatExportToMarkdown(buildChatExport(title, res.data));
+      const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = exportFileName(title, "md");
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      window.alert("Could not export this conversation. Please try again.");
+    } finally {
+      setExporting(false);
+    }
+  }
+
+  function exportPdf() {
+    window.open(`/chat/${sessionId}/export?autoprint=1`, "_blank", "noopener");
   }
 
   async function addImageFiles(files: Iterable<File>) {
@@ -214,27 +240,51 @@ export default function ChatSessionPage() {
               <div className="min-w-0">
                 <div className="truncate font-semibold">{currentSession?.title || "Question answering"}</div>
               </div>
-              <div className="flex rounded-md border bg-background p-1">
+              <div className="flex shrink-0 items-center gap-2">
                 <Button
                   type="button"
-                  variant={!thinking ? "default" : "ghost"}
-                  className="h-8 px-3"
-                  onClick={() => setThinking(false)}
-                  title="Fast mode"
+                  variant="outline"
+                  className="h-9 px-3"
+                  onClick={exportMarkdown}
+                  disabled={busy || exporting || messages.length === 0}
+                  title="Download this conversation as Markdown with a reference list"
                 >
-                  <Zap className="h-4 w-4" />
-                  Fast
+                  {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+                  <span className="hidden xl:inline">Markdown</span>
                 </Button>
                 <Button
                   type="button"
-                  variant={thinking ? "default" : "ghost"}
-                  className="h-8 px-3"
-                  onClick={() => setThinking(true)}
-                  title="Deep mode"
+                  variant="outline"
+                  className="h-9 px-3"
+                  onClick={exportPdf}
+                  disabled={busy || messages.length === 0}
+                  title="Open a printable version to save as PDF"
                 >
-                  <Brain className="h-4 w-4" />
-                  Deep
+                  <Printer className="h-4 w-4" />
+                  <span className="hidden xl:inline">PDF</span>
                 </Button>
+                <div className="flex rounded-md border bg-background p-1">
+                  <Button
+                    type="button"
+                    variant={!thinking ? "default" : "ghost"}
+                    className="h-8 px-3"
+                    onClick={() => setThinking(false)}
+                    title="Fast mode"
+                  >
+                    <Zap className="h-4 w-4" />
+                    Fast
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={thinking ? "default" : "ghost"}
+                    className="h-8 px-3"
+                    onClick={() => setThinking(true)}
+                    title="Deep mode"
+                  >
+                    <Brain className="h-4 w-4" />
+                    Deep
+                  </Button>
+                </div>
               </div>
             </div>
             <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
