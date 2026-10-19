@@ -20,10 +20,13 @@ function markdownComponents(sources: ChatSource[]) {
     return <h3 className="border-l-2 border-primary pl-3 text-sm font-semibold leading-6 text-primary">{children}</h3>;
   },
   ul({ children }) {
-    return <ul className="ml-4 space-y-2 border-l border-border pl-4">{children}</ul>;
+    return <ul className="ml-4 list-disc space-y-2 border-l border-border pl-4">{children}</ul>;
+  },
+  ol({ children, start }) {
+    return <ol start={start} className="ml-4 list-decimal space-y-2 pl-5">{children}</ol>;
   },
   li({ children }) {
-    return <li className="list-disc pl-1 leading-7 marker:text-primary">{children}</li>;
+    return <li className="pl-1 leading-7 marker:text-primary">{children}</li>;
   },
   strong({ children }) {
     return <strong className="font-semibold text-foreground">{children}</strong>;
@@ -64,10 +67,13 @@ function displayCitationLabel(label: string, sources: ChatSource[]): string {
   if (!match) return label;
 
   const citedName = match[1].trim().toLocaleLowerCase();
-  const source = sources.find((item) =>
+  const citedPage = Number(match[2]?.match(/\d+/)?.[0]);
+  const named = sources.filter((item) =>
     item.originalFilename?.trim().toLocaleLowerCase() === citedName
     || item.documentTitle?.trim().toLocaleLowerCase() === citedName
   );
+  // Different uploads can share a file name, so the cited page decides which document is meant.
+  const source = named.find((item) => item.pageNumber === citedPage) ?? named[0];
   const displayName = source?.documentTitle?.trim();
   return displayName ? `${displayName}${match[2] || ""}` : label;
 }
