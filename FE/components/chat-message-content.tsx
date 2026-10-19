@@ -11,7 +11,10 @@ const assignmentPattern =
   /(^|[\s:])([A-Za-z][A-Za-z0-9_{}\\^]*(?:\([^)\n]*\))?\s*=\s*(?=[^.\n]{0,260}(?:\\|_|[A-Za-z]\())(?:\\text\{[^}]+\}|\\[A-Za-z]+|[A-Za-z0-9_{}()[\]+\-*/\\\s.]){1,260}?)(?=\s+(?:và|sau|thì|là|\.|,|\[)|$)/g;
 const functionPattern = /\\(?:psi|theta|sigma|Sigma|arg|max|text)\{?[^,\.;\]\n]{0,180}/g;
 
-function markdownComponents(sources: ChatSource[]) {
+/** Opens the page behind a citation; every recorded source at the cited location is passed. */
+export type OpenSourceHandler = (sources: ChatSource[]) => void;
+
+function markdownComponents(sources: ChatSource[], onOpenSource?: OpenSourceHandler) {
   return {
   p({ children }) {
     return <p className="break-words leading-7">{children}</p>;
@@ -33,11 +36,21 @@ function markdownComponents(sources: ChatSource[]) {
   },
   a({ href, children }) {
     if (href?.startsWith("#citation-")) {
-      return (
-        <span className="mx-1 inline-flex max-w-full items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground align-baseline">
-          {displayCitationLabel(String(children ?? ""), sources)}
-        </span>
-      );
+      const citation = resolveCitation(String(children ?? ""), sources);
+      const chipClass = "mx-1 inline-flex max-w-full items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium leading-4 text-muted-foreground align-baseline";
+      if (onOpenSource && citation.sources.length) {
+        return (
+          <button
+            type="button"
+            className={`${chipClass} cursor-pointer hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+            onClick={() => onOpenSource(citation.sources)}
+            title="Show the cited page"
+          >
+            {citation.label}
+          </button>
+        );
+      }
+      return <span className={chipClass}>{citation.label}</span>;
     }
 
     return (
@@ -52,19 +65,27 @@ function markdownComponents(sources: ChatSource[]) {
   } satisfies Components;
 }
 
-export default function ChatMessageContent({ content, sources = [] }: { content: string; sources?: ChatSource[] }) {
+export default function ChatMessageContent({
+  content,
+  sources = [],
+  onOpenSource
+}: {
+  content: string;
+  sources?: ChatSource[];
+  onOpenSource?: OpenSourceHandler;
+}) {
   return (
     <div className="chat-message-markdown space-y-4 text-sm leading-7 text-foreground [&_.katex-display]:my-3 [&_.katex-display]:overflow-x-auto [&_.katex]:text-[1.04em]">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={markdownComponents(sources)}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={markdownComponents(sources, onOpenSource)}>
         {prepareMarkdown(content)}
       </ReactMarkdown>
     </div>
   );
 }
 
-function displayCitationLabel(label: string, sources: ChatSource[]): string {
+function resolveCitation(label: string, sources: ChatSource[]): { label: string; sources: ChatSource[] } {
   const match = label.match(/^(.*?)(,\s*page\s*\d+)?$/i);
-  if (!match) return label;
+  if (!match) return { label, sources: [] };
 
   const citedName = match[1].trim().toLocaleLowerCase();
   const citedPage = Number(match[2]?.match(/\d+/)?.[0]);
@@ -73,9 +94,11 @@ function displayCitationLabel(label: string, sources: ChatSource[]): string {
     || item.documentTitle?.trim().toLocaleLowerCase() === citedName
   );
   // Different uploads can share a file name, so the cited page decides which document is meant.
-  const source = named.find((item) => item.pageNumber === citedPage) ?? named[0];
-  const displayName = source?.documentTitle?.trim();
-  return displayName ? `${displayName}${match[2] || ""}` : label;
+  const onPage = match[2] ? named.filter((item) => item.pageNumber === citedPage) : [];
+  const first = onPage[0] ?? named[0];
+  const located = first ? named.filter((item) => item.documentId === first.documentId && item.pageNumber === first.pageNumber) : [];
+  const displayName = first?.documentTitle?.trim();
+  return { label: displayName ? `${displayName}${match[2] || ""}` : label, sources: located };
 }
 
 function prepareMarkdown(content: string): string {

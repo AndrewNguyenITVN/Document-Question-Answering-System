@@ -23,6 +23,13 @@ export default function DocumentDetailPage() {
   const [chunks, setChunks] = useState<Chunk[]>([]);
   const [previewUrl, setPreviewUrl] = useState("");
   const [previewType, setPreviewType] = useState("");
+  const [initialPage, setInitialPage] = useState<number | undefined>();
+
+  useEffect(() => {
+    // Citations link here with ?page=N so the preview opens at the cited page.
+    const page = Number(new URLSearchParams(window.location.search).get("page"));
+    setInitialPage(Number.isInteger(page) && page > 0 ? page : undefined);
+  }, [id]);
 
   useEffect(() => {
     refreshDocument();
@@ -136,7 +143,7 @@ export default function DocumentDetailPage() {
                   <CardTitle>Original file</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <DocumentPreview url={previewUrl} type={previewType || doc.contentType || ""} filename={doc.originalFilename} onDownload={downloadDocument} />
+                  <DocumentPreview url={previewUrl} type={previewType || doc.contentType || ""} filename={doc.originalFilename} page={initialPage} onDownload={downloadDocument} />
                 </CardContent>
               </Card>
               <Card>
@@ -178,11 +185,13 @@ function DocumentPreview({
   url,
   type,
   filename,
+  page,
   onDownload,
 }: {
   url: string;
   type: string;
   filename: string;
+  page?: number;
   onDownload: () => void;
 }) {
   if (!url) {
@@ -193,7 +202,7 @@ function DocumentPreview({
     );
   }
   if (type.includes("pdf") || filename.toLowerCase().endsWith(".pdf")) {
-    return <iframe title={filename} src={url} className="h-[65vh] w-full rounded-md border bg-background" />;
+    return <iframe key={page ?? 0} title={filename} src={page ? `${url}#page=${page}` : url} className="h-[65vh] w-full rounded-md border bg-background" />;
   }
   if (type.startsWith("image/") || /\.(png|jpe?g|gif|webp|bmp)$/i.test(filename)) {
     return (

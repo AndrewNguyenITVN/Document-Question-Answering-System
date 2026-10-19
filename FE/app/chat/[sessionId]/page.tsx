@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { AlertTriangle, Brain, FileDown, ImagePlus, Loader2, Pencil, Printer, Send, Trash2, X, Zap } from "lucide-react";
+import { AlertTriangle, Brain, FileDown, History, ImagePlus, Loader2, Pencil, Plus, Printer, Send, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import ChatMessageContent from "@/components/chat-message-content";
+import { SourcePanel, type SourceSelection } from "@/components/source-panel";
 import FeedbackControls from "@/components/feedback-controls";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
 import { buildChatExport, chatExportToMarkdown, exportFileName } from "@/lib/chat-export";
@@ -43,6 +43,8 @@ export default function ChatSessionPage() {
   const [messageWarnings, setMessageWarnings] = useState<Record<number, string>>({});
   const [feedbackByMessage, setFeedbackByMessage] = useState<Record<number, Feedback>>({});
   const [exporting, setExporting] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [sourceSelection, setSourceSelection] = useState<SourceSelection | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -57,6 +59,29 @@ export default function ChatSessionPage() {
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, streamStatus]);
+
+  useEffect(() => {
+    setSourceSelection(null);
+  }, [sessionId]);
+
+  useEffect(() => {
+    try {
+      setHistoryOpen(window.localStorage.getItem(HISTORY_STORAGE_KEY) === "1");
+    } catch {
+      // Storage can be unavailable; the history panel then starts closed.
+    }
+  }, []);
+
+  function toggleHistory() {
+    setHistoryOpen((open) => {
+      try {
+        window.localStorage.setItem(HISTORY_STORAGE_KEY, open ? "0" : "1");
+      } catch {
+        // Ignore: the choice simply is not remembered.
+      }
+      return !open;
+    });
+  }
 
   const currentSession = sessions.find((session) => session.id === sessionId);
 
@@ -215,29 +240,52 @@ export default function ChatSessionPage() {
 
   return (
     <Protected>
-      <AppShell>
-        <div className="grid h-[calc(100vh-105px)] gap-5 lg:grid-cols-[280px_1fr]">
-          <Card className="hidden overflow-hidden lg:block">
-            <CardContent className="h-full space-y-2 overflow-auto p-3">
+      <AppShell navCollapsedByDefault>
+        <div className="flex h-[calc(100vh-105px)] gap-4">
+          {historyOpen && (
+            <div className="fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 flex-col rounded-lg border bg-card shadow-xl lg:static lg:z-auto lg:w-64 lg:shadow-none">
+              <div className="flex items-center justify-between gap-2 border-b p-3">
+                <span className="text-sm font-semibold">Chat history</span>
+                <div className="flex items-center gap-1">
+                  <Button asChild variant="outline" className="h-8 px-2 text-xs" title="Start a new chat">
+                    <Link href="/chat"><Plus className="h-3.5 w-3.5" />New</Link>
+                  </Button>
+                  <Button variant="ghost" className="h-8 w-8 p-0" onClick={toggleHistory} title="Hide chat history" aria-label="Hide chat history">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <div className="min-h-0 flex-1 space-y-1 overflow-auto p-2 scrollbar-thin">
               {sessions.map((session) => (
-                <div key={session.id} className={cn("flex items-center gap-2 rounded-md p-2 text-sm hover:bg-muted", session.id === sessionId && "bg-muted")}>
+                <div key={session.id} className={cn("flex items-center gap-1 rounded-md p-2 text-sm hover:bg-muted", session.id === sessionId && "bg-muted")}>
                   <Link href={`/chat/${session.id}`} className="min-w-0 flex-1">
                     <div className="truncate font-medium">{session.title}</div>
                     <div className="text-xs text-muted-foreground">{formatDate(session.updatedAt)}</div>
                   </Link>
-                  <Button variant="outline" className="h-8 px-2" onClick={() => renameChat(session.id, session.title)} title="Rename chat">
-                    <Pencil className="h-4 w-4" />
+                  <Button variant="ghost" className="h-8 w-8 shrink-0 p-0" onClick={() => renameChat(session.id, session.title)} title="Rename chat">
+                    <Pencil className="h-3.5 w-3.5" />
                   </Button>
-                  <Button variant="outline" className="h-8 px-2 text-red-600 hover:text-red-700" onClick={() => deleteChat(session.id)} title="Delete chat">
-                    <Trash2 className="h-4 w-4" />
+                  <Button variant="ghost" className="h-8 w-8 shrink-0 p-0 text-red-600 hover:text-red-700" onClick={() => deleteChat(session.id)} title="Delete chat">
+                    <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>
               ))}
-            </CardContent>
-          </Card>
-          <div className="flex min-h-0 flex-col rounded-lg border bg-card">
+              </div>
+            </div>
+          )}
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col rounded-lg border bg-card">
             <div className="flex items-center justify-between gap-3 border-b p-4">
-              <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-2">
+                <Button
+                  type="button"
+                  variant={historyOpen ? "default" : "outline"}
+                  className="h-9 w-9 shrink-0 p-0"
+                  onClick={toggleHistory}
+                  title={historyOpen ? "Hide chat history" : "Show chat history"}
+                  aria-label={historyOpen ? "Hide chat history" : "Show chat history"}
+                >
+                  <History className="h-4 w-4" />
+                </Button>
                 <div className="truncate font-semibold">{currentSession?.title || "Question answering"}</div>
               </div>
               <div className="flex shrink-0 items-center gap-2">
@@ -309,7 +357,11 @@ export default function ChatSessionPage() {
                     </div>
                   )}
                   {msg.role === "ASSISTANT" ? (
-                    <ChatMessageContent content={msg.content} sources={msg.sources} />
+                    <ChatMessageContent
+                      content={msg.content}
+                      sources={msg.sources}
+                      onOpenSource={(sources) => setSourceSelection({ sources, answerSources: msg.sources ?? [] })}
+                    />
                   ) : (
                     <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
                   )}
@@ -381,11 +433,21 @@ export default function ChatSessionPage() {
               </div>
             </div>
           </div>
+          {sourceSelection && (
+            <SourcePanel
+              selection={sourceSelection}
+              onSelect={(sources) => setSourceSelection((current) => current && { ...current, sources })}
+              onClose={() => setSourceSelection(null)}
+              className="fixed inset-y-0 right-0 z-40 w-full max-w-xl shadow-xl xl:static xl:z-auto xl:w-[44%] xl:max-w-[760px] xl:shrink-0 xl:shadow-none"
+            />
+          )}
         </div>
       </AppShell>
     </Protected>
   );
 }
+
+const HISTORY_STORAGE_KEY = "dqas.chat.history.open";
 
 function readImageFile(file: File): Promise<PendingImage> {
   return new Promise((resolve, reject) => {

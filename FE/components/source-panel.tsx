@@ -1,0 +1,167 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, FileText, Loader2, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { endpoints } from "@/lib/api";
+import { cn } from "@/lib/utils";
+import type { ChatSource } from "@/types/api";
+
+export type SourceSelection = {
+  /** Recorded sources at the selected document page. */
+  sources: ChatSource[];
+  /** All sources recorded for the answer, offered as other locations to inspect. */
+  answerSources: ChatSource[];
+};
+
+type Preview = { status: "loading" } | { status: "ready"; url: string; isPdf: boolean } | { status: "error" };
+
+/** Shows the original page behind a citation. */
+export function SourcePanel({
+  selection,
+  onSelect,
+  onClose,
+  className
+}: {
+  selection: SourceSelection;
+  onSelect: (sources: ChatSource[]) => void;
+  onClose: () => void;
+  className?: string;
+}) {
+  const first = selection.sources[0];
+  const documentId = first?.documentId;
+  const page = first?.pageNumber;
+  const preview = useDocumentPreview(documentId, first?.originalFilename);
+  const locations = groupLocations(selection.answerSources);
+
+  return (
+    <aside className={cn("flex min-h-0 flex-col rounded-lg border bg-card", className)} aria-label="Cited page">
+      <div className="flex items-start justify-between gap-3 border-b px-4 py-3">
+        <div className="min-w-0">
+          <div className="truncate font-semibold" title={first?.documentTitle}>{first?.documentTitle || "Source"}</div>
+          <div className="text-xs text-muted-foreground">{page ? `Page ${page}` : "Page not recorded"}</div>
+          {locations.reduce((count, group) => count + group.pages.length, 0) > 1 && (
+            <div className="mt-2 space-y-1">
+              {locations.map((group) => (
+                <div key={group.documentKey} className="flex flex-wrap items-center gap-1.5">
+                  {locations.length > 1 && (
+                    <span className="mr-1 max-w-[14rem] truncate text-xs text-muted-foreground" title={group.title}>{group.title}</span>
+                  )}
+                  {group.pages.map((location) => {
+                    const active = location.sources[0].documentId === documentId && location.sources[0].pageNumber === page;
+                    return (
+                      <button
+                        key={location.key}
+                        type="button"
+                        onClick={() => onSelect(location.sources)}
+                        title={`${group.title}${location.page ? `, page ${location.page}` : ""}`}
+                        className={cn(
+                          "rounded border px-2 py-0.5 text-[11px] font-medium",
+                          active ? "border-primary bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:border-primary hover:text-primary"
+                        )}
+                      >
+                        {location.page ? `p. ${location.page}` : "page ?"}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {documentId && (
+            <Button asChild variant="outline" className="h-8 px-2.5 text-xs">
+              <Link href={`/documents/${documentId}${page ? `?page=${page}` : ""}`} target="_blank" title="Open the document page in a new tab">
+                <ExternalLink className="h-3.5 w-3.5" />
+                Open document
+              </Link>
+            </Button>
+          )}
+          <Button variant="ghost" className="h-8 w-8 p-0" onClick={onClose} title="Close source panel" aria-label="Close source panel">
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+
+      <div className="min-h-0 flex-1 p-2">
+        {!documentId && <PreviewMessage>The document for this source is no longer available.</PreviewMessage>}
+        {documentId && preview.status === "loading" && (
+          <PreviewMessage><Loader2 className="h-4 w-4 animate-spin" />Loading document...</PreviewMessage>
+        )}
+        {documentId && preview.status === "error" && <PreviewMessage>Could not load the document preview.</PreviewMessage>}
+        {documentId && preview.status === "ready" && (preview.isPdf ? (
+          // Remount per page: PDF viewers do not reliably follow a changed #page fragment.
+          <iframe
+            key={`${documentId}-${page ?? 0}`}
+            title={`${first?.documentTitle ?? "Document"}${page ? `, page ${page}` : ""}`}
+            src={`${preview.url}#${page ? `page=${page}&` : ""}view=FitH&navpanes=0`}
+            className="h-full w-full rounded-md border bg-background"
+          />
+        ) : (
+          <PreviewMessage><FileText className="h-4 w-4" />This file type has no page preview. Use “Open document”.</PreviewMessage>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+function PreviewMessage({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-full min-h-[300px] items-center justify-center gap-2 rounded-md border bg-muted/30 px-4 text-center text-sm text-muted-foreground">
+      {children}
+    </div>
+  );
+}
+
+/** Downloads each document once while the panel is open and releases the object URLs when it closes. */
+function useDocumentPreview(documentId: number | undefined, filename: string | undefined): Preview {
+  const cache = useRef(new Map<number, { url: string; isPdf: boolean }>());
+  const [preview, setPreview] = useState<Preview>({ status: "loading" });
+
+  useEffect(() => {
+    if (!documentId) return;
+    const cached = cache.current.get(documentId);
+    if (cached) {
+      setPreview({ status: "ready", ...cached });
+      return;
+    }
+    let cancelled = false;
+    setPreview({ status: "loading" });
+    endpoints.documentBlob(documentId).then((res) => {
+      const isPdf = res.data.type.includes("pdf") || Boolean(filename?.toLowerCase().endsWith(".pdf"));
+      const blob = isPdf && !res.data.type.includes("pdf") ? new Blob([res.data], { type: "application/pdf" }) : res.data;
+      const entry = { url: URL.createObjectURL(blob), isPdf };
+      cache.current.set(documentId, entry);
+      if (!cancelled) setPreview({ status: "ready", ...entry });
+    }).catch(() => {
+      if (!cancelled) setPreview({ status: "error" });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [documentId, filename]);
+
+  useEffect(() => {
+    const urls = cache.current;
+    return () => urls.forEach((entry) => URL.revokeObjectURL(entry.url));
+  }, []);
+
+  return preview;
+}
+
+function groupLocations(sources: ChatSource[]) {
+  const documents = new Map<string, { documentKey: string; title: string; pages: { key: string; page?: number; sources: ChatSource[] }[] }>();
+  for (const source of sources) {
+    const documentKey = String(source.documentId ?? source.documentTitle ?? "");
+    const group = documents.get(documentKey) ?? { documentKey, title: source.documentTitle || "Document", pages: [] };
+    const key = `${documentKey}:${source.pageNumber ?? ""}`;
+    const location = group.pages.find((item) => item.key === key);
+    if (location) location.sources.push(source);
+    else group.pages.push({ key, page: source.pageNumber ?? undefined, sources: [source] });
+    documents.set(documentKey, group);
+  }
+  for (const group of documents.values()) group.pages.sort((a, b) => (a.page ?? 0) - (b.page ?? 0));
+  return [...documents.values()];
+}

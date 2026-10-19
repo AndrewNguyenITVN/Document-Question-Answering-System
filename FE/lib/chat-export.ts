@@ -222,12 +222,7 @@ export function formatTimestamp(value: string): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-/** Cleans PDF-extracted text and picks the passage that best matches the question and answer. */
-export function focusedExcerpt(text: string, focus: string, maxLength = EXCERPT_MAX_LENGTH): string | undefined {
-  const clean = cleanExtractedText(text);
-  if (!clean) return undefined;
-  const terms = focusTerms(focus);
-  const sentences = splitSentences(clean);
+function bestSentences(sentences: { text: string; offset: number }[], terms: Set<string>, maxLength: number) {
   let best = { start: 0, end: 0, score: -1, length: Infinity };
   for (let start = 0; start < sentences.length; start++) {
     let length = 0;
@@ -242,6 +237,15 @@ export function focusedExcerpt(text: string, focus: string, maxLength = EXCERPT_
       }
     }
   }
+  return best;
+}
+
+/** Cleans PDF-extracted text and picks the passage that best matches the question and answer. */
+export function focusedExcerpt(text: string, focus: string, maxLength = EXCERPT_MAX_LENGTH): string | undefined {
+  const clean = cleanExtractedText(text);
+  if (!clean) return undefined;
+  const sentences = splitSentences(clean);
+  const best = bestSentences(sentences, focusTerms(focus), maxLength);
   // Give a short matching sentence (or a passage with no matching terms) enough surrounding context to read.
   const spanLength = () => sentences[best.end].offset + sentences[best.end].text.length - sentences[best.start].offset;
   while (best.end + 1 < sentences.length
