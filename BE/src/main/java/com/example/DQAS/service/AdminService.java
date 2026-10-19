@@ -7,6 +7,7 @@ import com.example.DQAS.dto.ApiDtos.*;
 import com.example.DQAS.exception.ApiException;
 import com.example.DQAS.repository.*;
 import java.util.List;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -145,6 +146,6 @@ public class AdminService {
     }
 
     public List<AiLogResponse> aiLogs() {
-        return logs.findTop100ByOrderByCreatedAtDesc().stream().map(AiLogResponse::from).toList();
+        return logs.findRecentWithLinks(PageRequest.of(0, 100)).stream().map(AiLogResponse::from).toList();
     }
 }

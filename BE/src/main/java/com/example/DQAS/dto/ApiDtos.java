@@ -88,7 +88,7 @@ public final class ApiDtos {
     public record AiLogResponse(Long id, Long documentId, Long chatSessionId, String operation, AiLogStatus status,
                                 Long durationMs, String errorMessage, Instant createdAt) {
         public static AiLogResponse from(AiProcessingLog l) {
-            return new AiLogResponse(l.id, l.document == null ? null : l.document.id, l.chatSession == null ? null : l.chatSession.id,
+            return new AiLogResponse(l.id, l.document == null ? null : l.document.getId(), l.chatSession == null ? null : l.chatSession.getId(),
                     l.operation, l.status, l.durationMs, l.errorMessage, l.createdAt);
         }
     }
