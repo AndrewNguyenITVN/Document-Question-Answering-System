@@ -66,11 +66,12 @@ export function AppShell({
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(storageKey);
-      if (stored !== null) setCollapsed(stored === "1");
+      setCollapsed(stored === null ? navCollapsedByDefault : stored === "1");
     } catch {
       // Storage can be unavailable (private mode); the default layout still works.
+      setCollapsed(navCollapsedByDefault);
     }
-  }, [storageKey]);
+  }, [storageKey, navCollapsedByDefault]);
 
   function toggleCollapsed() {
     setCollapsed((value) => {
