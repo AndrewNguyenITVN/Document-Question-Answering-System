@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { AlertTriangle, Brain, ImagePlus, Loader2, Pencil, Send, ThumbsDown, ThumbsUp, Trash2, X, Zap } from "lucide-react";
+import { AlertTriangle, Brain, ImagePlus, Loader2, Pencil, Send, Trash2, X, Zap } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import ChatMessageContent from "@/components/chat-message-content";
+import FeedbackControls from "@/components/feedback-controls";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { endpoints } from "@/lib/api";
 import { Protected } from "@/lib/auth";
 import { cn, formatDate } from "@/lib/utils";
-import type { ChatImageAttachment, ChatMessage, ChatSession, ChatStreamEvent } from "@/types/api";
+import type { ChatImageAttachment, ChatMessage, ChatSession, ChatStreamEvent, Feedback } from "@/types/api";
 
 type PendingImage = ChatImageAttachment & {
   id: string;
@@ -21,6 +22,8 @@ type PendingImage = ChatImageAttachment & {
 
 type DisplayMessage = ChatMessage & {
   attachments?: PendingImage[];
+  // Client-side placeholder that has not been persisted, so it cannot receive feedback.
+  local?: boolean;
 };
 
 export default function ChatSessionPage() {
@@ -37,12 +40,16 @@ export default function ChatSessionPage() {
   const [streamingMessageId, setStreamingMessageId] = useState<number | null>(null);
   const [streamStatus, setStreamStatus] = useState("");
   const [messageWarnings, setMessageWarnings] = useState<Record<number, string>>({});
+  const [feedbackByMessage, setFeedbackByMessage] = useState<Record<number, Feedback>>({});
   const bottom = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     endpoints.chats().then((res) => setSessions(res.data));
     endpoints.messages(sessionId).then((res) => setMessages(res.data));
+    endpoints.sessionFeedback(sessionId)
+      .then((res) => setFeedbackByMessage(Object.fromEntries(res.data.map((item) => [item.messageId, item]))))
+      .catch(() => undefined);
   }, [sessionId]);
 
   useEffect(() => {
@@ -114,8 +121,8 @@ export default function ChatSessionPage() {
     setStreamStatus("Question received");
     setMessages((prev) => [
       ...prev,
-      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [], attachments: outgoingImages },
-      { id: assistantId, role: "ASSISTANT", content: "", createdAt: new Date().toISOString(), sources: [] }
+      { id: userId, role: "USER", content: text, createdAt: new Date().toISOString(), sources: [], attachments: outgoingImages, local: true },
+      { id: assistantId, role: "ASSISTANT", content: "", createdAt: new Date().toISOString(), sources: [], local: true }
     ]);
 
     let receivedAnswer = false;
@@ -168,7 +175,8 @@ export default function ChatSessionPage() {
           role: "ASSISTANT",
           content: "Unable to connect to the AI service. Please check the backend and BEAI services, then try again.",
           createdAt: new Date().toISOString(),
-          sources: []
+          sources: [],
+          local: true
         }
       ]);
     } finally {
@@ -261,11 +269,12 @@ export default function ChatSessionPage() {
                       <span>{messageWarnings[msg.id]}</span>
                     </div>
                   )}
-                  {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && (
-                    <div className="mt-3 flex gap-2">
-                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "UP")}><ThumbsUp className="h-4 w-4" /></Button>
-                      <Button variant="outline" className="h-8 px-2" onClick={() => endpoints.feedback(msg.id, "DOWN")}><ThumbsDown className="h-4 w-4" /></Button>
-                    </div>
+                  {msg.role === "ASSISTANT" && msg.id !== streamingMessageId && !msg.local && (
+                    <FeedbackControls
+                      messageId={msg.id}
+                      current={feedbackByMessage[msg.id]}
+                      onSaved={(feedback) => setFeedbackByMessage((prev) => ({ ...prev, [feedback.messageId]: feedback }))}
+                    />
                   )}
                 </div>
               ))}

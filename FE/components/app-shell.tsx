@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, Bot, FileText, Languages, LayoutDashboard, LogOut, Settings, Shield, Upload, Users } from "lucide-react";
+import { BarChart3, Bot, FileText, Languages, LayoutDashboard, LogOut, MessageSquareWarning, Settings, Shield, Upload, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ const adminNav = [
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/documents", label: "All documents", icon: FileText },
  { href: "/admin/ai-logs", label: "AI logs", icon: Shield },
+ { href: "/admin/feedback", label: "Feedback", icon: MessageSquareWarning },
  { href: "/admin/retrieval-eval", label: "RAG benchmark", icon: BarChart3 },
   { href: "/admin/settings", label: "Admin settings", icon: Settings }
 ];

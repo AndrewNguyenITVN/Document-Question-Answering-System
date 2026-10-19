@@ -2,9 +2,12 @@ package com.example.DQAS.controller;
 
 import com.example.DQAS.dto.ApiDtos.*;
 import com.example.DQAS.domain.DocumentStatus;
+import com.example.DQAS.domain.FeedbackRating;
+import com.example.DQAS.domain.FeedbackReason;
 import com.example.DQAS.domain.Role;
 import com.example.DQAS.security.CurrentUser;
 import com.example.DQAS.service.AdminService;
+import com.example.DQAS.service.FeedbackService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -14,8 +17,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/admin")
 public class AdminController {
     private final AdminService admin;
+    private final FeedbackService feedback;
 
-    public AdminController(AdminService admin) { this.admin = admin; }
+    public AdminController(AdminService admin, FeedbackService feedback) {
+        this.admin = admin;
+        this.feedback = feedback;
+    }
 
     @GetMapping("/users")
     public List<UserResponse> users() { return admin.users(); }
@@ -74,4 +81,10 @@ public class AdminController {
 
     @GetMapping("/ai-logs")
     public List<AiLogResponse> aiLogs() { return admin.aiLogs(); }
+
+    @GetMapping("/feedback")
+    public List<AdminFeedbackResponse> feedback(@RequestParam(required = false) FeedbackRating rating,
+                                                @RequestParam(required = false) FeedbackReason reason) {
+        return feedback.adminList(rating, reason);
+    }
 }

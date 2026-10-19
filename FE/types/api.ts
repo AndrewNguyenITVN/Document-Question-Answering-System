@@ -2,6 +2,7 @@ export type Role = "USER" | "ADMIN";
 export type DocumentStatus = "UPLOADED" | "PROCESSING" | "OCR_COMPLETED" | "EMBEDDING_COMPLETED" | "READY" | "FAILED";
 export type MessageRole = "USER" | "ASSISTANT";
 export type FeedbackRating = "UP" | "DOWN";
+export type FeedbackReason = "INCORRECT" | "INCOMPLETE" | "NOT_SUPPORTED_BY_DOCUMENT" | "WRONG_SOURCE" | "UNCLEAR" | "OTHER";
 
 export interface User {
   id: number;
@@ -120,8 +121,26 @@ export interface Feedback {
   id: number;
   messageId: number;
   rating: FeedbackRating;
-  comment?: string;
+  reason?: FeedbackReason | null;
+  comment?: string | null;
   createdAt: string;
+  updatedAt?: string | null;
+}
+
+export interface AdminFeedback {
+  id: number;
+  rating: FeedbackRating;
+  reason?: FeedbackReason | null;
+  comment?: string | null;
+  createdAt: string;
+  updatedAt?: string | null;
+  userId: number;
+  username: string;
+  chatSessionId: number;
+  chatTitle: string;
+  messageId: number;
+  question?: string | null;
+  answer: string;
 }
 
 export interface Dashboard {

@@ -72,10 +72,17 @@ public final class ApiDtos {
         }
     }
 
-    public record FeedbackRequest(@NotNull Long messageId, @NotNull FeedbackRating rating, String comment) {}
-    public record FeedbackResponse(Long id, Long messageId, FeedbackRating rating, String comment, Instant createdAt) {
-        public static FeedbackResponse from(Feedback f) { return new FeedbackResponse(f.id, f.message.id, f.rating, f.comment, f.createdAt); }
+    public record FeedbackRequest(@NotNull Long messageId, @NotNull FeedbackRating rating, FeedbackReason reason,
+                                  @Size(max = 2000) String comment) {}
+    public record FeedbackResponse(Long id, Long messageId, FeedbackRating rating, FeedbackReason reason, String comment,
+                                   Instant createdAt, Instant updatedAt) {
+        public static FeedbackResponse from(Feedback f) {
+            return new FeedbackResponse(f.id, f.message.getId(), f.rating, f.reason, f.comment, f.createdAt, f.updatedAt);
+        }
     }
+    public record AdminFeedbackResponse(Long id, FeedbackRating rating, FeedbackReason reason, String comment,
+                                        Instant createdAt, Instant updatedAt, Long userId, String username,
+                                        Long chatSessionId, String chatTitle, Long messageId, String question, String answer) {}
 
     public record DashboardResponse(long users, long documents, long chatSessions, long messages, long feedback) {}
     public record AiLogResponse(Long id, Long documentId, Long chatSessionId, String operation, AiLogStatus status,

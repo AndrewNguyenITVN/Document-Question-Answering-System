@@ -15,7 +15,10 @@ import type {
  BenchmarkSuite,
  MMLongBenchStatus,
  DocumentItem,
+ AdminFeedback,
+ Feedback,
  FeedbackRating,
+ FeedbackReason,
  RetrievalEvaluationRequest,
  RetrievalEvaluationResponse,
  Tag,
@@ -78,7 +81,11 @@ export const endpoints = {
     headers: authHeaders(),
     body: JSON.stringify({ question, thinking, images })
   }),
-  feedback: (messageId: number, rating: FeedbackRating, comment?: string) => api.post("/api/feedback", { messageId, rating, comment }),
+  feedback: (messageId: number, rating: FeedbackRating, reason?: FeedbackReason | null, comment?: string) =>
+    api.post<Feedback>("/api/feedback", { messageId, rating, reason, comment }),
+  sessionFeedback: (sessionId: number) => api.get<Feedback[]>("/api/feedback", { params: { sessionId } }),
+  adminFeedback: (params: { rating?: FeedbackRating; reason?: FeedbackReason }) =>
+    api.get<AdminFeedback[]>("/api/admin/feedback", { params }),
   adminDashboard: () => api.get<Dashboard>("/api/admin/dashboard"),
   adminUsers: () => api.get<User[]>("/api/admin/users"),
   createUser: (data: CreateUserPayload) => api.post<User>("/api/admin/users", data),
