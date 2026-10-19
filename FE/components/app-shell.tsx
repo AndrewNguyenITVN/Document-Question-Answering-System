@@ -43,16 +43,19 @@ const adminNav = [
 
 /**
  * Pages that need the full width (chat) start with the navigation collapsed to icons; each kind of page remembers
- * the reader's own choice separately.
+ * the reader's own choice separately. Immersive pages (document comparison) also drop the top bar and most padding,
+ * leaving the screen to the content; they provide their own way back.
  */
 export function AppShell({
   children,
   adminOnly = false,
-  navCollapsedByDefault = false
+  navCollapsedByDefault = false,
+  immersive = false
 }: {
   children: React.ReactNode;
   adminOnly?: boolean;
   navCollapsedByDefault?: boolean;
+  immersive?: boolean;
 }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
@@ -128,17 +131,19 @@ export function AppShell({
         </nav>
       </aside>
       <main className="min-w-0 flex-1">
-        <header className="flex h-16 items-center justify-between border-b bg-card px-5">
-          <div>
-            <div className="text-sm font-medium">{adminOnly ? "Administration" : "Workspace"}</div>
-            <div className="text-xs text-muted-foreground">{user?.username} · {user?.role}</div>
-          </div>
-          <Button variant="outline" onClick={logout}>
-            <LogOut className="h-4 w-4" />
-            Logout
-          </Button>
-        </header>
-        <div className="p-5">{children}</div>
+        {!immersive && (
+          <header className="flex h-16 items-center justify-between border-b bg-card px-5">
+            <div>
+              <div className="text-sm font-medium">{adminOnly ? "Administration" : "Workspace"}</div>
+              <div className="text-xs text-muted-foreground">{user?.username} · {user?.role}</div>
+            </div>
+            <Button variant="outline" onClick={logout}>
+              <LogOut className="h-4 w-4" />
+              Logout
+            </Button>
+          </header>
+        )}
+        <div className={immersive ? "p-2" : "p-5"}>{children}</div>
       </main>
     </div>
   );

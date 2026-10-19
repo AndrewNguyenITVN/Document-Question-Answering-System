@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Columns2, Download, FileText, Languages, Loader2, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
-import { countPdfPages, MarkdownCompare, PdfCompare } from "@/components/translation-compare";
+import { MarkdownCompare, PdfCompare } from "@/components/translation-compare";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -33,7 +33,7 @@ type DocumentKind = "pdf" | "markdown";
 
 /** What the side-by-side view shows; built once per translation so object URLs can be released together. */
 type Comparison =
-  | { kind: "pdf"; originalUrl: string; translatedUrl: string; pageCount?: number }
+  | { kind: "pdf"; originalUrl: string; translatedUrl: string }
   | { kind: "markdown"; original: string; translated: string };
 
 const languages = [
@@ -213,13 +213,10 @@ export default function TranslatePage() {
       return data.translated ? { kind: "markdown", original: await source.text(), translated: base64ToText(data.translated) } : null;
     }
     if (!data.mono) return null;
-    const translatedBlob = base64ToBlob(data.mono, "application/pdf");
-    const pageCount = await countPdfPages(source).catch(() => undefined) ?? await countPdfPages(translatedBlob).catch(() => undefined);
     return {
       kind: "pdf",
       originalUrl: URL.createObjectURL(new Blob([source], { type: "application/pdf" })),
-      translatedUrl: URL.createObjectURL(translatedBlob),
-      pageCount,
+      translatedUrl: URL.createObjectURL(base64ToBlob(data.mono, "application/pdf")),
     };
   }
 
@@ -264,10 +261,10 @@ export default function TranslatePage() {
 
   if (comparing && comparison && translated) {
     const title = (
-      <>
-        <div className="truncate font-semibold" title={translated.fileName}>{translated.fileName}</div>
-        <div className="text-xs text-muted-foreground">{languageLabel(translated.langIn)} → {languageLabel(translated.langOut)}</div>
-      </>
+      <div className="flex min-w-0 items-baseline gap-2 text-sm">
+        <span className="truncate font-semibold" title={translated.fileName}>{translated.fileName}</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{languageLabel(translated.langIn)} → {languageLabel(translated.langOut)}</span>
+      </div>
     );
     const actions = (
       <>
@@ -282,12 +279,11 @@ export default function TranslatePage() {
     const translatedLabel = `Translation · ${languageLabel(translated.langOut)}`;
     return (
       <Protected>
-        <AppShell navCollapsedByDefault>
+        <AppShell navCollapsedByDefault immersive>
           {comparison.kind === "pdf" ? (
             <PdfCompare
               originalUrl={comparison.originalUrl}
               translatedUrl={comparison.translatedUrl}
-              pageCount={comparison.pageCount}
               originalLabel={originalLabel}
               translatedLabel={translatedLabel}
               title={title}

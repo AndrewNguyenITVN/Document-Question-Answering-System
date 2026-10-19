@@ -1,19 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, Link2, Link2Off, ZoomIn, ZoomOut } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { PdfScrollView, type PdfScrollViewHandle } from "@/components/pdf-scroll-view";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-/** Original and translated PDFs side by side, kept on the same page by one shared page control. */
+/** Original and translated PDFs side by side; scrolling one moves the other to the same place on the same page. */
 export function PdfCompare({
   originalUrl,
   translatedUrl,
   originalLabel,
   translatedLabel,
-  pageCount,
   title,
   actions
 }: {
@@ -21,76 +21,140 @@ export function PdfCompare({
   translatedUrl: string;
   originalLabel: string;
   translatedLabel: string;
-  pageCount?: number;
   title: ReactNode;
   actions: ReactNode;
 }) {
+  const left = useRef<PdfScrollViewHandle>(null);
+  const right = useRef<PdfScrollViewHandle>(null);
+  // The side the reader scrolled last drives the page number and, when synchronised, the other side.
+  const active = useRef<"left" | "right">("left");
+  const [sync, setSync] = useState(true);
+  const [zoom, setZoom] = useState(1);
   const [page, setPage] = useState(1);
   const [draft, setDraft] = useState("1");
+  const [pageCount, setPageCount] = useState<number>();
 
-  useEffect(() => {
-    setPage(1);
-    setDraft("1");
-  }, [originalUrl, translatedUrl]);
+  const showPage = useCallback((next: number) => {
+    setPage(next);
+    setDraft(String(next));
+  }, []);
+  const onLeftPage = useCallback((next: number) => {
+    if (active.current === "left") showPage(next);
+  }, [showPage]);
+  const onRightPage = useCallback((next: number) => {
+    if (active.current === "right") showPage(next);
+  }, [showPage]);
+
+  function follow(side: "left" | "right", byUser: boolean) {
+    if (!byUser) return;
+    active.current = side;
+    if (!sync) return;
+    const [from, to] = side === "left" ? [left, right] : [right, left];
+    const position = from.current?.position();
+    if (position) to.current?.scrollTo(position);
+  }
+
+  function toggleSync() {
+    if (!sync) {
+      // Re-align on the side being read before linking the two again.
+      const [from, to] = active.current === "left" ? [left, right] : [right, left];
+      const position = from.current?.position();
+      if (position) to.current?.scrollTo(position);
+    }
+    setSync(!sync);
+  }
 
   function goTo(next: number) {
     const bounded = Math.max(1, pageCount ? Math.min(pageCount, next) : next);
-    setPage(bounded);
-    setDraft(String(bounded));
+    left.current?.scrollTo({ page: bounded - 1, fraction: 0 });
+    right.current?.scrollTo({ page: bounded - 1, fraction: 0 });
+    showPage(bounded);
   }
 
-  const pageControl = (
-    <div className="flex items-center gap-1.5" aria-label="Page shown on both sides">
-      <Button variant="outline" className="h-8 w-8 p-0" onClick={() => goTo(page - 1)} disabled={page <= 1} title="Previous page" aria-label="Previous page">
-        <ChevronLeft className="h-4 w-4" />
-      </Button>
-      <form
-        className="flex items-center gap-1.5 text-sm"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const value = Number(draft);
-          if (Number.isInteger(value)) goTo(value);
-          else setDraft(String(page));
-        }}
-      >
-        <span className="text-muted-foreground">Page</span>
-        <input
-          className="h-8 w-14 rounded-md border bg-background px-2 text-center"
-          inputMode="numeric"
-          value={draft}
-          onChange={(event) => setDraft(event.target.value.replace(/\D/g, ""))}
-          onBlur={() => setDraft(String(page))}
-          aria-label="Page number"
-        />
-        {pageCount && <span className="text-muted-foreground">/ {pageCount}</span>}
-      </form>
+  function changeZoom(next: number) {
+    setZoom(Math.min(3, Math.max(0.5, Math.round(next * 100) / 100)));
+  }
+
+  const controls = (
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="flex items-center gap-1.5" aria-label="Page">
+        <Button variant="outline" className="h-8 w-8 p-0" onClick={() => goTo(page - 1)} disabled={page <= 1} title="Previous page" aria-label="Previous page">
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
+        <form
+          className="flex items-center gap-1.5 text-sm"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const value = Number(draft);
+            if (Number.isInteger(value) && value > 0) goTo(value);
+            else setDraft(String(page));
+          }}
+        >
+          <span className="text-muted-foreground">Page</span>
+          <input
+            className="h-8 w-14 rounded-md border bg-background px-2 text-center"
+            inputMode="numeric"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value.replace(/\D/g, ""))}
+            onBlur={() => setDraft(String(page))}
+            aria-label="Page number"
+          />
+          {pageCount && <span className="text-muted-foreground">/ {pageCount}</span>}
+        </form>
+        <Button
+          variant="outline"
+          className="h-8 w-8 p-0"
+          onClick={() => goTo(page + 1)}
+          disabled={Boolean(pageCount && page >= pageCount)}
+          title="Next page"
+          aria-label="Next page"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </Button>
+      </div>
+      <div className="flex items-center gap-1" aria-label="Zoom">
+        <Button variant="outline" className="h-8 w-8 p-0" onClick={() => changeZoom(zoom - 0.1)} disabled={zoom <= 0.5} title="Zoom out" aria-label="Zoom out">
+          <ZoomOut className="h-4 w-4" />
+        </Button>
+        <Button variant="ghost" className="h-8 min-w-14 px-2 text-xs" onClick={() => changeZoom(1)} title="Fit page width">
+          {zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`}
+        </Button>
+        <Button variant="outline" className="h-8 w-8 p-0" onClick={() => changeZoom(zoom + 0.1)} disabled={zoom >= 3} title="Zoom in" aria-label="Zoom in">
+          <ZoomIn className="h-4 w-4" />
+        </Button>
+      </div>
       <Button
-        variant="outline"
-        className="h-8 w-8 p-0"
-        onClick={() => goTo(page + 1)}
-        disabled={Boolean(pageCount && page >= pageCount)}
-        title="Next page"
-        aria-label="Next page"
+        variant={sync ? "default" : "outline"}
+        className="h-8 px-3 text-xs"
+        onClick={toggleSync}
+        title={sync ? "Scroll each side on its own" : "Scroll both sides together"}
+        aria-pressed={sync}
       >
-        <ChevronRight className="h-4 w-4" />
+        {sync ? <Link2 className="h-3.5 w-3.5" /> : <Link2Off className="h-3.5 w-3.5" />}
+        Sync scroll
       </Button>
     </div>
   );
 
   return (
-    <CompareFrame title={title} controls={pageControl} actions={actions}>
-      <PdfPane label={originalLabel} url={originalUrl} page={page} />
-      <PdfPane label={translatedLabel} url={translatedUrl} page={page} />
+    <CompareFrame title={title} controls={controls} actions={actions}>
+      <ComparePane label={originalLabel}>
+        <PdfScrollView ref={left} url={originalUrl} zoom={zoom} label={originalLabel} onLoad={setPageCount}
+          onScroll={(byUser) => follow("left", byUser)} onPageChange={onLeftPage} />
+      </ComparePane>
+      <ComparePane label={translatedLabel}>
+        <PdfScrollView ref={right} url={translatedUrl} zoom={zoom} label={translatedLabel}
+          onScroll={(byUser) => follow("right", byUser)} onPageChange={onRightPage} />
+      </ComparePane>
     </CompareFrame>
   );
 }
 
-function PdfPane({ label, url, page }: { label: string; url: string; page: number }) {
+function ComparePane({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-[420px] flex-col overflow-hidden rounded-lg border bg-card">
-      <div className="border-b px-3 py-1.5 text-xs font-medium text-muted-foreground">{label}</div>
-      {/* Remount per page: PDF viewers do not reliably follow a changed #page fragment. */}
-      <iframe key={page} title={`${label}, page ${page}`} src={`${url}#page=${page}&view=FitH&navpanes=0`} className="min-h-0 w-full flex-1 bg-white" />
+      <div className="border-b px-3 py-0.5 text-[11px] font-medium text-muted-foreground">{label}</div>
+      {children}
     </div>
   );
 }
@@ -148,7 +212,7 @@ function MarkdownPane({
 }) {
   return (
     <div className="flex min-h-[420px] flex-col overflow-hidden rounded-lg border bg-card">
-      <div className="border-b px-3 py-1.5 text-xs font-medium text-muted-foreground">{label}</div>
+      <div className="border-b px-3 py-0.5 text-[11px] font-medium text-muted-foreground">{label}</div>
       <div ref={paneRef} onScroll={onScroll} className="min-h-0 flex-1 overflow-auto bg-white p-5 text-sm text-slate-900 scrollbar-thin">
         <MarkdownDocument markdown={markdown} />
       </div>
@@ -158,13 +222,14 @@ function MarkdownPane({
 
 function CompareFrame({ title, controls, actions, children }: { title: ReactNode; controls: ReactNode; actions: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex h-[calc(100vh-105px)] min-h-[560px] flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3">
+    // Fills the screen inside the immersive app shell (p-2), so the documents get almost all of the height.
+    <div className="flex h-[calc(100vh-16px)] min-h-[560px] flex-col gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-lg border bg-card px-3 py-1.5">
         <div className="min-w-0">{title}</div>
         {controls}
         <div className="flex flex-wrap items-center gap-2">{actions}</div>
       </div>
-      <div className={cn("grid min-h-0 flex-1 gap-3 md:grid-cols-2")}>{children}</div>
+      <div className={cn("grid min-h-0 flex-1 gap-2 md:grid-cols-2")}>{children}</div>
     </div>
   );
 }
@@ -198,14 +263,4 @@ export function MarkdownDocument({ markdown }: { markdown: string }) {
       {markdown}
     </ReactMarkdown>
   );
-}
-
-/**
- * Best-effort page count read from the PDF's page objects; undefined when they are hidden in compressed object
- * streams, in which case the page control simply has no upper bound.
- */
-export async function countPdfPages(blob: Blob): Promise<number | undefined> {
-  const text = new TextDecoder("latin1").decode(await blob.arrayBuffer());
-  const count = text.match(/\/Type\s*\/Page(?![a-zA-Z])/g)?.length ?? 0;
-  return count > 0 ? count : undefined;
 }
