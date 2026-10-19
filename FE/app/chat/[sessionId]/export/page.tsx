@@ -12,6 +12,7 @@ import {
   buildChatExport,
   formatTimestamp,
   groupHeading,
+  RECONSTRUCTED_NOTE,
   referenceLocation,
   turnSourcesLine,
   type ChatExport,
@@ -108,6 +109,9 @@ export default function ChatExportPage() {
                     note="These passages were supplied to the model but are not cited in any answer."
                     groups={data.otherGroups}
                   />
+                )}
+                {data.references.some((reference) => reference.reconstructed) && (
+                  <p className="text-xs italic text-muted-foreground print:text-neutral-600">{RECONSTRUCTED_NOTE}</p>
                 )}
               </section>
             </>

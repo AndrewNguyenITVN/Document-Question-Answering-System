@@ -1,7 +1,9 @@
 package com.example.DQAS.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.example.DQAS.domain.*;
 import jakarta.persistence.EntityManager;
@@ -48,6 +50,10 @@ class ChatSourceEvidenceIntegrationTest {
         ChatSource correct = source(answer, document, table, 3, "Dataset Task Input Modality");
         ChatSource unmatched = source(answer, document, other, 3, "Text that is not on this page at all");
         ChatSource withoutQuote = source(answer, document, other, 3, null);
+        ChatSource recorded = source(answer, document, other, 3, "2 Related Work Financial QA Benchmarks. Early benchmarks such as FinQA");
+        recorded.readerContext = "Early benchmarks such as FinQA\nshift to numerical QA.";
+        ChatSource recordedUnmatched = source(answer, document, other, 3, "Text that is not on this page at all");
+        recordedUnmatched.readerContext = "Text that is not on this page at all";
         em.flush();
         em.clear();
 
@@ -64,6 +70,17 @@ class ChatSourceEvidenceIntegrationTest {
         assertNull(missing.context());
         assertEquals("Survey", missing.documentTitle());
         assertEquals(other.id, sources.stream().filter(s -> s.id().equals(withoutQuote.id)).findFirst().orElseThrow().chunkId());
+        assertFalse(resolved.exactContext());
+
+        // Text recorded from the reader prompt replaces the page approximation, even when no chunk matches.
+        var exact = sources.stream().filter(s -> s.id().equals(recorded.id)).findFirst().orElseThrow();
+        assertEquals(related.id, exact.chunkId());
+        assertEquals("Early benchmarks such as FinQA shift to numerical QA.", exact.context());
+        assertTrue(exact.exactContext());
+        var exactUnmatched = sources.stream().filter(s -> s.id().equals(recordedUnmatched.id)).findFirst().orElseThrow();
+        assertNull(exactUnmatched.chunkId());
+        assertEquals("Text that is not on this page at all", exactUnmatched.context());
+        assertTrue(exactUnmatched.exactContext());
     }
 
     private DocumentChunk chunk(Document document, int index, int page, String content) {

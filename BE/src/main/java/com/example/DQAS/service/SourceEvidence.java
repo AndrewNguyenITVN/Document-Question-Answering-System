@@ -10,12 +10,13 @@ import java.util.Optional;
  *
  * <p>The AI service numbers chunks independently of the stored document chunks, so its chunk index
  * can point at a neighbouring chunk. Its quote is the start of the parent passage supplied to the
- * reader, which makes it the reliable key for finding the evidence. The reader sees a window of that
- * parent around the matched text, so the evidence context continues through the rest of the page.
+ * reader, which makes it the reliable key for finding the evidence. For sources saved without the exact
+ * reader text, the reader saw an unknown window of that parent, so the context approximates it with the
+ * rest of the page, capped at the largest window the reader is configured to receive.
  */
 final class SourceEvidence {
     static final int QUOTE_HEAD_LENGTH = 80;
-    static final int CONTEXT_MAX_CHARS = 4000;
+    static final int CONTEXT_MAX_CHARS = 2500;
     private static final int MIN_OVERLAP = 20;
     private static final int MAX_OVERLAP = 600;
 

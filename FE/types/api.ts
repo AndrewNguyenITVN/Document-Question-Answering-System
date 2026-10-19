@@ -92,8 +92,9 @@ export interface ChatSource {
   chunkIndex?: number;
   score?: number;
   quote?: string;
-  /** Page text starting at the stored chunk that contains the quote supplied to the reader. */
+  /** Exact text supplied to the reader when exactContext is true, otherwise page text from the evidence chunk onward. */
   context?: string | null;
+  exactContext?: boolean;
 }
 
 export interface ChatMessage {

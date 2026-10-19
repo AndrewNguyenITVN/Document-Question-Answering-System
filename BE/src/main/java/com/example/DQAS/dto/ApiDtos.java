@@ -62,18 +62,20 @@ public final class ApiDtos {
         }
     }
     /**
-     * {@code chunkId} is the stored chunk containing the quote supplied to the reader and {@code context} the page text
-     * from that chunk onward; both are null when the evidence cannot be identified.
+     * {@code chunkId} is the stored chunk containing the quote supplied to the reader. {@code context} is the exact text
+     * the reader was given when {@code exactContext} is true, otherwise the page text from that chunk onward; it is null
+     * when the evidence cannot be identified.
      */
     public record ChatSourceResponse(Long id, Long documentId, String documentTitle, String originalFilename,
                                      Long chunkId, Integer pageNumber, Integer chunkIndex, Double score, String quote,
-                                     String context) {
-        public static ChatSourceResponse from(ChatSource s, DocumentChunk evidence, String context) {
+                                     String context, boolean exactContext) {
+        public static ChatSourceResponse from(ChatSource s, DocumentChunk evidence, String context, boolean exactContext) {
             Document document = s.document != null ? s.document : s.chunk == null ? null : s.chunk.document;
             return new ChatSourceResponse(s.id, document == null ? null : document.getId(),
                     document == null ? null : document.title,
                     document == null ? null : document.originalFilename,
-                    evidence == null ? null : evidence.id, s.pageNumber, s.chunkIndex, s.score, s.quote, context);
+                    evidence == null ? null : evidence.id, s.pageNumber, s.chunkIndex, s.score, s.quote, context,
+                    exactContext);
         }
     }
 
@@ -131,6 +133,7 @@ public final class ApiDtos {
     public record AiDeleteIndexRequest(Long userId, Long documentId, List<Long> documentIds, Boolean cancelProcessing) {}
     public record AiDeleteIndexResponse(Integer deleted, Integer remaining) {}
     public record AiSource(Long documentId, Long chunkId, Integer pageNumber, Integer chunkIndex,
-                           Double score, Double similarityScore, String quote, String excerpt, String documentName) {}
+                           Double score, Double similarityScore, String quote, String excerpt, String documentName,
+                           String context) {}
     public record AiAskResponse(String answer, List<AiSource> sources) {}
 }

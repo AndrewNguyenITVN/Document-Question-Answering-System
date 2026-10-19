@@ -141,6 +141,7 @@ public class ChatService {
                     src.chunkIndex = s.chunkIndex();
                     src.score = s.score() == null ? s.similarityScore() : s.score();
                     src.quote = s.quote() == null ? s.excerpt() : s.quote();
+                    src.readerContext = s.context();
                     sources.save(src);
                 }
             }
@@ -289,20 +290,27 @@ public class ChatService {
     /**
      * Resolves the stored text behind a source from its quote. Sources saved before quote matching may link a
      * neighbouring chunk, so the link is verified and, if needed, re-resolved on the cited page without rewriting data.
+     * The recorded reader text is preferred as context; older sources fall back to the page text after the evidence.
      */
     private ChatSourceResponse toSourceResponse(ChatSource source, Map<String, List<DocumentChunk>> pageChunks) {
+        String readerContext = SourceEvidence.normalize(source.readerContext);
+        boolean exact = !readerContext.isEmpty();
         String head = SourceEvidence.quoteHead(source.quote);
         Document document = source.document != null ? source.document : source.chunk == null ? null : source.chunk.document;
         if (head == null || document == null || source.pageNumber == null) {
             DocumentChunk linked = head == null || SourceEvidence.contains(source.chunk, head) ? source.chunk : null;
-            return ChatSourceResponse.from(source, linked, null);
+            return ChatSourceResponse.from(source, linked, exact ? readerContext : null, exact);
         }
         List<DocumentChunk> page = pageChunks.computeIfAbsent(document.getId() + ":" + source.pageNumber,
                 key -> chunks.findByDocumentIdAndPageNumberOrderByChunkIndexAsc(document.getId(), source.pageNumber));
         DocumentChunk evidence = SourceEvidence.contains(source.chunk, head)
                 ? source.chunk
                 : SourceEvidence.firstContaining(page, head).orElse(null);
-        return ChatSourceResponse.from(source, evidence, evidence == null ? null : SourceEvidence.contextFrom(page, evidence));
+        if (exact) {
+            return ChatSourceResponse.from(source, evidence, readerContext, true);
+        }
+        return ChatSourceResponse.from(source, evidence,
+                evidence == null ? null : SourceEvidence.contextFrom(page, evidence), false);
     }
 
     private String normalizeQuestion(String question) {
@@ -375,6 +383,7 @@ public class ChatService {
             src.chunkIndex = s.chunkIndex();
             src.score = s.score() == null ? s.similarityScore() : s.score();
             src.quote = s.quote() == null ? s.excerpt() : s.quote();
+            src.readerContext = s.context();
             sources.save(src);
         }
         session.updatedAt = java.time.Instant.now();

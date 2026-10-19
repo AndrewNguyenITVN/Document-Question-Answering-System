@@ -2,7 +2,11 @@ import type { ChatMessage, ChatSource } from "@/types/api";
 
 /** Same citation form the answer renderer recognises: [file.pdf, page 3]. */
 const citationPattern = /\[([^\]\n]+?\.(?:pdf|md|markdown))(?:,\s*page\s*(\d+))?\]/gi;
+/** Model answers sometimes name prompt slots ("Evidence 2", "Evidence 1, 4 and 5"), which follow source order. */
+const evidencePattern = /\bEvidence\s+(\d+(?:\s*(?:,|and|và|&)\s*\d+)*)/g;
 const EXCERPT_MAX_LENGTH = 420;
+/** Text that opens in lower case or with punctuation starts in the middle of a sentence. */
+const midSentenceStart = /^[\p{Ll},;:.)\]–-]/u;
 const genericFilename = /^(?:original|document|file|upload(?:ed)?|untitled|download)[-_ ]?\d*\.(?:pdf|md|markdown)$/i;
 const stopwords = new Set([
   "about", "also", "been", "between", "both", "but", "could", "does", "each", "from", "have", "into", "more", "most",
@@ -18,10 +22,12 @@ export type ExportReference = {
   documentTitle: string;
   filename?: string;
   pageNumber?: number;
-  /** Readable passage chosen from the evidence chunk, focused on the answer that used it. */
+  /** Readable passage chosen from the evidence text, focused on the answer that used it. */
   excerpt?: string;
   kind: ReferenceKind;
   cited: boolean;
+  /** The excerpt comes from the cited page because the exact text given to the model was not recorded. */
+  reconstructed: boolean;
 };
 
 export type ReferenceGroup = {
@@ -49,6 +55,9 @@ export type ChatExport = {
   citedGroups: ReferenceGroup[];
   otherGroups: ReferenceGroup[];
 };
+
+export const RECONSTRUCTED_NOTE =
+  "† Passage reconstructed from the cited page; the exact text given to the model was not recorded for this answer.";
 
 type Entry = { key: string; source: ChatSource; order: number; focus: string; cited: boolean; citedOrder: number };
 type RawTurn = { question?: ChatMessage; answer?: ChatMessage; keys: string[] };
@@ -106,11 +115,17 @@ export function buildChatExport(title: string, messages: ChatMessage[], exported
   const turns = rawTurns.map((turn): ExportTurn => {
     const sources = turn.answer?.sources ?? [];
     const numbers = turn.keys.map((key) => numberByKey.get(key)!).sort((a, b) => a - b);
-    const answer = (turn.answer?.content ?? "").replace(citationPattern, (_match, name: string, page?: string) => {
-      const cited = [...new Set(citedKeys(name, page, sources).map((key) => numberByKey.get(key)!))].sort((a, b) => a - b);
-      // A cited location without a recorded source stays readable instead of receiving an invented number.
-      return cited.length ? `[${cited.join(", ")}]` : `(${name.trim()}${page ? `, page ${page}` : ""})`;
-    });
+    const answer = (turn.answer?.content ?? "")
+      .replace(citationPattern, (_match, name: string, page?: string) => {
+        const cited = [...new Set(citedKeys(name, page, sources).map((key) => numberByKey.get(key)!))].sort((a, b) => a - b);
+        // A cited location without a recorded source stays readable instead of receiving an invented number.
+        return cited.length ? `[${cited.join(", ")}]` : `(${name.trim()}${page ? `, page ${page}` : ""})`;
+      })
+      .replace(evidencePattern, (match, list: string) => {
+        const slots = list.match(/\d+/g)!.map((slot) => sources[Number(slot) - 1]);
+        if (slots.some((source) => !source)) return match;
+        return formatNumbers([...new Set(slots.map((source) => numberByKey.get(referenceKey(source))!))].sort((a, b) => a - b));
+      });
     const citedHere = new Set(turn.answer ? [...turn.answer.content.matchAll(citationPattern)]
       .flatMap((match) => citedKeys(match[1], match[2], sources).map((key) => numberByKey.get(key)!)) : []);
     return {
@@ -161,6 +176,7 @@ export function chatExportToMarkdown(data: ChatExport): string {
     lines.push("_These passages were supplied to the model but are not cited in any answer._", "");
     pushGroups(lines, data.otherGroups);
   }
+  if (data.references.some((reference) => reference.reconstructed)) lines.push(`_${RECONSTRUCTED_NOTE}_`, "");
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
@@ -180,7 +196,7 @@ export function referenceLocation(reference: ExportReference): string {
   const kind = reference.kind === "table"
     ? " · table text (layout lost in text extraction)"
     : reference.kind === "bibliography" ? " · bibliography entries" : "";
-  return `${page}${kind}`;
+  return `${page}${kind}${reference.reconstructed ? " †" : ""}`;
 }
 
 export function exportFileName(title: string, extension: string, at = new Date()): string {
@@ -233,8 +249,8 @@ export function focusedExcerpt(text: string, focus: string, maxLength = EXCERPT_
     && sentences[best.end + 1].offset + sentences[best.end + 1].text.length - sentences[best.start].offset <= maxLength) {
     best.end++;
   }
-  // Drop a leading word fragment left by a chunk that starts mid-sentence when the passage has more to show.
-  if (best.start === 0 && best.end > 0 && /^[a-z]/.test(clean)) best.start = 1;
+  // Drop a leading fragment left by a text window that starts mid-sentence when the passage has more to show.
+  if (best.start === 0 && best.end > 0 && midSentenceStart.test(clean)) best.start = 1;
   const first = sentences[best.start];
   const last = sentences[best.end];
   let passage = clean.slice(first.offset, last.offset + last.text.length);
@@ -244,8 +260,7 @@ export function focusedExcerpt(text: string, focus: string, maxLength = EXCERPT_
     passage = cutAtWord(passage, maxLength);
     truncatedEnd = true;
   }
-  // A chunk that starts in lower case begins mid-sentence.
-  const truncatedStart = first.offset > 0 || /^[a-z]/.test(clean);
+  const truncatedStart = first.offset > 0 || midSentenceStart.test(clean);
   return `${truncatedStart ? "…" : ""}${passage.trim()}${truncatedEnd ? "…" : ""}`;
 }
 
@@ -261,6 +276,8 @@ export function cleanExtractedText(text: string): string {
 export function classifyPassage(text: string): ReferenceKind {
   const years = text.match(/\b(?:19|20)\d{2}[a-z]?\.\s/g)?.length ?? 0;
   if (years >= 2 && /et al\.|In Proceedings|arXiv|Transactions|In [A-Z]{3,}/.test(text)) return "bibliography";
+  const venues = text.match(/\bpages \d+\s*[–-]\s*\d+|Association for Computational Linguistics|Proceedings of|In Advances in/g)?.length ?? 0;
+  if (years >= 1 && venues >= 2) return "bibliography";
   const tokens = text.split(/\s+/).filter(Boolean);
   const words = tokens.filter((token) => /^[\p{L}][\p{L}'’-]{2,}[.,;:]?$/u.test(token)).length;
   const marks = text.match(/[✓✗×✔✘]/g)?.length ?? 0;
@@ -281,7 +298,8 @@ function toReference(entry: Entry, number: number): ExportReference {
     excerpt,
     // Classify the passage shown, not the whole page it was taken from.
     kind: excerpt ? classifyPassage(excerpt.replace(/…/g, "")) : "text",
-    cited: entry.cited
+    cited: entry.cited,
+    reconstructed: Boolean(excerpt) && !entry.source.exactContext
   };
 }
 
