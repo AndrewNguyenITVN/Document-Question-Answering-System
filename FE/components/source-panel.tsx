@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ExternalLink, FileText, Loader2, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ExternalLink, FileText, Loader2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { PdfScrollView, type PdfHighlight } from "@/components/pdf-scroll-view";
 import { Button } from "@/components/ui/button";
 import { endpoints } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ export type SourceSelection = {
 
 type Preview = { status: "loading" } | { status: "ready"; url: string; isPdf: boolean } | { status: "error" };
 
-/** Shows the original page behind a citation. */
+/** Shows the original page behind a citation, with the passage given to the model highlighted on it. */
 export function SourcePanel({
   selection,
   onSelect,
@@ -34,6 +35,15 @@ export function SourcePanel({
   const page = first?.pageNumber;
   const preview = useDocumentPreview(documentId, first?.originalFilename);
   const locations = groupLocations(selection.answerSources);
+  const [zoom, setZoom] = useState(1);
+  const [highlightResult, setHighlightResult] = useState<{ highlights: PdfHighlight[]; items: number }>();
+  const highlights = useMemo<PdfHighlight[]>(() => selection.sources.flatMap((source) => {
+    const text = source.context || source.quote;
+    return source.pageNumber && text ? [{ page: source.pageNumber, text }] : [];
+  }), [selection.sources]);
+  const exact = selection.sources.some((source) => source.exactContext);
+  // Items highlighted on the cited page: undefined until it is drawn, 0 when the passage was not found there.
+  const matched = highlightResult?.highlights === highlights ? highlightResult.items : undefined;
 
   return (
     <aside className={cn("flex min-h-0 flex-col rounded-lg border bg-card", className)} aria-label="Cited page">
@@ -41,6 +51,16 @@ export function SourcePanel({
         <div className="min-w-0">
           <div className="truncate font-semibold" title={first?.documentTitle}>{first?.documentTitle || "Source"}</div>
           <div className="text-xs text-muted-foreground">{page ? `Page ${page}` : "Page not recorded"}</div>
+          {highlights.length > 0 && matched !== undefined && (
+            <div className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+              {matched > 0 ? (
+                <>
+                  <span className="inline-block h-2.5 w-2.5 rounded-sm bg-yellow-400/60" aria-hidden />
+                  {exact ? "Highlighted: text given to the model" : "Highlighted: passage reconstructed from this page"}
+                </>
+              ) : "The passage given to the model could not be located on this page."}
+            </div>
+          )}
           {locations.reduce((count, group) => count + group.pages.length, 0) > 1 && (
             <div className="mt-2 space-y-1">
               {locations.map((group) => (
@@ -71,6 +91,19 @@ export function SourcePanel({
           )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
+          {documentId && preview.status === "ready" && preview.isPdf && (
+            <div className="flex items-center" aria-label="Zoom">
+              <Button variant="ghost" className="h-8 w-8 p-0" onClick={() => setZoom((value) => Math.max(0.5, Math.round((value - 0.1) * 100) / 100))} disabled={zoom <= 0.5} title="Zoom out" aria-label="Zoom out">
+                <ZoomOut className="h-4 w-4" />
+              </Button>
+              <Button variant="ghost" className="h-8 min-w-11 px-1.5 text-xs" onClick={() => setZoom(1)} title="Fit page width">
+                {zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`}
+              </Button>
+              <Button variant="ghost" className="h-8 w-8 p-0" onClick={() => setZoom((value) => Math.min(3, Math.round((value + 0.1) * 100) / 100))} disabled={zoom >= 3} title="Zoom in" aria-label="Zoom in">
+                <ZoomIn className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
           {documentId && (
             <Button asChild variant="outline" className="h-8 px-2.5 text-xs">
               <Link href={`/documents/${documentId}${page ? `?page=${page}` : ""}`} target="_blank" title="Open the document page in a new tab">
@@ -85,20 +118,25 @@ export function SourcePanel({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 p-2">
+      <div className="flex min-h-0 flex-1 flex-col p-2">
         {!documentId && <PreviewMessage>The document for this source is no longer available.</PreviewMessage>}
         {documentId && preview.status === "loading" && (
           <PreviewMessage><Loader2 className="h-4 w-4 animate-spin" />Loading document...</PreviewMessage>
         )}
         {documentId && preview.status === "error" && <PreviewMessage>Could not load the document preview.</PreviewMessage>}
         {documentId && preview.status === "ready" && (preview.isPdf ? (
-          // Remount per page: PDF viewers do not reliably follow a changed #page fragment.
-          <iframe
-            key={`${documentId}-${page ?? 0}`}
-            title={`${first?.documentTitle ?? "Document"}${page ? `, page ${page}` : ""}`}
-            src={`${preview.url}#${page ? `page=${page}&` : ""}view=FitH&navpanes=0`}
-            className="h-full w-full rounded-md border bg-background"
-          />
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border">
+            <PdfScrollView
+              url={preview.url}
+              zoom={zoom}
+              label={`${first?.documentTitle ?? "Document"}${page ? `, page ${page}` : ""}`}
+              targetPage={page}
+              highlights={highlights}
+              onHighlight={(highlightedPage, items) => {
+                if (highlightedPage === page) setHighlightResult({ highlights, items });
+              }}
+            />
+          </div>
         ) : (
           <PreviewMessage><FileText className="h-4 w-4" />This file type has no page preview. Use “Open document”.</PreviewMessage>
         ))}

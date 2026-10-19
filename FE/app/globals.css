@@ -106,3 +106,9 @@ select {
 .textLayer.selecting .endOfContent {
   top: 0;
 }
+
+/* Passage given to the model, marked on the cited PDF page. */
+.textLayer .pdf-highlight {
+  background-color: rgb(250 204 21 / 0.38);
+  border-radius: 2px;
+}

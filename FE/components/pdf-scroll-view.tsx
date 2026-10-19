@@ -3,6 +3,7 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import { locatePassage } from "@/lib/pdf-passage";
 
 type PdfJs = typeof import("pdfjs-dist");
 
@@ -26,8 +27,12 @@ export type PdfScrollViewHandle = {
   scrollTo: (position: PdfPosition) => void;
 };
 
+/** Text to mark on a page (1-based), such as the passage a cited answer was given. */
+export type PdfHighlight = { page: number; text: string };
+
 type Size = { width: number; height: number };
-type RenderedPage = { scale: number; task: RenderTask | null; cancelled: boolean };
+type TextLayerInstance = InstanceType<PdfJs["TextLayer"]>;
+type RenderedPage = { scale: number; task: RenderTask | null; cancelled: boolean; textLayer?: TextLayerInstance };
 
 const PAGE_GAP = 12;
 const SIDE_PADDING = 12;
@@ -40,10 +45,15 @@ export const PdfScrollView = forwardRef<PdfScrollViewHandle, {
   url: string;
   zoom: number;
   label: string;
+  /** Page (1-based) to bring into view; when it carries a highlight, the view scrolls to the highlighted text. */
+  targetPage?: number;
+  highlights?: PdfHighlight[];
+  /** Reports how many text items were highlighted on a page once it is drawn (0 when the text was not found). */
+  onHighlight?: (page: number, matchedItems: number) => void;
   onLoad?: (pageCount: number) => void;
   onScroll?: (byUser: boolean) => void;
   onPageChange?: (page: number) => void;
-}>(function PdfScrollView({ url, zoom, label, onLoad, onScroll, onPageChange }, ref) {
+}>(function PdfScrollView({ url, zoom, label, targetPage, highlights, onHighlight, onLoad, onScroll, onPageChange }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rendered = useRef(new Map<number, RenderedPage>());
@@ -51,6 +61,12 @@ export const PdfScrollView = forwardRef<PdfScrollViewHandle, {
   const lastPosition = useRef<PdfPosition | null>(null);
   const reportedPage = useRef(0);
   const frame = useRef(0);
+  const pendingHighlightScroll = useRef<number | null>(null);
+  // Read through refs so new highlight props do not redraw pages, only re-mark their text.
+  const highlightsRef = useRef(highlights);
+  const onHighlightRef = useRef(onHighlight);
+  highlightsRef.current = highlights;
+  onHighlightRef.current = onHighlight;
   const [pdf, setPdf] = useState<{ doc: PDFDocumentProxy; pdfjs: PdfJs } | null>(null);
   const [sizes, setSizes] = useState<Size[]>([]);
   const [width, setWidth] = useState(0);
@@ -133,6 +149,25 @@ export const PdfScrollView = forwardRef<PdfScrollViewHandle, {
     },
   }), [applyPosition, positionAt]);
 
+  const applyHighlight = useCallback((index: number) => {
+    const layer = rendered.current.get(index)?.textLayer;
+    if (!layer) return;
+    layer.textDivs.forEach((div) => div.classList.remove("pdf-highlight"));
+    const passages = (highlightsRef.current ?? []).filter((highlight) => highlight.page === index + 1);
+    if (!passages.length) return;
+    const matched = new Set<number>();
+    passages.forEach((highlight) => locatePassage(layer.textContentItemsStr, highlight.text).forEach((item) => matched.add(item)));
+    matched.forEach((item) => layer.textDivs[item]?.classList.add("pdf-highlight"));
+    onHighlightRef.current?.(index + 1, matched.size);
+    const element = container.current;
+    if (pendingHighlightScroll.current !== index + 1 || !element) return;
+    pendingHighlightScroll.current = null;
+    const first = layer.textDivs[Math.min(...matched)];
+    if (!first) return;
+    programmatic.current = true;
+    element.scrollTop += first.getBoundingClientRect().top - element.getBoundingClientRect().top - 72;
+  }, []);
+
   const renderPage = useCallback(async (index: number) => {
     if (!pdf) return;
     const target = layout[index];
@@ -160,16 +195,19 @@ export const PdfScrollView = forwardRef<PdfScrollViewHandle, {
       if (entry.cancelled) return;
       const textDiv = document.createElement("div");
       textDiv.className = "textLayer";
-      await new pdf.pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: textDiv, viewport }).render();
+      const textLayer = new pdf.pdfjs.TextLayer({ textContentSource: page.streamTextContent(), container: textDiv, viewport });
+      await textLayer.render();
       if (entry.cancelled) return;
       pageDiv.style.setProperty("--scale-factor", String(target.scale));
       pageDiv.querySelectorAll("canvas, .textLayer").forEach((node) => node.remove());
       pageDiv.append(canvas, textDiv);
+      entry.textLayer = textLayer;
+      applyHighlight(index);
     } catch {
       // Cancelled renders (zoom change, page scrolled away) reject; the page is drawn again when needed.
       if (rendered.current.get(index) === entry) rendered.current.delete(index);
     }
-  }, [layout, pdf]);
+  }, [applyHighlight, layout, pdf]);
 
   const releasePage = useCallback((index: number) => {
     const entry = rendered.current.get(index);
@@ -197,6 +235,21 @@ export const PdfScrollView = forwardRef<PdfScrollViewHandle, {
       onPageChange?.(current.page + 1);
     }
   }, [layout, onPageChange, positionAt, releasePage, renderPage]);
+
+  const ready = layout.length > 0;
+  useEffect(() => {
+    if (!targetPage || !ready) return;
+    pendingHighlightScroll.current = highlightsRef.current?.some((highlight) => highlight.page === targetPage) ? targetPage : null;
+    lastPosition.current = { page: targetPage - 1, fraction: 0 };
+    applyPosition(lastPosition.current);
+    // The page may already be drawn; otherwise its highlight is applied when it renders.
+    applyHighlight(targetPage - 1);
+    // Only a new target (or the document becoming ready) moves the view; later layout changes keep the reader's place.
+  }, [targetPage, ready]);
+
+  useEffect(() => {
+    rendered.current.forEach((_entry, index) => applyHighlight(index));
+  }, [applyHighlight, highlights]);
 
   // Keep the reading position when the layout changes (zoom, resize) and redraw at the new scale.
   useLayoutEffect(() => {
