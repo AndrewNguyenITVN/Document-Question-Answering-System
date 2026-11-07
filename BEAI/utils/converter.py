@@ -11,6 +11,7 @@ from pdfminer.converter import PDFConverter
 from pdfminer.layout import LTChar, LTFigure, LTLine, LTPage
 from pdfminer.pdffont import PDFCIDFont, PDFUnicodeNotDefined
 from pdfminer.pdfinterp import PDFGraphicState, PDFResourceManager
+from pdfminer.pdftypes import resolve1
 from pdfminer.utils import apply_matrix_pt, mult_matrix
 from pymupdf import Font
 from tenacity import retry, wait_fixed
@@ -37,6 +38,33 @@ def is_formula_font(font: str) -> bool:
 FIXED_LAYOUT_CLASS = -2
 # A form whose text is mostly inside such a region is a figure, not page content.
 FIXED_FIGURE_CHAR_RATIO = 0.5
+
+
+# Medi is the bold cut of Nimbus; Medium is not bold. Libertine and Biolinum mark
+# bold with a trailing B, and TeX fonts use bx/sx in the family name.
+_BOLD_FONT_PATTERN = re.compile(
+    r"bold|black|heavy|demi|medi(?:ital)?$|^(?:cm|sf)\w*(?:bx|sx)|^lin(?:libertine|biolinum)\w*tbi?$",
+    re.IGNORECASE,
+)
+_FORCE_BOLD_FLAG = 1 << 18
+BOLD_BLOCK_CHAR_RATIO = 0.9
+
+
+def is_bold_font_name(font_name: str) -> bool:
+    return bool(_BOLD_FONT_PATTERN.search(font_name.split("+")[-1]))
+
+
+def is_bold_font(font_name: str, font) -> bool:
+    """Detect bold from the name, then from the embedded font descriptor."""
+    if is_bold_font_name(font_name):
+        return True
+    descriptor = getattr(font, "descriptor", None) or {}
+    try:
+        weight = resolve1(descriptor.get("FontWeight", 0)) or 0
+        flags = resolve1(descriptor.get("Flags", 0)) or 0
+        return weight >= 600 or bool(int(flags) & _FORCE_BOLD_FLAG)
+    except (TypeError, ValueError):
+        return False
 
 
 class PDFConverterEx(PDFConverter):
@@ -128,6 +156,16 @@ class Paragraph:
         self.size: float = size  
         self.brk: bool = brk  
         self.fixed: bool = fixed
+        self.text_chars: int = 0
+        self.bold_chars: int = 0
+
+    @property
+    def is_bold(self) -> bool:
+        """True for a block that is bold throughout, not for bold words in it."""
+        return (
+            self.text_chars > 0
+            and self.bold_chars >= BOLD_BLOCK_CHAR_RATIO * self.text_chars
+        )
 
 
 def visual_block_order(paragraphs: list[Paragraph]) -> list[int]:
@@ -238,6 +276,8 @@ class TranslateConverter(PDFConverterEx):
         layout={},
         noto_name: str = "",
         noto: Font = None,
+        noto_bold_name: str = "",
+        noto_bold: Font = None,
     ) -> None:
         super().__init__(rsrcmgr)
         self.vfont = vfont
@@ -246,6 +286,8 @@ class TranslateConverter(PDFConverterEx):
         self.layout = layout
         self.noto_name = noto_name
         self.noto = noto
+        self.noto_bold_name = noto_bold_name
+        self.noto_bold = noto_bold
         self.translator = translator_instance
 
     def is_fixed_point(self, x: float, y: float) -> bool:
@@ -372,6 +414,10 @@ class TranslateConverter(PDFConverterEx):
                         pstk[-1].y -= child.size - pstk[-1].size
                         pstk[-1].size = child.size
                     sstk[-1] += child.get_text()
+                    if not child.get_text().isspace():
+                        pstk[-1].text_chars += 1
+                        if is_bold_font(child.fontname, child.font):
+                            pstk[-1].bold_chars += 1
                 else:
                     if (
                         not vstk
@@ -487,6 +533,8 @@ class TranslateConverter(PDFConverterEx):
         def raw_string(fcur: str, cstk: str):
             if fcur == self.noto_name:
                 return "".join(["%04x" % self.noto.has_glyph(ord(c)) for c in cstk])
+            elif fcur == self.noto_bold_name:
+                return "".join(["%04x" % self.noto_bold.has_glyph(ord(c)) for c in cstk])
             elif isinstance(self.fontmap[fcur], PDFCIDFont):  
                 return "".join(["%04x" % ord(c) for c in cstk])
             else:
@@ -571,7 +619,25 @@ class TranslateConverter(PDFConverterEx):
         def gen_op_line(x, y, xlen, ylen, linewidth):
             return f"ET q 1 0 0 1 {x:f} {y:f} cm [] 0 d 0 J {linewidth:f} w 0 0 m {xlen:f} {ylen:f} l S Q BT "
 
-        def text_advance(text: str, font_size: float) -> float:
+        def select_font(ch: str, bold: bool) -> str:
+            latin_font = "tibo" if bold else "tiro"
+            try:
+                if self.fontmap[latin_font].to_unichr(ord(ch)) == ch:
+                    return latin_font
+            except Exception:
+                pass
+            if bold and self.noto_bold.has_glyph(ord(ch)):
+                return self.noto_bold_name
+            return self.noto_name
+
+        def char_advance(font_name: str, ch: str, font_size: float) -> float:
+            if font_name == self.noto_name:
+                return self.noto.char_lengths(ch, font_size)[0]
+            if font_name == self.noto_bold_name:
+                return self.noto_bold.char_lengths(ch, font_size)[0]
+            return self.fontmap[font_name].char_width(ord(ch)) * font_size
+
+        def text_advance(text: str, font_size: float, bold: bool = False) -> float:
             """Measure translated text, including protected formula placeholders."""
             width = 0.0
             ptr = 0
@@ -586,18 +652,7 @@ class TranslateConverter(PDFConverterEx):
                     continue
 
                 ch = text[ptr]
-                font_name = None
-                try:
-                    if self.fontmap["tiro"].to_unichr(ord(ch)) == ch:
-                        font_name = "tiro"
-                except Exception:
-                    pass
-                if font_name is None:
-                    font_name = self.noto_name
-                if font_name == self.noto_name:
-                    width += self.noto.char_lengths(ch, font_size)[0]
-                else:
-                    width += self.fontmap[font_name].char_width(ord(ch)) * font_size
+                width += char_advance(select_font(ch, bold), ch, font_size)
                 ptr += 1
             return width
 
@@ -614,16 +669,21 @@ class TranslateConverter(PDFConverterEx):
                 or 0xFF66 <= codepoint <= 0xFF9F
             )
 
-        def estimated_wrapped_lines(text: str, font_size: float, width: float) -> int:
+        def estimated_wrapped_lines(
+            text: str,
+            font_size: float,
+            width: float,
+            bold: bool = False,
+        ) -> int:
             line_count = 0
             for explicit_line in re.split(r"\r?\n", text):
                 line_count += 1
                 used_width = 0.0
                 for token in re.findall(r"\S+\s*", explicit_line):
-                    token_width = text_advance(token, font_size)
+                    token_width = text_advance(token, font_size, bold)
                     if used_width > 0 and used_width + token_width > width:
                         line_count += 1
-                        used_width = text_advance(token.lstrip(), font_size)
+                        used_width = text_advance(token.lstrip(), font_size, bold)
                     else:
                         used_width += token_width
                     if used_width > width:
@@ -651,6 +711,7 @@ class TranslateConverter(PDFConverterEx):
             height: float = pstk[id].y1 - pstk[id].y0
             size: float = pstk[id].size
             brk: bool = pstk[id].brk
+            block_bold: bool = pstk[id].is_bold and self.noto_bold is not None
             cstk: str = ""
             fcur: str = None
             lidx = 0
@@ -717,6 +778,7 @@ class TranslateConverter(PDFConverterEx):
                         new,
                         candidate_size,
                         max(x1 - x0, 1.0),
+                        block_bold,
                     )
                     if (
                         estimated_lines
@@ -747,7 +809,7 @@ class TranslateConverter(PDFConverterEx):
             # a long translation into the width of the original one-line title.
             if not brk:
                 available_width = max(x1 - x0, 1.0)
-                measured_width = text_advance(new, size)
+                measured_width = text_advance(new, size, block_bold)
                 if is_heading and measured_width > available_width + 0.1 * size:
                     brk = True
                     log.info("PDF_HEADING_WRAP block=%s width=%.1f", id, available_width)
@@ -756,7 +818,7 @@ class TranslateConverter(PDFConverterEx):
                         if measured_width <= available_width + 0.1 * size:
                             break
                         size = max(5.0, size * available_width / measured_width)
-                        measured_width = text_advance(new, size)
+                        measured_width = text_advance(new, size, block_bold)
                 if not brk and size < pstk[id].size:
                     log.info(
                         "PDF_TEXT_SHRINK_HORIZONTAL block=%s from=%.2f to=%.2f width=%.1f",
@@ -829,20 +891,10 @@ class TranslateConverter(PDFConverterEx):
                         is_word_start = True
                         word_match = re.match(r"[^\s{]+", new[char_start:])
                         if word_match and x > x0:
-                            word_width = text_advance(word_match.group(0), size)
+                            word_width = text_advance(word_match.group(0), size, block_bold)
                             force_word_break = x + word_width > x1 + 0.1 * size
-                    fcur_ = None
-                    try:
-                        if fcur_ is None and self.fontmap["tiro"].to_unichr(ord(ch)) == ch:
-                            fcur_ = "tiro"  
-                    except Exception:
-                        pass
-                    if fcur_ is None:
-                        fcur_ = self.noto_name  
-                    if fcur_ == self.noto_name: # FIXME: change to CONST
-                        adv = self.noto.char_lengths(ch, size)[0]
-                    else:
-                        adv = self.fontmap[fcur_].char_width(ord(ch)) * size
+                    fcur_ = select_font(ch, block_bold)
+                    adv = char_advance(fcur_, ch, size)
                     ptr += 1
                 if (
                     fcur_ != fcur
