@@ -143,7 +143,7 @@ public class DocumentProcessingService {
             try {
                 AiProcessResponse response = aiClient.processDocument(new AiProcessRequest(
                         doc.id,
-                        doc.owner.id,
+                        doc.owner.getId(),
                         doc.storagePath,
                         doc.originalFilename,
                         doc.contentType,
