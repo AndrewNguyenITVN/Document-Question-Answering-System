@@ -83,6 +83,15 @@ export default function ChatMessageContent({
   );
 }
 
+/** Sources reached by the answer's own citations: the same pages its citation chips open. */
+export function citedSources(content: string, sources: ChatSource[]): ChatSource[] {
+  const cited = new Set<ChatSource>();
+  for (const match of content.matchAll(citationPattern)) {
+    resolveCitation(match[1], sources).sources.forEach((source) => cited.add(source));
+  }
+  return [...cited];
+}
+
 function resolveCitation(label: string, sources: ChatSource[]): { label: string; sources: ChatSource[] } {
   const match = label.match(/^(.*?)(,\s*page\s*\d+)?$/i);
   if (!match) return { label, sources: [] };

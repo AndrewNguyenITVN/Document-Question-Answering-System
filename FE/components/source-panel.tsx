@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ExternalLink, FileText, Loader2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, FileText, Loader2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { citedSources } from "@/components/chat-message-content";
 import { PdfScrollView, type PdfHighlight } from "@/components/pdf-scroll-view";
 import { Button } from "@/components/ui/button";
 import { endpoints } from "@/lib/api";
@@ -14,6 +15,8 @@ export type SourceSelection = {
   sources: ChatSource[];
   /** All sources recorded for the answer, offered as other locations to inspect. */
   answerSources: ChatSource[];
+  /** Answer text; pages it cites are listed directly, the other recorded pages under "Related". */
+  answerContent?: string;
 };
 
 type Preview = { status: "loading" } | { status: "ready"; url: string; isPdf: boolean } | { status: "error" };
@@ -34,7 +37,17 @@ export function SourcePanel({
   const documentId = first?.documentId;
   const page = first?.pageNumber;
   const preview = useDocumentPreview(documentId, first?.originalFilename);
-  const locations = groupLocations(selection.answerSources);
+  const locations = useMemo(() => groupLocations(selection.answerSources), [selection.answerSources]);
+  const { cited: citedGroups, related: relatedGroups } = useMemo(
+    () => splitByCitation(locations, selection.answerSources, selection.answerContent),
+    [locations, selection.answerSources, selection.answerContent]
+  );
+  const pageCount = locations.reduce((count, group) => count + group.pages.length, 0);
+  const relatedCount = relatedGroups.reduce((count, group) => count + group.pages.length, 0);
+  const multipleDocuments = locations.length > 1;
+  const [showRelated, setShowRelated] = useState(false);
+  // Related pages start folded each time the panel opens on another answer.
+  useEffect(() => setShowRelated(false), [selection.answerSources]);
   const [zoom, setZoom] = useState(1);
   const [highlightResult, setHighlightResult] = useState<{ highlights: PdfHighlight[]; items: number }>();
   const highlights = useMemo<PdfHighlight[]>(() => selection.sources.flatMap((source) => {
@@ -61,32 +74,40 @@ export function SourcePanel({
               ) : "The passage given to the model could not be located on this page."}
             </div>
           )}
-          {locations.reduce((count, group) => count + group.pages.length, 0) > 1 && (
+          {pageCount > 1 && (
             <div className="mt-2 space-y-1">
-              {locations.map((group) => (
+              {citedGroups.map((group, index) => (
                 <div key={group.documentKey} className="flex flex-wrap items-center gap-1.5">
-                  {locations.length > 1 && (
+                  {multipleDocuments && (
                     <span className="mr-1 max-w-[14rem] truncate text-xs text-muted-foreground" title={group.title}>{group.title}</span>
                   )}
-                  {group.pages.map((location) => {
-                    const active = location.sources[0].documentId === documentId && location.sources[0].pageNumber === page;
-                    return (
-                      <button
-                        key={location.key}
-                        type="button"
-                        onClick={() => onSelect(location.sources)}
-                        title={`${group.title}${location.page ? `, page ${location.page}` : ""}`}
-                        className={cn(
-                          "rounded border px-2 py-0.5 text-[11px] font-medium",
-                          active ? "border-primary bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:border-primary hover:text-primary"
-                        )}
-                      >
-                        {location.page ? `p. ${location.page}` : "page ?"}
-                      </button>
-                    );
-                  })}
+                  {group.pages.map((location) => (
+                    <LocationChip key={location.key} title={group.title} location={location} documentId={documentId} page={page} onSelect={onSelect} />
+                  ))}
+                  {index === citedGroups.length - 1 && relatedCount > 0 && (
+                    <RelatedToggle count={relatedCount} open={showRelated} onToggle={() => setShowRelated((open) => !open)} />
+                  )}
                 </div>
               ))}
+              {citedGroups.length === 0 && relatedCount > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <RelatedToggle count={relatedCount} open={showRelated} onToggle={() => setShowRelated((open) => !open)} />
+                </div>
+              )}
+              {showRelated && (
+                <div id="related-pages" className="space-y-1 rounded-md border border-dashed bg-muted/30 p-1.5">
+                  {relatedGroups.map((group) => (
+                    <div key={group.documentKey} className="flex flex-wrap items-center gap-1.5">
+                      {multipleDocuments && (
+                        <span className="mr-1 max-w-[14rem] truncate text-xs text-muted-foreground" title={group.title}>{group.title}</span>
+                      )}
+                      {group.pages.map((location) => (
+                        <LocationChip key={location.key} title={group.title} location={location} documentId={documentId} page={page} onSelect={onSelect} />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -187,6 +208,61 @@ function useDocumentPreview(documentId: number | undefined, filename: string | u
   }, []);
 
   return preview;
+}
+
+type LocationGroup = ReturnType<typeof groupLocations>[number];
+type Location = LocationGroup["pages"][number];
+
+function LocationChip({ title, location, documentId, page, onSelect }: {
+  title: string;
+  location: Location;
+  documentId?: number;
+  page?: number;
+  onSelect: (sources: ChatSource[]) => void;
+}) {
+  const active = location.sources[0].documentId === documentId && location.sources[0].pageNumber === page;
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(location.sources)}
+      title={`${title}${location.page ? `, page ${location.page}` : ""}`}
+      className={cn(
+        "rounded border px-2 py-0.5 text-[11px] font-medium",
+        active ? "border-primary bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:border-primary hover:text-primary"
+      )}
+    >
+      {location.page ? `p. ${location.page}` : "page ?"}
+    </button>
+  );
+}
+
+function RelatedToggle({ count, open, onToggle }: { count: number; open: boolean; onToggle: () => void }) {
+  const Icon = open ? ChevronUp : ChevronDown;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls="related-pages"
+      title={open ? "Hide the pages that were given to the model but are not cited in this answer"
+        : "Show the pages that were given to the model but are not cited in this answer"}
+      className="inline-flex items-center gap-1 rounded border border-dashed px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:border-primary hover:text-primary"
+    >
+      Related ({count})
+      <Icon className="h-3 w-3" />
+    </button>
+  );
+}
+
+/** Splits the answer's pages into those its citations point to and the remaining, related ones. */
+function splitByCitation(locations: LocationGroup[], answerSources: ChatSource[], answerContent?: string) {
+  // Without the answer text nothing can be classified, so every page stays visible as before.
+  if (answerContent === undefined) return { cited: locations, related: [] as LocationGroup[] };
+  const cited = new Set(citedSources(answerContent, answerSources));
+  const pick = (wanted: boolean) => locations
+    .map((group) => ({ ...group, pages: group.pages.filter((location) => location.sources.some((source) => cited.has(source)) === wanted) }))
+    .filter((group) => group.pages.length > 0);
+  return { cited: pick(true), related: pick(false) };
 }
 
 function groupLocations(sources: ChatSource[]) {

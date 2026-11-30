@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChangeEvent, ClipboardEvent, DragEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { AlertTriangle, Brain, FileDown, History, ImagePlus, Loader2, Pencil, Plus, Printer, Send, Trash2, X, Zap } from "lucide-react";
+import { AlertTriangle, FileDown, History, ImagePlus, Loader2, Pencil, Plus, Printer, Send, Trash2, X } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import ChatMessageContent from "@/components/chat-message-content";
 import { SourcePanel, type SourceSelection } from "@/components/source-panel";
@@ -36,7 +36,6 @@ export default function ChatSessionPage() {
   const [question, setQuestion] = useState("");
   const [images, setImages] = useState<PendingImage[]>([]);
   const [dragging, setDragging] = useState(false);
-  const [thinking, setThinking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [streamingMessageId, setStreamingMessageId] = useState<number | null>(null);
   const [streamStatus, setStreamStatus] = useState("");
@@ -178,7 +177,8 @@ export default function ChatSessionPage() {
 
     let receivedAnswer = false;
     try {
-      const res = await endpoints.askStream(sessionId, text, thinking, outgoingImages.map(({ name, contentType, data }) => ({ name, contentType, data })));
+      // One answer mode only: the interface no longer offers a Fast/Deep choice.
+      const res = await endpoints.askStream(sessionId, text, false, outgoingImages.map(({ name, contentType, data }) => ({ name, contentType, data })));
       if (!res.ok || !res.body) throw new Error(`Stream failed: ${res.status}`);
       await readChatStream(res.body, (event) => {
         if (event.type === "status") {
@@ -311,28 +311,6 @@ export default function ChatSessionPage() {
                   <Printer className="h-4 w-4" />
                   <span className="hidden xl:inline">PDF</span>
                 </Button>
-                <div className="flex rounded-md border bg-background p-1">
-                  <Button
-                    type="button"
-                    variant={!thinking ? "default" : "ghost"}
-                    className="h-8 px-3"
-                    onClick={() => setThinking(false)}
-                    title="Fast mode"
-                  >
-                    <Zap className="h-4 w-4" />
-                    Fast
-                  </Button>
-                  <Button
-                    type="button"
-                    variant={thinking ? "default" : "ghost"}
-                    className="h-8 px-3"
-                    onClick={() => setThinking(true)}
-                    title="Deep mode"
-                  >
-                    <Brain className="h-4 w-4" />
-                    Deep
-                  </Button>
-                </div>
               </div>
             </div>
             <div className="min-h-0 flex-1 space-y-4 overflow-auto p-4 scrollbar-thin">
@@ -360,7 +338,7 @@ export default function ChatSessionPage() {
                     <ChatMessageContent
                       content={msg.content}
                       sources={msg.sources}
-                      onOpenSource={(sources) => setSourceSelection({ sources, answerSources: msg.sources ?? [] })}
+                      onOpenSource={(sources) => setSourceSelection({ sources, answerSources: msg.sources ?? [], answerContent: msg.content })}
                     />
                   ) : (
                     <p className="whitespace-pre-wrap text-sm leading-6">{msg.content}</p>
