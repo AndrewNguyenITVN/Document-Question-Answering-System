@@ -22,7 +22,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     endpoints.chats().then((res) => setSessions(res.data));
-    endpoints.documents().then((res) => setDocuments(res.data.filter((d) => d.status === "READY")));
+    endpoints.myDocuments().then((res) => setDocuments(res.data.filter((d) => d.status === "READY")));
   }, []);
 
   const allSelected = documents.length > 0 && documents.every((doc) => selected.includes(doc.id));

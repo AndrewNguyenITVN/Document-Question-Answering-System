@@ -62,6 +62,8 @@ export const endpoints = {
   updateMe: (data: UpdateUserPayload) => api.put<User>("/api/users/me", data),
   changePassword: (data: { currentPassword: string; newPassword: string }) => api.put("/api/users/me/password", data),
   documents: () => api.get<DocumentItem[]>("/api/documents"),
+  /** Only the signed-in user's documents, even for an administrator: chat answers search only the asker's own index. */
+  myDocuments: () => api.get<DocumentItem[]>("/api/documents", { params: { mine: true } }),
   document: (id: number) => api.get<DocumentItem>(`/api/documents/${id}`),
   documentBlob: (id: number) => api.get<Blob>(`/api/documents/${id}/download`, { responseType: "blob" }),
   chunks: (id: number) => api.get(`/api/documents/${id}/chunks`),

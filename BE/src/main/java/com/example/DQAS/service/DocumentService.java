@@ -79,7 +79,12 @@ public class DocumentService {
     }
 
     public List<DocumentResponse> list(User user) {
-        var list = access.admin(user) ? documents.findAll() : documents.findByOwnerIdOrderByCreatedAtDesc(user.id);
+        return list(user, false);
+    }
+
+    /** With {@code ownOnly}, an administrator gets only their own documents, like any other user. */
+    public List<DocumentResponse> list(User user, boolean ownOnly) {
+        var list = access.admin(user) && !ownOnly ? documents.findAll() : documents.findByOwnerIdOrderByCreatedAtDesc(user.id);
         return list.stream().map(DocumentResponse::from).toList();
     }
 
