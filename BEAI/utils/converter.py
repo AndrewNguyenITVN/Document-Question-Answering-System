@@ -158,6 +158,8 @@ class Paragraph:
         self.fixed: bool = fixed
         self.text_chars: int = 0
         self.bold_chars: int = 0
+        # Horizontal extent of each source line, as [x0, x1].
+        self.lines: list[list[float]] = []
 
     @property
     def is_bold(self) -> bool:
@@ -166,6 +168,39 @@ class Paragraph:
             self.text_chars > 0
             and self.bold_chars >= BOLD_BLOCK_CHAR_RATIO * self.text_chars
         )
+
+
+def box_is_centered(paragraph: Paragraph, page_width: float) -> bool:
+    block_center = (paragraph.x0 + paragraph.x1) / 2
+    return abs(block_center - page_width / 2) <= max(paragraph.size, 5.0)
+
+
+def is_centered_block(paragraph: Paragraph, page_width: float) -> bool:
+    """Whether the source lines are centered, not merely the block's box.
+
+    A left-aligned or justified block inside a box at the middle of the page
+    has a centered box too. Its lines share a left or right edge, while
+    centered lines differ at both edges and share a center.
+    """
+    if not box_is_centered(paragraph, page_width):
+        return False
+    source_lines = paragraph.lines or [[paragraph.x0, paragraph.x1]]
+    if len(source_lines) < 2:
+        return True
+    tolerance = max(paragraph.size, 5.0)
+    # Aligned edges coincide to within rounding; centered lines of nearly
+    # equal width still differ by a few points.
+    edge_tolerance = max(1.0, 0.1 * paragraph.size)
+    left_edges = [line[0] for line in source_lines]
+    right_edges = [line[1] for line in source_lines]
+    if max(left_edges) - min(left_edges) <= edge_tolerance:
+        return False
+    if max(right_edges) - min(right_edges) <= edge_tolerance:
+        return False
+    block_center = (paragraph.x0 + paragraph.x1) / 2
+    return all(
+        abs((x0 + x1) / 2 - block_center) <= tolerance for x0, x1 in source_lines
+    )
 
 
 def visual_block_order(paragraphs: list[Paragraph]) -> list[int]:
@@ -189,6 +224,8 @@ def detect_page_title_id(
     candidates: list[int] = []
     for paragraph_id, paragraph in enumerate(paragraphs):
         if paragraph.fixed:
+            continue
+        if len(paragraph.lines) > 1 and not is_centered_block(paragraph, page_width):
             continue
         width = paragraph.x1 - paragraph.x0
         height = paragraph.y1 - paragraph.y0
@@ -426,6 +463,13 @@ class TranslateConverter(PDFConverterEx):
                     ):
                         vfix = child.y0 - xt.y0
                     vstk.append(child)
+                # The same test as the line break above: a glyph ending before the
+                # previous one starts begins a new source line.
+                if not pstk[-1].lines or child.x1 < xt.x0:
+                    pstk[-1].lines.append([child.x0, child.x1])
+                else:
+                    pstk[-1].lines[-1][0] = min(pstk[-1].lines[-1][0], child.x0)
+                    pstk[-1].lines[-1][1] = max(pstk[-1].lines[-1][1], child.x1)
                 pstk[-1].x0 = min(pstk[-1].x0, child.x0)
                 pstk[-1].x1 = max(pstk[-1].x1, child.x1)
                 pstk[-1].y0 = min(pstk[-1].y0, child.y0)
@@ -457,19 +501,18 @@ class TranslateConverter(PDFConverterEx):
             vlen.append(l)
 
         page_title_id = detect_page_title_id(pstk, self.page_width, self.page_height)
+        centered_ids = {
+            paragraph_id
+            for paragraph_id, paragraph in enumerate(pstk)
+            if is_centered_block(paragraph, self.page_width)
+        }
 
         # Physical PDF lines are not always semantic lines. A title split across
         # source lines is still one sentence; joining it with spaces prevents
         # translation engines from silently concatenating the line-ending and
         # line-start words. Preserve line breaks only for author metadata.
         for paragraph_id, source_text in enumerate(sstk):
-            paragraph = pstk[paragraph_id]
-            block_center = (paragraph.x0 + paragraph.x1) / 2
-            centered_block = abs(block_center - self.page_width / 2) <= max(
-                paragraph.size,
-                5.0,
-            )
-            if paragraph_id == page_title_id or not centered_block:
+            if paragraph_id == page_title_id or paragraph_id not in centered_ids:
                 source_text = re.sub(r"-\s*\n\s*", "", source_text)
                 source_text = re.sub(r"\s*\n\s*", " ", source_text)
             sstk[paragraph_id] = source_text
@@ -499,14 +542,7 @@ class TranslateConverter(PDFConverterEx):
             and "\n" in source_text
             and (
                 re.search(r"\b[^\s@]+@[^\s@]+\.[^\s@]+\b", source_text)
-                or (
-                    abs(
-                        (pstk[paragraph_id].x0 + pstk[paragraph_id].x1) / 2
-                        - self.page_width / 2
-                    )
-                    <= max(pstk[paragraph_id].size, 5.0)
-                    and len(source_text) <= 300
-                )
+                or (paragraph_id in centered_ids and len(source_text) <= 300)
             )
         }
         translation_ids = [
@@ -718,8 +754,11 @@ class TranslateConverter(PDFConverterEx):
             tx = x
             fcur_ = fcur
             ptr = 0
-            block_center = (x0 + x1) / 2
-            centered = abs(block_center - self.page_width / 2) <= max(size, 5.0)
+            centered = id in centered_ids
+            if centered:
+                # Centering shifts each line by its measured width, so every line
+                # must be measured from the block's left edge, the first included.
+                x = tx = x0
             source_text = sstk[id].strip()
             is_heading = id == page_title_id or bool(
                 re.match(
