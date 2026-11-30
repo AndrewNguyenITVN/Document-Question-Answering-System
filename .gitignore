@@ -61,6 +61,7 @@ storage/
 uploads/
 tmp/
 temp/
+.local-models/
 
 # Database and local data files
 *.sqlite
@@ -72,4 +73,3 @@ temp/
 *.tar
 *.tar.gz
 *.rar
-

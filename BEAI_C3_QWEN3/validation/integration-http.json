@@ -1,0 +1,178 @@
+{
+  "checks": [
+    {
+      "name": "service ready",
+      "passed": true,
+      "url": "http://127.0.0.1:8000/ai/health"
+    },
+    {
+      "name": "service ready",
+      "passed": true,
+      "url": "http://127.0.0.1:8080/v3/api-docs"
+    },
+    {
+      "name": "service ready",
+      "passed": true,
+      "url": "http://127.0.0.1:3000/login"
+    },
+    {
+      "name": "live OpenAPI equals BEAI",
+      "passed": true
+    },
+    {
+      "name": "visual model selected",
+      "passed": true,
+      "health": {
+        "status": "ok",
+        "embeddingModel": "vidore/colpali-v1.2",
+        "llmProvider": "transformers",
+        "llmModel": "Qwen/Qwen3-VL-8B-Instruct"
+      }
+    },
+    {
+      "name": "FE direct AI CORS preflight",
+      "passed": true
+    },
+    {
+      "name": "Java authentication",
+      "passed": true
+    },
+    {
+      "name": "Java authenticated user",
+      "passed": true
+    },
+    {
+      "name": "Java document upload",
+      "passed": true
+    },
+    {
+      "name": "Java to AI process and persistence",
+      "passed": true,
+      "pages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "FE document download",
+      "passed": true
+    },
+    {
+      "name": "Java to AI ask",
+      "passed": true,
+      "seconds": 21.86
+    },
+    {
+      "name": "real reader answer and source persistence",
+      "passed": true,
+      "answer": "7319",
+      "sources": [
+        {
+          "id": 10,
+          "documentId": 4,
+          "chunkId": 7,
+          "pageNumber": 1,
+          "chunkIndex": 0,
+          "score": 18.5,
+          "quote": "PROJECT ATLAS The access code for Project Atlas is 7319. The project manager is Alice Nguyen."
+        },
+        {
+          "id": 11,
+          "documentId": 4,
+          "chunkId": 8,
+          "pageNumber": 2,
+          "chunkIndex": 1,
+          "score": 12.1875,
+          "quote": "PROJECT BOREAL The access code for Project Boreal is 2468. The project manager is Bob Tran."
+        },
+        {
+          "id": 12,
+          "documentId": 4,
+          "chunkId": 9,
+          "pageNumber": 3,
+          "chunkIndex": 2,
+          "score": 11.5,
+          "quote": "PROJECT CORAL The access code for Project Coral is 9052. The project manager is Carol Pham."
+        }
+      ]
+    },
+    {
+      "name": "citation resolves Java chunk",
+      "passed": true
+    },
+    {
+      "name": "FE-compatible Java NDJSON stream",
+      "passed": true,
+      "eventTypes": [
+        "status",
+        "status",
+        "status",
+        "token",
+        "sources",
+        "message",
+        "done"
+      ],
+      "tokenText": "7319"
+    },
+    {
+      "name": "cross-user isolation",
+      "passed": true
+    },
+    {
+      "name": "Java translation service proxy",
+      "passed": true
+    },
+    {
+      "name": "Java benchmark status proxy",
+      "passed": true,
+      "suite": "mmlongbench"
+    },
+    {
+      "name": "Java benchmark status proxy",
+      "passed": true,
+      "suite": "qasper"
+    },
+    {
+      "name": "Java benchmark status proxy",
+      "passed": true,
+      "suite": "qasper-v2"
+    },
+    {
+      "name": "Java benchmark status proxy",
+      "passed": true,
+      "suite": "scifact"
+    },
+    {
+      "name": "Java benchmark status proxy",
+      "passed": true,
+      "suite": "rgb"
+    },
+    {
+      "name": "GPU lease released after stream",
+      "passed": true
+    },
+    {
+      "name": "Java chat cleanup",
+      "passed": true
+    },
+    {
+      "name": "Java document and AI index cleanup",
+      "passed": true
+    },
+    {
+      "name": "no orphaned vectors",
+      "passed": true,
+      "stats": {
+        "vectors": 0,
+        "byUser": {},
+        "byDocument": {},
+        "qdrantUrl": "http://localhost:6333",
+        "collection": "dqas_c3_validation_20260909",
+        "mode": "dense"
+      }
+    }
+  ],
+  "scope": "real local services; isolated database and collection",
+  "passed": true
+}

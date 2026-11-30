@@ -1,0 +1,24 @@
+{
+  "indexSeconds": 27.448509000000058,
+  "retrieveSeconds": 1.0503727000000254,
+  "rankedPages": [
+    1,
+    2,
+    3
+  ],
+  "answer": {
+    "answer": "7319",
+    "tokens": 5,
+    "generationMs": 2509,
+    "peakCudaMiB": 6826
+  },
+  "coldAnswerSeconds": 17.32028009999999,
+  "warmAnswer": {
+    "answer": "7319",
+    "tokens": 5,
+    "generationMs": 1910,
+    "peakCudaMiB": 6827
+  },
+  "warmAnswerSeconds": 1.9737972999998874,
+  "passed": true
+}

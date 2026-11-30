@@ -1,0 +1,2035 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DQAS AI Service",
+    "description": "OCR, PDF conversion, chunking, BGE embeddings, Qdrant retrieval, reranking, and RAG using local Ollama.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/ai/pdf/translation-services": {
+      "get": {
+        "tags": [
+          "pdf-translation"
+        ],
+        "summary": "Translation Services",
+        "operationId": "translation_services_ai_pdf_translation_services_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/pdf/translation-services/{service}/models": {
+      "get": {
+        "tags": [
+          "pdf-translation"
+        ],
+        "summary": "Translation Service Models",
+        "operationId": "translation_service_models_ai_pdf_translation_services__service__models_get",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Service"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/pdf/download/{filename}": {
+      "get": {
+        "tags": [
+          "pdf-translation"
+        ],
+        "summary": "Download Translation",
+        "operationId": "download_translation_ai_pdf_download__filename__get",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/pdf/translate": {
+      "post": {
+        "tags": [
+          "pdf-translation"
+        ],
+        "summary": "Translate Pdf",
+        "operationId": "translate_pdf_ai_pdf_translate_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_translate_pdf_ai_pdf_translate_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/markdown/download/{filename}": {
+      "get": {
+        "tags": [
+          "markdown-translation"
+        ],
+        "summary": "Download Translation",
+        "operationId": "download_translation_ai_markdown_download__filename__get",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/markdown/translate": {
+      "post": {
+        "tags": [
+          "markdown-translation"
+        ],
+        "summary": "Translate Markdown File",
+        "operationId": "translate_markdown_file_ai_markdown_translate_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_translate_markdown_file_ai_markdown_translate_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_ai_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/debug/index": {
+      "get": {
+        "summary": "Debug Index",
+        "operationId": "debug_index_ai_debug_index_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/gpu/status": {
+      "get": {
+        "summary": "Gpu Status",
+        "operationId": "gpu_status_ai_gpu_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/evaluations/retrieval": {
+      "post": {
+        "summary": "Evaluate Retrieval",
+        "operationId": "evaluate_retrieval_ai_evaluations_retrieval_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetrievalEvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrievalEvaluationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/status": {
+      "get": {
+        "summary": "Benchmark Status",
+        "operationId": "benchmark_status_ai_benchmarks__suite__status_get",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/download": {
+      "post": {
+        "summary": "Benchmark Download",
+        "operationId": "benchmark_download_ai_benchmarks__suite__download_post",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/index": {
+      "post": {
+        "summary": "Benchmark Index",
+        "operationId": "benchmark_index_ai_benchmarks__suite__index_post",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/runs": {
+      "post": {
+        "summary": "Benchmark Run",
+        "operationId": "benchmark_run_ai_benchmarks__suite__runs_post",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Benchmark Runs",
+        "operationId": "benchmark_runs_ai_benchmarks__suite__runs_get",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/runs/{run_id}/resume": {
+      "post": {
+        "summary": "Benchmark Resume",
+        "operationId": "benchmark_resume_ai_benchmarks__suite__runs__run_id__resume_post",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/cancel": {
+      "post": {
+        "summary": "Benchmark Cancel",
+        "operationId": "benchmark_cancel_ai_benchmarks__suite__cancel_post",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/runs/{run_id}": {
+      "get": {
+        "summary": "Benchmark Run Detail",
+        "operationId": "benchmark_run_detail_ai_benchmarks__suite__runs__run_id__get",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/benchmarks/{suite}/runs/{run_id}/export": {
+      "get": {
+        "summary": "Benchmark Export",
+        "operationId": "benchmark_export_ai_benchmarks__suite__runs__run_id__export_get",
+        "parameters": [
+          {
+            "name": "suite",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Suite"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "json",
+              "title": "Format"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/documents/process": {
+      "post": {
+        "summary": "Process Document",
+        "operationId": "process_document_ai_documents_process_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessDocumentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessDocumentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/rag/ask": {
+      "post": {
+        "summary": "Ask",
+        "operationId": "ask_ai_rag_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RagAskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/rag/ask-stream": {
+      "post": {
+        "summary": "Ask Stream",
+        "operationId": "ask_stream_ai_rag_ask_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ai/documents/delete-index": {
+      "post": {
+        "summary": "Delete Index",
+        "operationId": "delete_index_ai_documents_delete_index_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteIndexRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteIndexResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_translate_markdown_file_ai_markdown_translate_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "lang_in": {
+            "type": "string",
+            "title": "Lang In",
+            "default": "en"
+          },
+          "lang_out": {
+            "type": "string",
+            "title": "Lang Out",
+            "default": "vi"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "google"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "api_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key"
+          },
+          "thread": {
+            "type": "integer",
+            "title": "Thread",
+            "default": 4
+          },
+          "return_type": {
+            "type": "string",
+            "title": "Return Type",
+            "default": "base64"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_translate_markdown_file_ai_markdown_translate_post"
+      },
+      "Body_translate_pdf_ai_pdf_translate_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "lang_in": {
+            "type": "string",
+            "title": "Lang In",
+            "default": "en"
+          },
+          "lang_out": {
+            "type": "string",
+            "title": "Lang Out",
+            "default": "vi"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "default": "google"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "api_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Api Key"
+          },
+          "thread": {
+            "type": "integer",
+            "title": "Thread",
+            "default": 4
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormat",
+            "default": "both"
+          },
+          "skip_subset_fonts": {
+            "type": "boolean",
+            "title": "Skip Subset Fonts",
+            "default": false
+          },
+          "return_type": {
+            "type": "string",
+            "title": "Return Type",
+            "default": "base64"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_translate_pdf_ai_pdf_translate_post"
+      },
+      "ChunkResponse": {
+        "properties": {
+          "chunkIndex": {
+            "type": "integer",
+            "title": "Chunkindex"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "textContent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Textcontent"
+          },
+          "pageNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagenumber"
+          },
+          "imageDescription": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Imagedescription"
+          },
+          "layoutType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layouttype"
+          },
+          "tokenCount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokencount"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          },
+          "metadataJson": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadatajson"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunkIndex",
+          "content"
+        ],
+        "title": "ChunkResponse"
+      },
+      "Citation": {
+        "properties": {
+          "documentId": {
+            "type": "integer",
+            "title": "Documentid"
+          },
+          "chunkId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunkid"
+          },
+          "documentName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentname"
+          },
+          "pageNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagenumber"
+          },
+          "chunkIndex": {
+            "type": "integer",
+            "title": "Chunkindex"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "similarityScore": {
+            "type": "number",
+            "title": "Similarityscore"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "documentId",
+          "chunkIndex",
+          "excerpt",
+          "similarityScore"
+        ],
+        "title": "Citation"
+      },
+      "DeleteIndexRequest": {
+        "properties": {
+          "userId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Userid",
+            "default": "default"
+          },
+          "documentId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentid"
+          },
+          "documentIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Documentids"
+          },
+          "cancelProcessing": {
+            "type": "boolean",
+            "title": "Cancelprocessing",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "DeleteIndexRequest"
+      },
+      "DeleteIndexResponse": {
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "title": "Deleted"
+          },
+          "remaining": {
+            "type": "integer",
+            "title": "Remaining"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "remaining"
+        ],
+        "title": "DeleteIndexResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "embeddingModel": {
+            "type": "string",
+            "title": "Embeddingmodel"
+          },
+          "llmProvider": {
+            "type": "string",
+            "title": "Llmprovider"
+          },
+          "llmModel": {
+            "type": "string",
+            "title": "Llmmodel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "embeddingModel",
+          "llmProvider",
+          "llmModel"
+        ],
+        "title": "HealthResponse"
+      },
+      "OutputFormat": {
+        "type": "string",
+        "enum": [
+          "mono",
+          "dual",
+          "both"
+        ],
+        "title": "OutputFormat"
+      },
+      "ProcessDocumentRequest": {
+        "properties": {
+          "documentId": {
+            "type": "integer",
+            "title": "Documentid"
+          },
+          "userId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Userid",
+            "default": "default"
+          },
+          "filePath": {
+            "type": "string",
+            "title": "Filepath"
+          },
+          "fileType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filetype"
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename"
+          },
+          "contentType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenttype"
+          },
+          "pageStart": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagestart"
+          },
+          "pageEnd": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pageend"
+          },
+          "chunkIndexOffset": {
+            "type": "integer",
+            "title": "Chunkindexoffset",
+            "default": 0
+          },
+          "sectionState": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectionstate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "documentId",
+          "filePath"
+        ],
+        "title": "ProcessDocumentRequest"
+      },
+      "ProcessDocumentResponse": {
+        "properties": {
+          "documentId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentid"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "totalPages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Totalpages"
+          },
+          "processedPages": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Processedpages"
+          },
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/ChunkResponse"
+            },
+            "type": "array",
+            "title": "Chunks"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ProcessDocumentResponse"
+      },
+      "RagAskResponse": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer"
+        ],
+        "title": "RagAskResponse"
+      },
+      "RetrievalEvaluationCandidate": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "documentId": {
+            "type": "integer",
+            "title": "Documentid"
+          },
+          "documentName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Documentname"
+          },
+          "pageNumber": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pagenumber"
+          },
+          "chunkIndex": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunkindex"
+          },
+          "denseScore": {
+            "type": "number",
+            "title": "Densescore"
+          },
+          "rerankScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerankscore"
+          },
+          "citation": {
+            "type": "string",
+            "title": "Citation"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "answerOverlap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answeroverlap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "documentId",
+          "denseScore",
+          "citation",
+          "excerpt"
+        ],
+        "title": "RetrievalEvaluationCandidate"
+      },
+      "RetrievalEvaluationQuestion": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chapter"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "expectedPages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Expectedpages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "question"
+        ],
+        "title": "RetrievalEvaluationQuestion"
+      },
+      "RetrievalEvaluationRequest": {
+        "properties": {
+          "userId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Userid",
+            "default": "default"
+          },
+          "documentIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Documentids"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalEvaluationQuestion"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "retrievalMode": {
+            "type": "string",
+            "title": "Retrievalmode",
+            "default": "dense_rerank"
+          },
+          "topK": {
+            "type": "integer",
+            "title": "Topk",
+            "default": 15
+          },
+          "finalTopK": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finaltopk"
+          },
+          "scoreThreshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorethreshold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questions"
+        ],
+        "title": "RetrievalEvaluationRequest"
+      },
+      "RetrievalEvaluationResponse": {
+        "properties": {
+          "retrievalMode": {
+            "type": "string",
+            "title": "Retrievalmode"
+          },
+          "documentIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Documentids"
+          },
+          "topK": {
+            "type": "integer",
+            "title": "Topk"
+          },
+          "finalTopK": {
+            "type": "integer",
+            "title": "Finaltopk"
+          },
+          "scoreThreshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorethreshold"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/RetrievalEvaluationSummary"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalEvaluationResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "retrievalMode",
+          "documentIds",
+          "topK",
+          "finalTopK",
+          "summary",
+          "results"
+        ],
+        "title": "RetrievalEvaluationResponse"
+      },
+      "RetrievalEvaluationResult": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chapter"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "expectedAnswer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expectedanswer"
+          },
+          "expectedPages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Expectedpages"
+          },
+          "retrievalMode": {
+            "type": "string",
+            "title": "Retrievalmode"
+          },
+          "topK": {
+            "type": "integer",
+            "title": "Topk"
+          },
+          "hitPages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Hitpages"
+          },
+          "hitAtK": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hitatk"
+          },
+          "recallAtK": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recallatk"
+          },
+          "reciprocalRank": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reciprocalrank"
+          },
+          "answerCitation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answercitation"
+          },
+          "topDenseScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topdensescore"
+          },
+          "topRerankScore": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Toprerankscore"
+          },
+          "bestAnswerOverlap": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bestansweroverlap"
+          },
+          "answerFoundInTopK": {
+            "type": "boolean",
+            "title": "Answerfoundintopk"
+          },
+          "embedLatencyMs": {
+            "type": "integer",
+            "title": "Embedlatencyms"
+          },
+          "searchLatencyMs": {
+            "type": "integer",
+            "title": "Searchlatencyms"
+          },
+          "rerankLatencyMs": {
+            "type": "integer",
+            "title": "Reranklatencyms"
+          },
+          "totalLatencyMs": {
+            "type": "integer",
+            "title": "Totallatencyms"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalEvaluationCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "retrievalMode",
+          "topK",
+          "answerFoundInTopK",
+          "embedLatencyMs",
+          "searchLatencyMs",
+          "rerankLatencyMs",
+          "totalLatencyMs"
+        ],
+        "title": "RetrievalEvaluationResult"
+      },
+      "RetrievalEvaluationSummary": {
+        "properties": {
+          "totalQuestions": {
+            "type": "integer",
+            "title": "Totalquestions"
+          },
+          "answerHitCount": {
+            "type": "integer",
+            "title": "Answerhitcount"
+          },
+          "answerHitRate": {
+            "type": "number",
+            "title": "Answerhitrate"
+          },
+          "pageGroundTruthCount": {
+            "type": "integer",
+            "title": "Pagegroundtruthcount"
+          },
+          "pageHitCount": {
+            "type": "integer",
+            "title": "Pagehitcount"
+          },
+          "pageHitRate": {
+            "type": "number",
+            "title": "Pagehitrate"
+          },
+          "meanRecallAtK": {
+            "type": "number",
+            "title": "Meanrecallatk"
+          },
+          "meanReciprocalRank": {
+            "type": "number",
+            "title": "Meanreciprocalrank"
+          },
+          "avgTotalLatencyMs": {
+            "type": "number",
+            "title": "Avgtotallatencyms"
+          },
+          "avgEmbedLatencyMs": {
+            "type": "number",
+            "title": "Avgembedlatencyms"
+          },
+          "avgSearchLatencyMs": {
+            "type": "number",
+            "title": "Avgsearchlatencyms"
+          },
+          "avgRerankLatencyMs": {
+            "type": "number",
+            "title": "Avgreranklatencyms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "totalQuestions",
+          "answerHitCount",
+          "answerHitRate",
+          "pageGroundTruthCount",
+          "pageHitCount",
+          "pageHitRate",
+          "meanRecallAtK",
+          "meanReciprocalRank",
+          "avgTotalLatencyMs",
+          "avgEmbedLatencyMs",
+          "avgSearchLatencyMs",
+          "avgRerankLatencyMs"
+        ],
+        "title": "RetrievalEvaluationSummary"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

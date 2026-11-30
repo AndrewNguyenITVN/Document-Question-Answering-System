@@ -1,0 +1,295 @@
+import logging
+import re
+import unicodedata
+from time import perf_counter
+
+from app.config import Settings
+from app.embedding import EmbeddingService
+from app.reranker import RerankerService
+from app.schemas import (
+    ChunkMetadata,
+    RetrievalEvaluationCandidate,
+    RetrievalEvaluationRequest,
+    RetrievalEvaluationResponse,
+    RetrievalEvaluationResult,
+    RetrievalEvaluationSummary,
+)
+from app.vector_store import VectorStore
+
+logger = logging.getLogger("dqas-ai")
+
+ANSWER_HIT_THRESHOLD = 0.28
+
+
+def run_retrieval_evaluation(
+    request: RetrievalEvaluationRequest,
+    settings: Settings,
+    embeddings: EmbeddingService,
+    reranker: RerankerService,
+    store: VectorStore,
+) -> RetrievalEvaluationResponse:
+    mode = normalize_mode(request.retrievalMode)
+    top_k = clamp(request.topK, 1, 50)
+    final_top_k = clamp(request.finalTopK or min(top_k, settings.rerank_top_k), 1, top_k)
+    score_threshold = request.scoreThreshold
+    if score_threshold is None:
+        score_threshold = settings.retrieval_score_threshold
+
+    results: list[RetrievalEvaluationResult] = []
+
+    for item in request.questions:
+        total_started = perf_counter()
+
+        embed_started = perf_counter()
+        query = embeddings.encode([item.question])[0]
+        embed_ms = elapsed_ms(embed_started)
+
+        search_started = perf_counter()
+        dense_candidates = store.search(
+            query,
+            str(request.userId or "default"),
+            request.documentIds,
+            top_k,
+            score_threshold,
+        )
+        search_ms = elapsed_ms(search_started)
+
+        rerank_started = perf_counter()
+        ranked = rank_candidates(mode, reranker, item.question, dense_candidates, final_top_k)
+        rerank_ms = elapsed_ms(rerank_started)
+
+        candidates = to_candidate_responses(ranked, item.answer)
+        hit_pages = unique_pages(candidates)
+        page_metrics = page_retrieval_metrics(item.expectedPages, candidates)
+        best_overlap = max((candidate.answerOverlap or 0 for candidate in candidates), default=0.0)
+        top_candidate = candidates[0] if candidates else None
+        total_ms = elapsed_ms(total_started)
+
+        result = RetrievalEvaluationResult(
+            id=item.id,
+            chapter=item.chapter,
+            question=item.question,
+            expectedAnswer=item.answer,
+            expectedPages=sorted(set(item.expectedPages)),
+            retrievalMode=mode,
+            topK=top_k,
+            hitPages=hit_pages,
+            hitAtK=page_metrics["hitAtK"],
+            recallAtK=page_metrics["recallAtK"],
+            reciprocalRank=page_metrics["reciprocalRank"],
+            answerCitation=top_candidate.citation if top_candidate else None,
+            topDenseScore=top_candidate.denseScore if top_candidate else None,
+            topRerankScore=top_candidate.rerankScore if top_candidate else None,
+            bestAnswerOverlap=round(best_overlap, 4),
+            answerFoundInTopK=best_overlap >= ANSWER_HIT_THRESHOLD,
+            embedLatencyMs=embed_ms,
+            searchLatencyMs=search_ms,
+            rerankLatencyMs=rerank_ms,
+            totalLatencyMs=total_ms,
+            candidates=candidates,
+        )
+        results.append(result)
+
+        logger.info(
+            "RETRIEVAL_EVAL id=%s mode=%s topK=%s pages=%s citation=%s dense=%s rerank=%s latencyMs=%s answerHit=%s",
+            item.id,
+            mode,
+            top_k,
+            hit_pages,
+            result.answerCitation,
+            result.topDenseScore,
+            result.topRerankScore,
+            total_ms,
+            result.answerFoundInTopK,
+        )
+
+    summary = summarize(results)
+    logger.info(
+        "RETRIEVAL_EVAL_DONE mode=%s questions=%s hitRate=%.3f avgLatencyMs=%.1f",
+        mode,
+        summary.totalQuestions,
+        summary.answerHitRate,
+        summary.avgTotalLatencyMs,
+    )
+
+    return RetrievalEvaluationResponse(
+        retrievalMode=mode,
+        documentIds=request.documentIds,
+        topK=top_k,
+        finalTopK=final_top_k,
+        scoreThreshold=score_threshold,
+        summary=summary,
+        results=results,
+    )
+
+
+def rank_candidates(
+    mode: str,
+    reranker: RerankerService,
+    question: str,
+    candidates: list[tuple[ChunkMetadata, float]],
+    final_top_k: int,
+) -> list[tuple[ChunkMetadata, float, float | None]]:
+    if mode == "dense":
+        return [(metadata, dense_score, None) for metadata, dense_score in candidates[:final_top_k]]
+
+    reranked = reranker.rerank(question, candidates, final_top_k)
+    return [(metadata, dense_score, rerank_score) for metadata, dense_score, rerank_score in reranked]
+
+
+def to_candidate_responses(
+    candidates: list[tuple[ChunkMetadata, float, float | None]],
+    expected_answer: str | None,
+) -> list[RetrievalEvaluationCandidate]:
+    rows: list[RetrievalEvaluationCandidate] = []
+    for index, (metadata, dense_score, rerank_score) in enumerate(candidates, start=1):
+        excerpt = (metadata.content or metadata.excerpt or "").strip()
+        rows.append(
+            RetrievalEvaluationCandidate(
+                rank=index,
+                documentId=metadata.documentId,
+                documentName=metadata.documentName,
+                pageNumber=metadata.pageNumber,
+                chunkIndex=metadata.chunkIndex,
+                denseScore=round(float(dense_score), 6),
+                rerankScore=round(float(rerank_score), 6) if rerank_score is not None else None,
+                citation=format_citation(metadata),
+                excerpt=truncate(excerpt, 420),
+                answerOverlap=answer_overlap(expected_answer, excerpt),
+            )
+        )
+    return rows
+
+
+def summarize(results: list[RetrievalEvaluationResult]) -> RetrievalEvaluationSummary:
+    total = len(results)
+    hit_count = sum(1 for result in results if result.answerFoundInTopK)
+    page_results = [result for result in results if result.expectedPages]
+    page_hit_count = sum(1 for result in page_results if result.hitAtK)
+    return RetrievalEvaluationSummary(
+        totalQuestions=total,
+        answerHitCount=hit_count,
+        answerHitRate=round(hit_count / total, 4) if total else 0.0,
+        pageGroundTruthCount=len(page_results),
+        pageHitCount=page_hit_count,
+        pageHitRate=round(page_hit_count / len(page_results), 4) if page_results else 0.0,
+        meanRecallAtK=average(result.recallAtK or 0 for result in page_results),
+        meanReciprocalRank=average(result.reciprocalRank or 0 for result in page_results),
+        avgTotalLatencyMs=average(result.totalLatencyMs for result in results),
+        avgEmbedLatencyMs=average(result.embedLatencyMs for result in results),
+        avgSearchLatencyMs=average(result.searchLatencyMs for result in results),
+        avgRerankLatencyMs=average(result.rerankLatencyMs for result in results),
+    )
+
+
+def page_retrieval_metrics(
+    expected_pages: list[int],
+    candidates: list[RetrievalEvaluationCandidate],
+) -> dict[str, bool | float | None]:
+    expected = set(expected_pages or [])
+    if not expected:
+        return {"hitAtK": None, "recallAtK": None, "reciprocalRank": None}
+
+    found: set[int] = set()
+    first_hit_rank: int | None = None
+
+    for candidate in candidates:
+        page = candidate.pageNumber
+        if page is None or page not in expected:
+            continue
+        found.add(page)
+        if first_hit_rank is None:
+            first_hit_rank = candidate.rank
+
+    return {
+        "hitAtK": bool(found),
+        "recallAtK": round(len(found) / len(expected), 4),
+        "reciprocalRank": round(1 / first_hit_rank, 4) if first_hit_rank else 0.0,
+    }
+
+
+def answer_overlap(expected_answer: str | None, excerpt: str) -> float | None:
+    if not expected_answer:
+        return None
+    answer_terms = content_terms(expected_answer)
+    if not answer_terms:
+        return None
+    excerpt_terms = content_terms(excerpt)
+    if not excerpt_terms:
+        return 0.0
+    return round(len(answer_terms & excerpt_terms) / len(answer_terms), 4)
+
+
+def content_terms(value: str) -> set[str]:
+    normalized = strip_accents(value.lower())
+    tokens = re.findall(r"[a-z0-9][a-z0-9\-]{2,}", normalized)
+    stopwords = {
+        "cac",
+        "cho",
+        "con",
+        "cua",
+        "duoc",
+        "gia",
+        "gom",
+        "hay",
+        "khi",
+        "la",
+        "mot",
+        "nguoi",
+        "nhieu",
+        "nhung",
+        "qua",
+        "the",
+        "trong",
+        "tren",
+        "tu",
+        "va",
+        "voi",
+    }
+    return {token for token in tokens if token not in stopwords}
+
+
+def strip_accents(value: str) -> str:
+    return "".join(
+        char for char in unicodedata.normalize("NFD", value) if unicodedata.category(char) != "Mn"
+    ).replace("đ", "d")
+
+
+def format_citation(metadata: ChunkMetadata) -> str:
+    name = metadata.documentName or f"document {metadata.documentId}"
+    page = f", page {metadata.pageNumber}" if metadata.pageNumber is not None else ""
+    return f"{name}{page}"
+
+
+def unique_pages(candidates: list[RetrievalEvaluationCandidate]) -> list[int]:
+    pages: list[int] = []
+    for candidate in candidates:
+        if candidate.pageNumber is not None and candidate.pageNumber not in pages:
+            pages.append(candidate.pageNumber)
+    return pages
+
+
+def normalize_mode(mode: str) -> str:
+    normalized = (mode or "dense_rerank").strip().lower()
+    if normalized in {"dense", "dense_rerank"}:
+        return normalized
+    return "dense_rerank"
+
+
+def clamp(value: int, minimum: int, maximum: int) -> int:
+    return max(minimum, min(maximum, int(value)))
+
+
+def average(values) -> float:
+    items = list(values)
+    return round(sum(items) / len(items), 1) if items else 0.0
+
+
+def elapsed_ms(started: float) -> int:
+    return int((perf_counter() - started) * 1000)
+
+
+def truncate(value: str, max_chars: int) -> str:
+    if len(value) <= max_chars:
+        return value
+    return value[:max_chars].rsplit(" ", 1)[0].strip() + "..."
