@@ -69,6 +69,22 @@ class TaskCoordinatorTest(unittest.TestCase):
 
         self.assertEqual(unload.call_args_list[-1].args, ("qwen3.5:9b",))
 
+    @patch.object(GpuTaskCoordinator, "_release_cuda_cache")
+    @patch.object(GpuTaskCoordinator, "_unload_ollama_except")
+    def test_evaluation_honors_cpu_retrieval_profile(self, unload, _cache):
+        self.coordinator._settings.rag_retrieval_device = "cpu"
+        with self.coordinator.acquire(
+            "evaluation",
+            label="benchmark",
+            ollama_model="qwen3.5:9b",
+            needs_embedding=True,
+            needs_reranker=True,
+            uses_ollama=True,
+        ):
+            self.assertEqual(self.embedding.device, "cpu")
+            self.assertEqual(self.reranker.device, "cpu")
+        unload.assert_called_once_with("qwen3.5:9b")
+
 
 if __name__ == "__main__":
     unittest.main()

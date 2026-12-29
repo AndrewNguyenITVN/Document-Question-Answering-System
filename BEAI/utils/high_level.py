@@ -6,6 +6,7 @@ import sys
 import tempfile
 import logging
 from asyncio import CancelledError
+from functools import lru_cache
 from pathlib import Path
 from string import Template
 from typing import Any, BinaryIO, List, Optional, Dict
@@ -20,7 +21,7 @@ from pdfminer.pdfpage import PDFPage
 from pdfminer.pdfparser import PDFParser
 from pymupdf import Document, Font
 
-from utils.converter import TranslateConverter
+from utils.converter import FIXED_LAYOUT_CLASS, TranslateConverter
 from utils.doclayout import OnnxModel
 from utils.pdfinterp import PDFPageInterpreterEx
 
@@ -29,6 +30,7 @@ from assets.assets import get_font_and_metadata
 from services.translator import BaseTranslator
 
 NOTO_NAME = "noto"
+NOTO_BOLD_NAME = "notob"
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +74,8 @@ def translate_patch(
     doc_zh: Document = None,
     noto_name: str = "",
     noto: Font = None,
+    noto_bold_name: str = "",
+    noto_bold: Font = None,
     callback: object = None,
     cancellation_event: asyncio.Event = None,
     model: OnnxModel = None,
@@ -88,6 +92,8 @@ def translate_patch(
         layout=layout,
         noto_name=noto_name,
         noto=noto,
+        noto_bold_name=noto_bold_name,
+        noto_bold=noto_bold,
     )
 
     assert device is not None
@@ -117,7 +123,9 @@ def translate_patch(
             page_layout = model.predict(image, imgsz=int(pix.height / 32) * 32)[0]
             box = np.ones((pix.height, pix.width))
             h, w = box.shape
-            vcls = ["abandon", "figure", "table", "isolate_formula", "formula_caption"]
+            movable_cls = ["isolate_formula", "formula_caption"]
+            fixed_cls = ["abandon", "figure", "table"]
+            vcls = movable_cls + fixed_cls
             for i, d in enumerate(page_layout.boxes):
                 if page_layout.names[int(d.cls)] not in vcls:
                     x0, y0, x1, y1 = d.xyxy.squeeze()
@@ -128,16 +136,22 @@ def translate_patch(
                         np.clip(int(h - y0 + 1), 0, h - 1),
                     )
                     box[y0:y1, x0:x1] = i + 2
-            for i, d in enumerate(page_layout.boxes):
-                if page_layout.names[int(d.cls)] in vcls:
-                    x0, y0, x1, y1 = d.xyxy.squeeze()
-                    x0, y0, x1, y1 = (
-                        np.clip(int(x0 - 1), 0, w - 1),
-                        np.clip(int(h - y1 - 1), 0, h - 1),
-                        np.clip(int(x1 + 1), 0, w - 1),
-                        np.clip(int(h - y0 + 1), 0, h - 1),
-                    )
-                    box[y0:y1, x0:x1] = 0
+            # Fixed classes are written last so a figure wins over a formula box
+            # detected inside it.
+            for protected_cls, box_value in (
+                (movable_cls, 0),
+                (fixed_cls, FIXED_LAYOUT_CLASS),
+            ):
+                for i, d in enumerate(page_layout.boxes):
+                    if page_layout.names[int(d.cls)] in protected_cls:
+                        x0, y0, x1, y1 = d.xyxy.squeeze()
+                        x0, y0, x1, y1 = (
+                            np.clip(int(x0 - 1), 0, w - 1),
+                            np.clip(int(h - y1 - 1), 0, h - 1),
+                            np.clip(int(x1 + 1), 0, w - 1),
+                            np.clip(int(h - y0 + 1), 0, h - 1),
+                        )
+                        box[y0:y1, x0:x1] = box_value
             layout[page.pageno] = box
             page.page_xref = doc_zh.get_new_xref()
             doc_zh.update_object(page.page_xref, "<<>>")
@@ -168,6 +182,13 @@ def translate_stream(
     noto_name = NOTO_NAME
     noto = Font(noto_name, font_path)
     font_list.append((noto_name, font_path))
+
+    noto_bold = None
+    bold_font_path = download_remote_bold_font(translator.lang_out.lower())
+    if bold_font_path:
+        noto_bold = Font(NOTO_BOLD_NAME, bold_font_path)
+        font_list.append(("tibo", None))
+        font_list.append((NOTO_BOLD_NAME, bold_font_path))
 
     doc_en = Document(stream=stream)
     stream = io.BytesIO()
@@ -217,6 +238,8 @@ def translate_stream(
         "doc_zh": doc_zh,
         "noto_name": noto_name,
         "noto": noto,
+        "noto_bold_name": NOTO_BOLD_NAME,
+        "noto_bold": noto_bold,
         "callback": callback,
         "cancellation_event": cancellation_event,
         "model": model
@@ -389,6 +412,25 @@ def translate(
         result_files.append((str(file_mono), str(file_dual)))
 
     return result_files
+
+
+@lru_cache(maxsize=None)
+def download_remote_bold_font(lang: str) -> Optional[str]:
+    """Return the bold companion font, or None to keep translating without it."""
+    regular_path = Path(download_remote_fonts(lang))
+    bold_name = regular_path.name.replace("-Regular", "-Bold")
+    if bold_name == regular_path.name:
+        return None
+    sibling = regular_path.with_name(bold_name)
+    if sibling.exists():
+        return sibling.as_posix()
+    try:
+        font_path, _ = get_font_and_metadata(bold_name)
+        return font_path.as_posix()
+    # The asset helper calls exit(1) when no font mirror can be reached.
+    except (Exception, SystemExit) as exc:
+        logger.warning("Bold font %s is unavailable: %s", bold_name, exc)
+        return None
 
 
 def download_remote_fonts(lang: str):

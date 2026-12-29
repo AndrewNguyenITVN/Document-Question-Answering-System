@@ -31,7 +31,7 @@ export default function UploadPage() {
       <AppShell>
         <div className="mb-5">
           <h1 className="text-2xl font-semibold">Upload document</h1>
-          <p className="text-sm text-muted-foreground">PDF and image files will be processed by the AI service</p>
+          <p className="text-sm text-muted-foreground">PDF, Markdown, and image files will be processed by the AI service</p>
         </div>
         <Card>
           <CardHeader><CardTitle>New document</CardTitle></CardHeader>
@@ -47,8 +47,8 @@ export default function UploadPage() {
             >
               <UploadCloud className="mb-3 h-10 w-10 text-primary" />
               <div className="font-medium">{file ? file.name : "Drop file here or click to browse"}</div>
-              <div className="mt-1 text-sm text-muted-foreground">PDF, PNG, JPG, JPEG</div>
-              <input className="hidden" type="file" accept=".pdf,image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+              <div className="mt-1 text-sm text-muted-foreground">PDF, Markdown (.md), PNG, JPG, JPEG</div>
+              <input className="hidden" type="file" accept=".pdf,.md,.markdown,text/markdown,image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} />
             </label>
             <Button onClick={submit} disabled={!file || busy}>{busy ? "Uploading..." : "Upload and process"}</Button>
           </CardContent>

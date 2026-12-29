@@ -27,7 +27,7 @@ export default function DashboardPage() {
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-semibold">Dashboard</h1>
-            <p className="text-sm text-muted-foreground">Tổng quan tài liệu và phiên hỏi đáp của bạn</p>
+            <p className="text-sm text-muted-foreground">Overview of your documents and chat sessions</p>
           </div>
           <Button asChild><Link href="/documents/upload"><Upload className="h-4 w-4" /> Upload</Link></Button>
         </div>

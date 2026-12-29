@@ -29,13 +29,24 @@ class RerankerService:
                     self.model_name,
                     device=self.device,
                     max_length=self.max_length,
+                    local_files_only=settings.hf_local_files_only,
                     model_kwargs={"torch_dtype": torch.float16},
                 )
             except TypeError:
-                self.model = CrossEncoder(self.model_name, device=self.device, max_length=self.max_length)
+                self.model = CrossEncoder(
+                    self.model_name,
+                    device=self.device,
+                    max_length=self.max_length,
+                    local_files_only=settings.hf_local_files_only,
+                )
                 self.model.model.half()
         else:
-            self.model = CrossEncoder(self.model_name, device=self.device, max_length=self.max_length)
+            self.model = CrossEncoder(
+                self.model_name,
+                device=self.device,
+                max_length=self.max_length,
+                local_files_only=settings.hf_local_files_only,
+            )
 
     def rerank(
         self,

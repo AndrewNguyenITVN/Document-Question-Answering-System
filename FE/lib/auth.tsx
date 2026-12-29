@@ -77,7 +77,7 @@ export function Protected({ children, adminOnly = false }: { children: React.Rea
   }, [adminOnly, loading, router, user]);
 
   if (loading || !user || (adminOnly && user.role !== "ADMIN")) {
-    return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Đang tải...</div>;
+    return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading...</div>;
   }
   return <>{children}</>;
 }

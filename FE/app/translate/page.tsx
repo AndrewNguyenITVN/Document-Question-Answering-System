@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Download, FileText, Languages, Loader2, RefreshCw, X } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { ArrowLeft, Columns2, Download, FileText, Languages, Loader2, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
+import { MarkdownCompare, PdfCompare } from "@/components/translation-compare";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -32,6 +31,11 @@ type TranslationResult = {
 
 type DocumentKind = "pdf" | "markdown";
 
+/** What the side-by-side view shows; built once per translation so object URLs can be released together. */
+type Comparison =
+  | { kind: "pdf"; originalUrl: string; translatedUrl: string }
+  | { kind: "markdown"; original: string; translated: string };
+
 const languages = [
   { value: "en", label: "English" },
   { value: "vi", label: "Vietnamese" },
@@ -42,18 +46,9 @@ const languages = [
   { value: "de", label: "German" },
 ];
 
-const outputFormats = [
-  {
-    value: "mono",
-    label: "Translated only",
-    description: "Replace source text with translated text in the exported PDF.",
-  },
-  {
-    value: "dual",
-    label: "Dual-language only",
-    description: "Export a PDF that keeps source and translated text together.",
-  },
-];
+function languageLabel(value: string) {
+  return languages.find((item) => item.value === value)?.label ?? value;
+}
 
 function fileKind(file: File | null): DocumentKind | null {
   if (!file) return null;
@@ -72,12 +67,18 @@ function base64ToBytes(base64: string) {
   return new Uint8Array(numbers);
 }
 
-function base64ToBlobUrl(base64: string, type: string) {
-  return URL.createObjectURL(new Blob([base64ToBytes(base64)], { type }));
+function base64ToBlob(base64: string, type: string) {
+  return new Blob([base64ToBytes(base64)], { type });
 }
 
 function base64ToText(base64: string) {
   return new TextDecoder("utf-8").decode(base64ToBytes(base64));
+}
+
+function releaseComparison(comparison: Comparison | null) {
+  if (comparison?.kind !== "pdf") return;
+  URL.revokeObjectURL(comparison.originalUrl);
+  URL.revokeObjectURL(comparison.translatedUrl);
 }
 
 export default function TranslatePage() {
@@ -91,13 +92,14 @@ export default function TranslatePage() {
   const [model, setModel] = useState("");
   const [langIn, setLangIn] = useState("en");
   const [langOut, setLangOut] = useState("vi");
-  const [outputFormat, setOutputFormat] = useState("mono");
   const [apiKey, setApiKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<TranslationResult | null>(null);
-  const [previewUrl, setPreviewUrl] = useState("");
-  const [markdownPreview, setMarkdownPreview] = useState("");
+  const [comparison, setComparison] = useState<Comparison | null>(null);
+  const [comparing, setComparing] = useState(false);
+  // Languages and file name of the finished translation, which the form may since have changed.
+  const [translated, setTranslated] = useState<{ fileName: string; langIn: string; langOut: string } | null>(null);
   const selectedService = services[service];
   const documentKind = fileKind(file);
   const isPdf = documentKind !== "markdown";
@@ -106,15 +108,16 @@ export default function TranslatePage() {
 
   const resultItems = useMemo(() => {
     if (!result) return [];
-    const keys = documentKind === "markdown" ? (["translated"] as const) : (["mono", "dual"] as const);
+    const keys = comparison?.kind === "markdown" ? (["translated"] as const) : (["mono", "dual"] as const);
     return keys
       .filter((key) => result[key])
       .map((key) => ({
         key,
         label: key === "translated" ? "Translated Markdown" : key === "mono" ? "Translated PDF" : "Dual-language PDF",
+        description: key === "dual" ? "Original and translated pages interleaved in one file" : undefined,
         value: result[key] as string,
       }));
-  }, [documentKind, result]);
+  }, [comparison?.kind, result]);
 
   useEffect(() => {
     async function loadServices() {
@@ -154,20 +157,18 @@ export default function TranslatePage() {
     };
   }, [service]);
 
-  useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
+  useEffect(() => () => releaseComparison(comparison), [comparison]);
+
+  function clearResult() {
+    setResult(null);
+    setComparison(null);
+    setComparing(false);
+    setTranslated(null);
+  }
 
   function acceptFile(nextFile?: File) {
     setError("");
-    setResult(null);
-    setMarkdownPreview("");
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-      setPreviewUrl("");
-    }
+    clearResult();
     if (!nextFile) return;
     if (!fileKind(nextFile)) {
       setFile(null);
@@ -180,65 +181,50 @@ export default function TranslatePage() {
       return;
     }
     setFile(nextFile);
-    if (nextFile.name.toLowerCase().endsWith(".md")) {
-      setOutputFormat("mono");
-    }
-  }
-
-  function openPreview(value: string) {
-    if (documentKind === "markdown") {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        setPreviewUrl("");
-      }
-      setMarkdownPreview(base64ToText(value));
-      return;
-    }
-    setMarkdownPreview("");
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(base64ToBlobUrl(value, "application/pdf"));
   }
 
   function downloadResult(value: string, suffix: string) {
-    const extension = documentKind === "markdown" ? "md" : "pdf";
-    const mimeType = documentKind === "markdown" ? "text/markdown;charset=utf-8" : "application/pdf";
-    const url = base64ToBlobUrl(value, mimeType);
+    const markdown = comparison?.kind === "markdown";
+    const url = URL.createObjectURL(base64ToBlob(value, markdown ? "text/markdown;charset=utf-8" : "application/pdf"));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${file?.name.replace(/\.(?:pdf|md)$/i, "") || "translated"}-${suffix}.${extension}`;
+    link.download = `${translated?.fileName.replace(/\.(?:pdf|md)$/i, "") || "translated"}-${suffix}.${markdown ? "md" : "pdf"}`;
     link.click();
     URL.revokeObjectURL(url);
   }
 
   function resetForm() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
     setFile(null);
     setDragging(false);
     setLangIn("en");
     setLangOut("vi");
-    setOutputFormat("mono");
     setApiKey("");
     setBusy(false);
     setError("");
-    setResult(null);
-    setPreviewUrl("");
-    setMarkdownPreview("");
+    clearResult();
     if (fileInput.current) fileInput.current.value = "";
 
     const defaultService = services.google ? "google" : Object.keys(services)[0] || "google";
     setService(defaultService);
   }
 
+  async function buildComparison(source: File, data: TranslationResult, pdf: boolean): Promise<Comparison | null> {
+    if (!pdf) {
+      return data.translated ? { kind: "markdown", original: await source.text(), translated: base64ToText(data.translated) } : null;
+    }
+    if (!data.mono) return null;
+    return {
+      kind: "pdf",
+      originalUrl: URL.createObjectURL(new Blob([source], { type: "application/pdf" })),
+      translatedUrl: URL.createObjectURL(base64ToBlob(data.mono, "application/pdf")),
+    };
+  }
+
   async function submit() {
     if (!file) return;
     setBusy(true);
     setError("");
-    setResult(null);
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-      setPreviewUrl("");
-    }
-    setMarkdownPreview("");
+    clearResult();
 
     const form = new FormData();
     form.append("file", file);
@@ -247,20 +233,75 @@ export default function TranslatePage() {
     form.append("service", service);
     if (model.trim()) form.append("model", model.trim());
     form.append("thread", String(translationThread));
-    if (isPdf) {
-      form.append("outputFormat", outputFormat);
-    }
+    // One translation run produces both PDFs, so both are kept for download and the side-by-side view.
+    if (isPdf) form.append("outputFormat", "both");
     form.append("returnType", "base64");
     if (apiKey.trim()) form.append("apiKey", apiKey.trim());
 
     try {
       const res = isPdf ? await endpoints.translatePdf(form) : await endpoints.translateMarkdown(form);
+      const next = await buildComparison(file, res.data, isPdf);
       setResult(res.data);
+      setTranslated({ fileName: file.name, langIn, langOut });
+      setComparison(next);
+      setComparing(Boolean(next));
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.response?.data?.detail || "Document translation failed.");
     } finally {
       setBusy(false);
     }
+  }
+
+  const downloadButtons = resultItems.map((item) => (
+    <Button key={item.key} variant="outline" className="h-8 px-3 text-xs" onClick={() => downloadResult(item.value, item.key)} title={item.description}>
+      <Download className="h-3.5 w-3.5" />
+      {item.label}
+    </Button>
+  ));
+
+  if (comparing && comparison && translated) {
+    const title = (
+      <div className="flex min-w-0 items-baseline gap-2 text-sm">
+        <span className="truncate font-semibold" title={translated.fileName}>{translated.fileName}</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{languageLabel(translated.langIn)} → {languageLabel(translated.langOut)}</span>
+      </div>
+    );
+    const actions = (
+      <>
+        {downloadButtons}
+        <Button variant="outline" className="h-8 px-3 text-xs" onClick={() => setComparing(false)}>
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to settings
+        </Button>
+      </>
+    );
+    const originalLabel = `Original · ${languageLabel(translated.langIn)}`;
+    const translatedLabel = `Translation · ${languageLabel(translated.langOut)}`;
+    return (
+      <Protected>
+        <AppShell navCollapsedByDefault immersive>
+          {comparison.kind === "pdf" ? (
+            <PdfCompare
+              originalUrl={comparison.originalUrl}
+              translatedUrl={comparison.translatedUrl}
+              originalLabel={originalLabel}
+              translatedLabel={translatedLabel}
+              title={title}
+              actions={actions}
+            />
+          ) : (
+            <MarkdownCompare
+              original={comparison.original}
+              translated={comparison.translated}
+              originalLabel={originalLabel}
+              translatedLabel={translatedLabel}
+              title={title}
+              actions={actions}
+            />
+          )}
+        </AppShell>
+      </Protected>
+    );
   }
 
   return (
@@ -269,7 +310,7 @@ export default function TranslatePage() {
         <div className="mb-5 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <h1 className="text-2xl font-semibold">Translate documents</h1>
-            <p className="text-sm text-muted-foreground">Translate PDF or Markdown while preserving the structure appropriate to each format.</p>
+            <p className="text-sm text-muted-foreground">Translate PDF or Markdown and compare the translation with the original side by side.</p>
           </div>
           <Button onClick={submit} disabled={!canTranslate}>
             {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Languages className="mr-2 h-4 w-4" />}
@@ -346,27 +387,11 @@ export default function TranslatePage() {
                 <Input type="password" placeholder={`${selectedService.name} API key`} value={apiKey} onChange={(event) => setApiKey(event.target.value)} />
               )}
 
-              {isPdf ? <div className="space-y-2">
-                <div className="text-sm font-medium">Output</div>
-                {outputFormats.map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    className={cn(
-                      "w-full rounded-md border p-3 text-left text-sm transition hover:bg-muted",
-                      outputFormat === item.value && "border-primary bg-primary/5 ring-1 ring-primary",
-                    )}
-                    onClick={() => setOutputFormat(item.value)}
-                  >
-                    <span className="block font-medium">{item.label}</span>
-                    <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.description}</span>
-                  </button>
-                ))}
-              </div> : documentKind === "markdown" ? (
-                <div className="rounded-md border bg-muted/30 p-3 text-sm text-muted-foreground">
-                  Markdown is exported as a UTF-8 <code>.md</code> file. YAML front matter, fenced code, URLs, formulas, and table delimiters are kept unchanged.
-                </div>
-              ) : null}
+              <div className="rounded-md border bg-muted/30 p-3 text-sm text-muted-foreground">
+                {documentKind === "markdown"
+                  ? <>Markdown is exported as a UTF-8 <code>.md</code> file. YAML front matter, fenced code, URLs, formulas, and table delimiters are kept unchanged.</>
+                  : "You get a translated PDF and a dual-language PDF, and the translation opens side by side with the original."}
+              </div>
             </CardContent>
           </Card>
 
@@ -396,73 +421,20 @@ export default function TranslatePage() {
                 </div>
               )}
 
-              {resultItems.length > 0 && (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {resultItems.map((item) => (
-                    <div key={item.key} className="rounded-lg border p-4">
-                      <div className="font-medium">{item.label}</div>
-                      <div className="mt-3 flex gap-2">
-                        <Button variant="outline" onClick={() => openPreview(item.value)}>Preview</Button>
-                        <Button onClick={() => downloadResult(item.value, item.key)}>
-                          <Download className="mr-2 h-4 w-4" />
-                          Download
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {previewUrl && (
-                <div className="overflow-hidden rounded-lg border">
-                  <div className="flex items-center justify-between border-b px-3 py-2">
-                    <span className="text-sm font-medium">Preview</span>
-                    <Button variant="ghost" className="h-8 w-8 px-0" onClick={() => {
-                      URL.revokeObjectURL(previewUrl);
-                      setPreviewUrl("");
-                    }}>
-                      <X className="h-4 w-4" />
-                    </Button>
+              {result && translated && (
+                <div className="space-y-3 rounded-lg border p-4">
+                  <div>
+                    <div className="font-medium">{translated.fileName}</div>
+                    <div className="text-xs text-muted-foreground">{languageLabel(translated.langIn)} → {languageLabel(translated.langOut)}</div>
                   </div>
-                  <iframe className="h-[640px] w-full bg-white" src={previewUrl} title="Translated PDF preview" />
-                </div>
-              )}
-
-              {markdownPreview && (
-                <div className="overflow-hidden rounded-lg border">
-                  <div className="flex items-center justify-between border-b px-3 py-2">
-                    <span className="text-sm font-medium">Markdown preview</span>
-                    <Button variant="ghost" className="h-8 w-8 px-0" onClick={() => setMarkdownPreview("")}>
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                  <div className="max-h-[640px] overflow-auto bg-white p-5 text-sm text-slate-900">
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      components={{
-                        table: ({ children }) => <div className="my-4 overflow-x-auto"><table className="w-full border-collapse">{children}</table></div>,
-                        th: ({ children }) => <th className="border bg-slate-100 px-3 py-2 text-left font-semibold">{children}</th>,
-                        td: ({ children }) => <td className="border px-3 py-2 align-top">{children}</td>,
-                        h1: ({ children }) => <h1 className="mb-4 mt-6 text-2xl font-bold">{children}</h1>,
-                        h2: ({ children }) => <h2 className="mb-3 mt-5 text-xl font-semibold">{children}</h2>,
-                        h3: ({ children }) => <h3 className="mb-2 mt-4 text-lg font-semibold">{children}</h3>,
-                        p: ({ children }) => <p className="my-3 leading-7">{children}</p>,
-                        ul: ({ children }) => <ul className="my-3 ml-6 list-disc space-y-1">{children}</ul>,
-                        ol: ({ children }) => <ol className="my-3 ml-6 list-decimal space-y-1">{children}</ol>,
-                        pre: ({ children }) => (
-                          <pre className="my-4 overflow-x-auto rounded bg-slate-900 p-4 font-mono text-[13px] leading-6 text-slate-100 [&>code]:!rounded-none [&>code]:!bg-transparent [&>code]:!p-0 [&>code]:!text-inherit">
-                            {children}
-                          </pre>
-                        ),
-                        code: ({ children, className }) => (
-                          <code className={cn("rounded bg-slate-100 px-1 py-0.5 font-mono text-slate-800", className)}>
-                            {children}
-                          </code>
-                        ),
-                      }}
-                    >
-                      {markdownPreview}
-                    </ReactMarkdown>
+                  <div className="flex flex-wrap gap-2">
+                    {comparison && (
+                      <Button className="h-8 px-3 text-xs" onClick={() => setComparing(true)}>
+                        <Columns2 className="h-3.5 w-3.5" />
+                        Compare side by side
+                      </Button>
+                    )}
+                    {downloadButtons}
                   </div>
                 </div>
               )}

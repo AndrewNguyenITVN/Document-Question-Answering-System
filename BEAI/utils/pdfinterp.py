@@ -51,6 +51,15 @@ def _inverse_matrix(matrix: Matrix) -> Matrix:
     return a, b, c, d, e, f
 
 
+def _format_operand(operand: Any) -> str:
+    """Serialize an operand as PDF syntax; PDF arrays are space-separated."""
+    if isinstance(operand, float):
+        return f"{operand:f}"
+    if isinstance(operand, list):
+        return "[" + " ".join(_format_operand(item) for item in operand) + "]"
+    return str(operand).replace("'", "")
+
+
 def safe_float(o: Any) -> Optional[float]:
     try:
         return float(o)
@@ -118,6 +127,14 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
                 for xobjid, xobjstrm in dict_value(v).items():
                     self.xobjmap[xobjid] = xobjstrm
 
+    def _is_in_fixed_region(self, path) -> bool:
+        # Lines in figures keep their original operators, including dash patterns.
+        points = [apply_matrix_pt(self.ctm, segment[-2:]) for segment in path]
+        return self.device.is_fixed_point(
+            min(point[0] for point in points),
+            min(point[1] for point in points),
+        )
+
     def do_S(self) -> None:
         """Stroke path"""
 
@@ -134,6 +151,7 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
             and apply_matrix_pt(self.ctm, self.curpath[0][-2:])[1]
             == apply_matrix_pt(self.ctm, self.curpath[1][-2:])[1]
             and is_black(self.graphicstate.scolor)
+            and not self._is_in_fixed_region(self.curpath)
         ):  
             # print(apply_matrix_pt(self.ctm,self.curpath[0][-2:]),apply_matrix_pt(self.ctm,self.curpath[1][-2:]),self.graphicstate.scolor)
             self.device.paint_path(self.graphicstate, True, False, False, self.curpath)
@@ -235,10 +253,14 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
                 self.device.fontid = interpreter.fontid
                 self.device.fontmap = interpreter.fontmap
                 ops_new = self.device.end_figure(xobjid)
-                a, b, c, d, e, f = _inverse_matrix(ctm)
-                self.obj_patch[self.xobjmap[xobjid].objid] = (
-                    f"q {ops_base}Q {a} {b} {c} {d} {e} {f} cm {ops_new}"
-                )
+                objid = self.xobjmap[xobjid].objid
+                if ops_new is None:
+                    self.obj_patch.pop(objid, None)
+                else:
+                    a, b, c, d, e, f = _inverse_matrix(ctm)
+                    self.obj_patch[objid] = (
+                        f"q {ops_base}Q {a} {b} {c} {d} {e} {f} cm {ops_new}"
+                    )
             except Exception:
                 pass
         elif subtype is LITERAL_IMAGE and "Width" in xobj and "Height" in xobj:
@@ -326,11 +348,7 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
                             ):  
                                 p = " ".join(
                                     [
-                                        (
-                                            f"{x:f}"
-                                            if isinstance(x, float)
-                                            else str(x).replace("'", "")
-                                        )
+                                        _format_operand(x)
                                         for x in args
                                     ]
                                 )
@@ -343,11 +361,7 @@ class PDFPageInterpreterEx(PDFPageInterpreter):
                         if not (name[0] == "T" or name in ["BI", "ID", "EMC"]):
                             p = " ".join(
                                 [
-                                    (
-                                        f"{x:f}"
-                                        if isinstance(x, float)
-                                        else str(x).replace("'", "")
-                                    )
+                                    _format_operand(x)
                                     for x in targs
                                 ]
                             )

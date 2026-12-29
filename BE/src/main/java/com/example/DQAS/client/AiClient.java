@@ -3,6 +3,7 @@ package com.example.DQAS.client;
 import com.example.DQAS.dto.ApiDtos.*;
 import com.example.DQAS.exception.ApiException;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ByteArrayResource;
@@ -105,6 +106,69 @@ public class AiClient {
 
     public Map<String, Object> gpuTaskStatus() {
         return webClient.get().uri("/ai/gpu/status")
+                .retrieve()
+                .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
+                .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                .block();
+    }
+
+    public Map<String, Object> benchmarkStatus(String suite) {
+        return benchmarkGet("/ai/benchmarks/" + suite + "/status");
+    }
+
+    public Map<String, Object> benchmarkDownload(String suite, Map<String, Object> request) {
+        return benchmarkPost("/ai/benchmarks/" + suite + "/download", request);
+    }
+
+    public Map<String, Object> benchmarkIndex(String suite, Map<String, Object> request) {
+        return benchmarkPost("/ai/benchmarks/" + suite + "/index", request);
+    }
+
+    public Map<String, Object> benchmarkRun(String suite, Map<String, Object> request) {
+        return benchmarkPost("/ai/benchmarks/" + suite + "/runs", request);
+    }
+
+    public Map<String, Object> benchmarkResume(String suite, String runId) {
+        return benchmarkPost("/ai/benchmarks/" + suite + "/runs/" + runId + "/resume", Map.of());
+    }
+
+    public Map<String, Object> benchmarkCancel(String suite) {
+        return benchmarkPost("/ai/benchmarks/" + suite + "/cancel", Map.of());
+    }
+
+    public List<Map<String, Object>> benchmarkRuns(String suite) {
+        return webClient.get().uri("/ai/benchmarks/{suite}/runs", suite)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<List<Map<String, Object>>>() {})
+                .block();
+    }
+
+    public Map<String, Object> benchmarkRun(String suite, String runId) {
+        return webClient.get().uri("/ai/benchmarks/{suite}/runs/{runId}", suite, runId)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                .block();
+    }
+
+    public byte[] benchmarkExport(String suite, String runId, String format) {
+        return webClient.get()
+                .uri(builder -> builder.path("/ai/benchmarks/{suite}/runs/{runId}/export")
+                        .queryParam("format", format).build(suite, runId))
+                .retrieve()
+                .bodyToMono(byte[].class)
+                .block();
+    }
+
+    private Map<String, Object> benchmarkGet(String uri) {
+        return webClient.get().uri(uri)
+                .retrieve()
+                .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})
+                .block();
+    }
+
+    private Map<String, Object> benchmarkPost(String uri, Map<String, Object> request) {
+        return webClient.post().uri(uri)
+                .bodyValue(request)
                 .retrieve()
                 .onStatus(status -> status.value() == 409, AiClient::gpuBusy)
                 .bodyToMono(new ParameterizedTypeReference<Map<String, Object>>() {})

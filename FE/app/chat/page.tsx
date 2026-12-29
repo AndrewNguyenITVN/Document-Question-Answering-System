@@ -18,15 +18,22 @@ export default function ChatPage() {
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [documents, setDocuments] = useState<DocumentItem[]>([]);
   const [selected, setSelected] = useState<number[]>([]);
-  const [title, setTitle] = useState("Phiên hỏi đáp mới");
+  const [title, setTitle] = useState("");
 
   useEffect(() => {
     endpoints.chats().then((res) => setSessions(res.data));
-    endpoints.documents().then((res) => setDocuments(res.data.filter((d) => d.status === "READY")));
+    endpoints.myDocuments().then((res) => setDocuments(res.data.filter((d) => d.status === "READY")));
   }, []);
 
+  const allSelected = documents.length > 0 && documents.every((doc) => selected.includes(doc.id));
+  const someSelected = !allSelected && documents.some((doc) => selected.includes(doc.id));
+
+  function toggleAll(checked: boolean) {
+    setSelected(checked ? documents.map((doc) => doc.id) : []);
+  }
+
   async function create() {
-    const res = await endpoints.createChat({ title, documentIds: selected });
+    const res = await endpoints.createChat({ title: title.trim(), documentIds: selected });
     router.push(`/chat/${res.data.id}`);
   }
 
@@ -54,7 +61,31 @@ export default function ChatPage() {
           <Card>
             <CardHeader><CardTitle>New session</CardTitle></CardHeader>
             <CardContent className="space-y-4">
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+              <div className="space-y-2">
+                <Input
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                  placeholder="Chat name (optional)"
+                  maxLength={255}
+                />
+              </div>
+              {documents.length > 1 && (
+                <label className="flex items-center gap-3 rounded-md border bg-muted/40 px-3 py-2 text-sm font-medium">
+                  <input
+                    type="checkbox"
+                    checked={allSelected}
+                    // A partly selected list shows the mixed state; clicking it then selects every document.
+                    ref={(input) => {
+                      if (input) input.indeterminate = someSelected;
+                    }}
+                    onChange={(e) => toggleAll(e.target.checked)}
+                  />
+                  <span>Select all documents</span>
+                  <span className="ml-auto text-xs font-normal text-muted-foreground">
+                    {documents.filter((doc) => selected.includes(doc.id)).length}/{documents.length} selected
+                  </span>
+                </label>
+              )}
               <div className="max-h-80 space-y-2 overflow-auto">
                 {documents.map((doc) => (
                   <label key={doc.id} className="flex items-start gap-3 rounded-md border p-3 text-sm">
@@ -67,7 +98,7 @@ export default function ChatPage() {
                   </label>
                 ))}
               </div>
-              <Button onClick={create} disabled={!title.trim()}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
+              <Button onClick={create}><MessageSquarePlus className="h-4 w-4" /> Create</Button>
             </CardContent>
           </Card>
           <Card>

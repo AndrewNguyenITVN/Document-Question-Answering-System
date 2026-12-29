@@ -20,8 +20,15 @@ public class DocumentController {
 
     public DocumentController(DocumentService documents) { this.documents = documents; }
 
+    /**
+     * Lists documents. Administrators see every user's documents unless {@code mine=true},
+     * which the chat-session picker uses because answers search only the asking user's index.
+     */
     @GetMapping
-    public List<DocumentResponse> list(@AuthenticationPrincipal CurrentUser current) { return documents.list(current.user); }
+    public List<DocumentResponse> list(@RequestParam(defaultValue = "false") boolean mine,
+                                       @AuthenticationPrincipal CurrentUser current) {
+        return documents.list(current.user, mine);
+    }
 
     @GetMapping("/{id}")
     public DocumentResponse get(@PathVariable Long id, @AuthenticationPrincipal CurrentUser current) {

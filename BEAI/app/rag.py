@@ -3,9 +3,12 @@ import re
 from time import perf_counter
 
 from app.config import Settings
+from app.context_selector import select_structured_contexts
 from app.embedding import EmbeddingService
-from app.llm import OllamaClient, OllamaStreamCompletion
+from app.llm import OllamaStreamCompletion, create_llm_client
+from app.query_router import route_query
 from app.reranker import RerankerService
+from app.retrieval_pipeline import RetrievalOutcome, RetrievalPipeline
 from app.schemas import Citation, RagAskRequest, RagAskResponse
 from app.task_coordinator import GpuTaskCoordinator
 from app.vector_store import VectorStore
@@ -47,8 +50,62 @@ class RagService:
         self.embeddings = embeddings
         self.reranker = reranker
         self.store = store
-        self.llm = OllamaClient(settings)
+        self.llm = create_llm_client(settings)
         self.task_coordinator = task_coordinator
+        self.retrieval_pipeline = RetrievalPipeline(settings, store, reranker)
+
+    def retrieve_evidence(
+        self,
+        *,
+        question: str,
+        query_embedding,
+        user_id: str,
+        document_ids: list[int],
+        candidate_k: int,
+        final_k: int,
+        retrieval_mode: str | None = None,
+        context_strategy: str | None = None,
+        adaptive_routing: bool | None = None,
+    ) -> RetrievalOutcome:
+        """One retrieval implementation shared by chatbot and benchmarks."""
+        if retrieval_mode is None:
+            if self.settings.hybrid_retrieval_enabled:
+                retrieval_mode = "hybrid_rerank" if self.settings.reranker_enabled else "hybrid_rrf"
+            else:
+                retrieval_mode = "dense_rerank" if self.settings.reranker_enabled else "dense"
+        if context_strategy is None:
+            context_strategy = "structured"
+        use_router = self.settings.adaptive_query_routing_enabled if adaptive_routing is None else adaptive_routing
+        plan = route_query(question, candidate_k, final_k) if use_router else None
+        if plan:
+            candidate_k, final_k = plan.candidate_k, plan.final_k
+        pipeline_final_k = candidate_k if context_strategy == "structured" else final_k
+        outcome = self.retrieval_pipeline.retrieve(
+            question=question,
+            query_embedding=query_embedding,
+            user_id=user_id,
+            document_ids=document_ids,
+            candidate_k=candidate_k,
+            final_k=pipeline_final_k,
+            retrieval_mode=retrieval_mode,
+            context_strategy=context_strategy,
+        )
+        outcome.query_complexity = plan.complexity if plan else "fixed"
+        outcome.effective_candidate_k = candidate_k
+        if context_strategy == "structured":
+            selection = select_structured_contexts(
+                outcome.ranked,
+                final_k,
+                intent=plan.intent if plan else "direct",
+            )
+            outcome.ranked = selection.ranked
+            outcome.rank_mode = f"{outcome.rank_mode}:parent_dedup"
+            outcome.structure_version = "text_structure_v2"
+            outcome.collapsed_children = selection.collapsed_children
+            outcome.removed_duplicates = selection.removed_duplicates
+            outcome.distinct_sections = selection.distinct_sections
+        outcome.effective_final_k = len(outcome.ranked)
+        return outcome
 
     def ask(self, request: RagAskRequest) -> RagAskResponse:
         total_started = perf_counter()
@@ -64,16 +121,17 @@ class RagService:
         query = self.embeddings.encode([request.question])[0]
         embed_ms = elapsed_ms(embed_started)
 
-        search_started = perf_counter()
-        candidates = self.store.search(
-            query,
-            str(request.userId or "default"),
-            request.documentIds,
-            retrieval_top_k,
-            self.settings.retrieval_score_threshold,
+        outcome = self.retrieve_evidence(
+            question=request.question,
+            query_embedding=query,
+            user_id=str(request.userId or "default"),
+            document_ids=request.documentIds,
+            candidate_k=retrieval_top_k,
+            final_k=final_top_k,
         )
-        search_ms = elapsed_ms(search_started)
-        if not candidates:
+        candidates = outcome.dense_candidates
+        search_ms = outcome.search_ms
+        if not outcome.ranked:
             if request.images:
                 self._prepare_llm()
                 answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
@@ -86,15 +144,9 @@ class RagService:
             )
             return RagAskResponse(answer=no_info_message(request.question), sources=[])
 
-        rerank_started = perf_counter()
-        reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
-        rerank_ms = elapsed_ms(rerank_started)
-        if not reranked:
-            if request.images:
-                self._prepare_llm()
-                answer = self.llm.chat(request.question, request.chatHistory, request.images, request.thinking)
-                return RagAskResponse(answer=answer, sources=[])
-            return RagAskResponse(answer=no_info_message(request.question), sources=[])
+        reranked = outcome.ranked
+        rerank_mode = outcome.rank_mode
+        rerank_ms = outcome.rerank_ms
 
         llm_contexts = [(metadata, rerank_score) for metadata, _dense_score, rerank_score in reranked]
         self._prepare_llm()
@@ -165,16 +217,17 @@ class RagService:
         embed_ms = elapsed_ms(embed_started)
 
         yield {"type": "status", "status": "searching", "message": "Searching relevant chunks"}
-        search_started = perf_counter()
-        candidates = self.store.search(
-            query,
-            str(request.userId or "default"),
-            request.documentIds,
-            retrieval_top_k,
-            self.settings.retrieval_score_threshold,
+        outcome = self.retrieve_evidence(
+            question=request.question,
+            query_embedding=query,
+            user_id=str(request.userId or "default"),
+            document_ids=request.documentIds,
+            candidate_k=retrieval_top_k,
+            final_k=final_top_k,
         )
-        search_ms = elapsed_ms(search_started)
-        if not candidates:
+        candidates = outcome.dense_candidates
+        search_ms = outcome.search_ms
+        if not outcome.ranked:
             if request.images:
                 yield {"type": "status", "status": "generating", "message": "Generating answer"}
                 self._prepare_llm()
@@ -209,38 +262,10 @@ class RagService:
             )
             return
 
-        yield {"type": "status", "status": "reranking", "message": "Reranking evidence"}
-        rerank_started = perf_counter()
-        reranked, rerank_mode = self._rank_candidates(request.question, candidates, final_top_k)
-        rerank_ms = elapsed_ms(rerank_started)
-        if not reranked:
-            if request.images:
-                yield {"type": "status", "status": "generating", "message": "Generating answer"}
-                self._prepare_llm()
-                answer_parts: list[str] = []
-                completion = OllamaStreamCompletion()
-                for token in self.llm.chat_stream(
-                    request.question,
-                    request.chatHistory,
-                    request.images,
-                    request.thinking,
-                    completion=completion,
-                ):
-                    answer_parts.append(token)
-                    yield {"type": "token", "text": token}
-                if completion.done_reason == "length":
-                    yield {"type": "warning", "code": "output_length", "message": OUTPUT_LENGTH_WARNING}
-                if not "".join(answer_parts).strip():
-                    yield {"type": "token", "text": no_info_message(request.question)}
-                yield {"type": "sources", "sources": []}
-                yield {"type": "done"}
-                return
-            answer = no_info_message(request.question)
-            yield {"type": "status", "status": "generating", "message": "Preparing answer"}
-            yield {"type": "token", "text": answer}
-            yield {"type": "sources", "sources": []}
-            yield {"type": "done"}
-            return
+        yield {"type": "status", "status": "reranking", "message": "Ranking and selecting evidence"}
+        reranked = outcome.ranked
+        rerank_mode = outcome.rank_mode
+        rerank_ms = outcome.rerank_ms
 
         sources = [
             Citation(
@@ -295,7 +320,10 @@ class RagService:
         yield {"type": "done"}
 
     def _prepare_llm(self) -> None:
-        self.task_coordinator.prepare_ollama_phase(self.settings.ollama_model)
+        if self.settings.llm_uses_ollama:
+            self.task_coordinator.prepare_ollama_phase(self.settings.ollama_model)
+        else:
+            self.task_coordinator.set_phase("remote_generation")
 
     def _rank_candidates(
         self,

@@ -213,61 +213,85 @@ class DocumentProcessor:
             chunk_index = request.chunkIndexOffset or 0
             document_name = request.filename or file_path.name
             user_id = str(request.userId or "default")
-            section_state = self._empty_section_state()
+            section_state = self._normalize_section_state(request.sectionState)
 
+            is_markdown = self._is_markdown(file_path, request.fileType or request.contentType)
             for page, page_text in zip(pages, raw_text_pages):
                 check_cancelled()
-                for content, layout_type in self._chunk_page(page_text):
-                    content = sanitize_text(content)
-                    if not content:
+                parent_blocks = (
+                    self._chunk_markdown(page_text)
+                    if is_markdown
+                    else self._chunk_page(page_text, max_chars=2800)
+                )
+                for parent_order, (parent_content, layout_type) in enumerate(parent_blocks):
+                    parent_content = sanitize_text(parent_content)
+                    if not parent_content:
                         continue
-                    section_heading = self._detect_section_heading(content, layout_type)
+                    section_heading = self._detect_section_heading(parent_content, layout_type)
                     if section_heading is not None:
                         section_state = self._next_section_state(
                             section_state["headingPath"],
                             section_heading[0],
                             section_heading[1],
                         )
-                    section_chunk_index = section_state["sectionChunkIndex"]
-                    metadata = ChunkMetadata(
-                        userId=user_id,
-                        documentId=request.documentId,
-                        documentName=document_name,
-                        pageNumber=page.page_number,
-                        chunkIndex=chunk_index,
-                        layoutType=layout_type,
-                        excerpt=self._excerpt(content),
-                        content=content,
-                        filePath=str(file_path),
-                        sectionNumber=section_state["sectionNumber"],
-                        sectionTitle=section_state["sectionTitle"],
-                        headingPath=section_state["headingPath"],
-                        sectionKey=section_state["sectionKey"],
-                        sectionChunkIndex=section_chunk_index,
-                        extra={"fileType": request.fileType or request.contentType},
-                    )
-                    chunks.append(
-                        ChunkResponse(
-                            chunkIndex=chunk_index,
-                            content=content,
-                            textContent=content,
+                    parent_id = f"p{page.page_number}:b{parent_order}"
+                    anchor = self._markdown_anchor(section_state["sectionTitle"]) if is_markdown else None
+                    for child_order, content in enumerate(self._split_search_windows(parent_content)):
+                        section_chunk_index = section_state["sectionChunkIndex"]
+                        child_layout = f"{layout_type}_child"
+                        extra = {
+                            "fileType": request.fileType or request.contentType,
+                            "contentType": "markdown" if is_markdown else "pdf_text",
+                            "granularity": "child",
+                            "parentId": parent_id,
+                            "parentContent": parent_content,
+                            "childIndex": child_order,
+                            "pageNumbers": [page.page_number],
+                        }
+                        if anchor:
+                            extra["anchor"] = anchor
+                        metadata = ChunkMetadata(
+                            userId=user_id,
+                            documentId=request.documentId,
+                            documentName=document_name,
                             pageNumber=page.page_number,
-                            imageDescription=None,
-                            layoutType=layout_type,
-                            tokenCount=len(content.split()),
-                            bbox=None,
-                            metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
+                            chunkIndex=chunk_index,
+                            layoutType=child_layout,
+                            excerpt=self._excerpt(content),
+                            content=content,
+                            filePath=str(file_path),
+                            sectionNumber=section_state["sectionNumber"],
+                            sectionTitle=section_state["sectionTitle"],
+                            headingPath=section_state["headingPath"],
+                            sectionKey=section_state["sectionKey"],
+                            sectionChunkIndex=section_chunk_index,
+                            extra=extra,
                         )
-                    )
-                    metadatas.append(metadata)
-                    chunk_index += 1
-                    if section_state["sectionKey"] is not None:
-                        section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
+                        chunks.append(
+                            ChunkResponse(
+                                chunkIndex=chunk_index,
+                                content=content,
+                                textContent=parent_content,
+                                pageNumber=page.page_number,
+                                imageDescription=None,
+                                layoutType=child_layout,
+                                tokenCount=len(content.split()),
+                                bbox=None,
+                                metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
+                            )
+                        )
+                        metadatas.append(metadata)
+                        chunk_index += 1
+                        if section_state["sectionKey"] is not None:
+                            section_state["sectionChunkIndex"] = int(section_chunk_index or 0) + 1
 
                 for table in page.tables:
                     table_content = sanitize_text(str(table.get("markdown") or ""))
                     if not table_content:
                         continue
+                    structured_rows = table.get("structuredRows") or []
+                    structured_records = table.get("structuredRecords") or []
+                    embedding_text = sanitize_text(str(table.get("embeddingText") or table_content))
                     section_chunk_index = section_state["sectionChunkIndex"]
                     table_extra = {
                         "fileType": request.fileType or request.contentType,
@@ -277,6 +301,20 @@ class DocumentProcessor:
                         "tableCols": table.get("tableCols"),
                         "tableBBox": table.get("tableBBox"),
                         "tableHeader": table.get("tableHeader"),
+                        "tableMarkdown": table_content,
+                        "structuredRows": structured_rows,
+                        "structuredRecords": structured_records,
+                        "provenance": {
+                            "documentId": request.documentId,
+                            "pageNumber": page.page_number,
+                            "tableIndex": table.get("tableIndex"),
+                            "bbox": table.get("tableBBox"),
+                        },
+                        "contentType": "pdf_table",
+                        "granularity": "child",
+                        "parentId": f"p{page.page_number}:table{table.get('tableIndex')}",
+                        "parentContent": table_content,
+                        "pageNumbers": [page.page_number],
                     }
                     metadata = ChunkMetadata(
                         userId=user_id,
@@ -285,8 +323,8 @@ class DocumentProcessor:
                         pageNumber=page.page_number,
                         chunkIndex=chunk_index,
                         layoutType="table",
-                        excerpt=self._excerpt(table_content),
-                        content=table_content,
+                        excerpt=self._excerpt(embedding_text),
+                        content=embedding_text,
                         filePath=str(file_path),
                         sectionNumber=section_state["sectionNumber"],
                         sectionTitle=section_state["sectionTitle"],
@@ -298,11 +336,11 @@ class DocumentProcessor:
                     chunks.append(
                         ChunkResponse(
                             chunkIndex=chunk_index,
-                            content=table_content,
+                            content=embedding_text,
                             textContent=table_content,
                             pageNumber=page.page_number,
                             layoutType="table",
-                            tokenCount=len(table_content.split()),
+                            tokenCount=len(embedding_text.split()),
                             metadataJson=metadata.model_copy(update={"content": None}).model_dump_json(ensure_ascii=False),
                         )
                     )
@@ -329,6 +367,9 @@ class DocumentProcessor:
         normalized = (file_type or "").lower()
         if suffix == ".pdf" or "pdf" in normalized:
             return self._load_pdf(file_path, page_start, page_end)
+        if self._is_markdown(file_path, file_type):
+            text = file_path.read_text(encoding="utf-8-sig", errors="replace")
+            return [DocumentPage(1, None, text)]
         return [DocumentPage(1, Image.open(file_path).convert("RGB"))]
 
     def _load_pdf(self, file_path: Path, page_start: int | None = None, page_end: int | None = None) -> list[DocumentPage]:
@@ -372,6 +413,7 @@ class DocumentProcessor:
                 continue
             table_cols = max((len(row) for row in rows), default=0)
             table_bbox = [round(float(value), 2) for value in (getattr(table, "bbox", None) or [])]
+            records = self._table_to_records(rows)
             extracted.append(
                 {
                     "tableIndex": table_index,
@@ -380,6 +422,9 @@ class DocumentProcessor:
                     "tableBBox": table_bbox,
                     "tableHeader": rows[0] if rows else [],
                     "markdown": markdown,
+                    "structuredRows": rows,
+                    "structuredRecords": records,
+                    "embeddingText": self._table_to_embedding_text(rows),
                 }
             )
         return extracted
@@ -412,6 +457,41 @@ class DocumentProcessor:
         lines.extend("| " + " | ".join(escape_cell(cell) for cell in row) + " |" for row in body)
         return "\n".join(lines)
 
+    @staticmethod
+    def _table_to_records(rows: list[list[str]]) -> list[dict[str, str]]:
+        if not rows:
+            return []
+        width = max(len(row) for row in rows)
+        raw_headers = (rows[0] + [""] * width)[:width]
+        seen: dict[str, int] = {}
+        headers: list[str] = []
+        for index, value in enumerate(raw_headers):
+            base = value.strip() or f"Column {index + 1}"
+            seen[base] = seen.get(base, 0) + 1
+            headers.append(base if seen[base] == 1 else f"{base} ({seen[base]})")
+        return [
+            {
+                header: (row[index] if index < len(row) else "")
+                for index, header in enumerate(headers)
+            }
+            for row in rows[1:]
+        ]
+
+    @classmethod
+    def _table_to_embedding_text(cls, rows: list[list[str]]) -> str:
+        if not rows:
+            return ""
+        records = cls._table_to_records(rows)
+        headers = list(records[0]) if records else [
+            cell.strip() or f"Column {index + 1}" for index, cell in enumerate(rows[0])
+        ]
+        lines = ["Table columns: " + "; ".join(headers) + "."]
+        for row_index, record in enumerate(records, start=1):
+            values = [f"{header} = {value}" for header, value in record.items() if value]
+            if values:
+                lines.append(f"Row {row_index}: " + "; ".join(values) + ".")
+        return "\n".join(lines)
+
     def count_pages(self, file_path: Path, file_type: str | None) -> int:
         suffix = file_path.suffix.lower()
         normalized = (file_type or "").lower()
@@ -422,6 +502,11 @@ class DocumentProcessor:
             finally:
                 doc.close()
         return 1
+
+    @staticmethod
+    def _is_markdown(file_path: Path, file_type: str | None) -> bool:
+        normalized = str(file_type or "").casefold()
+        return file_path.suffix.casefold() in {".md", ".markdown"} or "markdown" in normalized
 
     def release_gpu(self) -> None:
         """Release the lazy PaddleOCR subprocess after another task claims the GPU."""
@@ -480,6 +565,116 @@ class DocumentProcessor:
         if current:
             chunks.append(("\n".join(current).strip(), current_type))
         return self._merge_title_chunks(chunks)
+
+    def _chunk_markdown(self, text: str) -> list[tuple[str, str]]:
+        """Preserve Markdown's semantic blocks instead of flattening it as an image/PDF page."""
+        blocks: list[tuple[str, str]] = []
+        lines = (text or "").splitlines()
+        index = 0
+        paragraph: list[str] = []
+
+        def flush_paragraph() -> None:
+            if paragraph:
+                value = "\n".join(paragraph).strip()
+                if value:
+                    blocks.append((value, "markdown_paragraph"))
+                paragraph.clear()
+
+        while index < len(lines):
+            raw = lines[index]
+            stripped = raw.strip()
+            fence = re.match(r"^(`{3,}|~{3,})", stripped)
+            if fence:
+                flush_paragraph()
+                marker = fence.group(1)[0]
+                code = [raw]
+                index += 1
+                while index < len(lines):
+                    code.append(lines[index])
+                    if re.match(rf"^\s*{re.escape(marker)}{{3,}}\s*$", lines[index]):
+                        index += 1
+                        break
+                    index += 1
+                blocks.append(("\n".join(code).strip(), "markdown_code"))
+                continue
+            if re.match(r"^#{1,6}\s+\S", stripped):
+                flush_paragraph()
+                blocks.append((stripped, "markdown_heading"))
+                index += 1
+                continue
+            if stripped and "|" in stripped and index + 1 < len(lines) and re.match(
+                r"^\s*\|?\s*:?-{3,}", lines[index + 1]
+            ):
+                flush_paragraph()
+                table = [raw, lines[index + 1]]
+                index += 2
+                while index < len(lines) and "|" in lines[index] and lines[index].strip():
+                    table.append(lines[index])
+                    index += 1
+                blocks.append(("\n".join(table).strip(), "markdown_table"))
+                continue
+            if re.match(r"^\s*(?:[-*+] |\d+[.)] )\S", raw):
+                flush_paragraph()
+                items = [raw]
+                index += 1
+                while index < len(lines):
+                    candidate = lines[index]
+                    if not candidate.strip():
+                        break
+                    if re.match(r"^\s*(?:[-*+] |\d+[.)] )\S", candidate) or candidate.startswith(("  ", "\t")):
+                        items.append(candidate)
+                        index += 1
+                        continue
+                    break
+                blocks.append(("\n".join(items).strip(), "markdown_list"))
+                continue
+            if not stripped:
+                flush_paragraph()
+            else:
+                paragraph.append(raw)
+            index += 1
+        flush_paragraph()
+        return blocks
+
+    @staticmethod
+    def _split_search_windows(text: str, max_chars: int = 1050, overlap_chars: int = 160) -> list[str]:
+        value = sanitize_text(text)
+        if len(value) <= max_chars:
+            return [value] if value else []
+        windows: list[str] = []
+        start = 0
+        while start < len(value):
+            end = min(len(value), start + max_chars)
+            if end < len(value):
+                minimum = start + int(max_chars * 0.62)
+                boundaries = [
+                    value.rfind("\n\n", minimum, end),
+                    value.rfind(". ", minimum, end),
+                    value.rfind("\n", minimum, end),
+                    value.rfind(" ", minimum, end),
+                ]
+                boundary = max(boundaries)
+                if boundary > minimum:
+                    end = boundary + (1 if value[boundary] == "\n" else 2)
+            window = value[start:end].strip()
+            if window:
+                windows.append(window)
+            if end >= len(value):
+                break
+            next_start = max(start + 1, end - overlap_chars)
+            while next_start < end and next_start > 0 and not value[next_start - 1].isspace():
+                next_start += 1
+            start = min(next_start, end)
+        return windows
+
+    @staticmethod
+    def _markdown_anchor(title: str | None) -> str | None:
+        if not title:
+            return None
+        value = unicodedata.normalize("NFKD", title.casefold())
+        value = "".join(char for char in value if not unicodedata.combining(char))
+        value = re.sub(r"[^a-z0-9\s-]", "", value)
+        return re.sub(r"[\s-]+", "-", value).strip("-") or None
 
     @staticmethod
     def _merge_title_chunks(chunks: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -572,17 +767,38 @@ class DocumentProcessor:
             "sectionChunkIndex": None,
         }
 
+    @classmethod
+    def _normalize_section_state(cls, value: dict[str, Any] | None) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            return cls._empty_section_state()
+        heading_path = [
+            sanitize_text(str(item))
+            for item in value.get("headingPath") or []
+            if sanitize_text(str(item))
+        ]
+        try:
+            section_chunk_index = int(value["sectionChunkIndex"]) if value.get("sectionChunkIndex") is not None else None
+        except (TypeError, ValueError):
+            section_chunk_index = None
+        return {
+            "sectionNumber": sanitize_text(str(value.get("sectionNumber") or "")) or None,
+            "sectionTitle": sanitize_text(str(value.get("sectionTitle") or "")) or None,
+            "headingPath": heading_path,
+            "sectionKey": sanitize_text(str(value.get("sectionKey") or "")) or None,
+            "sectionChunkIndex": section_chunk_index,
+        }
+
     def _next_section_state(
         self,
         current_path: list[str],
         section_number: str,
         section_title: str,
     ) -> dict[str, Any]:
-        heading = f"{section_number} {section_title}".strip()
+        heading = section_title if section_number.startswith("md:") else f"{section_number} {section_title}".strip()
         depth = self._section_depth(section_number)
         heading_path = current_path[: max(depth - 1, 0)] + [heading]
         return {
-            "sectionNumber": section_number,
+            "sectionNumber": None if section_number.startswith("md:") else section_number,
             "sectionTitle": section_title,
             "headingPath": heading_path,
             "sectionKey": self._section_key(section_number, section_title),
@@ -595,6 +811,9 @@ class DocumentProcessor:
         if not lines:
             return None
         first_line = re.sub(r"\s+", " ", lines[0]).strip(" :-\t")
+        markdown = re.match(r"^(?P<marks>#{1,6})\s+(?P<title>.+)$", lines[0])
+        if markdown is not None:
+            return f"md:{len(markdown.group('marks'))}", markdown.group("title").strip()
         match = re.match(
             r"^(?P<number>(?:\d+\.)+\d+|chapter\s+\d+)\s+(?P<title>[^\n]{3,160})$",
             first_line,
@@ -613,6 +832,11 @@ class DocumentProcessor:
     @staticmethod
     def _section_depth(section_number: str) -> int:
         normalized = section_number.strip().lower()
+        if normalized.startswith("md:"):
+            try:
+                return max(1, min(6, int(normalized.split(":", 1)[1])))
+            except ValueError:
+                return 1
         if normalized.startswith("chapter "):
             return 1
         return section_number.count(".") + 1
@@ -630,6 +854,8 @@ class DocumentProcessor:
         clean = text.strip()
         if not clean:
             return "paragraph"
+        if re.match(r"^#{1,6}\s+\S", clean):
+            return "markdown_heading"
         if DocumentProcessor._detect_section_heading(clean, "title") is not None:
             return "title"
         if DocumentProcessor._continues_previous_block(clean):
@@ -658,7 +884,7 @@ def sanitize_text(text: str | None) -> str:
     if not text:
         return ""
     return "".join(
-        char
+        "\ufffd" if 0xD800 <= ord(char) <= 0xDFFF else char
         for char in text
         if char == "\n" or char == "\r" or char == "\t" or ord(char) >= 32
     ).strip()
