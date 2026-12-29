@@ -37,7 +37,7 @@ TRANSLATION_SERVICES: dict[str, dict[str, Any]] = {
     },
     "chatgpt": {
         "name": "OpenAI ChatGPT",
-        "models": ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"],
+        "models": ["gpt-4o-mini", "gpt-6-luna", "gpt-6.1-terra", "gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"],
         "requires_api_key": True,
         "description": "OpenAI translation with stronger quality on long technical text.",
     },

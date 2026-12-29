@@ -182,9 +182,12 @@ class GpuTaskCoordinator:
             return
 
         if task in {"rag", "indexing", "evaluation"}:
-            if task == "rag" and getattr(self._settings, "rag_retrieval_device", "cpu") == "cpu":
+            # Benchmarks use the same retrieval placement policy as normal RAG.
+            # This keeps BGE-M3/BGE-reranker on CPU while Ollama owns the single
+            # consumer GPU, matching the documented low-VRAM deployment.
+            if task in {"rag", "evaluation"} and getattr(self._settings, "rag_retrieval_device", "cpu") == "cpu":
                 self.park_torch_models()
-                self._unload_ollama_except(ollama_model)
+                self._unload_ollama_except(ollama_model if uses_ollama else None)
                 return
             self._unload_ollama_except(None)
             if needs_embedding:

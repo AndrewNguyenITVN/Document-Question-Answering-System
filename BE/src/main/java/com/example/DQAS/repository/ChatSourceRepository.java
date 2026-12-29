@@ -8,7 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface ChatSourceRepository extends JpaRepository<ChatSource, Long> {
-    List<ChatSource> findByMessageId(Long messageId);
+    @Query("select s from ChatSource s left join fetch s.document left join fetch s.chunk c left join fetch c.document where s.message.id = :messageId")
+    List<ChatSource> findByMessageId(@Param("messageId") Long messageId);
 
     @Modifying
     @Query("delete from ChatSource s where s.message.chatSession.id = :chatSessionId")

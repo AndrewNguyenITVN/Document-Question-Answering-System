@@ -7,12 +7,15 @@ from time import perf_counter
 
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 
 from app.config import get_settings
 from app.document_processor import DocumentProcessingCancelled, DocumentProcessor
 from app.embedding import get_embedding_service
 from app.markdown_translation import router as markdown_translation_router
+from app.mmlongbench import MMLongBenchManager
+from app.qasper import QasperBenchmarkManager, QasperV2BenchmarkManager
+from app.rgb import RGBBenchmarkManager
 from app.rag import RagService
 from app.retrieval_eval import run_retrieval_evaluation
 from app.pdf_translation import router as pdf_translation_router
@@ -30,6 +33,7 @@ from app.schemas import (
 )
 from app.task_coordinator import ResourceBusyError, gpu_task_coordinator
 from app.vector_store import VectorStore
+from app.scifact import SciFactBenchmarkManager
 
 
 services: dict[str, object] = {}
@@ -63,6 +67,56 @@ async def lifespan(app: FastAPI):
         reranker_service,
         services["store"],
         gpu_task_coordinator,
+    )
+    services["mmlongbench"] = MMLongBenchManager(
+        settings,
+        services["processor"],
+        embedding_service,
+        reranker_service,
+        services["store"],
+        gpu_task_coordinator,
+        services["rag"],
+    )
+    services["qasper"] = QasperBenchmarkManager(
+        settings,
+        services["processor"],
+        embedding_service,
+        reranker_service,
+        services["store"],
+        gpu_task_coordinator,
+        services["rag"],
+    )
+    services["qasper-v2"] = QasperV2BenchmarkManager(
+        settings,
+        services["processor"],
+        embedding_service,
+        reranker_service,
+        services["store"],
+        gpu_task_coordinator,
+        services["rag"],
+    )
+    scifact_store = VectorStore(
+        settings.model_copy(update={"qdrant_collection": "benchmark_beir_scifact"}),
+        embedding_service.dimension,
+    )
+    services["scifact_store"] = scifact_store
+    services["scifact"] = SciFactBenchmarkManager(
+        settings,
+        services["processor"],
+        embedding_service,
+        reranker_service,
+        scifact_store,
+        gpu_task_coordinator,
+        services["rag"],
+    )
+    services["rgb"] = RGBBenchmarkManager(
+        settings,
+        services["processor"],
+        embedding_service,
+        reranker_service,
+        services["store"],
+        gpu_task_coordinator,
+        services["rag"],
     )
     if settings.warmup_on_startup:
         warmup_started = perf_counter()
@@ -100,8 +154,8 @@ def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         embeddingModel=settings.embedding_model,
-        llmProvider="ollama",
-        llmModel=settings.ollama_model,
+        llmProvider=settings.llm_provider,
+        llmModel=settings.llm_model,
     )
 
 
@@ -138,6 +192,83 @@ def evaluate_retrieval(request: RetrievalEvaluationRequest) -> RetrievalEvaluati
     except Exception as exc:
         logger.exception("Retrieval evaluation failed")
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+def benchmark_manager(suite: str) -> MMLongBenchManager:
+    normalized = suite.strip().lower()
+    if normalized not in {"mmlongbench", "qasper", "qasper-v2", "scifact", "rgb"}:
+        raise HTTPException(status_code=404, detail=f"Unknown benchmark suite '{suite}'")
+    manager = services.get(normalized)
+    if not isinstance(manager, MMLongBenchManager):
+        raise HTTPException(status_code=503, detail="Benchmark service is not ready")
+    return manager
+
+
+@app.get("/ai/benchmarks/{suite}/status")
+def benchmark_status(suite: str):
+    return benchmark_manager(suite).status()
+
+
+@app.post("/ai/benchmarks/{suite}/download", status_code=202)
+def benchmark_download(suite: str, payload: dict = Body(default_factory=dict)):
+    try:
+        return benchmark_manager(suite).start_download(bool(payload.get("force", False)))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/ai/benchmarks/{suite}/index", status_code=202)
+def benchmark_index(suite: str, payload: dict = Body(default_factory=dict)):
+    try:
+        return benchmark_manager(suite).start_index(payload)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/ai/benchmarks/{suite}/runs", status_code=202)
+def benchmark_run(suite: str, payload: dict = Body(default_factory=dict)):
+    try:
+        return benchmark_manager(suite).start_run(payload)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/ai/benchmarks/{suite}/runs/{run_id}/resume", status_code=202)
+def benchmark_resume(suite: str, run_id: str):
+    try:
+        return benchmark_manager(suite).start_resume(run_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/ai/benchmarks/{suite}/cancel")
+def benchmark_cancel(suite: str):
+    return benchmark_manager(suite).cancel()
+
+
+@app.get("/ai/benchmarks/{suite}/runs")
+def benchmark_runs(suite: str):
+    return benchmark_manager(suite).list_runs()
+
+
+@app.get("/ai/benchmarks/{suite}/runs/{run_id}")
+def benchmark_run_detail(suite: str, run_id: str):
+    try:
+        return benchmark_manager(suite).get_run(run_id)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.get("/ai/benchmarks/{suite}/runs/{run_id}/export")
+def benchmark_export(suite: str, run_id: str, format: str = "json"):
+    try:
+        path = benchmark_manager(suite).export_path(run_id, format)
+        media_type = "text/csv" if path.suffix == ".csv" else "application/json"
+        return FileResponse(path, media_type=media_type, filename=path.name)
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @app.post("/ai/documents/process", response_model=ProcessDocumentResponse)
@@ -208,10 +339,10 @@ def ask(payload: dict = Body(...)) -> RagAskResponse:
         with gpu_task_coordinator.acquire(
             "rag",
             label=f"question for user {request.userId}",
-            ollama_model=settings.ollama_model,
+            ollama_model=settings.ollama_model if settings.llm_uses_ollama else None,
             needs_embedding=bool(request.documentIds),
             needs_reranker=bool(request.documentIds) and settings.reranker_enabled,
-            uses_ollama=True,
+            uses_ollama=settings.llm_uses_ollama,
         ):
             logger.info("RAG_ASK userId=%s documents=%s topK=%s question=%s",
                         request.userId, request.documentIds, request.topK, request.question)
@@ -232,10 +363,10 @@ def ask_stream(payload: dict = Body(...)) -> StreamingResponse:
         lease = gpu_task_coordinator.acquire(
             "rag",
             label=f"streaming question for user {request.userId}",
-            ollama_model=settings.ollama_model,
+            ollama_model=settings.ollama_model if settings.llm_uses_ollama else None,
             needs_embedding=bool(request.documentIds),
             needs_reranker=bool(request.documentIds) and settings.reranker_enabled,
-            uses_ollama=True,
+            uses_ollama=settings.llm_uses_ollama,
         )
     except ResourceBusyError as exc:
         raise busy_http_exception(exc) from exc

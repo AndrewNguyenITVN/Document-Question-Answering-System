@@ -91,6 +91,35 @@ class VectorStore:
         )
         return results
 
+    def list_chunks(
+        self,
+        user_id: str,
+        document_ids: list[int],
+        *,
+        limit: int = 20_000,
+    ) -> list[ChunkMetadata]:
+        """Return payload-only chunks for bounded lexical/structural retrieval."""
+        query_filter = self._build_filter(str(user_id), document_ids)
+        results: list[ChunkMetadata] = []
+        offset = None
+        while len(results) < limit:
+            points, offset = self.client.scroll(
+                collection_name=self.collection_name,
+                scroll_filter=query_filter,
+                limit=min(1000, limit - len(results)),
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            results.extend(
+                ChunkMetadata.model_validate(point.payload or {})
+                for point in points
+            )
+            if offset is None:
+                break
+        results.sort(key=lambda item: (item.documentId, item.chunkIndex))
+        return results
+
     def delete_document(self, user_id: str, document_id: int, persist: bool = True) -> int:
         before = self._count(self._document_filter(user_id, document_id))
         if before == 0:
@@ -107,6 +136,22 @@ class VectorStore:
         for document_id in document_ids:
             deleted += self.delete_document(user_id, document_id)
         return deleted
+
+    def count_user(self, user_id: str) -> int:
+        """Return the exact vector count for one isolated benchmark/user namespace."""
+        return self._count(self._user_filter(user_id))
+
+    def delete_user(self, user_id: str) -> int:
+        """Delete only vectors owned by ``user_id``; never touches other RAG data."""
+        query_filter = self._user_filter(user_id)
+        before = self._count(query_filter)
+        if before:
+            self.client.delete(
+                collection_name=self.collection_name,
+                points_selector=models.FilterSelector(filter=query_filter),
+                wait=True,
+            )
+        return before
 
     def debug_stats(self) -> dict:
         by_user: dict[str, int] = {}
@@ -246,6 +291,12 @@ class VectorStore:
                 models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id))),
                 models.FieldCondition(key="documentId", match=models.MatchValue(value=int(document_id))),
             ]
+        )
+
+    @staticmethod
+    def _user_filter(user_id: str) -> models.Filter:
+        return models.Filter(
+            must=[models.FieldCondition(key="userId", match=models.MatchValue(value=str(user_id)))]
         )
 
     @staticmethod

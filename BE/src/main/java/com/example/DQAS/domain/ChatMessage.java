@@ -17,4 +17,7 @@ public class ChatMessage {
     public String content;
     @Column(nullable = false, updatable = false)
     public Instant createdAt = Instant.now();
+
+    /** Hibernate proxies do not populate fields accessed directly by callers. */
+    public Long getId() { return id; }
 }

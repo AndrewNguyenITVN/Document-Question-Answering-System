@@ -235,6 +235,9 @@ class OpenAITranslator(BaseTranslator):
             model = self.envs["OPENAI_MODEL"]
         super().__init__(lang_in, lang_out, model, ignore_cache)
         self.options = {"temperature": 0}  # 随机采样可能会打断公式标记
+        if self.model in {"gpt-6-luna", "gpt-6.1-terra"}:
+            # These models only accept temperature when reasoning is disabled.
+            self.options["reasoning_effort"] = "none"
         self.client = openai.OpenAI(
             base_url=base_url or self.envs["OPENAI_BASE_URL"],
             api_key=api_key or self.envs["OPENAI_API_KEY"],

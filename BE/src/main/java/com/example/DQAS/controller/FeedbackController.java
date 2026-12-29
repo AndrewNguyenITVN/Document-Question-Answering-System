@@ -16,7 +16,10 @@ public class FeedbackController {
     public FeedbackController(FeedbackService feedback) { this.feedback = feedback; }
 
     @GetMapping
-    public List<FeedbackResponse> list(@AuthenticationPrincipal CurrentUser current) { return feedback.list(current.user); }
+    public List<FeedbackResponse> list(@RequestParam(required = false) Long sessionId,
+                                       @AuthenticationPrincipal CurrentUser current) {
+        return feedback.list(current.user, sessionId);
+    }
 
     @PostMapping
     public FeedbackResponse create(@Valid @RequestBody FeedbackRequest request, @AuthenticationPrincipal CurrentUser current) {

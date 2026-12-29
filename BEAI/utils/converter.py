@@ -11,6 +11,7 @@ from pdfminer.converter import PDFConverter
 from pdfminer.layout import LTChar, LTFigure, LTLine, LTPage
 from pdfminer.pdffont import PDFCIDFont, PDFUnicodeNotDefined
 from pdfminer.pdfinterp import PDFGraphicState, PDFResourceManager
+from pdfminer.pdftypes import resolve1
 from pdfminer.utils import apply_matrix_pt, mult_matrix
 from pymupdf import Font
 from tenacity import retry, wait_fixed
@@ -32,6 +33,40 @@ def is_formula_font(font: str) -> bool:
     return bool(_FORMULA_FONT_PATTERN.match(font))
 
 
+# Layout value for regions whose text must stay exactly where the source put it.
+# -1 is already taken: receive_layout uses it for "no previous character".
+FIXED_LAYOUT_CLASS = -2
+# A form whose text is mostly inside such a region is a figure, not page content.
+FIXED_FIGURE_CHAR_RATIO = 0.5
+
+
+# Medi is the bold cut of Nimbus; Medium is not bold. Libertine and Biolinum mark
+# bold with a trailing B, and TeX fonts use bx/sx in the family name.
+_BOLD_FONT_PATTERN = re.compile(
+    r"bold|black|heavy|demi|medi(?:ital)?$|^(?:cm|sf)\w*(?:bx|sx)|^lin(?:libertine|biolinum)\w*tbi?$",
+    re.IGNORECASE,
+)
+_FORCE_BOLD_FLAG = 1 << 18
+BOLD_BLOCK_CHAR_RATIO = 0.9
+
+
+def is_bold_font_name(font_name: str) -> bool:
+    return bool(_BOLD_FONT_PATTERN.search(font_name.split("+")[-1]))
+
+
+def is_bold_font(font_name: str, font) -> bool:
+    """Detect bold from the name, then from the embedded font descriptor."""
+    if is_bold_font_name(font_name):
+        return True
+    descriptor = getattr(font, "descriptor", None) or {}
+    try:
+        weight = resolve1(descriptor.get("FontWeight", 0)) or 0
+        flags = resolve1(descriptor.get("Flags", 0)) or 0
+        return weight >= 600 or bool(int(flags) & _FORCE_BOLD_FLAG)
+    except (TypeError, ValueError):
+        return False
+
+
 class PDFConverterEx(PDFConverter):
     def __init__(
         self,
@@ -45,6 +80,10 @@ class PDFConverterEx(PDFConverter):
         (x1, y1) = apply_matrix_pt(ctm, (x1, y1))
         mediabox = (0, 0, abs(x0 - x1), abs(y0 - y1))
         self.cur_item = LTPage(page.pageno, mediabox)
+        # Figures reuse receive_layout with an LTFigure, whose size is the figure's
+        # own while its glyphs stay in page coordinates. Margins and centering
+        # must therefore always be measured against the page.
+        self.page_width, self.page_height = mediabox[2], mediabox[3]
 
     def end_page(self, page):
         return self.receive_layout(self.cur_item)
@@ -59,7 +98,13 @@ class PDFConverterEx(PDFConverter):
         assert isinstance(self.cur_item, LTFigure), str(type(self.cur_item))
         self.cur_item = self._stack.pop()
         self.cur_item.add(fig)
+        if self.keeps_source_figure(fig):
+            return None
         return self.receive_layout(fig)
+
+    def keeps_source_figure(self, figure: LTFigure) -> bool:
+        """Whether a form XObject should keep its original content stream."""
+        return False
 
     def render_char(
         self,
@@ -93,12 +138,15 @@ class PDFConverterEx(PDFConverter):
         )
         self.cur_item.add(item)
         item.cid = cid
+        item.source_fontsize = fontsize
+        item.source_scaling = scaling
+        item.source_rise = rise
         item.font = font
         return item.adv
 
 
 class Paragraph:
-    def __init__(self, y, x, x0, x1, y0, y1, size, brk):
+    def __init__(self, y, x, x0, x1, y0, y1, size, brk, fixed=False):
         self.y: float = y  
         self.x: float = x  
         self.x0: float = x0  
@@ -107,6 +155,150 @@ class Paragraph:
         self.y1: float = y1  
         self.size: float = size  
         self.brk: bool = brk  
+        self.fixed: bool = fixed
+        self.text_chars: int = 0
+        self.bold_chars: int = 0
+        # Horizontal extent of each source line, as [x0, x1].
+        self.lines: list[list[float]] = []
+
+    @property
+    def is_bold(self) -> bool:
+        """True for a block that is bold throughout, not for bold words in it."""
+        return (
+            self.text_chars > 0
+            and self.bold_chars >= BOLD_BLOCK_CHAR_RATIO * self.text_chars
+        )
+
+
+def box_is_centered(paragraph: Paragraph, page_width: float) -> bool:
+    block_center = (paragraph.x0 + paragraph.x1) / 2
+    return abs(block_center - page_width / 2) <= max(paragraph.size, 5.0)
+
+
+def is_centered_block(paragraph: Paragraph, page_width: float) -> bool:
+    """Whether the source lines are centered, not merely the block's box.
+
+    A left-aligned or justified block inside a box at the middle of the page
+    has a centered box too. Its lines share a left or right edge, while
+    centered lines differ at both edges and share a center.
+    """
+    if not box_is_centered(paragraph, page_width):
+        return False
+    source_lines = paragraph.lines or [[paragraph.x0, paragraph.x1]]
+    if len(source_lines) < 2:
+        return True
+    tolerance = max(paragraph.size, 5.0)
+    # Aligned edges coincide to within rounding; centered lines of nearly
+    # equal width still differ by a few points.
+    edge_tolerance = max(1.0, 0.1 * paragraph.size)
+    left_edges = [line[0] for line in source_lines]
+    right_edges = [line[1] for line in source_lines]
+    if max(left_edges) - min(left_edges) <= edge_tolerance:
+        return False
+    if max(right_edges) - min(right_edges) <= edge_tolerance:
+        return False
+    block_center = (paragraph.x0 + paragraph.x1) / 2
+    return all(
+        abs((x0 + x1) / 2 - block_center) <= tolerance for x0, x1 in source_lines
+    )
+
+
+def visual_block_order(paragraphs: list[Paragraph]) -> list[int]:
+    """Return a stable top-to-bottom order independent of PDF stream order."""
+    return sorted(
+        range(len(paragraphs)),
+        key=lambda paragraph_id: (
+            -paragraphs[paragraph_id].y1,
+            paragraphs[paragraph_id].x0,
+            paragraph_id,
+        ),
+    )
+
+
+def detect_page_title_id(
+    paragraphs: list[Paragraph],
+    page_width: float,
+    page_height: float,
+) -> int | None:
+    """Identify the main title near the top without relying on line count."""
+    candidates: list[int] = []
+    for paragraph_id, paragraph in enumerate(paragraphs):
+        if paragraph.fixed:
+            continue
+        if len(paragraph.lines) > 1 and not is_centered_block(paragraph, page_width):
+            continue
+        width = paragraph.x1 - paragraph.x0
+        height = paragraph.y1 - paragraph.y0
+        block_center = (paragraph.x0 + paragraph.x1) / 2
+        if width < 0.25 * page_width:
+            continue
+        if height > 0.16 * page_height:
+            continue
+        if paragraph.y1 < 0.72 * page_height:
+            continue
+        if abs(block_center - page_width / 2) > max(
+            2 * paragraph.size,
+            0.08 * page_width,
+        ):
+            continue
+        candidates.append(paragraph_id)
+
+    if not candidates:
+        return None
+    return max(
+        candidates,
+        key=lambda paragraph_id: (
+            paragraphs[paragraph_id].size,
+            paragraphs[paragraph_id].x1 - paragraphs[paragraph_id].x0,
+            paragraphs[paragraph_id].y1,
+        ),
+    )
+
+
+def horizontal_overlap_ratio(
+    left_x0: float,
+    left_x1: float,
+    right_x0: float,
+    right_x1: float,
+) -> float:
+    """Measure overlap against the narrower block, as a value from zero to one."""
+    left_width = max(left_x1 - left_x0, 1.0)
+    right_width = max(right_x1 - right_x0, 1.0)
+    overlap = max(0.0, min(left_x1, right_x1) - max(left_x0, right_x0))
+    return overlap / min(left_width, right_width)
+
+
+def collision_avoidance_shift(
+    x0: float,
+    x1: float,
+    baseline_y: float,
+    font_size: float,
+    source_top_y: float,
+    rendered_regions: list[tuple[float, float, float, float, float]],
+) -> float:
+    """Return the downward shift needed to clear already-rendered blocks above."""
+    current_top = baseline_y + 0.25 * font_size
+    required_shift = 0.0
+    for (
+        region_x0,
+        region_x1,
+        region_bottom,
+        region_font_size,
+        region_source_bottom,
+    ) in rendered_regions:
+        # Side notes, rotated labels and other tall regions can have a high y1
+        # while extending below the current block. They are not blocks "above"
+        # and must not push an entire column toward the page footer.
+        if region_source_bottom < source_top_y - 0.25 * font_size:
+            continue
+        if horizontal_overlap_ratio(x0, x1, region_x0, region_x1) < 0.3:
+            continue
+        gap = max(1.5, 0.15 * min(font_size, region_font_size))
+        required_shift = max(
+            required_shift,
+            current_top - (region_bottom - gap),
+        )
+    return max(0.0, required_shift)
 
 
 # fmt: off
@@ -121,6 +313,8 @@ class TranslateConverter(PDFConverterEx):
         layout={},
         noto_name: str = "",
         noto: Font = None,
+        noto_bold_name: str = "",
+        noto_bold: Font = None,
     ) -> None:
         super().__init__(rsrcmgr)
         self.vfont = vfont
@@ -129,7 +323,22 @@ class TranslateConverter(PDFConverterEx):
         self.layout = layout
         self.noto_name = noto_name
         self.noto = noto
+        self.noto_bold_name = noto_bold_name
+        self.noto_bold = noto_bold
         self.translator = translator_instance
+
+    def is_fixed_point(self, x: float, y: float) -> bool:
+        layout = self.layout[self.cur_item.pageid]
+        h, w = layout.shape
+        cx, cy = np.clip(int(x), 0, w - 1), np.clip(int(y), 0, h - 1)
+        return layout[cy, cx] == FIXED_LAYOUT_CLASS
+
+    def keeps_source_figure(self, figure: LTFigure) -> bool:
+        chars = [item for item in figure if isinstance(item, LTChar)]
+        if not chars:
+            return True
+        fixed_chars = sum(self.is_fixed_point(char.x0, char.y0) for char in chars)
+        return fixed_chars >= FIXED_FIGURE_CHAR_RATIO * len(chars)
 
     def receive_layout(self, ltpage: LTPage):
         sstk: list[str] = []
@@ -186,10 +395,11 @@ class TranslateConverter(PDFConverterEx):
                 h, w = layout.shape
                 cx, cy = np.clip(int(child.x0), 0, w - 1), np.clip(int(child.y0), 0, h - 1)
                 cls = layout[cy, cx]
-                if child.get_text() == "•":
+                if child.get_text() == "•" and cls != FIXED_LAYOUT_CLASS:
                     cls = 0
                 if (
                     cls == 0
+                    or cls == FIXED_LAYOUT_CLASS
                     or (cls == xt_cls and len(sstk[-1].strip()) > 1 and child.size < pstk[-1].size * 0.79)
                     or vflag(child.fontname, child.get_text())
                     or (child.matrix[0] == 0 and child.matrix[3] == 0)
@@ -232,7 +442,7 @@ class TranslateConverter(PDFConverterEx):
                             pstk[-1].brk = True
                     else:
                         sstk.append("")
-                        pstk.append(Paragraph(child.y0, child.x0, child.x0, child.x0, child.y0, child.y1, child.size, False))
+                        pstk.append(Paragraph(child.y0, child.x0, child.x0, child.x0, child.y0, child.y1, child.size, False, cls == FIXED_LAYOUT_CLASS))
                 if not cur_v:
                     if (
                         child.size > pstk[-1].size
@@ -241,6 +451,10 @@ class TranslateConverter(PDFConverterEx):
                         pstk[-1].y -= child.size - pstk[-1].size
                         pstk[-1].size = child.size
                     sstk[-1] += child.get_text()
+                    if not child.get_text().isspace():
+                        pstk[-1].text_chars += 1
+                        if is_bold_font(child.fontname, child.font):
+                            pstk[-1].bold_chars += 1
                 else:
                     if (
                         not vstk
@@ -249,6 +463,13 @@ class TranslateConverter(PDFConverterEx):
                     ):
                         vfix = child.y0 - xt.y0
                     vstk.append(child)
+                # The same test as the line break above: a glyph ending before the
+                # previous one starts begins a new source line.
+                if not pstk[-1].lines or child.x1 < xt.x0:
+                    pstk[-1].lines.append([child.x0, child.x1])
+                else:
+                    pstk[-1].lines[-1][0] = min(pstk[-1].lines[-1][0], child.x0)
+                    pstk[-1].lines[-1][1] = max(pstk[-1].lines[-1][1], child.x1)
                 pstk[-1].x0 = min(pstk[-1].x0, child.x0)
                 pstk[-1].x1 = max(pstk[-1].x1, child.x1)
                 pstk[-1].y0 = min(pstk[-1].y0, child.y0)
@@ -279,17 +500,19 @@ class TranslateConverter(PDFConverterEx):
             log.debug(f'< {l:.1f} {v[0].x0:.1f} {v[0].y0:.1f} {v[0].cid} {v[0].fontname} {len(varl[id])} > v{id} = {"".join([ch.get_text() for ch in v])}')
             vlen.append(l)
 
-        # Physical PDF lines are not always semantic lines. Keep line breaks for
-        # short, page-centered blocks (title/author metadata); reflow body text
-        # and undo source-line hyphenation before sending it to translation.
+        page_title_id = detect_page_title_id(pstk, self.page_width, self.page_height)
+        centered_ids = {
+            paragraph_id
+            for paragraph_id, paragraph in enumerate(pstk)
+            if is_centered_block(paragraph, self.page_width)
+        }
+
+        # Physical PDF lines are not always semantic lines. A title split across
+        # source lines is still one sentence; joining it with spaces prevents
+        # translation engines from silently concatenating the line-ending and
+        # line-start words. Preserve line breaks only for author metadata.
         for paragraph_id, source_text in enumerate(sstk):
-            paragraph = pstk[paragraph_id]
-            block_center = (paragraph.x0 + paragraph.x1) / 2
-            centered_block = abs(block_center - ltpage.width / 2) <= max(
-                paragraph.size,
-                5.0,
-            )
-            if not centered_block:
+            if paragraph_id == page_title_id or paragraph_id not in centered_ids:
                 source_text = re.sub(r"-\s*\n\s*", "", source_text)
                 source_text = re.sub(r"\s*\n\s*", " ", source_text)
             sstk[paragraph_id] = source_text
@@ -309,26 +532,24 @@ class TranslateConverter(PDFConverterEx):
                 raise e
         # Author/affiliation blocks should remain verbatim. Translating a name or
         # email both corrupts the metadata and commonly destroys its line layout.
+        # A multi-line page title is deliberately excluded: older logic treated
+        # every short centered multi-line block as metadata and skipped its
+        # translation entirely.
         metadata_ids = {
             paragraph_id
             for paragraph_id, source_text in enumerate(sstk)
-            if "\n" in source_text
+            if paragraph_id != page_title_id
+            and "\n" in source_text
             and (
                 re.search(r"\b[^\s@]+@[^\s@]+\.[^\s@]+\b", source_text)
-                or (
-                    abs(
-                        (pstk[paragraph_id].x0 + pstk[paragraph_id].x1) / 2
-                        - ltpage.width / 2
-                    )
-                    <= max(pstk[paragraph_id].size, 5.0)
-                    and len(source_text) <= 300
-                )
+                or (paragraph_id in centered_ids and len(source_text) <= 300)
             )
         }
         translation_ids = [
             paragraph_id
             for paragraph_id in range(len(sstk))
             if paragraph_id not in metadata_ids
+            and not pstk[paragraph_id].fixed
         ]
         translation_sources = [sstk[paragraph_id] for paragraph_id in translation_ids]
         translate_many = getattr(self.translator, "translate_many", None)
@@ -348,6 +569,8 @@ class TranslateConverter(PDFConverterEx):
         def raw_string(fcur: str, cstk: str):
             if fcur == self.noto_name:
                 return "".join(["%04x" % self.noto.has_glyph(ord(c)) for c in cstk])
+            elif fcur == self.noto_bold_name:
+                return "".join(["%04x" % self.noto_bold.has_glyph(ord(c)) for c in cstk])
             elif isinstance(self.fontmap[fcur], PDFCIDFont):  
                 return "".join(["%04x" % ord(c) for c in cstk])
             else:
@@ -362,43 +585,26 @@ class TranslateConverter(PDFConverterEx):
         is_cjk_language = output_language.split("-", 1)[0] in {"zh", "ja", "ko"}
         _x, _y = 0, 0
         ops_list = []
-        pending_top_shifts: dict[int, float] = {}
-
-        def next_block_below(paragraph_id: int) -> int | None:
-            current = pstk[paragraph_id]
-            current_width = max(current.x1 - current.x0, 1.0)
-            candidates: list[tuple[float, int]] = []
-            for candidate_id in range(paragraph_id + 1, len(pstk)):
-                candidate = pstk[candidate_id]
-                candidate_width = max(candidate.x1 - candidate.x0, 1.0)
-                overlap = max(
-                    0.0,
-                    min(current.x1, candidate.x1) - max(current.x0, candidate.x0),
-                )
-                if overlap < 0.3 * min(current_width, candidate_width):
-                    continue
-                if candidate.y1 > current.y0:
-                    continue
-                candidates.append((candidate.y1, candidate_id))
-            if not candidates:
-                return None
-            return max(candidates)[1]
+        rendered_regions: list[tuple[float, float, float, float, float]] = []
 
         def column_right_edge(paragraph_id: int) -> float:
             current = pstk[paragraph_id]
-            midpoint = ltpage.width / 2
+            midpoint = self.page_width / 2
             in_left_column = (current.x0 + current.x1) / 2 < midpoint
             candidates: list[float] = []
             for paragraph in pstk:
                 width = paragraph.x1 - paragraph.x0
-                if width < 0.2 * ltpage.width:
+                if width < 0.2 * self.page_width:
                     continue
                 if in_left_column:
                     if paragraph.x0 < midpoint and paragraph.x1 <= midpoint + 10:
                         candidates.append(paragraph.x1)
                 elif paragraph.x0 >= midpoint - 10:
                     candidates.append(paragraph.x1)
-            return max(candidates, default=current.x1)
+            edge = max(candidates, default=current.x1)
+            if in_left_column:
+                edge = min(edge, midpoint - max(6.0, 0.01 * self.page_width))
+            return edge
 
         def has_visual_block_below(paragraph_id: int) -> bool:
             current = pstk[paragraph_id]
@@ -427,10 +633,47 @@ class TranslateConverter(PDFConverterEx):
                 f"{e:f} {f:f} Tm [<{rtxt}>] TJ "
             )
 
+        def gen_op_fixed_char(char):
+            # The glyph's full source matrix preserves rotation, skew and scale.
+            a, b, c, d, e, f = char.matrix
+            matrix = (
+                a * char.source_scaling,
+                b * char.source_scaling,
+                c,
+                d,
+                e + c * char.source_rise,
+                f + d * char.source_rise,
+            )
+            font = self.fontid[char.font]
+            return gen_op_txt_matrix(
+                font,
+                char.source_fontsize,
+                matrix,
+                raw_string(font, chr(char.cid)),
+            )
+
         def gen_op_line(x, y, xlen, ylen, linewidth):
             return f"ET q 1 0 0 1 {x:f} {y:f} cm [] 0 d 0 J {linewidth:f} w 0 0 m {xlen:f} {ylen:f} l S Q BT "
 
-        def text_advance(text: str, font_size: float) -> float:
+        def select_font(ch: str, bold: bool) -> str:
+            latin_font = "tibo" if bold else "tiro"
+            try:
+                if self.fontmap[latin_font].to_unichr(ord(ch)) == ch:
+                    return latin_font
+            except Exception:
+                pass
+            if bold and self.noto_bold.has_glyph(ord(ch)):
+                return self.noto_bold_name
+            return self.noto_name
+
+        def char_advance(font_name: str, ch: str, font_size: float) -> float:
+            if font_name == self.noto_name:
+                return self.noto.char_lengths(ch, font_size)[0]
+            if font_name == self.noto_bold_name:
+                return self.noto_bold.char_lengths(ch, font_size)[0]
+            return self.fontmap[font_name].char_width(ord(ch)) * font_size
+
+        def text_advance(text: str, font_size: float, bold: bool = False) -> float:
             """Measure translated text, including protected formula placeholders."""
             width = 0.0
             ptr = 0
@@ -445,18 +688,7 @@ class TranslateConverter(PDFConverterEx):
                     continue
 
                 ch = text[ptr]
-                font_name = None
-                try:
-                    if self.fontmap["tiro"].to_unichr(ord(ch)) == ch:
-                        font_name = "tiro"
-                except Exception:
-                    pass
-                if font_name is None:
-                    font_name = self.noto_name
-                if font_name == self.noto_name:
-                    width += self.noto.char_lengths(ch, font_size)[0]
-                else:
-                    width += self.fontmap[font_name].char_width(ord(ch)) * font_size
+                width += char_advance(select_font(ch, bold), ch, font_size)
                 ptr += 1
             return width
 
@@ -473,16 +705,21 @@ class TranslateConverter(PDFConverterEx):
                 or 0xFF66 <= codepoint <= 0xFF9F
             )
 
-        def estimated_wrapped_lines(text: str, font_size: float, width: float) -> int:
+        def estimated_wrapped_lines(
+            text: str,
+            font_size: float,
+            width: float,
+            bold: bool = False,
+        ) -> int:
             line_count = 0
             for explicit_line in re.split(r"\r?\n", text):
                 line_count += 1
                 used_width = 0.0
                 for token in re.findall(r"\S+\s*", explicit_line):
-                    token_width = text_advance(token, font_size)
+                    token_width = text_advance(token, font_size, bold)
                     if used_width > 0 and used_width + token_width > width:
                         line_count += 1
-                        used_width = text_advance(token.lstrip(), font_size)
+                        used_width = text_advance(token.lstrip(), font_size, bold)
                     else:
                         used_width += token_width
                     if used_width > width:
@@ -491,27 +728,39 @@ class TranslateConverter(PDFConverterEx):
                         used_width %= width
             return max(line_count, 1)
 
-        for id, new in enumerate(news):
+        # PDF content streams are not guaranteed to list blocks in visual order.
+        # Rendering top-to-bottom lets every expanded block reserve space before
+        # blocks below it are positioned, even when their source IDs are reversed.
+        for id in visual_block_order(pstk):
+            if pstk[id].fixed:
+                # Graphics around this text stay put, so the text must never go
+                # through wrapping, centering, collision shifts or shrinking.
+                for placeholder in re.finditer(r"\{v(\d+)\}", sstk[id]):
+                    for vch in var[int(placeholder.group(1))]:
+                        ops_list.append(gen_op_fixed_char(vch))
+                continue
+            new = news[id]
             x: float = pstk[id].x
             y: float = pstk[id].y
             x0: float = pstk[id].x0
             x1: float = pstk[id].x1
             height: float = pstk[id].y1 - pstk[id].y0
             size: float = pstk[id].size
-            top_shift = pending_top_shifts.pop(id, 0.0)
-            if top_shift > 0:
-                y -= top_shift
             brk: bool = pstk[id].brk
+            block_bold: bool = pstk[id].is_bold and self.noto_bold is not None
             cstk: str = ""
             fcur: str = None
             lidx = 0
             tx = x
             fcur_ = fcur
             ptr = 0
-            block_center = (x0 + x1) / 2
-            centered = abs(block_center - ltpage.width / 2) <= max(size, 5.0)
+            centered = id in centered_ids
+            if centered:
+                # Centering shifts each line by its measured width, so every line
+                # must be measured from the block's left edge, the first included.
+                x = tx = x0
             source_text = sstk[id].strip()
-            is_heading = bool(
+            is_heading = id == page_title_id or bool(
                 re.match(
                     r"^(?:\d+(?:\.\d+)*\s+\S|Abstract\b|References\b|Acknowledg(?:e)?ments?\b)",
                     source_text,
@@ -532,15 +781,33 @@ class TranslateConverter(PDFConverterEx):
                         expanded_x1 - x0,
                     )
                     x1 = expanded_x1
+            page_margin = max(3.0, 0.005 * self.page_width)
+            x0 = max(page_margin, x0)
+            x1 = min(self.page_width - page_margin, max(x0 + 1.0, x1))
+            top_shift = collision_avoidance_shift(
+                x0,
+                x1,
+                y,
+                size,
+                pstk[id].y1,
+                rendered_regions,
+            )
+            if top_shift > 0:
+                y -= top_shift
+                log.info(
+                    "PDF_TEXT_COLLISION_SHIFT block=%s shift=%.2f",
+                    id,
+                    top_shift,
+                )
             is_terminal_body = (
                 not is_heading
                 and not centered
                 and brk
-                and x1 - x0 >= 0.2 * ltpage.width
+                and x1 - x0 >= 0.2 * self.page_width
                 and not has_visual_block_below(id)
             )
             if is_terminal_body:
-                bottom_guard = max(36.0, 0.055 * ltpage.height)
+                bottom_guard = max(36.0, 0.055 * self.page_height)
                 terminal_height = max(height, y - bottom_guard)
                 original_size = size
                 minimum_size = max(6.0, 0.82 * original_size)
@@ -550,6 +817,7 @@ class TranslateConverter(PDFConverterEx):
                         new,
                         candidate_size,
                         max(x1 - x0, 1.0),
+                        block_bold,
                     )
                     if (
                         estimated_lines
@@ -573,30 +841,6 @@ class TranslateConverter(PDFConverterEx):
                         pstk[id].y1 - pstk[id].y0,
                         height,
                     )
-            if top_shift > 0:
-                should_propagate_shift = (
-                    is_heading
-                    or (
-                        not centered
-                        and not is_terminal_body
-                        and height < 6 * size * default_line_height
-                    )
-                )
-                if should_propagate_shift:
-                    following_id = next_block_below(id)
-                    if following_id is not None:
-                        pending_top_shifts[following_id] = (
-                            pending_top_shifts.get(following_id, 0.0) + top_shift
-                        )
-                elif not is_terminal_body:
-                    height = max(size, height - top_shift)
-                log.info(
-                    "PDF_TEXT_REFLOW_SHIFT block=%s shift=%.2f height=%.2f propagate=%s",
-                    id,
-                    top_shift,
-                    height,
-                    should_propagate_shift,
-                )
             log.debug(f"< {y} {x} {x0} {x1} {size} {brk} > {sstk[id]} | {new}")
 
             # Titles and section headings are often a single line in the source.
@@ -604,7 +848,7 @@ class TranslateConverter(PDFConverterEx):
             # a long translation into the width of the original one-line title.
             if not brk:
                 available_width = max(x1 - x0, 1.0)
-                measured_width = text_advance(new, size)
+                measured_width = text_advance(new, size, block_bold)
                 if is_heading and measured_width > available_width + 0.1 * size:
                     brk = True
                     log.info("PDF_HEADING_WRAP block=%s width=%.1f", id, available_width)
@@ -613,7 +857,7 @@ class TranslateConverter(PDFConverterEx):
                         if measured_width <= available_width + 0.1 * size:
                             break
                         size = max(5.0, size * available_width / measured_width)
-                        measured_width = text_advance(new, size)
+                        measured_width = text_advance(new, size, block_bold)
                 if not brk and size < pstk[id].size:
                     log.info(
                         "PDF_TEXT_SHRINK_HORIZONTAL block=%s from=%.2f to=%.2f width=%.1f",
@@ -686,20 +930,10 @@ class TranslateConverter(PDFConverterEx):
                         is_word_start = True
                         word_match = re.match(r"[^\s{]+", new[char_start:])
                         if word_match and x > x0:
-                            word_width = text_advance(word_match.group(0), size)
+                            word_width = text_advance(word_match.group(0), size, block_bold)
                             force_word_break = x + word_width > x1 + 0.1 * size
-                    fcur_ = None
-                    try:
-                        if fcur_ is None and self.fontmap["tiro"].to_unichr(ord(ch)) == ch:
-                            fcur_ = "tiro"  
-                    except Exception:
-                        pass
-                    if fcur_ is None:
-                        fcur_ = self.noto_name  
-                    if fcur_ == self.noto_name: # FIXME: change to CONST
-                        adv = self.noto.char_lengths(ch, size)[0]
-                    else:
-                        adv = self.fontmap[fcur_].char_width(ord(ch)) * size
+                    fcur_ = select_font(ch, block_bold)
+                    adv = char_advance(fcur_, ch, size)
                     ptr += 1
                 if (
                     fcur_ != fcur
@@ -743,7 +977,7 @@ class TranslateConverter(PDFConverterEx):
                             ops_vals.append({
                                 "type": OpType.MATRIX_TEXT,
                                 "font": self.fontid[vch.font],
-                                "size": vch.size,
+                                "size": vch.source_fontsize,
                                 "matrix": vch.matrix,
                                 "rtxt": raw_string(self.fontid[vch.font], vc),
                             })
@@ -816,24 +1050,14 @@ class TranslateConverter(PDFConverterEx):
                     min(1.0, 2 * size * line_height / required_heading_height),
                 )
                 rendered_heading_height = required_heading_height * readable_scale
-                following_id = next_block_below(id)
-                if following_id is not None:
-                    available_height = max(
-                        height,
-                        y - pstk[following_id].y1 - 0.2 * size,
-                    )
-                    takeover = max(0.0, rendered_heading_height - available_height)
-                    if takeover > 0:
-                        pending_top_shifts[following_id] = (
-                            pending_top_shifts.get(following_id, 0.0) + takeover
-                        )
-                        log.info(
-                            "PDF_HEADING_REFLOW block=%s next=%s takeover=%.2f",
-                            id,
-                            following_id,
-                            takeover,
-                        )
                 fit_height = max(height, rendered_heading_height)
+
+            # Never let a translated block cross the printable bottom edge.
+            # If a chain of expanded headings consumes space, the affected body
+            # block is scaled vertically inside the remaining page area.
+            bottom_guard = max(18.0, 0.025 * self.page_height)
+            available_page_height = max(0.65 * size, y - bottom_guard)
+            fit_height = min(fit_height, available_page_height)
 
             while line_count * size * line_height > fit_height and line_height >= 1:
                 line_height -= 0.05
@@ -848,6 +1072,19 @@ class TranslateConverter(PDFConverterEx):
                     vertical_scale,
                     fit_height,
                     required_height,
+                )
+
+            if ops_vals:
+                rendered_height = required_height * vertical_scale
+                rendered_bottom = y - rendered_height + 0.2 * size * vertical_scale
+                rendered_regions.append(
+                    (
+                        x0,
+                        x1,
+                        rendered_bottom,
+                        size * vertical_scale,
+                        pstk[id].y0,
+                    )
                 )
 
             line_gap_counts: dict[int, int] = {}

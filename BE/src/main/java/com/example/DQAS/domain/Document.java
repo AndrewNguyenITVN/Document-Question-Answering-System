@@ -36,6 +36,9 @@ public class Document {
     public Instant createdAt = Instant.now();
     public Instant updatedAt = Instant.now();
 
+    /** Hibernate proxies do not populate fields accessed directly by callers. */
+    public Long getId() { return id; }
+
     @PreUpdate
     void preUpdate() { updatedAt = Instant.now(); }
 }

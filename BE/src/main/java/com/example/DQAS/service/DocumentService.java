@@ -79,7 +79,12 @@ public class DocumentService {
     }
 
     public List<DocumentResponse> list(User user) {
-        var list = access.admin(user) ? documents.findAll() : documents.findByOwnerIdOrderByCreatedAtDesc(user.id);
+        return list(user, false);
+    }
+
+    /** With {@code ownOnly}, an administrator gets only their own documents, like any other user. */
+    public List<DocumentResponse> list(User user, boolean ownOnly) {
+        var list = access.admin(user) && !ownOnly ? documents.findAll() : documents.findByOwnerIdOrderByCreatedAtDesc(user.id);
         return list.stream().map(DocumentResponse::from).toList();
     }
 
@@ -151,7 +156,7 @@ public class DocumentService {
     public DocumentResponse reprocess(Long id, User user) {
         Document doc = access.document(id, user);
         try {
-            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id), false));
+            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.getId(), doc.id, List.of(doc.id), false));
         } catch (Exception ignored) {
             // Reprocessing can still continue; the AI service replaces the index for the document.
         }
@@ -167,7 +172,7 @@ public class DocumentService {
     public void delete(Long id, User user) {
         Document doc = access.document(id, user);
         try {
-            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.id, doc.id, List.of(doc.id), true));
+            aiClient.deleteDocumentIndex(new AiDeleteIndexRequest(doc.owner.getId(), doc.id, List.of(doc.id), true));
         } catch (Exception ignored) {
             // Deleting local state should not be blocked by AI index cleanup.
         }
